@@ -119,6 +119,27 @@ window.IELTS_PEDAGOGY = (function () {
     ],
     'gram-sva': [
       { bad: 'The number of students are increasing. The proportion of cars were 60%.', good: 'The number of students is increasing. The proportion of cars was 60%.', why: '"The number of" và "The proportion of" có danh từ hạt nhân số ít → động từ BẮT BUỘC số ít!' }
+    ],
+    'gram-conditionals': [
+      { bad: 'If governments will build more parks, people are healthier.', good: 'If governments build more parks, residents will become healthier.', why: 'Mệnh đề If KHÔNG bao giờ chia "will"; mệnh đề kết quả loại 1 dùng "will/can + V0".' }
+    ],
+    'gram-participle': [
+      { bad: 'Comparing with 2000, bus usage increased. This led to less traffic.', good: 'Compared with 2000, bus usage rose sharply, leading to lower congestion.', why: 'Số liệu ĐƯỢC so sánh (Compared — bị động V3) và gộp kết quả gọn bằng ", leading to".' }
+    ],
+    'gram-articles': [
+      { bad: 'The research give useful advices and modern equipments.', good: 'Research provides useful advice and modern equipment.', why: 'Research, advice, equipment đều KHÔNG đếm được → không thêm "-s" và chia động từ số ít.' }
+    ],
+    'gram-comparisons': [
+      { bad: 'Housing was very higher than food, almost twice higher than transport.', good: 'Housing was significantly higher than food and nearly twice as high as transport.', why: 'Không dùng "very + so sánh hơn"; gấp đôi chuẩn là "twice as high as".' }
+    ],
+    'gram-past-perfect': [
+      { bad: 'Online shopping has grown fast in 2018. Since 2020, many shops closed.', good: 'Online shopping grew fast in 2018. Since 2020, many shops have closed.', why: '"in 2018" đã đóng (Past Simple); "Since 2020" kéo dài đến hiện tại (Present Perfect).' }
+    ],
+    'gram-gerund-inf': [
+      { bad: 'I suggest to solve traffic by build more subways.', good: 'I suggest solving congestion by building more subways.', why: 'Sau "suggest" và sau giới từ "by" BẮT BUỘC dùng V-ing.' }
+    ],
+    'gram-inversion-cleft': [
+      { bad: 'Not only remote work saves time, but also it cuts rent.', good: 'Not only does remote work save time, but it also cuts office rent.', why: 'Đưa "Not only" lên đầu câu BẮT BUỘC đảo trợ động từ "does" lên trước chủ ngữ.' }
     ]
   };
 
@@ -450,7 +471,14 @@ window.IELTS_PEDAGOGY = (function () {
     'speak-part1': { time: '5 phút', tag: 'Dễ ăn điểm', goal: 'Mở rộng câu trả lời Part 1 tự nhiên 3–4 câu theo khung Then → Change → Now và dùng đúng used to / be used to.' },
     'speak-part2': { time: '5 phút', tag: 'Thực chiến', goal: 'Kể được câu chuyện 2 phút mạch lạc theo 4 chặng (Show, Don’t Tell) thay vì liệt kê tính từ rời rạc.' },
     'speak-part3': { time: '5 phút', tag: 'Tăng Band', goal: 'Trả lời sâu câu hỏi trừu tượng theo khung A–R–E (Answer–Reason–Example) kết hợp câu giờ tự nhiên.' },
-    'speak-pronunciation': { time: '5 phút', tag: 'Cốt lõi', goal: 'Sửa được 3 lỗi phát âm phổ biến của người Việt: âm cuối -s/-ed, trọng âm từ và ngắt cụm (chunking).' }
+    'speak-pronunciation': { time: '5 phút', tag: 'Cốt lõi', goal: 'Sửa được 3 lỗi phát âm phổ biến của người Việt: âm cuối -s/-ed, trọng âm từ và ngắt cụm (chunking).' },
+    'gram-conditionals': { time: '4 phút', tag: 'Tăng Band', goal: 'Dùng chuẩn Câu điều kiện 1–2–3 và Unless cho Giải pháp & Giả định mà không nhầm "will" trong mệnh đề If.' },
+    'gram-participle': { time: '4 phút', tag: 'Tăng Band', goal: 'Rút gọn mượt câu dài bằng V-ing (chủ động/kết quả) và V3/ed (bị động/so sánh) cho cả Task 1 & 2.' },
+    'gram-articles': { time: '4 phút', tag: 'Hay dính bẫy', goal: 'Dùng đúng a/an/the và tránh lỗi thêm "-s" vào 10 danh từ không đếm được hay thi IELTS nhất.' },
+    'gram-comparisons': { time: '4 phút', tag: 'Dễ ăn điểm', goal: 'Nâng cấp câu so sánh lên Band 6.5+ bằng gấp lần (twice as high as), mức độ (far/slightly) và so sánh kép.' },
+    'gram-past-perfect': { time: '4 phút', tag: 'Hay dính bẫy', goal: 'Chia đúng Quá khứ đơn (in 2015) vs Hiện tại hoàn thành (since 2015 / in recent years) không nhầm lẫn.' },
+    'gram-gerund-inf': { time: '4 phút', tag: 'Cốt lõi', goal: 'Chia chuẩn V-ing hay to V sau giới từ và các động từ vàng IELTS (suggest, avoid, allow, enable).' },
+    'gram-inversion-cleft': { time: '4 phút', tag: 'Tăng Band', goal: 'Áp dụng tự nhiên 1 câu Đảo ngữ (Not only does...) hoặc Câu chẻ (It is... that...) để bứt điểm GRA.' }
   };
 
   return {

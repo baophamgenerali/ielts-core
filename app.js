@@ -18,6 +18,81 @@
     ROADMAP_PHASES = [],
     LEARNING_OBJECTIVES = {}
   } = window.IELTS_PEDAGOGY || {};
+  const LIVE_API = window.IELTS_LIVE_API || null;
+
+  const OFFICIAL_PRACTICE_LINKS = [
+    {
+      badge: 'British Council • Listening',
+      title: 'Academic Listening (Audio + Transcript + Answer Key)',
+      desc: 'Đề nghe chính thống có sẵn file audio, script và đáp án để đối chiếu bẫy distractor.',
+      url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening',
+      skills: ['listening']
+    },
+    {
+      badge: 'British Council • Reading & Mock',
+      title: 'Academic Reading & Free Mock Tests',
+      desc: 'Bộ đề đọc học thuật chuẩn format thi thật kèm đáp án chi tiết.',
+      url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic',
+      skills: ['reading']
+    },
+    {
+      badge: 'British Council • Computer IELTS',
+      title: 'IELTS Familiarisation Test (Giao diện thi máy thật)',
+      desc: 'Trải nghiệm đúng giao diện phòng thi IELTS trên máy tính chính thức.',
+      url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test',
+      skills: ['reading', 'listening']
+    },
+    {
+      badge: 'IDP Official • 75 Free Tests',
+      title: 'IDP 75 Free IELTS Practice Tests (All Skills)',
+      desc: 'Kho 75 đề luyện tập miễn phí chính thức từ IDP cho đủ 4 kỹ năng.',
+      url: 'https://ielts.idp.com/prepare/all-test-types/all-skills/practice-test',
+      skills: ['reading', 'listening']
+    }
+  ];
+
+  const LESSON_COLLOC_KEYWORDS = {
+    'wt1-dynamic': 'trend',
+    'wt1-static': 'spending',
+    'wt1-process': 'production',
+    'wt1-maps': 'development',
+    'wt1-mixed': 'pollution',
+    'wt1-future': 'energy',
+    'wt1-table-pie': 'consumption',
+    'wt2-opinion': 'transport',
+    'wt2-discussion': 'education',
+    'wt2-outweigh': 'technology',
+    'wt2-problem-solution': 'health',
+    'wt2-two-part': 'shopping',
+    'wt2-paragraph-style': 'argument',
+    'read-tfng-ynng': 'evidence',
+    'read-mcq': 'research',
+    'read-completion': 'discovery',
+    'read-headings': 'history',
+    'read-features-info': 'theory',
+    'read-endings': 'impact',
+    'list-part1': 'booking',
+    'list-part2': 'facility',
+    'list-part3': 'project',
+    'list-part4': 'environment',
+    'list-mcq-matching': 'event',
+    'speak-part1': 'hobby',
+    'speak-part2': 'memory',
+    'speak-part3': 'society',
+    'speak-pronunciation': 'speech'
+  };
+
+  const IDEA_TOPIC_KEYWORDS = {
+    'education': 'education',
+    'tech-ai': 'technology',
+    'environment': 'environment',
+    'work-remote': 'employment',
+    'health': 'health',
+    'transport': 'transport',
+    'culture': 'culture',
+    'hobbies': 'leisure',
+    'housing': 'housing'
+  };
 
   // =========================================================================
   // 1. PERSISTENT STATE (localStorage)
@@ -71,7 +146,19 @@
     drillMode: 'off',        // off | hide-vi | hide-en
     vocabHubCat: 'all',      // all | paraphrase | wt1 | wt2 | reading | listening | speaking | grammar
     vocabHubQuery: '',
+    vocabLiveLoading: false,
+    vocabLiveResult: null,
+    vocabLiveError: '',
+    vocabLiveWord: '',
     linterResults: null,
+    ltLoading: false,
+    ltResult: null,
+    lessonCollocLoading: false,
+    lessonCollocs: {},
+    scannerReadingLoading: false,
+    scannerReadingMeta: null,
+    ideaCollocLoading: false,
+    ideaLiveCollocs: {},
     examTimerId: null,
     examTimerSec: 0,
     examTimerLabel: '',
@@ -121,6 +208,8 @@
   const sheetSpeakBtn = document.getElementById('sheetSpeakBtn');
   const sheetSaveBtn = document.getElementById('sheetSaveBtn');
   const sheetSaveLabel = document.getElementById('sheetSaveLabel');
+  const sheetVocabCollocRow = document.getElementById('sheetVocabCollocRow');
+  const sheetVocabCollocs = document.getElementById('sheetVocabCollocs');
 
   // Toast DOM
   const toastEl = document.getElementById('toast');
@@ -262,12 +351,19 @@
       return `__VTOK_${idx}__`;
     });
 
-    // Step 2: heuristic detection for other Band 6.0+ academic words not in Band 4.5 basic list
-    processed = processed.replace(/\b([A-Za-z]{7,})\b/g, (word) => {
+    // Step 2: Oxford 5000 CEFR B2/C1 detection (if loaded) + heuristic fallback for Band 6.0+ words
+    processed = processed.replace(/\b([A-Za-z]{5,})\b/g, (word) => {
       if (word.startsWith('__VTOK_')) return word;
       const lower = word.toLowerCase();
       if (BASIC_WORDS_45.has(lower)) return word;
-      if (lower.length >= 9 || ACADEMIC_SUFFIX_RE.test(lower)) {
+      if (LIVE_API && LIVE_API.isBasicCEFR(lower)) return word;
+
+      const cefr = LIVE_API ? LIVE_API.getWordCEFR(lower) : '';
+      if (cefr === 'B2' || cefr === 'C1' || cefr === 'C2') {
+        foundSet.add(lower);
+        return `<button type="button" class="vocab-hit" data-vocab-custom="${escHtml(word)}" data-cefr="${cefr}">${word}</button>`;
+      }
+      if (!cefr && lower.length >= 7 && (lower.length >= 9 || ACADEMIC_SUFFIX_RE.test(lower))) {
         foundSet.add(lower);
         return `<button type="button" class="vocab-hit" data-vocab-custom="${escHtml(word)}">${word}</button>`;
       }
@@ -360,10 +456,24 @@
     ui.activeVocab = vocabObj;
     sheetVocabWord.textContent = vocabObj.base || vocabObj.w;
     sheetVocabIpa.textContent = [vocabObj.ipa, vocabObj.pos ? `(${vocabObj.pos})` : ''].filter(Boolean).join('  ');
-    sheetVocabBand.textContent = `Band ${vocabObj.band || '6.0+'}`;
+    sheetVocabBand.textContent = vocabObj.cefr ? `${vocabObj.cefr} • Band ${vocabObj.band || '6.0+'}` : `Band ${vocabObj.band || '6.0+'}`;
     sheetVocabVi.textContent = vocabObj.vi;
-    sheetVocabSimple.textContent = vocabObj.simple45;
-    sheetVocabEx.textContent = vocabObj.ex;
+    sheetVocabSimple.textContent = vocabObj.simple45 || '—';
+    sheetVocabEx.textContent = vocabObj.ex || '';
+
+    if (sheetVocabCollocRow && sheetVocabCollocs) {
+      const chips = [
+        ...(Array.isArray(vocabObj.collocations) ? vocabObj.collocations : []),
+        ...(Array.isArray(vocabObj.synonyms) ? vocabObj.synonyms : [])
+      ].slice(0, 8);
+      if (chips.length) {
+        sheetVocabCollocs.innerHTML = chips.map((c) => `<span class="connector-tag">${escHtml(c)}</span>`).join('');
+        sheetVocabCollocRow.classList.remove('hidden');
+      } else {
+        sheetVocabCollocRow.classList.add('hidden');
+        sheetVocabCollocs.innerHTML = '';
+      }
+    }
 
     const isSaved = store.savedVocab.some((v) => v.base.toLowerCase() === (vocabObj.base || vocabObj.w).toLowerCase());
     sheetSaveLabel.textContent = isSaved ? 'Đã lưu trong sổ tay' : 'Lưu vào sổ tay';
@@ -372,6 +482,64 @@
     vocabBackdrop.classList.add('open');
     vocabBackdrop.setAttribute('aria-hidden', 'false');
     sheetCloseBtn.focus();
+  }
+
+  async function openLiveVocabWord(rawWord, cefrHint) {
+    const word = String(rawWord || '').trim();
+    if (!word) return;
+    const lower = word.toLowerCase();
+    if (vocabLookup.has(lower)) {
+      openVocabSheet(vocabLookup.get(lower));
+      return;
+    }
+
+    const loadingObj = {
+      base: word,
+      w: word,
+      band: cefrHint === 'C1' || cefrHint === 'C2' ? '7.0+' : '6.0+',
+      cefr: cefrHint || (LIVE_API ? LIVE_API.getWordCEFR(word) : ''),
+      ipa: 'Đang tra IPA & phát âm...',
+      vi: 'Đang tải nghĩa tiếng Việt & Collocation...',
+      simple45: 'Đang tìm từ đồng nghĩa dễ nhớ...',
+      ex: `Đang tải ví dụ thực tế cho "${word}"...`,
+      audio: ''
+    };
+    openVocabSheet(loadingObj);
+
+    if (!LIVE_API) return;
+    const live = await LIVE_API.lookupWordFull(word);
+    // Ensure user didn't close or open a different word while fetching
+    if (!vocabBackdrop.classList.contains('open') || !ui.activeVocab || (ui.activeVocab.base || '').toLowerCase() !== lower) {
+      return;
+    }
+    if (!live) {
+      openVocabSheet({
+        base: word,
+        w: word,
+        band: loadingObj.band,
+        cefr: loadingObj.cefr,
+        ipa: 'Chế độ offline',
+        vi: 'Chưa có mạng để tra tự động — bạn vẫn có thể nghe phát âm máy và lưu vào Sổ tay.',
+        simple45: 'Đoán nghĩa theo ngữ cảnh trong câu',
+        ex: `Highlighted term: "${word}".`
+      });
+      return;
+    }
+
+    openVocabSheet({
+      base: live.word || word,
+      w: live.word || word,
+      pos: live.partOfSpeech || '',
+      band: live.cefr === 'C1' || live.cefr === 'C2' ? '7.0+' : '6.0+',
+      cefr: live.cefr || loadingObj.cefr || '',
+      ipa: live.phonetic || '',
+      audio: live.audio || '',
+      vi: live.vi || live.definition || 'Từ học thuật nâng cao (bấm nghe phát âm & lưu sổ tay).',
+      simple45: live.synonyms && live.synonyms.length ? live.synonyms.slice(0, 3).join(' / ') : (live.definition ? live.definition.slice(0, 90) : '—'),
+      ex: live.example || live.definition || `Example term: "${word}".`,
+      collocations: live.collocations || [],
+      synonyms: live.synonyms || []
+    });
   }
 
   function closeVocabSheet() {
@@ -395,12 +563,23 @@
     } else if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.hasAttribute('data-reveal')) {
       e.preventDefault();
       e.target.classList.toggle('revealed');
+    } else if (e.key === 'Enter' && e.target && e.target.id === 'vocabHubSearch') {
+      const btn = document.getElementById('runLiveDictBtn');
+      if (btn) {
+        e.preventDefault();
+        btn.click();
+      }
     }
   });
 
   sheetSpeakBtn.addEventListener('click', () => {
     if (ui.activeVocab) {
-      speakText(ui.activeVocab.base || ui.activeVocab.w, 0.92, ui.voiceGender);
+      const phrase = ui.activeVocab.base || ui.activeVocab.w;
+      if (LIVE_API && ui.activeVocab.audio) {
+        LIVE_API.playAudioUrl(ui.activeVocab.audio, () => speakText(phrase, 0.92, ui.voiceGender));
+      } else {
+        speakText(phrase, 0.92, ui.voiceGender);
+      }
     }
   });
 
@@ -858,11 +1037,12 @@
                 ${title ? `<h4 class="trap-micro-title">${escHtml(title)}</h4>` : ''}
               </div>
               <p class="trap-micro-body">${formatInlineTerms(body).replace(/\n/g, '<br>')}</p>
-              ${takeaway ? `
-                <div class="trap-takeaway">
-                  <strong>Lưu ý:</strong> ${formatInlineTerms(takeaway)}
-                </div>
-              ` : ''}
+              ${takeaway ? (() => {
+                const isPenalty = /(mất điểm|mất trọn|0 điểm|bị kẹt|bị trừ|\bSAI\b|\bNOT GIVEN\b|\bFALSE\b|\bNO\b)/i.test(takeaway);
+                return isPenalty
+                  ? `<div class="trap-takeaway"><strong>⚠ Lưu ý:</strong> ${formatInlineTerms(takeaway)}</div>`
+                  : `<div class="trap-avoid-bar"><strong>✓ Cách né:</strong> ${formatInlineTerms(takeaway)}</div>`;
+              })() : ''}
             </article>
           `;
         }).join('')}
@@ -1221,6 +1401,7 @@
       const checkedArr = Array.isArray(store.checks[lesson.id]) ? store.checks[lesson.id] : [];
       const visual = VISUALS[lesson.id];
       segHtml = `
+        ${renderEssenceCard(lesson)}
         ${visual ? `
           <div class="visual-card">
             <h3 class="visual-title">${escHtml(visual.title)}</h3>
@@ -1228,7 +1409,6 @@
             <p class="visual-caption">${escHtml(visual.caption)}</p>
           </div>
         ` : ''}
-        ${renderEssenceCard(lesson)}
         ${renderTrapCards(lesson.core.traps)}
         ${renderSmartChecklist(lesson, checkedArr)}
         <button type="button" class="next-step-btn" data-seg="templates">
@@ -1259,19 +1439,52 @@
         </div>
       `).join('');
     } else if (ui.activeSegment === 'vocab') {
-      segHtml = renderLessonVocabSection(lesson.id);
+      const kw = LESSON_COLLOC_KEYWORDS[lesson.id] || (lesson.keywords && lesson.keywords[0]) || 'study';
+      const liveEntry = ui.lessonCollocs[lesson.id];
+      segHtml = renderLessonVocabSection(lesson.id) + `
+        <div class="card live-panel">
+          <div class="template-head" style="margin-bottom:6px;">
+            <div>
+              <span class="goal-kicker">DATAMUSE LIVE API</span>
+              <h3 class="card-title" style="margin:2px 0 0;">Mở rộng Collocation sống (${escHtml(kw)})</h3>
+            </div>
+            <button type="button" class="copy-btn" id="expandLessonCollocBtn" data-kw="${escHtml(kw)}" ${ui.lessonCollocLoading ? 'disabled' : ''}>
+              ${ui.lessonCollocLoading ? 'Đang tải...' : (liveEntry ? 'Tải lại' : 'Mở rộng Collocation')}
+            </button>
+          </div>
+          ${liveEntry && liveEntry.items.length ? `
+            <p class="section-meta" style="margin:0 0 8px;">Chạm bất kỳ cụm nào để xem IPA, nghe phát âm bản xứ, dịch nghĩa &amp; lưu Sổ tay:</p>
+            <div class="connector-wrap">
+              ${liveEntry.items.map((phrase) => `<button type="button" class="live-chip-btn" data-lookup-chip="${escHtml(phrase)}">${escHtml(phrase)}</button>`).join('')}
+            </div>
+          ` : `<p class="section-meta" style="margin:0;">Bấm nút trên để gợi ý thêm cụm tính từ + danh từ &amp; từ đồng nghĩa thực tế cho chủ đề này (tự lưu cache offline).</p>`}
+        </div>
+      `;
     } else if (ui.activeSegment === 'grammar') {
       const pairs = CONTRAST_PAIRS[lesson.id] || [];
       segHtml = `
         <div class="card">
           <h3 class="card-title">Thì bắt buộc</h3>
-          <p style="margin:0;font-size:0.94rem;">${escHtml(lesson.grammar.tense)}</p>
+          <p style="margin:0;font-size:0.93rem;line-height:1.55;">${formatInlineTerms(lesson.grammar.tense)}</p>
         </div>
         <div class="card">
           <h3 class="card-title">Cấu trúc câu ăn điểm</h3>
-          <ul class="bullet-list">
-            ${lesson.grammar.structures.map((s) => `<li>${escHtml(s)}</li>`).join('')}
-          </ul>
+          <div class="gram-struct-list">
+            ${lesson.grammar.structures.map((s) => {
+              const cIdx = s.indexOf(':');
+              if (cIdx > 2 && cIdx <= 64) {
+                const head = s.slice(0, cIdx).trim();
+                const formula = s.slice(cIdx + 1).trim();
+                return `
+                  <div class="gram-struct-item">
+                    <strong class="gram-struct-title">${escHtml(head)}</strong>
+                    <span class="gram-struct-formula">${formatInlineTerms(formula)}</span>
+                  </div>
+                `;
+              }
+              return `<div class="gram-struct-item"><span class="gram-struct-formula">${formatInlineTerms(s)}</span></div>`;
+            }).join('')}
+          </div>
         </div>
         <div class="card">
           <h3 class="card-title">Từ nối & Cụm chuyển ý đặc trưng</h3>
@@ -1411,42 +1624,19 @@
         </div>
       </div>
 
-      <div class="detail-hero">
-        <span class="lesson-pill" style="color:${cat.color};background:${cat.bg};">${escHtml(lesson.badge)}</span>
-        <h2 class="detail-title">${escHtml(lesson.title)}</h2>
-        <p class="detail-sub">${escHtml(lesson.subtitle)}</p>
-      </div>
-
-      <section class="lesson-goal-card" aria-label="Mục tiêu và tiến độ bài học">
-        <div class="goal-top-row">
-          <span class="goal-kicker">MỤC TIÊU BÀI HỌC</span>
+      <section class="detail-hero-compact" aria-label="Thông tin và mục tiêu bài học">
+        <div class="compact-top-row">
+          <span class="lesson-pill" style="color:${cat.color};background:${cat.bg};">${escHtml(lesson.badge)}</span>
           <div class="goal-meta-pills">
             <span class="goal-meta-pill">${escHtml(obj.time)}</span>
-            <span class="goal-meta-pill bloom">${escHtml(obj.tag || obj.bloom || 'Cốt lõi')}</span>
+            <span class="goal-meta-pill bloom">${escHtml(obj.tag || 'Cốt lõi')}</span>
           </div>
         </div>
-        <p class="goal-text">${escHtml(obj.goal)}</p>
-        <div class="mastery-strip" aria-label="4 mốc nắm vững bài học">
-          <button type="button" class="m-step ${m.steps.core || m.isMastered ? 'done' : ''}" data-seg="core">
-            <span class="m-dot">${m.steps.core || m.isMastered ? '✓' : '○'}</span>
-            <span>Bản chất</span>
-          </button>
-          <button type="button" class="m-step ${m.steps.vocab || m.isMastered ? 'done' : ''}" data-seg="vocab">
-            <span class="m-dot">${m.steps.vocab || m.isMastered ? '✓' : '○'}</span>
-            <span>Từ vựng</span>
-          </button>
-          <button type="button" class="m-step ${m.steps.sample || m.isMastered ? 'done' : ''}" data-seg="sample">
-            <span class="m-dot">${m.steps.sample || m.isMastered ? '✓' : '○'}</span>
-            <span>Bài mẫu</span>
-          </button>
-          <button type="button" class="m-step ${m.steps.practice || m.isMastered ? 'done' : ''}" data-seg="practice">
-            <span class="m-dot">${m.steps.practice || m.isMastered ? '✓' : '○'}</span>
-            <span>Luyện tập</span>
-          </button>
-        </div>
+        <h2 class="detail-title compact">${escHtml(lesson.title)}</h2>
+        <p class="compact-goal-line"><strong>Mục tiêu:</strong> ${escHtml(obj.goal)}</p>
       </section>
 
-      <div class="detail-tabs-wrap">
+      <div class="detail-tabs-wrap sticky-tabs">
         <div class="detail-tabs" role="tablist" aria-label="6 phần kiến thức & luyện tập của dạng đề">
           <button type="button" role="tab" aria-selected="${ui.activeSegment === 'core'}" class="detail-tab ${ui.activeSegment === 'core' ? 'active' : ''}" data-seg="core">1. Bản chất</button>
           <button type="button" role="tab" aria-selected="${ui.activeSegment === 'templates'}" class="detail-tab ${ui.activeSegment === 'templates' ? 'active' : ''}" data-seg="templates">2. ${escHtml(tab2Label)}</button>
@@ -1466,10 +1656,13 @@
         </button>
       </div>
 
-      <div class="card" style="margin-top:12px;">
-        <label for="lessonNoteInput" class="card-title" style="display:block;">Ghi chú cá nhân của bạn (tự động lưu)</label>
-        <textarea id="lessonNoteInput" class="note-area" placeholder="Ghi lại lỗi bạn hay sai hoặc cụm từ tâm đắc cho dạng này...">${escHtml(noteVal)}</textarea>
-      </div>
+      <details class="card note-details" style="margin-top:12px;" ${noteVal.trim() ? 'open' : ''}>
+        <summary class="note-summary">
+          <span>Ghi chú cá nhân của bạn</span>
+          <span class="section-meta">${noteVal.trim() ? 'Đã lưu' : 'Chạm để mở'}</span>
+        </summary>
+        <textarea id="lessonNoteInput" class="note-area" style="margin-top:10px;" placeholder="Ghi lại lỗi bạn hay sai hoặc cụm từ tâm đắc cho dạng này...">${escHtml(noteVal)}</textarea>
+      </details>
     `;
 
     // Auto-scroll active tab into view so tabs 4, 5, 6 are always clearly visible
@@ -1590,7 +1783,8 @@
             <span id="draftWordCount"><strong>${wc}</strong> từ (mục tiêu cả bài: ${targetWc}+ từ)</span>
           </div>
           <div class="scanner-actions" style="margin:8px 0 0;">
-            <button type="button" class="pill-btn primary" id="runLinterBtn">Kiểm tra lỗi ngay</button>
+            <button type="button" class="pill-btn primary" id="runLinterBtn">Kiểm tra lỗi nhanh</button>
+            <button type="button" class="pill-btn" id="runLtBtn" ${ui.ltLoading ? 'disabled' : ''}>${ui.ltLoading ? 'Đang chấm...' : 'Chấm Ngữ pháp sâu (LanguageTool)'}</button>
             ${wp ? `<button type="button" class="pill-btn" id="loadBuggySampleBtn">Thử câu mẫu có lỗi</button>` : ''}
             ${draft ? `<button type="button" class="pill-btn" id="clearDraftBtn">Xóa nháp</button>` : ''}
           </div>
@@ -1598,8 +1792,35 @@
             <div class="linter-report">
               ${ui.linterResults.issues.length
                 ? ui.linterResults.issues.map((m) => `<div class="linter-issue">${escHtml(m)}</div>`).join('')
-                : `<div class="linter-ok">Tuyệt vời! Không phát hiện lỗi học thuật hay bẫy ngữ pháp nào trong đoạn viết của bạn (${ui.linterResults.words} từ).</div>`
+                : `<div class="linter-ok">Tuyệt vời! Bộ soi lỗi nhanh không phát hiện lỗi văn phong hay bẫy IELTS nào (${ui.linterResults.words} từ).</div>`
               }
+            </div>
+          ` : ''}
+          ${ui.ltResult ? `
+            <div class="lt-report">
+              <div class="lt-report-head">
+                <strong>Kết quả LanguageTool (en-GB)</strong>
+                <span class="section-meta">${ui.ltResult.ok ? `${ui.ltResult.matches.length} gợi ý` : 'Offline / Lỗi mạng'}</span>
+              </div>
+              ${!ui.ltResult.ok ? `<div class="linter-issue">${escHtml(ui.ltResult.error)}</div>` : (
+                ui.ltResult.matches.length === 0
+                  ? `<div class="linter-ok">Chuẩn ngữ pháp! LanguageTool không phát hiện lỗi ngữ pháp hay chính tả nào.</div>`
+                  : ui.ltResult.matches.map((m, idx) => `
+                    <div class="lt-match-card">
+                      <div class="lt-match-top">
+                        <span class="lt-cat-pill">${escHtml(m.category)}</span>
+                      </div>
+                      <p class="lt-context">${escHtml(m.contextBefore)}<mark class="lt-bad">${escHtml(m.contextTarget || m.bad)}</mark>${escHtml(m.contextAfter)}</p>
+                      <p class="lt-msg">${escHtml(m.message)}</p>
+                      ${m.replacements.length ? `
+                        <div class="lt-fixes">
+                          <span class="section-meta">Sửa nhanh:</span>
+                          ${m.replacements.map((rep) => `<button type="button" class="lt-fix-chip" data-lt-idx="${idx}" data-lt-rep="${escHtml(rep)}">${escHtml(rep)}</button>`).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `).join('')
+              )}
             </div>
           ` : ''}
         </div>
@@ -1693,10 +1914,11 @@
       `;
     }
 
-    // 4. PARAPHRASE MATRIX PREVIEW FOR READING & LISTENING
+    // 4. PARAPHRASE MATRIX + OFFICIAL FREE PRACTICE LINKS (READING & LISTENING)
     if (lesson.category === 'reading' || lesson.category === 'listening') {
       const skillName = lesson.category === 'reading' ? 'Reading' : 'Listening';
       const subset = PARAPHRASE_MATRIX.filter((p) => p.skill === skillName).slice(0, 8);
+      const links = OFFICIAL_PRACTICE_LINKS.filter((lk) => lk.skills.includes(lesson.category));
       html += `
         <div class="card">
           <div class="template-head">
@@ -1713,6 +1935,23 @@
                   <span class="para-text">${escHtml(p.text)}</span>
                 </div>
               </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card official-links-card">
+          <span class="goal-kicker">NGUỒN CHÍNH THỐNG MIỄN PHÍ</span>
+          <h3 class="card-title" style="margin:3px 0 8px;">Kho Đề Thi Thật Miễn Phí (British Council &amp; IDP)</h3>
+          <div class="official-links-list">
+            ${links.map((lk) => `
+              <a class="official-link-item" href="${escHtml(lk.url)}" target="_blank" rel="noopener noreferrer">
+                <div class="official-link-body">
+                  <span class="official-link-badge">${escHtml(lk.badge)}</span>
+                  <strong class="official-link-title">${escHtml(lk.title)}</strong>
+                  <span class="official-link-desc">${escHtml(lk.desc)}</span>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
             `).join('')}
           </div>
         </div>
@@ -1915,8 +2154,64 @@
       <div class="search-wrap" style="margin-top:0;margin-bottom:10px;">
         <label for="vocabHubSearch" class="sr-only">Tìm từ vựng hoặc collocation</label>
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="vocabHubSearch" class="search-input" type="search" autocomplete="off" value="${escHtml(ui.vocabHubQuery)}" placeholder="Tìm surge, demolish, unwind...">
+        <input id="vocabHubSearch" class="search-input" type="search" autocomplete="off" value="${escHtml(ui.vocabHubQuery)}" placeholder="Tìm bất kỳ từ nào (VD: ubiquitous, surge...)">
       </div>
+
+      ${ui.vocabHubQuery.trim() ? `
+        <div class="live-lookup-bar">
+          <button type="button" class="pill-btn primary" id="runLiveDictBtn" style="width:100%;justify-content:center;" ${ui.vocabLiveLoading ? 'disabled' : ''}>
+            ${ui.vocabLiveLoading ? `Đang tra "${escHtml(ui.vocabHubQuery.trim())}"...` : `Tra sâu + Collocation Online: "${escHtml(ui.vocabHubQuery.trim())}"`}
+          </button>
+        </div>
+      ` : ''}
+
+      ${ui.vocabLiveError ? `<div class="linter-issue" style="margin-bottom:12px;">${escHtml(ui.vocabLiveError)}</div>` : ''}
+
+      ${ui.vocabLiveResult ? (() => {
+        const lr = ui.vocabLiveResult;
+        const saved = isTermSaved(lr.word);
+        return `
+          <section class="card live-dict-card" aria-label="Kết quả tra từ điển trực tuyến">
+            <div class="live-dict-head">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong class="live-dict-word">${escHtml(lr.word)}</strong>
+                  ${lr.partOfSpeech ? `<span class="goal-meta-pill">${escHtml(lr.partOfSpeech)}</span>` : ''}
+                  ${lr.cefr ? `<span class="band-pill">${escHtml(lr.cefr)}</span>` : `<span class="band-pill">Live API</span>`}
+                </div>
+                ${lr.phonetic ? `<p class="vocab-ipa" style="margin:3px 0 0;">${escHtml(lr.phonetic)}</p>` : ''}
+              </div>
+              <div class="mini-actions">
+                <button type="button" class="mini-btn" id="liveCardSpeakBtn" aria-label="Nghe phát âm ${escHtml(lr.word)}">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+                <button type="button" class="mini-btn ${saved ? 'saved' : ''}" id="saveLiveCardBtn" aria-label="${saved ? 'Đã lưu' : 'Lưu vào sổ tay'}">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </button>
+              </div>
+            </div>
+            ${lr.vi ? `<p class="live-dict-vi"><strong>Nghĩa Việt:</strong> ${escHtml(lr.vi)}</p>` : ''}
+            ${lr.definition ? `<p class="live-dict-def">${escHtml(lr.definition)}</p>` : ''}
+            ${lr.example ? `<p class="live-dict-ex">“${escHtml(lr.example)}”</p>` : ''}
+            ${lr.collocations && lr.collocations.length ? `
+              <div class="live-dict-sec">
+                <span class="vocab-row-label">Collocation thực tế (Datamuse)</span>
+                <div class="connector-wrap" style="margin-top:4px;">
+                  ${lr.collocations.map((c) => `<button type="button" class="live-chip-btn" data-quick-speak="${escHtml(c)}">${escHtml(c)}</button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+            ${lr.synonyms && lr.synonyms.length ? `
+              <div class="live-dict-sec">
+                <span class="vocab-row-label">Từ đồng nghĩa nâng Band</span>
+                <div class="connector-wrap" style="margin-top:4px;">
+                  ${lr.synonyms.map((s) => `<button type="button" class="live-chip-btn syn" data-lookup-chip="${escHtml(s)}">${escHtml(s)}</button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </section>
+        `;
+      })() : ''}
 
       <div class="chip-row" style="margin-bottom:12px;" aria-label="Lọc từ vựng theo kỹ năng">
         <button type="button" class="chip ${ui.vocabHubCat === 'all' ? 'active' : ''}" data-vh-cat="all">Tất cả</button>
@@ -1928,27 +2223,59 @@
 
       ${renderDrillBar(ui.vocabHubCat === 'paraphrase')}
 
-      ${blocksHtml || `
+      ${blocksHtml || (ui.vocabLiveResult ? '' : `
         <div class="empty-state">
-          <h3>Không tìm thấy từ vựng khớp "${escHtml(ui.vocabHubQuery)}"</h3>
-          <p>Thử gõ từ khóa ngắn hơn hoặc chuyển bộ lọc sang <strong>Tất cả</strong>.</p>
+          <h3>Chưa có "${escHtml(ui.vocabHubQuery)}" trong kho offline</h3>
+          <p>Bấm nút <strong>Tra sâu + Collocation Online</strong> ngay phía trên để lấy IPA, phát âm bản xứ MP3, nghĩa Việt &amp; Collocation thực tế!</p>
         </div>
-      `}
+      `)}
     `;
   }
 
-  // --- VIEW C: VOCAB SCANNER ---
+  // --- VIEW C: VOCAB SCANNER (SMART OXFORD CEFR + LIVE WIKIPEDIA READING) ---
   const SCANNER_PRESET = 'Although conventional classrooms offer immediate interaction, online learning provides greater flexibility and makes quality education more accessible. Nevertheless, students who lack personal discipline may feel overwhelmed or experience social isolation.';
 
   function renderScannerView() {
+    // Lazy-load Oxford 5000 CEFR map once in background when user opens Scanner
+    if (LIVE_API && !LIVE_API.getCacheStats().oxfordLoaded) {
+      LIVE_API.loadOxfordCEFR().then((map) => {
+        if (map && ui.tab === 'scanner' && ui.scannerInput.trim()) {
+          const res = scanExternalText(ui.scannerInput);
+          ui.scannerResultHtml = res.html;
+          ui.scannerFoundCount = res.count;
+          render();
+        }
+      });
+    }
+    const oxfordReady = LIVE_API && LIVE_API.getCacheStats().oxfordLoaded;
+    const topics = (LIVE_API && LIVE_API.ACADEMIC_TOPICS) || [];
+
     appMain.innerHTML = `
       <div class="section-header">
-        <h2 class="section-title">Quét từ khó (Band 5.5–6.5+)</h2>
-        <span class="section-meta">Lọc theo nền 4.5–5.0</span>
+        <h2 class="section-title">Quét từ khó &amp; Đọc học thuật</h2>
+        <span class="section-meta">${oxfordReady ? 'Oxford B2/C1 ✓' : 'Lọc nền 4.5–5.0'}</span>
       </div>
+
+      <div class="card live-panel">
+        <div class="template-head" style="margin-bottom:8px;">
+          <div>
+            <span class="goal-kicker">WIKIPEDIA IELTS READING</span>
+            <h3 class="card-title" style="margin:2px 0 0;">Đọc đoạn học thuật sống theo chủ đề</h3>
+          </div>
+          <button type="button" class="copy-btn" id="loadWikiReadingBtn" ${ui.scannerReadingLoading ? 'disabled' : ''}>
+            ${ui.scannerReadingLoading ? 'Đang tải...' : 'Tải ngẫu nhiên'}
+          </button>
+        </div>
+        <div class="chip-row" style="padding:2px 0 2px;">
+          ${topics.map((tp) => `
+            <button type="button" class="chip ${ui.scannerReadingMeta && ui.scannerReadingMeta.slug === tp.slug ? 'active' : ''}" data-wiki-topic="${escHtml(tp.slug)}">${escHtml(tp.vi)}</button>
+          `).join('')}
+        </div>
+      </div>
+
       <div class="card">
         <label for="scannerInput" class="card-title" style="display:block;">Dán đoạn tiếng Anh bất kỳ vào đây</label>
-        <textarea id="scannerInput" class="scanner-textarea" placeholder="Dán đoạn Reading, bài mẫu Writing hoặc đề Listening vào đây để app tự động khoanh vùng từ khó...">${escHtml(ui.scannerInput)}</textarea>
+        <textarea id="scannerInput" class="scanner-textarea" placeholder="Dán đoạn Reading, bài mẫu Writing hoặc chọn 1 chủ đề Wikipedia ở trên để tự động quét từ khó B2/C1...">${escHtml(ui.scannerInput)}</textarea>
         <div class="scanner-actions">
           <button type="button" class="pill-btn primary" id="runScanBtn">Quét từ khó ngay</button>
           <button type="button" class="pill-btn" id="loadSampleScanBtn">Dùng đoạn mẫu</button>
@@ -1958,19 +2285,25 @@
 
       ${ui.scannerResultHtml ? `
         <div class="sample-box">
+          ${ui.scannerReadingMeta ? `
+            <div class="wiki-meta-bar">
+              <span><strong>Nguồn:</strong> ${escHtml(ui.scannerReadingMeta.title)} (${escHtml(ui.scannerReadingMeta.vi)})</span>
+              <a href="${escHtml(ui.scannerReadingMeta.url)}" target="_blank" rel="noopener noreferrer" class="wiki-src-link">Wikipedia ↗</a>
+            </div>
+          ` : ''}
           <div class="section-header" style="margin-bottom:6px;">
             <h3 class="card-title" style="margin:0;">Kết quả quét (${ui.scannerFoundCount} từ cần chú ý)</h3>
             <button type="button" class="copy-btn" id="speakScannedBtn">Nghe cả đoạn</button>
           </div>
           <div class="vocab-hint-bar">
-            <span>Chạm vào từng từ gạch chân để xem giải nghĩa, từ dễ mức 4.5, nghe phát âm & lưu sổ tay.</span>
+            <span>Chạm vào từng từ gạch chân để mở IPA, phát âm MP3 bản xứ, nghĩa Việt &amp; Collocation.</span>
           </div>
           <div class="sample-text">${ui.scannerResultHtml}</div>
         </div>
       ` : `
         <div class="empty-state">
           <h3>Sẵn sàng phân tích văn bản</h3>
-          <p>Dán bất kỳ bài Reading hay bài mẫu Writing nào bạn gặp bên ngoài. App sẽ tự động đánh dấu các từ vượt mức Band 4.5–5.0.</p>
+          <p>Dán đoạn tiếng Anh hoặc bấm <strong>Tải ngẫu nhiên</strong> phía trên. App sẽ tự khoanh vùng từ B2/C1 vượt mức Band 4.5–5.0.</p>
         </div>
       `}
     `;
@@ -2008,8 +2341,11 @@
       </div>
 
       <div class="card">
-        <div class="section-header" style="margin-bottom:10px;">
+        <div class="template-head" style="margin-bottom:10px;">
           <h3 class="card-title" style="margin:0;">Bộ Collocations Band 6.0+ (Chạm để nghe)</h3>
+          <button type="button" class="copy-btn" id="boostIdeaCollocBtn" data-topic-id="${escHtml(topic.id)}" ${ui.ideaCollocLoading ? 'disabled' : ''}>
+            ${ui.ideaCollocLoading ? 'Đang tải...' : 'Gợi ý thêm (Datamuse)'}
+          </button>
         </div>
         <div class="colloc-grid">
           ${topic.collocations.map((col) => `
@@ -2022,6 +2358,14 @@
             </button>
           `).join('')}
         </div>
+        ${ui.ideaLiveCollocs[topic.id] && ui.ideaLiveCollocs[topic.id].length ? `
+          <div class="live-dict-sec" style="margin-top:12px;">
+            <span class="vocab-row-label">Mở rộng từ Datamuse (chạm để tra nghĩa &amp; lưu Sổ tay)</span>
+            <div class="connector-wrap" style="margin-top:6px;">
+              ${ui.ideaLiveCollocs[topic.id].map((phrase) => `<button type="button" class="live-chip-btn" data-lookup-chip="${escHtml(phrase)}">${escHtml(phrase)}</button>`).join('')}
+            </div>
+          </div>
+        ` : ''}
       </div>
     `;
   }
@@ -2162,6 +2506,25 @@
         <button type="button" role="tab" class="seg-btn ${ui.activeNotebookTab === 'notes' ? 'active' : ''}" data-nb-tab="notes">Ghi chú (${noteEntries.length})</button>
       </div>
       ${content}
+
+      ${(() => {
+        const stats = LIVE_API ? LIVE_API.getCacheStats() : { count: 0, max: 300, oxfordLoaded: false };
+        return `
+          <div class="card backup-card" style="margin-top:16px;">
+            <h3 class="card-title">Sao lưu dữ liệu &amp; Bộ nhớ đệm API</h3>
+            <p class="section-meta" style="margin:0 0 10px;">Xuất file JSON để sao lưu toàn bộ từ vựng, ghi chú và tiến độ học khi đổi điện thoại.</p>
+            <div class="scanner-actions" style="margin:0 0 12px;">
+              <button type="button" class="pill-btn primary" id="exportBackupBtn">Xuất dữ liệu (.json)</button>
+              <label class="pill-btn" for="importBackupInput" style="display:inline-flex;cursor:pointer;">Nhập dữ liệu (.json)</label>
+              <input id="importBackupInput" type="file" accept=".json,application/json" class="sr-only">
+            </div>
+            <div class="cache-row">
+              <span class="section-meta">Cache từ điển/API offline: <strong>${stats.count}/${stats.max}</strong> mục${stats.oxfordLoaded ? ' • Oxford 5000 ✓' : ''}</span>
+              <button type="button" class="copy-btn" id="clearApiCacheBtn">Xóa cache API</button>
+            </div>
+          </div>
+        `;
+      })()}
     `;
   }
 
@@ -2307,6 +2670,7 @@
       stopSpeech();
       stopExamTimer();
       ui.linterResults = null;
+      ui.ltResult = null;
       ui.xrayMode = false;
       ui.tab = 'library';
       ui.activeLessonId = lessonBtn.getAttribute('data-open-lesson');
@@ -2322,6 +2686,7 @@
       stopSpeech();
       stopExamTimer();
       ui.linterResults = null;
+      ui.ltResult = null;
       ui.activeLessonId = null;
       render();
       return;
@@ -2415,6 +2780,7 @@
     if (target.closest('#clearDraftBtn') && ui.activeLessonId) {
       store.drafts[ui.activeLessonId] = '';
       ui.linterResults = null;
+      ui.ltResult = null;
       saveStore();
       render();
       showToast('Đã xóa bản nháp');
@@ -2589,24 +2955,210 @@
       return;
     }
 
-    // 7. Vocab word click (curated or custom scanned)
+    // 7. Vocab word click (curated or custom scanned -> Live API auto-lookup)
     const vocabHit = target.closest('.vocab-hit');
     if (vocabHit) {
       const key = vocabHit.getAttribute('data-vocab-key');
       const customWord = vocabHit.getAttribute('data-vocab-custom');
+      const cefr = vocabHit.getAttribute('data-cefr') || '';
       if (key && vocabLookup.has(key)) {
         openVocabSheet(vocabLookup.get(key));
       } else if (customWord) {
-        openVocabSheet({
-          base: customWord,
-          w: customWord,
-          band: '6.0+',
-          ipa: 'Từ học thuật nâng cao',
-          vi: 'Từ vựng học thuật vượt mức nền Band 4.5–5.0. Bấm Nghe phát âm hoặc Lưu vào sổ tay để ôn lại.',
-          simple45: 'Tra ngữ cảnh trong câu gốc để hiểu nghĩa chính xác',
-          ex: `Highlighted in scanned text: "${customWord}".`
-        });
+        openLiveVocabWord(customWord, cefr);
       }
+      return;
+    }
+
+    // 7b. Live API actions across all 5 tabs
+    const lookupChip = target.closest('[data-lookup-chip]');
+    if (lookupChip) {
+      const phrase = lookupChip.getAttribute('data-lookup-chip');
+      openLiveVocabWord(phrase, '');
+      return;
+    }
+
+    // Tab 1 (Lesson Tab 6): LanguageTool Deep Grammar Check
+    if (target.closest('#runLtBtn') && ui.activeLessonId) {
+      const ta = document.getElementById('practiceDraftInput');
+      const text = ta ? ta.value : (store.drafts[ui.activeLessonId] || '');
+      if (!text.trim()) {
+        showToast('Hãy viết ít nhất 1 câu tiếng Anh trước khi chấm LanguageTool');
+        return;
+      }
+      store.drafts[ui.activeLessonId] = text;
+      saveStore();
+      if (!LIVE_API) {
+        showToast('Module Live API chưa sẵn sàng');
+        return;
+      }
+      ui.ltLoading = true;
+      render();
+      LIVE_API.checkGrammarLT(text).then((res) => {
+        ui.ltLoading = false;
+        ui.ltResult = res;
+        render();
+      });
+      return;
+    }
+
+    // Apply 1-tap LanguageTool fix directly into draft
+    const ltFixBtn = target.closest('[data-lt-rep]');
+    if (ltFixBtn && ui.activeLessonId && ui.ltResult && Array.isArray(ui.ltResult.matches)) {
+      const idx = Number(ltFixBtn.getAttribute('data-lt-idx'));
+      const rep = ltFixBtn.getAttribute('data-lt-rep');
+      const match = ui.ltResult.matches[idx];
+      const curr = store.drafts[ui.activeLessonId] || '';
+      if (match && typeof match.offset === 'number') {
+        const updated = curr.slice(0, match.offset) + rep + curr.slice(match.offset + match.length);
+        store.drafts[ui.activeLessonId] = updated;
+        saveStore();
+        ui.ltResult = null;
+        ui.linterResults = null;
+        render();
+        showToast(`Đã thay "${match.bad}" → "${rep}"`);
+      }
+      return;
+    }
+
+    // Tab 1 (Lesson Tab 3): Expand Lesson Collocations (Datamuse)
+    const expLessonBtn = target.closest('#expandLessonCollocBtn');
+    if (expLessonBtn && ui.activeLessonId && LIVE_API) {
+      const kw = expLessonBtn.getAttribute('data-kw') || 'study';
+      const lid = ui.activeLessonId;
+      ui.lessonCollocLoading = true;
+      render();
+      LIVE_API.fetchCollocations(kw).then((dm) => {
+        const phrases = [];
+        (dm.adjForNoun || []).slice(0, 6).forEach((adj) => phrases.push(`${adj} ${kw}`));
+        (dm.synonyms || []).slice(0, 4).forEach((s) => phrases.push(s));
+        ui.lessonCollocLoading = false;
+        ui.lessonCollocs[lid] = { keyword: kw, items: Array.from(new Set(phrases)) };
+        if (!phrases.length) showToast('Không tải được Collocation (kiểm tra mạng)');
+        render();
+      });
+      return;
+    }
+
+    // Tab 2 (Vocab Hub): Live Dictionary + Collocation Explorer
+    if (target.closest('#runLiveDictBtn') && LIVE_API) {
+      const query = ui.vocabHubQuery.trim();
+      if (!query) return;
+      ui.vocabLiveLoading = true;
+      ui.vocabLiveError = '';
+      render();
+      LIVE_API.lookupWordFull(query).then((res) => {
+        ui.vocabLiveLoading = false;
+        if (!res) {
+          ui.vocabLiveResult = null;
+          ui.vocabLiveError = `Không tìm thấy "${query}" hoặc đang mất mạng. Hãy kiểm tra lại chính tả tiếng Anh.`;
+        } else {
+          ui.vocabLiveResult = res;
+          ui.vocabLiveWord = query;
+        }
+        render();
+      });
+      return;
+    }
+
+    if (target.closest('#liveCardSpeakBtn') && ui.vocabLiveResult) {
+      const lr = ui.vocabLiveResult;
+      if (LIVE_API && lr.audio) {
+        LIVE_API.playAudioUrl(lr.audio, () => speakText(lr.word, 0.92, ui.voiceGender));
+      } else {
+        speakText(lr.word, 0.92, ui.voiceGender);
+      }
+      return;
+    }
+
+    if (target.closest('#saveLiveCardBtn') && ui.vocabLiveResult) {
+      const lr = ui.vocabLiveResult;
+      const idx = store.savedVocab.findIndex((v) => v.base.toLowerCase() === lr.word.toLowerCase());
+      if (idx >= 0) {
+        store.savedVocab.splice(idx, 1);
+        showToast(`Đã bỏ lưu "${lr.word}"`);
+      } else {
+        store.savedVocab.unshift({
+          base: lr.word,
+          ipa: lr.phonetic || '',
+          band: lr.cefr || '6.0+',
+          vi: lr.vi || lr.definition || '',
+          simple45: (lr.synonyms && lr.synonyms.slice(0, 3).join(' / ')) || 'Live Dictionary',
+          ex: lr.example || lr.definition || ''
+        });
+        showToast(`Đã lưu "${lr.word}" vào Sổ tay`);
+      }
+      saveStore();
+      render();
+      return;
+    }
+
+    // Tab 3 (Scanner): Wikipedia Academic Reading loader (Random or Topic chip)
+    const wikiBtn = target.closest('#loadWikiReadingBtn') || target.closest('[data-wiki-topic]');
+    if (wikiBtn && LIVE_API) {
+      const slug = wikiBtn.getAttribute('data-wiki-topic') || '';
+      ui.scannerReadingLoading = true;
+      render();
+      LIVE_API.fetchAcademicReading(slug).then((article) => {
+        ui.scannerReadingLoading = false;
+        if (!article) {
+          showToast('Không tải được bài Wikipedia (kiểm tra mạng)');
+          render();
+          return;
+        }
+        ui.scannerReadingMeta = article;
+        ui.scannerInput = article.extract;
+        const res = scanExternalText(article.extract);
+        ui.scannerResultHtml = res.html;
+        ui.scannerFoundCount = res.count;
+        render();
+        showToast(`Đã tải bài "${article.title}" (${res.count} từ khó)`);
+      });
+      return;
+    }
+
+    // Tab 4 (Ideas): Boost Collocations via Datamuse
+    const boostIdeaBtn = target.closest('#boostIdeaCollocBtn');
+    if (boostIdeaBtn && LIVE_API) {
+      const tid = boostIdeaBtn.getAttribute('data-topic-id');
+      const kw = IDEA_TOPIC_KEYWORDS[tid] || 'society';
+      ui.ideaCollocLoading = true;
+      render();
+      LIVE_API.fetchCollocations(kw).then((dm) => {
+        const phrases = [];
+        (dm.adjForNoun || []).slice(0, 8).forEach((adj) => phrases.push(`${adj} ${kw}`));
+        (dm.synonyms || []).slice(0, 4).forEach((s) => phrases.push(s));
+        ui.ideaCollocLoading = false;
+        ui.ideaLiveCollocs[tid] = Array.from(new Set(phrases));
+        if (!phrases.length) showToast('Không tải được gợi ý từ Datamuse (kiểm tra mạng)');
+        render();
+      });
+      return;
+    }
+
+    // Tab 5 (Notebook): Export Backup JSON & Clear API Cache
+    if (target.closest('#exportBackupBtn')) {
+      try {
+        const payload = JSON.stringify({ exportedAt: new Date().toISOString(), app: 'ielts-core', store }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ielts-core-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Đã xuất file sao lưu .json!');
+      } catch (_) {
+        showToast('Không thể xuất file sao lưu trên trình duyệt này');
+      }
+      return;
+    }
+
+    if (target.closest('#clearApiCacheBtn') && LIVE_API) {
+      LIVE_API.clearCache();
+      showToast('Đã xóa bộ nhớ đệm API offline');
+      render();
       return;
     }
 
@@ -2789,6 +3341,37 @@
       if (arr.length > 0) recordMilestone(ui.activeLessonId, 'core');
       saveStore();
       render();
+      return;
+    }
+    if (e.target.id === 'importBackupInput' && e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const incoming = parsed && parsed.store ? parsed.store : parsed;
+          if (!incoming || typeof incoming !== 'object') throw new Error('invalid');
+          store = Object.assign({}, store, {
+            theme: incoming.theme || store.theme,
+            pinned: Array.isArray(incoming.pinned) ? incoming.pinned : store.pinned,
+            savedVocab: Array.isArray(incoming.savedVocab) ? incoming.savedVocab : store.savedVocab,
+            notes: incoming.notes && typeof incoming.notes === 'object' ? incoming.notes : store.notes,
+            checks: incoming.checks && typeof incoming.checks === 'object' ? incoming.checks : store.checks,
+            drafts: incoming.drafts && typeof incoming.drafts === 'object' ? incoming.drafts : store.drafts,
+            mastered: Array.isArray(incoming.mastered) ? incoming.mastered : store.mastered,
+            progress: incoming.progress && typeof incoming.progress === 'object' ? incoming.progress : store.progress,
+            masteredLessons: Array.isArray(incoming.masteredLessons) ? incoming.masteredLessons : store.masteredLessons,
+            streak: Number(incoming.streak) || store.streak
+          });
+          saveStore();
+          applyTheme();
+          render();
+          showToast(`Đã khôi phục dữ liệu (${store.savedVocab.length} từ, ${store.pinned.length} bài ghim)!`);
+        } catch (_) {
+          showToast('File sao lưu không hợp lệ (.json)');
+        }
+      };
+      reader.readAsText(file);
       return;
     }
     if (e.target.id === 'mp3FileInput' && e.target.files && e.target.files[0]) {

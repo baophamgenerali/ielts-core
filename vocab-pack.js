@@ -778,6 +778,118 @@ window.IELTS_VOCAB_PACK = (function () {
           ]
         }
       ]
+    },
+
+    'gram-conditionals': {
+      upgrades: [
+        { basic: 'If governments will invest (SAI)', upgraded: 'If governments invest..., traffic will fall', vi: 'Mệnh đề If không dùng will', ex: 'If cities subsidize buses, more residents will use them.' },
+        { basic: 'If people do not recycle', upgraded: 'Unless people recycle', vi: 'Trừ phi (= If ... not)', ex: 'Unless stricter laws are enforced, waste will increase.' }
+      ],
+      collocations: [
+        {
+          group: 'Cụm điều kiện ghi điểm Giải pháp & Giả định',
+          items: [
+            { en: 'Provided that + S + V', vi: 'Với điều kiện là (trang trọng hơn If)', ex: 'Online study works well, provided that learners stay disciplined.' },
+            { en: 'Without + Noun, S + would + V', vi: 'Nếu không có... thì đã... (thay If loại 2)', ex: 'Without public funding, rural hospitals would struggle.' }
+          ]
+        }
+      ]
+    },
+
+    'gram-participle': {
+      upgrades: [
+        { basic: 'Comparing with 2010 (SAI)', upgraded: 'Compared with 2010', vi: 'Được so sánh với (bị động V3)', ex: 'Compared with 2010, solar output doubled in 2020.' },
+        { basic: 'It rose. This led to pollution.', upgraded: '...rose, leading to severe pollution', vi: 'Rút gọn kết quả bằng ", leading to"', ex: 'Car ownership surged, leading to worse urban smog.' }
+      ],
+      collocations: [
+        {
+          group: 'Cụm phân từ dùng ngay cho Task 1 & 2',
+          items: [
+            { en: 'Faced with + [thách thức], S + V', vi: 'Đối mặt với...', ex: 'Faced with rising living costs, families cut non-essential spending.' },
+            { en: 'followed closely by + [số liệu]', vi: 'theo sát phía sau bởi', ex: 'Housing led at 38%, followed closely by food at 28%.' }
+          ]
+        }
+      ]
+    },
+
+    'gram-articles': {
+      upgrades: [
+        { basic: 'many informations / advices (SAI)', upgraded: 'a great deal of information / advice', vi: 'Danh từ không đếm được không thêm -s', ex: 'A great deal of research supports daily exercise.' },
+        { basic: 'The technology is useful (SAI)', upgraded: 'Technology is useful (Zero article)', vi: 'Nói chung chung không dùng "the"', ex: 'Education plays a vital role in economic growth.' }
+      ],
+      collocations: [
+        {
+          group: 'Danh từ không đếm được hay thi IELTS',
+          items: [
+            { en: 'a piece of advice / evidence', vi: 'một lời khuyên / một bằng chứng', ex: 'She gave me a useful piece of advice before the exam.' },
+            { en: 'modern medical equipment', vi: 'thiết bị y tế hiện đại (không thêm -s)', ex: 'Hospitals require modern medical equipment.' }
+          ]
+        }
+      ]
+    },
+
+    'gram-comparisons': {
+      upgrades: [
+        { basic: 'very higher than (SAI)', upgraded: 'significantly / far higher than', vi: 'cao hơn đáng kể', ex: 'Rent in Tokyo is significantly higher than in rural towns.' },
+        { basic: 'twice higher than (chưa chuẩn)', upgraded: 'twice as high as', vi: 'cao gấp đôi', ex: 'Bus usage was nearly twice as high as cycling.' }
+      ],
+      collocations: [
+        {
+          group: 'Cụm so sánh ăn điểm Task 1 & 2',
+          items: [
+            { en: 'by far the largest / most popular', vi: 'lớn nhất / phổ biến nhất vượt trội', ex: 'Cars were by far the most popular choice in 2000.' },
+            { en: 'The more..., the more...', vi: 'Càng..., càng... (so sánh kép)', ex: 'The more convenient metros become, the fewer cars enter downtown.' }
+          ]
+        }
+      ]
+    },
+
+    'gram-past-perfect': {
+      upgrades: [
+        { basic: 'have increased in 2015 (SAI)', upgraded: 'increased in 2015 (Past Simple)', vi: 'Mốc quá khứ đóng dùng Past Simple', ex: 'Online sales rose sharply in 2015.' },
+        { basic: 'In recent years, AI became (chưa chuẩn)', upgraded: 'In recent years, AI has become', vi: 'Kéo dài tới hiện tại dùng Present Perfect', ex: 'In recent years, remote work has become mainstream.' }
+      ],
+      collocations: [
+        {
+          group: 'Cụm dấu hiệu thì Quá khứ vs Hiện tại hoàn thành',
+          items: [
+            { en: 'Over the past decade, S + has/have + V3', vi: 'Trong thập kỷ qua... (Mở bài Task 2)', ex: 'Over the past decade, smartphone use has surged.' },
+            { en: 'Since [năm], S + has/have been + V3', vi: 'Kể từ năm..., ... đã được... (Map)', ex: 'Since 2010, the warehouse has been turned into a cafe.' }
+          ]
+        }
+      ]
+    },
+
+    'gram-gerund-inf': {
+      upgrades: [
+        { basic: 'suggest to invest (SAI)', upgraded: 'suggest investing / suggest that S should', vi: 'Sau suggest dùng V-ing hoặc mệnh đề', ex: 'Experts suggest investing in renewable grids.' },
+        { basic: 'by reduce emissions (SAI)', upgraded: 'by reducing emissions', vi: 'Mọi giới từ đi với V-ing', ex: 'Cities cut smog by expanding metro lines.' }
+      ],
+      collocations: [
+        {
+          group: 'Động từ + O + to V cực hay dùng Task 2',
+          items: [
+            { en: 'enable / allow + [ai đó] + to V', vi: 'cho phép / tạo điều kiện cho ai làm gì', ex: 'E-learning enables rural students to join top courses.' },
+            { en: 'encourage / motivate + [ai đó] + to V', vi: 'khuyến khích ai làm gì', ex: 'Tax rebates encourage households to install solar panels.' }
+          ]
+        }
+      ]
+    },
+
+    'gram-inversion-cleft': {
+      upgrades: [
+        { basic: 'It saves time and cuts costs.', upgraded: 'Not only does it save time, but it also cuts costs.', vi: 'Đảo ngữ Not only... but also (Band 7.0)', ex: 'Not only does cycling boost health, but it also lowers emissions.' },
+        { basic: 'High rent causes this issue.', upgraded: 'It is high rent that drives this issue.', vi: 'Câu chẻ nhấn mạnh nguyên nhân', ex: 'It is the lack of green space that reduces urban well-being.' }
+      ],
+      collocations: [
+        {
+          group: 'Khung Đảo ngữ & Câu chẻ dùng 1 lần/bài',
+          items: [
+            { en: 'Only by + V-ing + can + S + V', vi: 'Chỉ bằng cách... mới có thể...', ex: 'Only by enforcing strict rules can cities curb plastic waste.' },
+            { en: 'It is [X] that + V', vi: 'Chính [X] là yếu tố...', ex: 'It is consistent practice that builds speaking fluency.' }
+          ]
+        }
+      ]
     }
   };
 

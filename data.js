@@ -10,7 +10,7 @@ window.IELTS_DATA = (function () {
     { id: 'reading', name: 'Reading Academic', short: 'Reading', countLabel: '14 dạng đề', color: '#0F766E', bg: '#ECFEFF', desc: 'Theo thứ tự & Không theo thứ tự' },
     { id: 'listening', name: 'Listening', short: 'Listening', countLabel: 'Part 1-4 + MCQ', color: '#B45309', bg: '#FFFBEB', desc: 'Tự sửa, Maps, MCQ/Matching, Part 3 & Signposting' },
     { id: 'speaking', name: 'Speaking & Phát âm', short: 'Speaking', countLabel: 'Part 1–3 + Âm', color: '#BE123C', bg: '#FFF1F2', desc: 'Then-Change-Now, Show Don\'t Tell, 5 dạng Part 3' },
-    { id: 'grammar', name: 'Ngữ pháp 6.0+', short: 'Ngữ pháp', countLabel: '8 chuyên đề', color: '#047857', bg: '#ECFDF5', desc: '8 điểm ngữ pháp sống còn lên Band 6.0+' }
+    { id: 'grammar', name: 'Ngữ pháp 6.0+', short: 'Ngữ pháp', countLabel: '15 chuyên đề', color: '#047857', bg: '#ECFDF5', desc: '15 điểm ngữ pháp sống còn lên Band 6.0+' }
   ];
 
   // =========================================================================
@@ -1547,7 +1547,7 @@ window.IELTS_DATA = (function () {
     {
       id: 'gram-relative',
       category: 'grammar',
-      badge: 'Ngữ pháp • 1/8',
+      badge: 'Ngữ pháp • 1/15',
       title: 'Mệnh đề quan hệ (Cấm "that" sau dấu phẩy)',
       subtitle: 'Relative Clauses — Nâng cấp câu đơn thành câu phức Band 6.5',
       keywords: ['relative', 'menh de quan he', 'which', 'who', 'that', 'dau phay', 'grammar', 'ngu phap'],
@@ -1588,7 +1588,7 @@ window.IELTS_DATA = (function () {
     {
       id: 'gram-although-despite',
       category: 'grammar',
-      badge: 'Ngữ pháp • 2/8',
+      badge: 'Ngữ pháp • 2/15',
       title: 'Although / Even though vs Despite / In spite of',
       subtitle: 'Diễn đạt sự nhượng bộ chuẩn ngữ pháp, không thừa "but"',
       keywords: ['although', 'even though', 'despite', 'in spite of', 'but', 'nhuong bo', 'grammar', 'ngu phap'],
@@ -1629,7 +1629,7 @@ window.IELTS_DATA = (function () {
     {
       id: 'gram-stative',
       category: 'grammar',
-      badge: 'Ngữ pháp • 3/8',
+      badge: 'Ngữ pháp • 3/15',
       title: 'Stative Verbs (Động từ trạng thái — Cấm V-ing)',
       subtitle: 'Nhóm động từ không chia thì tiếp diễn (know, believe, belong, remain...)',
       keywords: ['stative', 'stative verbs', 'v-ing', 'tiep dien', 'know', 'believe', 'remain', 'own', 'grammar', 'ngu phap'],
@@ -1669,7 +1669,7 @@ window.IELTS_DATA = (function () {
     {
       id: 'gram-passive',
       category: 'grammar',
-      badge: 'Ngữ pháp • 4/8',
+      badge: 'Ngữ pháp • 4/15',
       title: 'Câu Bị Động (Passive Voice — Process & Map)',
       subtitle: 'Cấu trúc Be + V3 và các nội động từ CẤM chia bị động',
       keywords: ['passive', 'bi dong', 'be v3', 'remain', 'happen', 'occur', 'process', 'map', 'grammar', 'ngu phap'],
@@ -1709,8 +1709,8 @@ window.IELTS_DATA = (function () {
     {
       id: 'gram-hedging',
       category: 'grammar',
-      badge: 'Ngữ pháp • 5/8',
-      title: 'Hedging (Ngôn ngữ thận trọng — Tránh tuyệt đối hóa)',
+      badge: 'Ngữ pháp • 5/15',
+      title: 'Modals & Hedging (Làm mềm câu học thuật)',
       subtitle: 'Biến câu khẳng định cực đoan (4.5) thành lập luận học thuật (6.5)',
       keywords: ['hedging', 'overgeneralization', 'tend to', 'everyone', 'always', 'never', 'than trong', 'grammar', 'ngu phap'],
       core: {
@@ -1749,7 +1749,7 @@ window.IELTS_DATA = (function () {
     {
       id: 'gram-usedto-would',
       category: 'grammar',
-      badge: 'Ngữ pháp • 6/8',
+      badge: 'Ngữ pháp • 6/15',
       title: 'Used to vs Would vs Be/Get used to',
       subtitle: '3 cấu trúc cực hay dùng trong Speaking Part 1-2 & Task 2',
       keywords: ['used to', 'would', 'be used to', 'get used to', 'thoi quen qua khu', 'grammar', 'ngu phap'],
@@ -1790,7 +1790,7 @@ window.IELTS_DATA = (function () {
     {
       id: 'gram-sva',
       category: 'grammar',
-      badge: 'Ngữ pháp • 7/8',
+      badge: 'Ngữ pháp • 7/15',
       title: 'Hòa hợp Chủ ngữ - Động từ (Subject-Verb Agreement)',
       subtitle: 'Chặn đứng lỗi chia sai động từ số ít / số nhiều ở câu dài',
       keywords: ['hoa hop', 'subject verb', 'sva', 'chu vi', 'the number of', 'a number of', 'v-ing', 'grammar', 'ngu phap'],
@@ -1832,7 +1832,7 @@ window.IELTS_DATA = (function () {
     {
       id: 'gram-present-tenses',
       category: 'grammar',
-      badge: 'Ngữ pháp • 8/8',
+      badge: 'Ngữ pháp • 8/15',
       title: 'Present Simple vs Present Continuous & Trạng từ tần suất',
       subtitle: 'Chia đúng thì cho sự thật vs xu hướng đang diễn ra + vị trí trạng từ + Play/Do/Go',
       keywords: ['present simple', 'present continuous', 'hien tai don', 'hien tai tiep dien', 'adverbs of frequency', 'play do go', 'currently', 'these days', 'grammar', 'ngu phap'],
@@ -1873,6 +1873,292 @@ window.IELTS_DATA = (function () {
       sample: {
         title: 'Đoạn mẫu áp dụng chuẩn Present Simple & Present Continuous',
         text: 'These days, the number of learners who choose digital platforms is increasing rapidly. Firstly, online education offers great flexibility and eliminates commuting costs. Although conventional schooling still remains crucial for young children, online learning is becoming a cost-effective alternative for busy adults.'
+      }
+    },
+    {
+      id: 'gram-conditionals',
+      category: 'grammar',
+      badge: 'Ngữ pháp • 9/15',
+      title: 'Conditionals 1–2–3 (Câu điều kiện Giải pháp & Giả định)',
+      subtitle: 'Dùng If loại 1 cho giải pháp, loại 2 cho giả định xã hội, loại 3 cho tiếc nuối',
+      keywords: ['conditional', 'conditionals', 'if', 'cau dieu kien', 'unless', 'provided that', 'would', 'grammar', 'ngu phap'],
+      core: {
+        essence: 'Câu điều kiện là công cụ nhanh nhất để tăng điểm Grammatical Range (GRA) trong Task 2 & Speaking Part 3: Loại 1 nêu kết quả thực tế của giải pháp, Loại 2 giả định tình huống trái hiện tại, Loại 3 đánh giá quá khứ.',
+        traps: [
+          'Dùng "will" trong mệnh đề If: SAI "If governments will invest..." → ĐÚNG: "If governments invest..., traffic will decrease."',
+          'Nhầm lẫn Loại 1 và Loại 2: Đưa giải pháp khả thi thì dùng Loại 1 (If + Present, will/can); giả định khó xảy ra ("Nếu không có Internet...") dùng Loại 2 (If + Past, would/could).',
+          'Dùng "Unless" kèm thêm phủ định: SAI "Unless people do not recycle..." → ĐÚNG: "Unless people recycle..." (Unless = If ... not).'
+        ],
+        checklist: [
+          'Loại 1 (Có thật): If + Present Simple, S + will / can / may + V0.',
+          'Loại 2 (Giả định hiện tại): If + Past Simple (were), S + would / could + V0.',
+          'Loại 3 (Giả định quá khứ): If + had + V3, S + would have + V3.'
+        ]
+      },
+      templates: [
+        {
+          part: '3 mẫu Câu điều kiện ghi điểm ngay trong Task 2 & Speaking',
+          text: '• Loại 1 (Giải pháp): If [chủ thể] [V hiện tại], [kết quả] will/can [V0].\n• Loại 2 (Giả định): If [điều kiện trái hiện tại - Past], [hệ quả] would [V0].\n• Loại 3 (Quá khứ): If [chính phủ] had [V3] earlier, [vấn đề] would not have [V3].',
+          note: 'Có thể thay "If" bằng "Provided that" (với điều kiện là) hoặc "Unless" (trừ phi) để tránh lặp.'
+        }
+      ],
+      grammar: {
+        tense: 'Mệnh đề If KHÔNG bao giờ chia "will / would" — luôn lùi 1 bậc thì so với mệnh đề chính.',
+        structures: [
+          'Loại 1 (Giải pháp thực tế): If governments subsidize public transport, more commuters will leave their cars at home.',
+          'Loại 2 (Giả định): If schools removed physical education, childhood obesity would rise significantly.',
+          'Dùng Unless: Unless stricter laws are enforced, air pollution will continue to worsen.'
+        ],
+        connectors: ['If...', 'Unless...', 'Provided that...', 'Otherwise,', 'Without + N, S + would...']
+      },
+      sample: {
+        title: 'Ví dụ chuẩn Band 6.5 dùng Điều kiện Loại 1 & 2',
+        text: 'If local authorities invest more in safe cycling lanes, many urban residents will choose bicycles for short journeys.\n\nConversely, if cities relied solely on private cars, air quality would deteriorate rapidly and commuting times would become unbearable.'
+      }
+    },
+    {
+      id: 'gram-participle',
+      category: 'grammar',
+      badge: 'Ngữ pháp • 10/15',
+      title: 'Participle Clauses (Mệnh đề phân từ rút gọn)',
+      subtitle: 'Rút gọn mệnh đề bằng V-ing (chủ động) & V3/ed (bị động) nâng Band 6.5+',
+      keywords: ['participle', 'v-ing', 'v3', 'rut gon menh de', 'leading to', 'followed by', 'compared with', 'grammar', 'ngu phap'],
+      core: {
+        essence: 'Mệnh đề phân từ giúp gộp 2 câu đơn rời rạc thành 1 câu phức gọn sắc nét. Quy tắc vàng: dùng V-ing khi mang nghĩa CHỦ ĐỘNG (hoặc nêu kết quả), dùng V3/ed khi mang nghĩa BỊ ĐỘNG — và 2 vế phải chung chủ ngữ (trừ cụm kết quả ", leading to...").',
+        traps: [
+          'Lệch chủ ngữ (Dangling participle): SAI "Walking to school, the rain started" (mưa không thể đi bộ!) → ĐÚNG: "Walking to school, I got caught in the rain."',
+          'Nhầm chủ động V-ing với bị động V3: SAI "Comparing with 2010, the figure rose" → ĐÚNG: "Compared with 2010, the figure rose." (số liệu ĐƯỢC so sánh).'
+        ],
+        checklist: [
+          'V-ing rút gọn kết quả (Task 2): ..., leading to / resulting in / making it easier to...',
+          'V3/ed rút gọn so sánh & bị động (Task 1): Followed by... / Compared with... / Faced with...',
+          'Kiểm tra chủ ngữ vế sau có khớp với hành động V-ing/V3 ở đầu câu không.'
+        ]
+      },
+      templates: [
+        {
+          part: '4 công thức Mệnh đề phân từ ăn điểm tức thì',
+          text: '• Nêu kết quả (Task 2): [Mệnh đề 1], leading to / resulting in [hệ quả].\n• Bắt đầu số liệu (Task 1): Starting at [số đầu], [đối tượng] climbed to [số cuối].\n• So sánh bị động (Task 1): [Mục A] led at [số]%, followed closely by [Mục B] at [số]%.\n• Bị động đầu câu (Task 2): Faced with [thách thức], [chủ thể] need to [giải pháp].',
+          note: 'Chỉ cần dùng 1–2 câu rút gọn phân từ trong bài là điểm Ngữ pháp (GRA) nhảy vọt rõ rệt!'
+        }
+      ],
+      grammar: {
+        tense: 'V-ing (chủ động) / V3-ed (bị động) không chia thì — thì chính nằm ở mệnh đề độc lập còn lại.',
+        structures: [
+          'V-ing chỉ kết quả: Factories release untreated waste, severely polluting nearby rivers.',
+          'V3/ed chỉ bị động: Constructed in 2015, the new bridge reduced traffic congestion by half.',
+          'Having + V3 (xảy ra trước): Having finished their degrees, many graduates seek internships abroad.'
+        ],
+        connectors: ['Starting at...', 'Followed by...', 'Compared with...', 'Faced with...', ', leading to...', ', resulting in...']
+      },
+      sample: {
+        title: 'Ví dụ Band 6.5 dùng Participle Clauses trong Task 1 & 2',
+        text: 'Starting at 25% in 2000, bus usage rose steadily to 48% in 2020, overtaking private cars as the leading mode of transport.\n\nFaced with rising housing costs, many young families are moving to suburban areas, leading to longer daily commutes.'
+      }
+    },
+    {
+      id: 'gram-articles',
+      category: 'grammar',
+      badge: 'Ngữ pháp • 11/15',
+      title: 'Articles (a/an/the) & Danh từ không đếm được',
+      subtitle: 'Sửa sạch lỗi thiếu "a/the" và lỗi thêm "s" vào advice, information, equipment',
+      keywords: ['articles', 'a an the', 'mao tu', 'uncountable', 'khong dem duoc', 'information', 'equipment', 'research', 'grammar', 'ngu phap'],
+      core: {
+        essence: 'Người học Việt Nam rất hay bị trừ điểm vì tiếng Việt không có mạo từ (a/an/the) và hay đếm danh từ không đếm được. Chỉ cần thuộc 3 quy tắc mạo từ + 10 danh từ không đếm được hay thi nhất là tránh được hàng loạt lỗi vụn.',
+        traps: [
+          'Để danh từ đếm được số ít đứng trơ trọi không mạo từ: SAI "Government should build park" → ĐÚNG: "The government should build a park / parks."',
+          'Thêm "a" hoặc "-s" vào danh từ không đếm được: SAI "an advice", "informations", "equipments", "researches", "knowledges" → ĐÚNG: "advice", "information", "equipment", "research", "knowledge".',
+          'Dùng "the" trước danh từ số nhiều nói chung chung: SAI "The children love the games" → ĐÚNG: "Children love games."'
+        ],
+        checklist: [
+          'A / An: Danh từ đếm được số ít nhắc lần đầu (chú ý phát âm: an hour, a university).',
+          'The: Đối tượng đã xác định, duy nhất (the environment, the internet, the government) hoặc so sánh nhất (the highest).',
+          'Zero article (không mạo từ): Danh từ số nhiều & không đếm được nói chung chung (Education is vital; Cars cause pollution).'
+        ]
+      },
+      templates: [
+        {
+          part: '10 Danh từ Không đếm được cấm thêm "-s" trong IELTS',
+          text: '• Học tập & Nghiên cứu: information | research | knowledge | advice | evidence\n• Đời sống & Cơ sở vật chất: equipment | furniture | accommodation | traffic | pollution',
+          note: 'Muốn đếm hãy dùng: a piece of advice/information, a great deal of research, much/little (KHÔNG dùng many/few).'
+        }
+      ],
+      grammar: {
+        tense: 'Danh từ không đếm được luôn đi với động từ SỐ ÍT (is / was / has / shows).',
+        structures: [
+          'Nói chung chung (Zero article): Technology transforms modern workplaces. (KHÔNG viết "The technology").',
+          'Xác định bằng "of" (Dùng The): The technology used in hospitals has improved rapidly.',
+          'Lượng từ đúng: a large amount of / much / little + Uncountable; a large number of / many / few + Plural Countable.'
+        ],
+        connectors: ['The environment', 'The government', 'A great deal of', 'A piece of', 'An increasing number of']
+      },
+      sample: {
+        title: 'Ví dụ chuẩn Band 6.5 (Mạo từ & Danh từ không đếm được)',
+        text: 'Recent research shows that reliable information helps consumers make smarter choices. Therefore, the government should invest a great deal of funding in modern medical equipment rather than relying on outdated facilities.'
+      }
+    },
+    {
+      id: 'gram-comparisons',
+      category: 'grammar',
+      badge: 'Ngữ pháp • 12/15',
+      title: 'Advanced Comparisons (So sánh nâng cao Task 1 & 2)',
+      subtitle: 'So sánh gấp lần, mức độ chênh lệch (far more / slightly) & so sánh kép The more...',
+      keywords: ['comparison', 'comparisons', 'so sanh', 'twice as', 'far more', 'slightly', 'the more', 'task 1', 'grammar', 'ngu phap'],
+      core: {
+        essence: 'Ở Band 4.5–5.0, người học chỉ dùng "higher than" hoặc "more expensive than". Lên Band 6.5+ cần bổ sung trạng từ mức độ (significantly / slightly / far), so sánh gấp lần (twice as high as) và so sánh kép (The more..., the more...).',
+        traps: [
+          'Dùng "very" trước so sánh hơn: SAI "very higher than" / "more higher" → ĐÚNG: "much / far / significantly higher than".',
+          'Sai công thức gấp lần: SAI "twice higher than" → ĐÚNG chuẩn học thuật: "twice as high as" (hoặc "double the figure for...").',
+          'So sánh khập khiễng 2 đối tượng khác loại: SAI "The population of Tokyo is larger than London" → ĐÚNG: "...larger than THAT OF London."'
+        ],
+        checklist: [
+          'Chênh lệch lớn: far / much / considerably / significantly + so sánh hơn.',
+          'Chênh lệch nhỏ: slightly / marginally + so sánh hơn.',
+          'So sánh song song tránh lặp danh từ: dùng "that of" (số ít) hoặc "those of" (số nhiều).'
+        ]
+      },
+      templates: [
+        {
+          part: '4 mẫu So sánh ăn điểm Band 6.5–7.0',
+          text: '• Gấp lần (Task 1): The figure for [A] was twice / three times as high as that for [B].\n• Mức độ (Task 1 & 2): [A] is significantly / slightly more [adj] than [B].\n• So sánh kép (Task 2): The more [S1 + V1], the more [S2 + V2].\n• Xếp hạng (Task 1): [A] was by far the largest [danh mục], at [số]%.',
+          note: 'Nhớ cụm "by far the + so sánh nhất" (vượt trội hẳn so với phần còn lại) cực hợp cho Task 1!'
+        }
+      ],
+      grammar: {
+        tense: 'Linh hoạt theo mốc thời gian của bài.',
+        structures: [
+          'Gấp lần: Spending on food (40%) was twice as high as that on transport (20%).',
+          'Chênh lệch nhỏ: Country A recorded a slightly higher rate than Country B.',
+          'So sánh kép: The more convenient public transport becomes, the fewer private cars people use.'
+        ],
+        connectors: ['Twice as ... as', 'Significantly higher than', 'Slightly lower than', 'By far the most', 'Compared with']
+      },
+      sample: {
+        title: 'Ví dụ Band 6.5 dùng So sánh nâng cao',
+        text: 'In 2020, household spending on housing in Country A (38%) was nearly three times as high as that on entertainment (14%), making it by far the largest expense.\n\nIn general, the more affordable public transport becomes, the more willing commuters are to leave private vehicles at home.'
+      }
+    },
+    {
+      id: 'gram-past-perfect',
+      category: 'grammar',
+      badge: 'Ngữ pháp • 13/15',
+      title: 'Past Simple vs Present Perfect (Quá khứ đơn vs HTHT)',
+      subtitle: 'Phân biệt mốc thời gian đã đóng (in 2010) với kéo dài tới nay (since 2010)',
+      keywords: ['past simple', 'present perfect', 'qua khu don', 'hien tai hoan thanh', 'since', 'for', 'in recent years', 'grammar', 'ngu phap'],
+      core: {
+        essence: 'Đây là cặp thì hay bị chia nhầm nhất trong Task 1 Maps (Quá khứ → Hiện tại), Mở bài Task 2 ("In recent years...") và Speaking Part 1. Quy tắc chốt: Có mốc thời gian ĐÃ CHẤM DỨT (in 2010, last year, ago) → Past Simple; Kéo dài ĐẾN HIỆN TẠI (since 2010, over the past decade, recently) → Present Perfect.',
+        traps: [
+          'Dùng Present Perfect với mốc năm quá khứ cụ thể: SAI "Online sales have increased in 2015" → ĐÚNG: "Online sales increased in 2015."',
+          'Dùng Past Simple với "since / over the last 10 years": SAI "Since 2010, the city built two parks" → ĐÚNG: "Since 2010, the city has built two parks."',
+          'Quên đổi sang Present Perfect ở phần Mở bài Task 2 có "In recent years": "In recent years, remote work HAS BECOME increasingly popular."'
+        ],
+        checklist: [
+          'Past Simple (V2/ed): in 2010, between 1995 and 2015, last decade, two years ago.',
+          'Present Perfect (has/have + V3): since 2010, over the past decade, in recent years, so far, recently.',
+          'Cấu trúc kết hợp vàng (Speaking & Writing): Since + Past Simple, S + Present Perfect.'
+        ]
+      },
+      templates: [
+        {
+          part: '3 ngữ cảnh dùng chuẩn Past Simple vs Present Perfect',
+          text: '• Mở bài Task 2: Over the past decade, [xu hướng] has become increasingly common.\n• Map (Quá khứ → Hiện tại): Since [năm quá khứ], [công trình cũ] has been replaced by [công trình mới].\n• Kết hợp 2 thì: Since I moved to the city in 2022, my daily routine has changed dramatically.',
+          note: 'Cặp "Since + Past Simple, Present Perfect" ăn điểm ngay cả ở Speaking Part 1 lẫn Writing!'
+        }
+      ],
+      grammar: {
+        tense: 'Past Simple (V2/ed — was/were + V3) vs Present Perfect (has/have + V3 — has/have been + V3).',
+        structures: [
+          'Mốc quá khứ đóng: Between 2000 and 2015, car sales dropped by 20%.',
+          'Kéo dài tới hiện tại: Since 2015, solar power capacity has more than doubled.',
+          'Bị động Map (Past → Now): The old factory has been converted into a community center.'
+        ],
+        connectors: ['In 2015,', 'Between X and Y,', 'Since 2015,', 'Over the past decade,', 'In recent years,']
+      },
+      sample: {
+        title: 'Ví dụ Band 6.5 phối hợp 2 thì chuẩn xác',
+        text: 'In 2010, the coastal town consisted mainly of small fishing shops. However, since the local council launched a redevelopment plan five years ago, the old port has been transformed into a modern marina and tourist numbers have surged.'
+      }
+    },
+    {
+      id: 'gram-gerund-inf',
+      category: 'grammar',
+      badge: 'Ngữ pháp • 14/15',
+      title: 'Gerund (V-ing) vs To-Infinitive (to V)',
+      subtitle: 'Dùng đúng V-ing hay to V sau động từ, giới từ & làm chủ ngữ học thuật',
+      keywords: ['gerund', 'infinitive', 'v-ing', 'to v', 'avoid', 'suggest', 'encourage', 'allow', 'enable', 'grammar', 'ngu phap'],
+      core: {
+        essence: 'Chia sai V-ing / to V sau động từ phổ biến ("suggest to do", "avoid to buy", "allow do") là lỗi cực hay gặp ở Band 4.5–5.0. Học theo 3 nhóm động từ thực chiến IELTS dưới đây sẽ giải quyết gọn gàng.',
+        traps: [
+          'Sau giới từ dùng "to V": SAI "by reduce traffic", "interested in learn" → ĐÚNG: "by reducing traffic", "interested in learning" (MỌI giới từ + V-ing!).',
+          'Nhầm "suggest / avoid / consider / enjoy": SAI "I suggest to invest..." → ĐÚNG: "I suggest investing..." (hoặc "suggest that governments should invest...").',
+          'Quên tân ngữ với "allow / enable / encourage": ĐÚNG: "allow/enable/encourage + [Ai đó] + to V" (VD: allows students to learn).'
+        ],
+        checklist: [
+          'Nhóm + V-ing: avoid, consider, enjoy, suggest, risk, keep, recommend, look forward to, be used to.',
+          'Nhóm + to V: decide, tend, afford, manage, struggle, fail, aim, refuse.',
+          'Nhóm + Object + to V: allow, enable, encourage, force, motivate, persuade.'
+        ]
+      },
+      templates: [
+        {
+          part: '3 công thức V-ing & to V dùng nhiều nhất trong Writing',
+          text: '• V-ing làm chủ ngữ (+ V số ít): [Investing in education] plays a vital role in...\n• Động từ + O + to V: [Công nghệ] enables/allows [người dùng] to [V0].\n• Giới từ + V-ing: Governments can cut emissions by [promoting public transport].',
+          note: 'Cẩn thận chữ "to" là giới từ trong: "contribute to + V-ing", "lead to + V-ing", "be used to + V-ing"!'
+        }
+      ],
+      grammar: {
+        tense: 'Không đổi dạng theo thì — phụ thuộc vào động từ hoặc giới từ đứng ngay trước nó.',
+        structures: [
+          'Sau giới từ (+ V-ing): By implementing stricter fines, cities can deter illegal dumping.',
+          'Cấu trúc Enable/Allow: Online platforms enable busy workers to acquire new qualifications.',
+          'Cấu trúc Tend/Struggle (+ to V): Many teenagers struggle to manage their screen time effectively.'
+        ],
+        connectors: ['By + V-ing,', 'Instead of + V-ing,', 'In order to + V,', 'Enable + O + to V', 'Tend to + V']
+      },
+      sample: {
+        title: 'Ví dụ chuẩn Band 6.5 dùng đúng V-ing & to V',
+        text: 'Investing in affordable childcare enables parents to return to work without sacrificing family stability. Instead of relying solely on private nurseries, local councils should consider expanding community centers to support working families.'
+      }
+    },
+    {
+      id: 'gram-inversion-cleft',
+      category: 'grammar',
+      badge: 'Ngữ pháp • 15/15',
+      title: 'Inversion & Cleft Sentences (Đảo ngữ & Câu chẻ)',
+      subtitle: '2 cấu trúc nhấn mạnh vừa tự nhiên vừa ăn điểm Band 6.5–7.0',
+      keywords: ['inversion', 'dao ngu', 'cleft', 'cau che', 'not only', 'but also', 'it is that', 'only by', 'grammar', 'ngu phap'],
+      core: {
+        essence: 'Khi bạn đã chắc nền ngữ pháp cơ bản, thêm 1 câu Đảo ngữ ("Not only does it..., but it also...") hoặc 1 câu Chẻ ("It is [X] that...") trong bài Task 2 sẽ giúp điểm Ngữ pháp (GRA) nổi bật ngay lập tức mà vẫn tự nhiên.',
+        traps: [
+          'Quên đảo trợ động từ sau "Not only": SAI "Not only it saves time, but..." → ĐÚNG: "Not only DOES it save time, but it also cuts costs."',
+          'Lạm dụng đảo ngữ 3–4 lần trong 1 bài → văn phong nặng nề, thiếu tự nhiên. Mỗi bài Task 2 chỉ cần tối đa 1 câu là hoàn hảo!',
+          'Dùng sai đại từ trong Câu chẻ: "It is [sự việc/lý do] THAT..." (không dùng which).'
+        ],
+        checklist: [
+          'Not only + trợ động từ (does/do/did/can/is) + S + V, but S + also + V.',
+          'Only by + V-ing + trợ động từ (can/will) + S + V.',
+          'It is [yếu tố nhấn mạnh] + that + V (Câu chẻ nhấn mạnh nguyên nhân/chủ thể).'
+        ]
+      },
+      templates: [
+        {
+          part: '3 mẫu Đảo ngữ & Câu chẻ dễ áp dụng nhất cho Task 2',
+          text: '• Đảo ngữ kép: Not only does [X] [V1 nguyên mẫu], but it also [V2].\n• Kết bài giải pháp: Only by [V-ing giải pháp] can [chủ thể] [V kết quả].\n• Câu chẻ nhấn mạnh: It is [nguyên nhân chính] that [gây ra vấn đề / thúc đẩy xu hướng].',
+          note: 'Chỉ cần thuộc đúng 3 khung này và dùng 1 lần ở Body 2 hoặc Conclusion là đủ ấn tượng!'
+        }
+      ],
+      grammar: {
+        tense: 'Mượn trợ động từ đúng thì (does/do cho Hiện tại đơn, did cho Quá khứ đơn, can/will cho khuyết thiếu).',
+        structures: [
+          'Not only... but also: Not only does remote work save commuting time, but it also reduces office costs.',
+          'Only by + V-ing: Only by combining strict laws with public education can cities reduce plastic waste.',
+          'Cleft Sentence: It is the lack of affordable housing that forces many young adults to live with parents.'
+        ],
+        connectors: ['Not only..., but also...', 'Only by + V-ing, can...', 'It is ... that...']
+      },
+      sample: {
+        title: 'Ví dụ chuẩn Band 7.0 dùng Đảo ngữ & Câu chẻ tự nhiên',
+        text: 'Not only does expanding public green spaces improve urban air quality, but it also encourages residents to exercise regularly.\n\nUltimately, it is consistent long-term investment that transforms a crowded city into a livable community.'
       }
     }
   ];
