@@ -12,6 +12,7 @@
     ANNOTATED_SAMPLES = {},
     CONTRAST_PAIRS = {},
     SPOT_TRAPS = {},
+    WRITING_PROMPTS = {},
     SPEAKING_PROMPTS = {},
     PARAPHRASE_MATRIX = [],
     ROADMAP_PHASES = [],
@@ -60,7 +61,8 @@
     tab: 'library',          // library | vocab | scanner | ideas | notebook
     homeView: 'roadmap',     // roadmap | lookup
     roadmapFilter: 'all',    // all | todo | doing | done
-    collapsedPhases: {},
+    collapsedPhases: { 'phase-2': true, 'phase-3': true, 'phase-4': true },
+    trapPicks: {},           // { "lessonId_idx": "pickedOption" }
     selectedCat: null,       // null or category id
     searchQuery: '',
     activeLessonId: null,
@@ -611,14 +613,66 @@
   function getLessonObjective(lesson) {
     if (LEARNING_OBJECTIVES[lesson.id]) return LEARNING_OBJECTIVES[lesson.id];
     const fallbacks = {
-      wt1: { time: '5 phút', bloom: 'Áp dụng', goal: `Viết được đủ 4 đoạn ${lesson.title} đúng thì, đúng khung Overview và né trọn các bẫy hay mất điểm.` },
-      wt2: { time: '5 phút', bloom: 'Sáng tạo', goal: `Triển khai được bài ${lesson.title} đúng lập trường, đủ khung P-E-E + Result và chuẩn Academic Style.` },
-      reading: { time: '4 phút', bloom: 'Phân biệt', goal: `Áp dụng đúng chiến thuật làm dạng ${lesson.title} và loại bỏ các bẫy nhiễu Paraphrase.` },
-      listening: { time: '4 phút', bloom: 'Phân biệt', goal: `Nhận diện nhanh tín hiệu đáp án và né bẫy distractor trong ${lesson.title}.` },
-      speaking: { time: '5 phút', bloom: 'Áp dụng', goal: `Mở rộng câu trả lời tự nhiên cho ${lesson.title} với cụm từ Band 6.0+ và phát âm rõ ràng.` },
-      grammar: { time: '4 phút', bloom: 'Áp dụng', goal: `Dùng chính xác cấu trúc ${lesson.title} trong Writing & Speaking mà không mắc lỗi sai cơ bản.` }
+      wt1: { time: '5 phút', tag: 'Cốt lõi', goal: `Viết được đủ 4 đoạn ${lesson.title} đúng thì, đúng khung Overview và né trọn các bẫy hay mất điểm.` },
+      wt2: { time: '5 phút', tag: 'Cốt lõi', goal: `Triển khai được bài ${lesson.title} đúng lập trường, đủ khung P-E-E + Result và chuẩn Văn phong học thuật.` },
+      reading: { time: '4 phút', tag: 'Hay dính bẫy', goal: `Áp dụng đúng chiến thuật làm dạng ${lesson.title} và loại bỏ các bẫy nhiễu Paraphrase.` },
+      listening: { time: '4 phút', tag: 'Hay dính bẫy', goal: `Nhận diện nhanh tín hiệu đáp án và né bẫy distractor trong ${lesson.title}.` },
+      speaking: { time: '5 phút', tag: 'Thực chiến', goal: `Mở rộng câu trả lời tự nhiên cho ${lesson.title} với cụm từ Band 6.0+ và phát âm rõ ràng.` },
+      grammar: { time: '4 phút', tag: 'Nền tảng', goal: `Dùng chính xác cấu trúc ${lesson.title} trong Writing & Speaking mà không mắc lỗi sai cơ bản.` }
     };
-    return fallbacks[lesson.category] || { time: '5 phút', bloom: 'Áp dụng', goal: `Nắm vững cốt lõi và áp dụng chuẩn ${lesson.title} đạt Band 6.0+.` };
+    return fallbacks[lesson.category] || { time: '5 phút', tag: 'Cốt lõi', goal: `Nắm vững cốt lõi và áp dụng chuẩn ${lesson.title} đạt Band 6.0+.` };
+  }
+
+  function getTab2Label(category) {
+    if (category === 'reading' || category === 'listening') return 'Chiến thuật';
+    if (category === 'grammar') return 'Công thức';
+    return 'Form câu';
+  }
+
+  // Format Tab 2 templates: turn [Step]: into colored badges, [slots] into dashed chips, and | lists into pills
+  function formatTemplateText(raw) {
+    const lines = String(raw || '').split('\n').filter((l) => l.trim().length > 0);
+    return lines.map((line) => {
+      let trimmed = line.trim();
+      let leadBadge = '';
+
+      // Case 1: Leading [Bước 1 - Paraphrase]: or [Point]:
+      const bracketLead = trimmed.match(/^\[([^\]]{2,42})\]:\s*(.*)$/);
+      if (bracketLead) {
+        leadBadge = `<span class="tpl-step-badge">${escHtml(bracketLead[1])}</span>`;
+        trimmed = bracketLead[2];
+      } else {
+        // Case 2: Leading "• Body 1 (Năm đầu):" or "• Mốc đầu-cuối:" or "1. Đầu câu:"
+        const bulletLead = trimmed.match(/^(?:•\s*|\d+\.\s*)([^:|]{2,46}):\s*(.*)$/);
+        if (bulletLead) {
+          leadBadge = `<span class="tpl-step-badge subtle">${escHtml(bulletLead[1])}</span>`;
+          trimmed = bulletLead[2];
+        }
+      }
+
+      // Case 3: Pipe-separated expressions (e.g. "from 2010 to 2020 | between 2011 and 2015 | until 2020")
+      if (trimmed.includes(' | ')) {
+        const chips = trimmed.split(' | ').map((p) => p.trim()).filter(Boolean);
+        const chipsHtml = chips.map((c) => {
+          let ch = escHtml(c).replace(/\[([^\]]+)\]/g, '<span class="tpl-slot">$1</span>');
+          return `<span class="tpl-pipe-chip">${ch}</span>`;
+        }).join('');
+        return `<div class="tpl-line">${leadBadge}<div class="tpl-pipe-wrap">${chipsHtml}</div></div>`;
+      }
+
+      // Default line: highlight [placeholders] as soft dashed pills
+      let bodyHtml = escHtml(trimmed).replace(/\[([^\]]+)\]/g, '<span class="tpl-slot">$1</span>');
+      return `<div class="tpl-line">${leadBadge}<span class="tpl-line-body">${bodyHtml}</span></div>`;
+    }).join('');
+  }
+
+  // Format Tab 5 Sample essays into crisp separate paragraphs
+  function formatSampleParagraphs(raw) {
+    const paras = String(raw || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    if (paras.length <= 1) {
+      return `<p class="sample-para">${highlightKnownVocab(raw)}</p>`;
+    }
+    return paras.map((p) => `<p class="sample-para">${highlightKnownVocab(p)}</p>`).join('');
   }
 
   function recordMilestone(lessonId, key) {
@@ -782,11 +836,19 @@
             title = raw.slice(0, colonIdx).trim();
             body = raw.slice(colonIdx + 1).trim();
           }
-          // Extract trailing consequence/fix after last '→' if present
+          // Extract trailing consequence/fix after last '→' ONLY if outside unclosed parentheses
           const arrowIdx = body.lastIndexOf('→');
           if (arrowIdx > 12 && arrowIdx < body.length - 4) {
-            takeaway = body.slice(arrowIdx + 1).trim();
-            body = body.slice(0, arrowIdx).trim().replace(/[;,\s]+$/, '');
+            const before = body.slice(0, arrowIdx);
+            const openParens = (before.match(/\(/g) || []).length;
+            const closeParens = (before.match(/\)/g) || []).length;
+            if (openParens === closeParens) {
+              takeaway = body.slice(arrowIdx + 1).trim();
+              body = before.trim().replace(/[;,\s]+$/, '');
+            }
+          }
+          if (body && /^[a-zà-ỹ]/.test(body)) {
+            body = body.charAt(0).toUpperCase() + body.slice(1);
           }
 
           return `
@@ -960,7 +1022,7 @@
               const visibleItems = ui.roadmapFilter === 'all'
                 ? ph.items
                 : ph.items.filter((x) => x.mastery.status === ui.roadmapFilter);
-              const isCollapsed = Boolean(ui.collapsedPhases[ph.id]);
+              const isCollapsed = ui.roadmapFilter === 'all' ? Boolean(ui.collapsedPhases[ph.id]) : false;
               return `
                 <section class="phase-card">
                   <button type="button" class="phase-head" data-toggle-phase="${ph.id}" aria-expanded="${!isCollapsed}">
@@ -1001,7 +1063,7 @@
                                   ? '<span class="status-tag done">Đã vững ✓</span>'
                                   : m.status === 'doing'
                                     ? `<span class="status-tag doing">Đang học ${m.pct}%</span><span class="rm-missing">Còn: ${escHtml(m.missing.slice(0, 2).join(', '))}</span>`
-                                    : `<span class="status-tag todo">${escHtml(obj.time)} • ${escHtml(obj.bloom)}</span>`
+                                    : `<span class="status-tag todo">${escHtml(obj.time)} • ${escHtml(obj.tag || obj.bloom || 'Cốt lõi')}</span>`
                                 }
                               </div>
                             </div>
@@ -1151,6 +1213,8 @@
     const obj = getLessonObjective(lesson);
     const m = getLessonMastery(lesson);
 
+    const tab2Label = getTab2Label(lesson.category);
+
     let segHtml = '';
 
     if (ui.activeSegment === 'core') {
@@ -1168,16 +1232,17 @@
         ${renderTrapCards(lesson.core.traps)}
         ${renderSmartChecklist(lesson, checkedArr)}
         <button type="button" class="next-step-btn" data-seg="templates">
-          <span>Bước tiếp theo: <strong>2. Form câu & Khung lắp ghép</strong></span>
+          <span>Bước tiếp theo: <strong>2. ${escHtml(tab2Label)}</strong></span>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
       `;
     } else if (ui.activeSegment === 'templates') {
       segHtml = `
-        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+        <div class="tpl-legend-bar">
+          <span class="tpl-legend-hint">Chữ đen = khung giữ nguyên • <span class="tpl-slot">ô nét đứt</span> = chỗ tự điền</span>
           <button type="button" class="copy-btn" id="copyAllTplBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            Sao chép toàn bộ dàn ý
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Chép hết
           </button>
         </div>
       ` + lesson.templates.map((tpl, idx) => `
@@ -1185,12 +1250,12 @@
           <div class="template-head">
             <h3 class="template-part">${escHtml(tpl.part)}</h3>
             <button type="button" class="copy-btn" data-copy-tpl="${idx}" aria-label="Sao chép khung ${escHtml(tpl.part)}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
               Sao chép
             </button>
           </div>
-          <p class="template-text">${escHtml(tpl.text)}</p>
-          <p class="template-note">${escHtml(tpl.note)}</p>
+          <div class="template-text formatted">${formatTemplateText(tpl.text)}</div>
+          <p class="template-note">${formatInlineTerms(tpl.note)}</p>
         </div>
       `).join('');
     } else if (ui.activeSegment === 'vocab') {
@@ -1243,14 +1308,13 @@
           </div>
         ` : ''}
         <div class="sample-box">
-          <div class="xray-toggle-row">
-            <h3 class="card-title" style="margin:0;">${escHtml(lesson.sample.title)}</h3>
-            ${xrayBlocks ? `
-              <button type="button" class="copy-btn ${ui.xrayMode ? 'active' : ''}" id="toggleXrayBtn" aria-pressed="${ui.xrayMode}">
-                ${ui.xrayMode ? 'Tắt Giải phẫu X-Ray' : 'Bật Giải phẫu X-Ray'}
-              </button>
-            ` : ''}
-          </div>
+          <h3 class="card-title" style="margin:0 0 10px;">${escHtml(lesson.sample.title)}</h3>
+          ${xrayBlocks ? `
+            <div class="sample-mode-switch" role="tablist" aria-label="Chế độ đọc bài mẫu">
+              <button type="button" role="tab" aria-selected="${!ui.xrayMode}" class="sample-mode-btn ${!ui.xrayMode ? 'active' : ''}" data-xray-mode="off">Đọc theo đoạn</button>
+              <button type="button" role="tab" aria-selected="${ui.xrayMode}" class="sample-mode-btn ${ui.xrayMode ? 'active' : ''}" data-xray-mode="on">Giải phẫu X-Ray</button>
+            </div>
+          ` : ''}
           <div class="vocab-hint-bar">
             <span>Chạm vào các <strong style="color:var(--vocab-text);border-bottom:2px dashed var(--vocab-underline);">từ gạch chân</strong> (Band 5.5–6.5+) để xem nghĩa, từ dễ 4.5 & phát âm.</span>
           </div>
@@ -1265,7 +1329,7 @@
               `).join('')}
             </div>
           ` : `
-            <div class="sample-text">${highlightKnownVocab(lesson.sample.text)}</div>
+            <div class="sample-text">${formatSampleParagraphs(lesson.sample.text)}</div>
           `}
 
           <div class="audio-bar">
@@ -1358,37 +1422,39 @@
           <span class="goal-kicker">MỤC TIÊU BÀI HỌC</span>
           <div class="goal-meta-pills">
             <span class="goal-meta-pill">${escHtml(obj.time)}</span>
-            <span class="goal-meta-pill bloom">${escHtml(obj.bloom)}</span>
+            <span class="goal-meta-pill bloom">${escHtml(obj.tag || obj.bloom || 'Cốt lõi')}</span>
           </div>
         </div>
         <p class="goal-text">${escHtml(obj.goal)}</p>
         <div class="mastery-strip" aria-label="4 mốc nắm vững bài học">
           <button type="button" class="m-step ${m.steps.core || m.isMastered ? 'done' : ''}" data-seg="core">
-            <span class="m-dot">${m.steps.core || m.isMastered ? '✓' : '1'}</span>
+            <span class="m-dot">${m.steps.core || m.isMastered ? '✓' : '○'}</span>
             <span>Bản chất</span>
           </button>
           <button type="button" class="m-step ${m.steps.vocab || m.isMastered ? 'done' : ''}" data-seg="vocab">
-            <span class="m-dot">${m.steps.vocab || m.isMastered ? '✓' : '2'}</span>
+            <span class="m-dot">${m.steps.vocab || m.isMastered ? '✓' : '○'}</span>
             <span>Từ vựng</span>
           </button>
           <button type="button" class="m-step ${m.steps.sample || m.isMastered ? 'done' : ''}" data-seg="sample">
-            <span class="m-dot">${m.steps.sample || m.isMastered ? '✓' : '3'}</span>
+            <span class="m-dot">${m.steps.sample || m.isMastered ? '✓' : '○'}</span>
             <span>Bài mẫu</span>
           </button>
           <button type="button" class="m-step ${m.steps.practice || m.isMastered ? 'done' : ''}" data-seg="practice">
-            <span class="m-dot">${m.steps.practice || m.isMastered ? '✓' : '4'}</span>
+            <span class="m-dot">${m.steps.practice || m.isMastered ? '✓' : '○'}</span>
             <span>Luyện tập</span>
           </button>
         </div>
       </section>
 
-      <div class="detail-tabs" role="tablist" aria-label="6 phần kiến thức & luyện tập của dạng đề">
-        <button type="button" role="tab" aria-selected="${ui.activeSegment === 'core'}" class="detail-tab ${ui.activeSegment === 'core' ? 'active' : ''}" data-seg="core">1. Bản chất</button>
-        <button type="button" role="tab" aria-selected="${ui.activeSegment === 'templates'}" class="detail-tab ${ui.activeSegment === 'templates' ? 'active' : ''}" data-seg="templates">2. Form câu</button>
-        <button type="button" role="tab" aria-selected="${ui.activeSegment === 'vocab'}" class="detail-tab ${ui.activeSegment === 'vocab' ? 'active' : ''}" data-seg="vocab">3. Từ vựng & Colloc</button>
-        <button type="button" role="tab" aria-selected="${ui.activeSegment === 'grammar'}" class="detail-tab ${ui.activeSegment === 'grammar' ? 'active' : ''}" data-seg="grammar">4. Ngữ pháp</button>
-        <button type="button" role="tab" aria-selected="${ui.activeSegment === 'sample'}" class="detail-tab ${ui.activeSegment === 'sample' ? 'active' : ''}" data-seg="sample">5. Bài mẫu</button>
-        <button type="button" role="tab" aria-selected="${ui.activeSegment === 'practice'}" class="detail-tab ${ui.activeSegment === 'practice' ? 'active' : ''}" data-seg="practice">6. Luyện tập</button>
+      <div class="detail-tabs-wrap">
+        <div class="detail-tabs" role="tablist" aria-label="6 phần kiến thức & luyện tập của dạng đề">
+          <button type="button" role="tab" aria-selected="${ui.activeSegment === 'core'}" class="detail-tab ${ui.activeSegment === 'core' ? 'active' : ''}" data-seg="core">1. Bản chất</button>
+          <button type="button" role="tab" aria-selected="${ui.activeSegment === 'templates'}" class="detail-tab ${ui.activeSegment === 'templates' ? 'active' : ''}" data-seg="templates">2. ${escHtml(tab2Label)}</button>
+          <button type="button" role="tab" aria-selected="${ui.activeSegment === 'vocab'}" class="detail-tab ${ui.activeSegment === 'vocab' ? 'active' : ''}" data-seg="vocab">3. Từ vựng</button>
+          <button type="button" role="tab" aria-selected="${ui.activeSegment === 'grammar'}" class="detail-tab ${ui.activeSegment === 'grammar' ? 'active' : ''}" data-seg="grammar">4. Ngữ pháp</button>
+          <button type="button" role="tab" aria-selected="${ui.activeSegment === 'sample'}" class="detail-tab ${ui.activeSegment === 'sample' ? 'active' : ''}" data-seg="sample">5. Bài mẫu</button>
+          <button type="button" role="tab" aria-selected="${ui.activeSegment === 'practice'}" class="detail-tab ${ui.activeSegment === 'practice' ? 'active' : ''}" data-seg="practice">6. Luyện tập</button>
+        </div>
       </div>
 
       <div id="segmentContent">${segHtml}</div>
@@ -1405,6 +1471,14 @@
         <textarea id="lessonNoteInput" class="note-area" placeholder="Ghi lại lỗi bạn hay sai hoặc cụm từ tâm đắc cho dạng này...">${escHtml(noteVal)}</textarea>
       </div>
     `;
+
+    // Auto-scroll active tab into view so tabs 4, 5, 6 are always clearly visible
+    requestAnimationFrame(() => {
+      const activeTabEl = appMain.querySelector('.detail-tab.active');
+      if (activeTabEl) {
+        activeTabEl.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+      }
+    });
   }
 
   // --- GUIDED PRACTICE STUDIO (TAB 6: WRITING LINTER / SPEAKING TIMER / SPOT TRAPS) ---
@@ -1495,21 +1569,29 @@
     const traps = SPOT_TRAPS[lesson.id] || [];
     let html = '';
 
-    // 1. WRITING PRACTICE + ACADEMIC & TRAP LINTER
+    // 1. WRITING PRACTICE + MISTAKE CHECKER (WITH MINI PROMPT & 1-TAP TEST)
     if (isWriting) {
       const draft = store.drafts[lesson.id] || '';
       const wc = draft.trim() ? draft.trim().split(/\s+/).length : 0;
       const targetWc = lesson.category === 'wt1' ? 150 : 250;
+      const wp = WRITING_PROMPTS[lesson.id];
       html += `
         <div class="card">
-          <h3 class="card-title">Viết thử & Tự kiểm lỗi Học thuật (Academic & Trap Linter)</h3>
-          <p class="section-meta" style="margin:0 0 8px;">Thử viết đoạn Intro, Overview hoặc Body ngay bên dưới (tự động lưu nháp). Hệ thống sẽ bắt tự động lỗi viết tắt, từ suồng sã, overgeneralization, lỗi Static/Passive/Although-but/that sau dấu phẩy.</p>
-          <textarea id="practiceDraftInput" class="scanner-textarea" placeholder="Viết thử câu hoặc đoạn của bạn tại đây...">${escHtml(draft)}</textarea>
+          <h3 class="card-title">Viết thử &amp; Tự soi lỗi mất điểm</h3>
+          ${wp ? `
+            <div class="mini-prompt-box">
+              <span class="mini-prompt-label">ĐỀ LUYỆN TẬP NHANH</span>
+              <p class="mini-prompt-text">${escHtml(wp.prompt)}</p>
+            </div>
+          ` : ''}
+          <p class="section-meta" style="margin:0 0 8px;">Tự động bắt lỗi viết tắt, từ suồng sã, vơ đũa cả nắm (everyone/always), lỗi bị động, ", that" và bẫy Static/Although.</p>
+          <textarea id="practiceDraftInput" class="scanner-textarea" placeholder="Viết thử 1–2 câu của bạn tại đây (tự động lưu nháp)...">${escHtml(draft)}</textarea>
           <div class="linter-stats">
             <span id="draftWordCount"><strong>${wc}</strong> từ (mục tiêu cả bài: ${targetWc}+ từ)</span>
           </div>
           <div class="scanner-actions" style="margin:8px 0 0;">
             <button type="button" class="pill-btn primary" id="runLinterBtn">Kiểm tra lỗi ngay</button>
+            ${wp ? `<button type="button" class="pill-btn" id="loadBuggySampleBtn">Thử câu mẫu có lỗi</button>` : ''}
             ${draft ? `<button type="button" class="pill-btn" id="clearDraftBtn">Xóa nháp</button>` : ''}
           </div>
           ${ui.linterResults ? `
@@ -1569,20 +1651,45 @@
       `;
     }
 
-    // 3. 30-SECOND SPOT-THE-TRAP DRILLS
+    // 3. 30-SECOND INTERACTIVE SPOT-THE-TRAP DRILLS
     if (traps.length) {
       html += `
         <div class="section-header" style="margin-top:4px;">
-          <h3 class="section-title" style="font-size:0.96rem;">Bắt Bẫy 30 Giây (Spot &amp; Fix the Trap)</h3>
+          <h3 class="section-title" style="font-size:0.96rem;">Bắt Bẫy 30 Giây (Chọn đáp án ngay)</h3>
           <span class="section-meta">${traps.length} tình huống</span>
         </div>
-        ${traps.map((t, idx) => `
-          <div class="trap-drill-card">
-            <p class="trap-drill-q"><strong>Tình huống ${idx + 1}:</strong> ${escHtml(t.q)}</p>
-            <button type="button" class="copy-btn" data-toggle-trap="${idx}">Xem phân tích bẫy &amp; đáp án</button>
-            <div class="trap-drill-ans hidden" id="trapAns_${idx}">${escHtml(t.ans)}</div>
-          </div>
-        `).join('')}
+        ${traps.map((t, idx) => {
+          const pickKey = `${lesson.id}_${idx}`;
+          const picked = ui.trapPicks[pickKey];
+          const isCorrect = picked && picked === t.correct;
+          return `
+            <div class="trap-drill-card">
+              <div class="trap-drill-head">Tình huống ${idx + 1}</div>
+              ${t.passage ? `<div class="trap-passage"><strong>Ngữ cảnh:</strong> ${formatInlineTerms(t.passage)}</div>` : ''}
+              <p class="trap-drill-q"><strong>Câu hỏi:</strong> ${formatInlineTerms(t.question || t.q)}</p>
+              ${Array.isArray(t.options) ? `
+                <div class="trap-choices">
+                  ${t.options.map((opt) => {
+                    let cls = 'trap-choice-btn';
+                    if (picked) {
+                      if (opt === t.correct) cls += ' correct';
+                      else if (opt === picked) cls += ' wrong';
+                    }
+                    return `<button type="button" class="${cls}" data-trap-pick="${escHtml(pickKey)}" data-trap-val="${escHtml(opt)}">${escHtml(opt)}</button>`;
+                  }).join('')}
+                </div>
+                ${picked ? `
+                  <div class="trap-drill-ans ${isCorrect ? 'is-ok' : 'is-err'}">
+                    <strong>${isCorrect ? '✓ Chính xác!' : `✗ Chưa đúng — Đáp án là ${escHtml(t.correct)}:`}</strong> ${formatInlineTerms(t.ans)}
+                  </div>
+                ` : ''}
+              ` : `
+                <button type="button" class="copy-btn" data-toggle-trap="${idx}">Xem phân tích bẫy &amp; đáp án</button>
+                <div class="trap-drill-ans hidden" id="trapAns_${idx}">${escHtml(t.ans)}</div>
+              `}
+            </div>
+          `;
+        }).join('')}
       `;
     }
 
@@ -1625,14 +1732,16 @@
     return store.savedVocab.some((v) => v.base.toLowerCase() === k);
   }
 
-  function renderDrillBar() {
+  function renderDrillBar(isParaphrase) {
+    const lblVi = isParaphrase ? 'Che Bài đọc' : 'Che Việt';
+    const lblEn = isParaphrase ? 'Che Câu hỏi' : 'Che Anh';
     return `
       <div class="drill-bar">
-        <span class="drill-label">Chế độ tự ôn (Drill Mode)</span>
+        <span class="drill-label">${isParaphrase ? 'Tự kiểm tra Paraphrase' : 'Chế độ tự ôn (Drill Mode)'}</span>
         <div class="drill-pills">
           <button type="button" class="drill-pill ${ui.drillMode === 'off' ? 'active' : ''}" data-drill="off">Hiện hết</button>
-          <button type="button" class="drill-pill ${ui.drillMode === 'hide-vi' ? 'active' : ''}" data-drill="hide-vi">Che Việt</button>
-          <button type="button" class="drill-pill ${ui.drillMode === 'hide-en' ? 'active' : ''}" data-drill="hide-en">Che Anh</button>
+          <button type="button" class="drill-pill ${ui.drillMode === 'hide-vi' ? 'active' : ''}" data-drill="hide-vi">${lblVi}</button>
+          <button type="button" class="drill-pill ${ui.drillMode === 'hide-en' ? 'active' : ''}" data-drill="hide-en">${lblEn}</button>
         </div>
       </div>
     `;
@@ -1670,20 +1779,20 @@
     const hideEn = ui.drillMode === 'hide-en';
     const hideVi = ui.drillMode === 'hide-vi';
     return `
-      <div class="colloc-row">
-        <div class="colloc-row-body">
+      <div class="colloc-row unified">
+        <div class="upgrade-top">
           <p class="colloc-row-en"><span class="${hideEn ? 'drill-mask' : ''}" ${hideEn ? 'data-reveal="1" tabindex="0"' : ''}>${escHtml(item.en)}</span></p>
-          <p class="colloc-row-vi"><span class="${hideVi ? 'drill-mask' : ''}" ${hideVi ? 'data-reveal="1" tabindex="0"' : ''}>${escHtml(item.vi)}</span></p>
-          <p class="colloc-row-ex">${escHtml(item.ex)}</p>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn" data-quick-speak="${escHtml(item.en)}" aria-label="Nghe ${escHtml(item.en)}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <button type="button" class="mini-btn ${saved ? 'saved' : ''}" data-quick-save="${escHtml(item.en)}" data-quick-vi="${escHtml(item.vi)}" data-quick-simple="Collocation Band 6.0+" data-quick-ex="${escHtml(item.ex)}" aria-label="${saved ? 'Đã lưu' : 'Lưu vào sổ tay'} ${escHtml(item.en)}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="mini-actions">
-          <button type="button" class="mini-btn" data-quick-speak="${escHtml(item.en)}" aria-label="Nghe ${escHtml(item.en)}">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-          </button>
-          <button type="button" class="mini-btn ${saved ? 'saved' : ''}" data-quick-save="${escHtml(item.en)}" data-quick-vi="${escHtml(item.vi)}" data-quick-simple="Collocation Band 6.0+" data-quick-ex="${escHtml(item.ex)}" aria-label="${saved ? 'Đã lưu' : 'Lưu vào sổ tay'} ${escHtml(item.en)}">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-          </button>
-        </div>
+        <p class="colloc-row-vi"><span class="${hideVi ? 'drill-mask' : ''}" ${hideVi ? 'data-reveal="1" tabindex="0"' : ''}>${escHtml(item.vi)}</span></p>
+        <p class="colloc-row-ex">${escHtml(item.ex)}</p>
       </div>
     `;
   }
@@ -1732,7 +1841,7 @@
     if (ui.vocabHubCat === 'paraphrase') {
       const filteredPara = PARAPHRASE_MATRIX.filter((p) => {
         if (!q) return true;
-        return normalizeText(`${p.type} ${p.q} ${p.text} ${p.skill}`).includes(q);
+        return normalizeText(`${p.type} ${p.q} ${p.text} ${p.vi || ''} ${p.skill}`).includes(q);
       });
       totalItems = filteredPara.length;
       const hideEn = ui.drillMode === 'hide-en';
@@ -1740,7 +1849,7 @@
       blocksHtml = filteredPara.length ? `
         <div class="card">
           <h3 class="card-title">Ma trận Paraphrase Thực chiến (Reading &amp; Listening)</h3>
-          <p class="section-meta" style="margin:0 0 10px;">Bật <strong>Che Việt</strong> để ẩn vế Bài đọc/Audio (luyện tự đoán Paraphrase) hoặc <strong>Che Anh</strong> để ẩn vế Câu hỏi.</p>
+          <p class="section-meta" style="margin:0 0 10px;">Vế trái là <strong>từ trên Câu hỏi</strong> ↔ vế phải là <strong>từ trong Bài đọc / Audio</strong>. Chạm ô bị che để lật đáp án.</p>
           <div class="colloc-list">
             ${filteredPara.map((p) => `
               <div class="para-row">
@@ -1750,6 +1859,7 @@
                   <span class="upgrade-arrow" aria-hidden="true">↔</span>
                   <span class="para-text ${hideVi ? 'drill-mask' : ''}" ${hideVi ? 'data-reveal="1" tabindex="0"' : ''}>${escHtml(p.text)}</span>
                 </div>
+                ${p.vi ? `<p class="para-vi">${escHtml(p.vi)}</p>` : ''}
               </div>
             `).join('')}
           </div>
@@ -1805,7 +1915,7 @@
       <div class="search-wrap" style="margin-top:0;margin-bottom:10px;">
         <label for="vocabHubSearch" class="sr-only">Tìm từ vựng hoặc collocation</label>
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="vocabHubSearch" class="search-input" type="search" autocomplete="off" value="${escHtml(ui.vocabHubQuery)}" placeholder="Tìm từ (VD: surge, demolish, unwind, downside, due to...)">
+        <input id="vocabHubSearch" class="search-input" type="search" autocomplete="off" value="${escHtml(ui.vocabHubQuery)}" placeholder="Tìm surge, demolish, unwind...">
       </div>
 
       <div class="chip-row" style="margin-bottom:12px;" aria-label="Lọc từ vựng theo kỹ năng">
@@ -1816,7 +1926,7 @@
         `).join('')}
       </div>
 
-      ${renderDrillBar()}
+      ${renderDrillBar(ui.vocabHubCat === 'paraphrase')}
 
       ${blocksHtml || `
         <div class="empty-state">
@@ -1928,6 +2038,7 @@
           <div class="empty-state">
             <h3>Chưa có bài học nào được ghim</h3>
             <p>Mở một dạng đề trong Thư viện và bấm biểu tượng Dấu trang ở góc trên để ghim lại học nhanh.</p>
+            <button type="button" class="pill-btn primary" id="goToLibraryBtn">Mở Thư viện để ghim bài →</button>
           </div>
         `;
       } else {
@@ -2246,14 +2357,46 @@
       return;
     }
 
-    // 5b. X-Ray Mode toggle
-    if (target.closest('#toggleXrayBtn')) {
-      ui.xrayMode = !ui.xrayMode;
+    // 5b. X-Ray Mode toggle (2-pill switcher)
+    const xrayBtn = target.closest('[data-xray-mode]');
+    if (xrayBtn) {
+      ui.xrayMode = xrayBtn.getAttribute('data-xray-mode') === 'on';
       render();
       return;
     }
 
-    // 5c. Guided Practice: Writing Linter, Exam Timer, Spot-the-Trap, Paraphrase Jump
+    if (target.closest('#goToLibraryBtn')) {
+      ui.tab = 'library';
+      ui.activeLessonId = null;
+      navButtons.forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === 'library'));
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    // 5c. Guided Practice: Writing Mistake Checker, Buggy Sample Test, Interactive Spot-the-Trap
+    if (target.closest('#loadBuggySampleBtn') && ui.activeLessonId) {
+      const lesson = LESSONS.find((l) => l.id === ui.activeLessonId);
+      const wp = WRITING_PROMPTS[ui.activeLessonId];
+      if (wp && wp.buggySample) {
+        store.drafts[ui.activeLessonId] = wp.buggySample;
+        saveStore();
+        ui.linterResults = lintWritingDraft(wp.buggySample, lesson);
+        render();
+        showToast('Đã chèn câu mẫu có lỗi & chạy kiểm tra!');
+      }
+      return;
+    }
+
+    const trapPickBtn = target.closest('[data-trap-pick]');
+    if (trapPickBtn) {
+      const key = trapPickBtn.getAttribute('data-trap-pick');
+      const val = trapPickBtn.getAttribute('data-trap-val');
+      ui.trapPicks[key] = val;
+      if (ui.activeLessonId) recordMilestone(ui.activeLessonId, 'practice');
+      render();
+      return;
+    }
     if (target.closest('#runLinterBtn') && ui.activeLessonId) {
       const lesson = LESSONS.find((l) => l.id === ui.activeLessonId);
       const ta = document.getElementById('practiceDraftInput');

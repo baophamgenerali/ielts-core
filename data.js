@@ -6,11 +6,11 @@
 window.IELTS_DATA = (function () {
   const CATEGORIES = [
     { id: 'wt1', name: 'Writing Task 1', short: 'Task 1', countLabel: '7 dạng', color: '#2554C7', bg: '#EEF3FF', desc: 'Biểu đồ, Quy trình, Bản đồ & Dự báo' },
-    { id: 'wt2', name: 'Writing Task 2', short: 'Task 2', countLabel: '5 dạng + Style', color: '#6D28D9', bg: '#F3EEFF', desc: 'Nghị luận 5 dạng, TS-SS-CS & Academic Style' },
+    { id: 'wt2', name: 'Writing Task 2', short: 'Task 2', countLabel: '5 dạng + Style', color: '#6D28D9', bg: '#F3EEFF', desc: 'Nghị luận 5 dạng, viết đoạn & Văn phong học thuật' },
     { id: 'reading', name: 'Reading Academic', short: 'Reading', countLabel: '14 dạng đề', color: '#0F766E', bg: '#ECFEFF', desc: 'Theo thứ tự & Không theo thứ tự' },
     { id: 'listening', name: 'Listening', short: 'Listening', countLabel: 'Part 1-4 + MCQ', color: '#B45309', bg: '#FFFBEB', desc: 'Tự sửa, Maps, MCQ/Matching, Part 3 & Signposting' },
     { id: 'speaking', name: 'Speaking & Phát âm', short: 'Speaking', countLabel: 'Part 1–3 + Âm', color: '#BE123C', bg: '#FFF1F2', desc: 'Then-Change-Now, Show Don\'t Tell, 5 dạng Part 3' },
-    { id: 'grammar', name: 'Ngữ pháp 6.0+', short: 'Ngữ pháp', countLabel: '8 chuyên đề', color: '#047857', bg: '#ECFDF5', desc: '8 điểm ngữ pháp sống còn Core 1 & Core 2' }
+    { id: 'grammar', name: 'Ngữ pháp 6.0+', short: 'Ngữ pháp', countLabel: '8 chuyên đề', color: '#047857', bg: '#ECFDF5', desc: '8 điểm ngữ pháp sống còn lên Band 6.0+' }
   ];
 
   // =========================================================================
@@ -147,10 +147,10 @@ window.IELTS_DATA = (function () {
       core: {
         essence: 'Mô tả sự thay đổi (tăng, giảm, dao động, giữ nguyên) của số liệu qua thời gian. Bố cục chuẩn BẮT BUỘC 4 đoạn: Intro → Overview → Body 1 → Body 2. Tuyệt đối KHÔNG viết đoạn Conclusion và KHÔNG đưa ý kiến cá nhân hay suy đoán nguyên nhân ngoài biểu đồ.',
         traps: [
-          'Viết Conclusion ở cuối bài (lặp lại Overview → mất điểm Task Achievement).',
-          'Nhét số liệu cụ thể vào Overview (Overview chỉ nêu xu hướng lớn & đối tượng cao/thấp nhất).',
-          'Dùng từ cảm tính trong Task 1 (interesting, remarkable, amazing) hoặc dùng "First, Then, Next, Finally" (đó là của Process, KHÔNG dùng cho Charts!).',
-          'Liệt kê số liệu kiểu máy móc từng năm một thay vì chia Body theo 2 cách chuẩn: Approach A (Theo thời gian — khi các đường CÙNG xu hướng) hoặc Approach B (Theo nhóm xu hướng — khi có đường tăng, đường giảm).'
+          'Viết thừa đoạn Conclusion: Kết bài lặp lại Overview ở Task 1 → mất điểm Task Achievement!',
+          'Nhét số liệu vào Overview: Overview chỉ nêu xu hướng lớn & đối tượng cao/thấp nhất, tuyệt đối không ghi con số cụ thể.',
+          'Dùng từ cảm tính hoặc từ nối Process: Tránh "interesting, remarkable, amazing" và tránh "First, Then, Next, Finally" (chỉ dành cho Process).',
+          'Liệt kê máy móc từng năm một: Thay vì chép từng năm, hãy chia Body theo Thời gian (nếu các đường cùng xu hướng) hoặc theo Nhóm tăng/giảm.'
         ],
         checklist: [
           'Bước nhảy Band 5 → 6 lớn nhất: (1) Có Overview rõ không số liệu + (2) Nhóm thông tin logic (Approach A Chronological hoặc Approach B By Trend).',
@@ -197,7 +197,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Tỷ lệ sử dụng phương tiện giao thông (2000–2020)',
-        text: 'The line graph illustrates the proportion of commuters using three types of transport in a European city between 2000 and 2020. Overall, car usage followed a downward trend, whereas public transport and cycling both experienced an upward trend over the twenty-year period. Notably, cars remained the most popular choice at the start, but buses surpassed them by 2020. In 2000, cars accounted for 60% of all commuters. However, this figure declined steadily to 45% in 2010 and dropped further to 35% by 2020. In contrast, bus travel started at 25% before rising significantly to peak at 48% in the final year. Similarly, the proportion of cyclists grew from 15% to 17% in 2010, and subsequently fluctuated slightly around 17% until 2020.'
+        text: 'The line graph illustrates the proportion of commuters using three types of transport in a European city between 2000 and 2020.\n\nOverall, car usage followed a downward trend, whereas public transport and cycling both experienced an upward trend over the twenty-year period. Notably, cars remained the most popular choice at the start, but buses surpassed them by 2020.\n\nIn 2000, cars accounted for 60% of all commuters. However, this figure declined steadily to 45% in 2010 and dropped further to 35% by 2020.\n\nIn contrast, bus travel started at 25% before rising significantly to peak at 48% in the final year. Similarly, the proportion of cyclists grew from 15% to 17% in 2010, and subsequently fluctuated slightly around 17% until 2020.'
       }
     },
     {
@@ -254,7 +254,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Chi tiêu hộ gia đình tại 2 quốc gia năm 2020',
-        text: 'The bar chart compares the proportion of household budgets allocated to four categories in Country A and Country B in 2020. Overall, housing accounted for the largest share of spending in both nations, whereas entertainment was the smallest category. Notably, residents in Country A spent a higher proportion on food than those in Country B. In Country A, housing made up 38% of total expenses, which was slightly higher than the 34% recorded in Country B. Food ranked second in Country A at 28%, compared with 20% in Country B. By contrast, healthcare and entertainment represented smaller shares. Country B allocated 26% and 20% to these two areas, respectively, whereas Country A spent only 20% on healthcare and 14% on leisure.'
+        text: 'The bar chart compares the proportion of household budgets allocated to four categories in Country A and Country B in 2020.\n\nOverall, housing accounted for the largest share of spending in both nations, whereas entertainment was the smallest category. Notably, residents in Country A spent a higher proportion on food than those in Country B.\n\nIn Country A, housing made up 38% of total expenses, which was slightly higher than the 34% recorded in Country B. Food ranked second in Country A at 28%, compared with 20% in Country B.\n\nBy contrast, healthcare and entertainment represented smaller shares. Country B allocated 26% and 20% to these two areas, respectively, whereas Country A spent only 20% on healthcare and 14% on leisure.'
       }
     },
     {
@@ -311,7 +311,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Quy trình tái chế chai nhựa',
-        text: 'The diagram illustrates the process by which used plastic bottles are recycled into new products. Overall, the recycling process consists of nine main stages, beginning with the collection of discarded bottles and ending with the production of finished goods. Initially, used bottles are placed in recycling bins and subsequently transferred by truck to a sorting center. Once the bottles have been sorted by hand, they are compressed into large blocks. After this, the blocks are crushed into small pieces and washed thoroughly to remove dirt. In the next phase, the clean plastic undergoes a heating process in a machine, after which it is turned into raw pellets. Finally, these pellets are heated again to form raw material, which is used to manufacture everyday items such as bags and clothing.'
+        text: 'The diagram illustrates the process by which used plastic bottles are recycled into new products.\n\nOverall, the recycling process consists of nine main stages, beginning with the collection of discarded bottles and ending with the production of finished goods.\n\nInitially, used bottles are placed in recycling bins and subsequently transferred by truck to a sorting center. Once the bottles have been sorted by hand, they are compressed into large blocks. After this, the blocks are crushed into small pieces and washed thoroughly to remove dirt.\n\nIn the next phase, the clean plastic undergoes a heating process in a machine, after which it is turned into raw pellets. Finally, these pellets are heated again to form raw material, which is used to manufacture everyday items such as bags and clothing.'
       }
     },
     {
@@ -368,7 +368,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Sự thay đổi của thị trấn ven biển (1995–2015)',
-        text: 'The two maps illustrate how a coastal town developed between 1995 and 2015. Overall, the town underwent significant modernization, with residential and leisure facilities replacing farmland and fishing areas. However, the main road running through the center remained unchanged. In the north of the town, the farmland was demolished to make way for a golf course and tennis courts. Adjacent to the west side of the main road, the housing area was expanded considerably to accommodate more residents. Turning to the southern coastline, the fish market was removed and converted into modern apartments, while the nearby cafe was relocated to the east of the beach. In contrast, the hotel in the southeast corner stayed in its original location, though a new car park was constructed next to it.'
+        text: 'The two maps illustrate how a coastal town developed between 1995 and 2015.\n\nOverall, the town underwent significant modernization, with residential and leisure facilities replacing farmland and fishing areas. However, the main road running through the center remained unchanged.\n\nIn the north of the town, the farmland was demolished to make way for a golf course and tennis courts. Adjacent to the west side of the main road, the housing area was expanded considerably to accommodate more residents.\n\nTurning to the southern coastline, the fish market was removed and converted into modern apartments, while the nearby cafe was relocated to the east of the beach. In contrast, the hotel in the southeast corner stayed in its original location, though a new car park was constructed next to it.'
       }
     },
     {
@@ -424,7 +424,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Nguyên nhân ô nhiễm không khí & Chi phí xử lý',
-        text: 'The pie chart illustrates the main sources of air pollution in a major city in 2020, while the table compares the annual cost of reducing each source. Overall, road transport accounted for the largest proportion of emissions, whereas agriculture contributed the least. Turning to costs, controlling industrial pollution required the highest budget. Regarding the pie chart, road transport made up 45% of total air pollution, followed by factories at 30%. Household heating represented 15%, while agriculture accounted for only 10%. Turning to the table, reducing factory emissions was the most expensive measure at 50 million dollars per year. Road transport ranked second at 35 million dollars, whereas household heating and agriculture required significantly lower budgets, at 12 million and 8 million dollars, respectively.'
+        text: 'The pie chart illustrates the main sources of air pollution in a major city in 2020, while the table compares the annual cost of reducing each source.\n\nOverall, road transport accounted for the largest proportion of emissions, whereas agriculture contributed the least. Turning to costs, controlling industrial pollution required the highest budget.\n\nRegarding the pie chart, road transport made up 45% of total air pollution, followed by factories at 30%. Household heating represented 15%, while agriculture accounted for only 10%.\n\nTurning to the table, reducing factory emissions was the most expensive measure at 50 million dollars per year. Road transport ranked second at 35 million dollars, whereas household heating and agriculture required significantly lower budgets, at 12 million and 8 million dollars, respectively.'
       }
     },
     {
@@ -481,7 +481,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Nguồn cung năng lượng (2010–2040)',
-        text: 'The line graph illustrates the proportion of electricity generated from coal and solar power between 2010 and 2020, along with projections until 2040. Overall, coal usage is expected to follow a steady downward trend, whereas solar power is projected to grow significantly and surpass coal by 2040. Between 2010 and 2020, coal accounted for the majority of electricity supply, although its share declined from 55% to 40%. During the same decade, solar energy started at just 5% before rising gradually to 15%. Looking ahead to 2040, coal is forecast to drop further to 18% of total generation. In contrast, solar power is predicted to expand rapidly, reaching 42% by the end of the period.'
+        text: 'The line graph illustrates the proportion of electricity generated from coal and solar power between 2010 and 2020, along with projections until 2040.\n\nOverall, coal usage is expected to follow a steady downward trend, whereas solar power is projected to grow significantly and surpass coal by 2040.\n\nBetween 2010 and 2020, coal accounted for the majority of electricity supply, although its share declined from 55% to 40%. During the same decade, solar energy started at just 5% before rising gradually to 15%.\n\nLooking ahead to 2040, coal is forecast to drop further to 18% of total generation. In contrast, solar power is predicted to expand rapidly, reaching 42% by the end of the period.'
       }
     },
     {
@@ -537,7 +537,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Phân bổ thời gian sử dụng Internet của sinh viên',
-        text: 'The pie chart compares the proportion of time university students spent on five online activities in 2022. Overall, social media and video streaming accounted for the majority of online usage, whereas online shopping represented the smallest share. Looking at the major categories, social media led the chart at 35%, making up slightly over a third of total screen time. This was followed by video streaming at 28%, while academic research accounted for roughly a fifth of the total, at 19%. Turning to the smaller figures, online gaming made up 12% of students’ time. Notably, online shopping was the least common activity, representing only 6% of total usage.'
+        text: 'The pie chart compares the proportion of time university students spent on five online activities in 2022.\n\nOverall, social media and video streaming accounted for the majority of online usage, whereas online shopping represented the smallest share.\n\nLooking at the major categories, social media led the chart at 35%, making up slightly over a third of total screen time. This was followed by video streaming at 28%, while academic research accounted for roughly a fifth of the total, at 19%.\n\nTurning to the smaller figures, online gaming made up 12% of students’ time. Notably, online shopping was the least common activity, representing only 6% of total usage.'
       }
     },
 
@@ -554,10 +554,10 @@ window.IELTS_DATA = (function () {
         traps: [
           'ĐỔI LẬP TRƯỜNG GIỮA CHỪNG (One-side rule): Mở bài viết "I completely agree..." nhưng Kết bài lại đổi thành "I partly agree..." → mất điểm Task Response!',
           'Nhầm Opinion với Discussion: "To what extent do you agree or disagree?" = chọn 1 phía (cả 2 Body bảo vệ phía đó); "Discuss both views and give your own opinion" = Body 1 phía A, Body 2 phía B + ý kiến.',
-          'Vi phạm Academic Style: viết tắt (don’t, it’s, cuz), dùng từ suồng sã (stuff, things, kids, get rid of, for sure, !), liệt kê "e.g. ... etc.", dùng "you / our" thay vì "people / families", hoặc vơ đũa cả nắm (everyone/always).'
+          'Vi phạm Văn phong học thuật (Academic Style): Viết tắt (don’t, it’s, cuz), dùng từ suồng sã (stuff, things, kids, get rid of, for sure, !), liệt kê "e.g. ... etc.", dùng "you / our" thay vì "people / families", hoặc vơ đũa cả nắm (everyone/always).'
         ],
         checklist: [
-          'Mở bài 3 bước chuẩn Core 2: (1) Paraphrase đề ("Some people think that...") → (2) Nêu quan điểm ("I completely agree / strongly disagree") → (3) Nêu luôn 2 lý do ("...because [reason 1] and [reason 2]").',
+          'Mở bài 3 bước chuẩn: (1) Paraphrase đề ("Some people think that...") → (2) Nêu quan điểm ("I completely agree / strongly disagree") → (3) Nêu luôn 2 lý do ("...because [reason 1] and [reason 2]").',
           'Mỗi đoạn Body theo khung P-E-E + Result: Point (Topic sentence) → Explain (This is because...) → Example (For example/For instance — cụ thể, thực tế) → Result (As a result / Consequently).',
           'Kết bài giữ nguyên 1 lập trường + tóm tắt 2 lý do bằng từ khác, KHÔNG thêm ý mới.'
         ]
@@ -595,7 +595,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Chính phủ có nên đầu tư vào giao thông công cộng hơn đường bộ?',
-        text: 'It is often argued that governments should allocate more funding to public transport rather than building new roads. From my perspective, I strongly agree with this view because it helps reduce congestion and protects the environment. Firstly, investing in buses and trains is a more feasible way to solve traffic congestion. This is mainly because a single bus or train can carry dozens of commuters who would otherwise drive private cars. For example, cities with reliable metro systems tend to experience smoother traffic during rush hours. Consequently, people spend less time commuting and enjoy higher productivity. Moreover, expanding public transport plays a crucial role in reducing carbon emissions. When trains and buses are affordable and convenient, many residents are willing to leave their cars at home. As a result, urban air quality improves significantly, which benefits public well-being. In conclusion, prioritizing public transport over road construction is a sustainable strategy for modern cities.'
+        text: 'It is often argued that governments should allocate more funding to public transport rather than building new roads. From my perspective, I strongly agree with this view because it helps reduce congestion and protects the environment.\n\nFirstly, investing in buses and trains is a more feasible way to solve traffic congestion. This is mainly because a single bus or train can carry dozens of commuters who would otherwise drive private cars. For example, cities with reliable metro systems tend to experience smoother traffic during rush hours. Consequently, people spend less time commuting and enjoy higher productivity.\n\nMoreover, expanding public transport plays a crucial role in reducing carbon emissions. When trains and buses are affordable and convenient, many residents are willing to leave their cars at home. As a result, urban air quality improves significantly, which benefits public well-being.\n\nIn conclusion, prioritizing public transport over road construction is a sustainable strategy for modern cities.'
       }
     },
     {
@@ -651,7 +651,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Học đại học hay đi làm sớm?',
-        text: 'While some people believe that high school graduates should enter university immediately, others argue that gaining work experience first is more valuable. Although both perspectives have valid points, I believe that working before higher education can be more beneficial for many students. On the one hand, proponents of attending university right away argue that students’ study habits are still fresh. Taking a break may reduce their motivation to return to academic life. For instance, teenagers who continue straight to college often finish their degrees earlier and start their careers sooner. On the other hand, I believe that working for a year or two helps young people develop practical skills and financial discipline. By experiencing real workplaces, they gain a clearer perspective on which major truly fits their goals. Consequently, they tend to perform better when they eventually enroll in university. In conclusion, although direct university entry saves time, working first provides maturity and clearer career direction.'
+        text: 'While some people believe that high school graduates should enter university immediately, others argue that gaining work experience first is more valuable. Although both perspectives have valid points, I believe that working before higher education can be more beneficial for many students.\n\nOn the one hand, proponents of attending university right away argue that students’ study habits are still fresh. Taking a break may reduce their motivation to return to academic life. For instance, teenagers who continue straight to college often finish their degrees earlier and start their careers sooner.\n\nOn the other hand, I believe that working for a year or two helps young people develop practical skills and financial discipline. By experiencing real workplaces, they gain a clearer perspective on which major truly fits their goals. Consequently, they tend to perform better when they eventually enroll in university.\n\nIn conclusion, although direct university entry saves time, working first provides maturity and clearer career direction.'
       }
     },
     {
@@ -707,7 +707,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Làm việc từ xa (Remote Work): Lợi có lớn hơn hại?',
-        text: 'In recent years, working from home has become an increasingly common phenomenon. Although remote work brings certain drawbacks, I believe that its long-term advantages clearly outweigh the disadvantages. Admittedly, working outside an office can lead to social isolation and weaker team bonding. Without daily face-to-face contact, some employees may feel disconnected from colleagues and struggle to collaborate quickly. Nevertheless, the benefits of remote work are far more substantial. Firstly, it eliminates the daily commute, which saves both time and money while reducing traffic congestion. For instance, workers can use those extra hours to exercise or spend time with family, improving their overall well-being. Moreover, greater flexibility allows many professionals to work during their most focused hours, boosting productivity. In conclusion, despite minor communication challenges, the time-saving and lifestyle benefits of remote work clearly outweigh its drawbacks.'
+        text: 'In recent years, working from home has become an increasingly common phenomenon. Although remote work brings certain drawbacks, I believe that its long-term advantages clearly outweigh the disadvantages.\n\nAdmittedly, working outside an office can lead to social isolation and weaker team bonding. Without daily face-to-face contact, some employees may feel disconnected from colleagues and struggle to collaborate quickly.\n\nNevertheless, the benefits of remote work are far more substantial. Firstly, it eliminates the daily commute, which saves both time and money while reducing traffic congestion. For instance, workers can use those extra hours to exercise or spend time with family, improving their overall well-being. Moreover, greater flexibility allows many professionals to work during their most focused hours, boosting productivity.\n\nIn conclusion, despite minor communication challenges, the time-saving and lifestyle benefits of remote work clearly outweigh its drawbacks.'
       }
     },
     {
@@ -763,7 +763,7 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Lối sống ít vận động ở đô thị: Nguyên nhân & Giải pháp',
-        text: 'Nowadays, a sedentary lifestyle has become a growing health concern in many modern cities. This essay will examine the main causes of this trend and propose feasible solutions to mitigate it. There are two primary factors behind this problem. Firstly, office jobs and digital entertainment require people to sit in front of screens for long hours. Secondly, many urban areas lack safe parks or cycling lanes, which discourages residents from exercising outdoors. To tackle these issues effectively, both employers and governments need to take action. To address long sitting hours at work, companies should encourage short movement breaks and provide standing desks or gym discounts. Regarding the lack of exercise spaces, local authorities could invest in public parks and pedestrian zones, making daily walking more accessible and enjoyable. In conclusion, sedentary habits are largely caused by screen-based work and limited urban facilities, but workplace initiatives and better city planning can significantly improve public health.'
+        text: 'Nowadays, a sedentary lifestyle has become a growing health concern in many modern cities. This essay will examine the main causes of this trend and propose feasible solutions to mitigate it.\n\nThere are two primary factors behind this problem. Firstly, office jobs and digital entertainment require people to sit in front of screens for long hours. Secondly, many urban areas lack safe parks or cycling lanes, which discourages residents from exercising outdoors.\n\nTo tackle these issues effectively, both employers and governments need to take action. To address long sitting hours at work, companies should encourage short movement breaks and provide standing desks or gym discounts. Regarding the lack of exercise spaces, local authorities could invest in public parks and pedestrian zones, making daily walking more accessible and enjoyable.\n\nIn conclusion, sedentary habits are largely caused by screen-based work and limited urban facilities, but workplace initiatives and better city planning can significantly improve public health.'
       }
     },
     {
@@ -819,15 +819,15 @@ window.IELTS_DATA = (function () {
       },
       sample: {
         title: 'Bài mẫu Band 6.5 — Vì sao ngày càng nhiều người mua sắm online? Tích cực hay tiêu cực?',
-        text: 'It is evident that online shopping has become the preferred method for many consumers worldwide. This trend is mainly driven by convenience and wider product choices, and I believe it is largely a positive development. There are two primary reasons why people choose to shop online. Chief among these is time-saving convenience, as shoppers can order groceries or clothing from home at any hour without dealing with traffic. In addition, e-commerce platforms allow customers to compare prices and read reviews easily, helping them find more affordable options. From my perspective, this shift brings mostly positive outcomes for society. Firstly, it creates new opportunities for small local businesses to reach nationwide customers without paying high shop rent. Furthermore, busy families can spend less time running errands and more time on work or leisure. In conclusion, online shopping stems from convenience and variety, and overall it represents a positive trend for modern life.'
+        text: 'It is evident that online shopping has become the preferred method for many consumers worldwide. This trend is mainly driven by convenience and wider product choices, and I believe it is largely a positive development.\n\nThere are two primary reasons why people choose to shop online. Chief among these is time-saving convenience, as shoppers can order groceries or clothing from home at any hour without dealing with traffic. In addition, e-commerce platforms allow customers to compare prices and read reviews easily, helping them find more affordable options.\n\nFrom my perspective, this shift brings mostly positive outcomes for society. Firstly, it creates new opportunities for small local businesses to reach nationwide customers without paying high shop rent. Furthermore, busy families can spend less time running errands and more time on work or leisure.\n\nIn conclusion, online shopping stems from convenience and variety, and overall it represents a positive trend for modern life.'
       }
     },
     {
       id: 'wt2-paragraph-style',
       category: 'wt2',
-      badge: 'Task 2 • Nền tảng Core 1-2',
-      title: 'Cấu trúc Đoạn (TS–SS–CS), Academic Style & Từ nối',
-      subtitle: '5 quy tắc văn phong trang trọng + 3 nhóm từ nối SC / C / S',
+      badge: 'Task 2 • Nền tảng',
+      title: 'Cấu trúc 1 đoạn chuẩn & Văn phong học thuật',
+      subtitle: 'Ý chính – Giải thích – Chốt đoạn + 5 quy tắc & 3 nhóm từ nối',
       keywords: ['paragraph', 'ts', 'ss', 'cs', 'topic sentence', 'academic style', 'formal', 'contractions', 'cohesive devices', 'coordinators', 'subordinators', 'etc', 'kids', 'stuff', 'task 2'],
       core: {
         essence: 'Nền tảng bắt buộc trước khi viết mọi bài Task 2: (1) Mỗi đoạn chỉ nói MỘT ý chính theo khung TS (Topic Sentence) → SS (Supporting Sentences) → CS (Concluding Sentence paraphrase lại TS); (2) Tuân thủ 5 quy tắc Academic Style; (3) Dùng đúng dấu câu cho 3 nhóm từ nối (SC, Coordinators, Subordinators).',
@@ -889,12 +889,12 @@ window.IELTS_DATA = (function () {
           'NHẦM FALSE/NO VỚI NOT GIVEN: FALSE/NO = bài đọc nói TRÁI NGƯỢC trực tiếp (contradicts). NOT GIVEN = KHÔNG thể biết tác giả nghĩ gì hoặc thiếu dữ kiện so sánh.',
           'Bẫy so sánh: Câu hỏi nói "A is more popular than B", bài đọc nói cả A và B đều phổ biến nhưng KHÔNG so sánh hơn kém → NOT GIVEN!',
           'Bẫy từ tuyệt đối (Qualifiers): only, all, always, never, solely, first. Bài đọc nói "many zoos" mà câu hỏi viết "All zoos" → NO / FALSE.',
-          'Ghi nhầm TRUE/FALSE vào phiếu câu hỏi YNNG (hoặc ngược lại) → mất 0 điểm câu đó!'
+          'Ghi nhầm phiếu đáp án: Viết TRUE/FALSE vào câu hỏi YNNG (hoặc ngược lại) → mất trọn điểm câu đó!'
         ],
         checklist: [
-          '7 Bước giải YNNG/TFNG chuẩn Core 2: (1) Đọc kỹ yêu cầu YES/NO hay TRUE/FALSE → (2) Skim lấy ý chính bài → (3) Đọc câu hỏi & gạch từ khóa → (4) Scan tìm từ khóa hoặc từ đồng nghĩa → (5) Gạch chân vị trí trong bài → (6) Đọc câu TRƯỚC và câu SAU từ khóa → (7) Chốt YES/NO/NOT GIVEN.',
-          'Nhận diện 4 động từ báo View/Claim: argue (lập luận), claim (cho rằng, người khác có thể không đồng ý), suggest (gợi ý chưa chắc chắn), believe (tin rằng).',
-          'Nhận diện từ chỉ dấu quan điểm tác giả: sadly, fortunately, perhaps, the most..., should, it is clear that...'
+          'Kiểm tra yêu cầu đề trước: Xem kỹ đề bắt ghi YES/NO hay TRUE/FALSE để không mất điểm oan.',
+          'Đọc câu TRƯỚC và câu SAU từ khóa: Scan tìm vị trí đồng nghĩa rồi đọc đủ ngữ cảnh trước khi chốt.',
+          'Soi từ chỉ quan điểm (View/Claim): argue, claim, suggest, believe, sadly, the most..., should...'
         ]
       },
       templates: [

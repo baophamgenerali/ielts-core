@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v4';
+const CACHE_NAME = 'ielts-core-v5';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './vocab-pack.js', './visuals.js', './pedagogy.js', './app.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {

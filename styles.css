@@ -2818,6 +2818,280 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
   transform: scale(0.985);
 }
 
+/* ==========================================================================
+   V5 READABILITY & INTERACTIVE PRACTICE POLISH
+   ========================================================================== */
+
+/* Detail Tabs Wrapper with subtle right fade scroll hint */
+.detail-tabs-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.detail-tabs-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 4px;
+  width: 24px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--bg));
+}
+
+.detail-tabs-wrap .detail-tabs {
+  margin-bottom: 0;
+  padding-right: 22px;
+}
+
+/* Tab 2: Formatted Template Slots, Step Badges & Pipe Chips */
+.tpl-legend-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.tpl-legend-hint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.template-text.formatted {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  white-space: normal;
+  line-height: 1.68;
+}
+
+.tpl-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.tpl-line-body {
+  font-size: 0.91rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.tpl-step-badge {
+  display: inline-block;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.tpl-step-badge.subtle {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+
+.tpl-slot {
+  display: inline;
+  padding: 1px 6px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  border: 1px dashed var(--primary-border);
+  color: var(--primary);
+  font-size: 0.85em;
+  font-style: italic;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.tpl-pipe-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.tpl-pipe-chip {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Tab 5: Multi-Paragraph Sample Essays & Prominent Mode Switch */
+.sample-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.sample-mode-btn {
+  min-height: 36px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sample-mode-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.sample-para {
+  margin: 0 0 13px;
+  line-height: 1.78;
+}
+
+.sample-para:last-child {
+  margin-bottom: 0;
+}
+
+/* Tab 6: Writing Mini Prompt & Interactive Spot-the-Trap Choices */
+.mini-prompt-box {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+
+.mini-prompt-label {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.mini-prompt-text {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.trap-drill-head {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.trap-passage {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--primary);
+  padding: 9px 11px;
+  border-radius: 9px;
+  margin-bottom: 8px;
+}
+
+.trap-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.trap-choice-btn {
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.trap-choice-btn:active {
+  transform: scale(0.96);
+}
+
+.trap-choice-btn.correct {
+  background: #10B981;
+  border-color: #10B981;
+  color: #FFFFFF;
+}
+
+.trap-choice-btn.wrong {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: #EF4444;
+  color: #B91C1C;
+}
+
+[data-theme="dark"] .trap-choice-btn.wrong {
+  color: #FCA5A5;
+}
+
+.trap-drill-ans.is-ok {
+  border-left: 3px solid #10B981;
+}
+
+.trap-drill-ans.is-err {
+  border-left: 3px solid var(--trap-accent);
+}
+
+/* Unified Collocation Row (Full-width example + consistent color hierarchy) */
+.colloc-row.unified {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.colloc-row.unified .colloc-row-en {
+  color: var(--primary);
+  font-weight: 700;
+  margin: 0;
+}
+
+.colloc-row.unified .colloc-row-vi {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.86rem;
+  margin: 0;
+}
+
+.colloc-row.unified .colloc-row-ex {
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  margin: 2px 0 0;
+}
+
+.para-vi {
+  margin: 4px 0 0;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
 @media (min-width: 560px) {
   .stage-pad-grid {
     grid-template-columns: repeat(2, 1fr);

@@ -684,7 +684,7 @@ window.IELTS_VOCAB_PACK = (function () {
       ],
       collocations: [
         {
-          group: '4 Nhóm Stative Verbs Cấm V-ing (Core 1 Lesson 5)',
+          group: '4 Nhóm Stative Verbs Cấm V-ing',
           items: [
             { en: 'Feelings: like, love, hate, prefer, need, want', vi: 'Nhóm cảm xúc — luôn chia thì Đơn', ex: 'Many students prefer flexible schedules.' },
             { en: 'Thinking: know, believe, understand, remember, agree', vi: 'Nhóm suy nghĩ — luôn chia thì Đơn', ex: 'I completely understand your perspective.' },
@@ -738,9 +738,9 @@ window.IELTS_VOCAB_PACK = (function () {
         {
           group: 'Cụm ăn điểm Speaking Part 1 & 2',
           items: [
-            { en: 'used to + V0 (đã từng, nay hết)', vi: 'Back in high school, I used to read comics.', ex: 'Never combine "used to" with "now"!' },
-            { en: 'would + V0 (hành động lặp lại quá khứ)', vi: 'Every summer, we would visit our grandparents.', ex: 'Only with action verbs (play, visit, walk).' },
-            { en: 'get used to + V-ing (dần quen với)', vi: 'I quickly got used to commuting by metro.', ex: 'Works in past, present, and future tenses.' }
+            { en: 'used to + V0 (đã từng, nay hết)', vi: 'Không dùng chung "used to" với "now"', ex: 'Back in high school, I used to read comics.' },
+            { en: 'would + V0 (thói quen quá khứ)', vi: 'Chỉ dùng với động từ hành động (play, visit, walk)', ex: 'Every summer, we would visit our grandparents.' },
+            { en: 'get used to + V-ing (dần quen với)', vi: 'Chia được cả quá khứ, hiện tại & tương lai', ex: 'I quickly got used to commuting by metro.' }
           ]
         }
       ]
@@ -756,7 +756,7 @@ window.IELTS_VOCAB_PACK = (function () {
           group: 'Chủ ngữ dễ bẫy Chia Động từ trong IELTS',
           items: [
             { en: 'The proportion of [N nhiều] + V(ít)', vi: 'Chia theo "proportion" (số ít!)', ex: 'The proportion of car commuters was 60%.' },
-            { en: 'V-ing làm chủ ngữ + V(ít)', vi: 'Investing in parks improves mental health.', ex: 'Gerund subjects are always singular.' },
+            { en: 'V-ing làm chủ ngữ + V(ít)', vi: 'Chủ ngữ dạng V-ing luôn chia số ít', ex: 'Investing in parks improves mental health.' },
             { en: 'Uncountable: research, equipment, advice, traffic + V(ít)', vi: 'Danh từ không đếm được luôn chia số ít', ex: 'Research suggests that sleep improves memory.' }
           ]
         }
@@ -772,9 +772,9 @@ window.IELTS_VOCAB_PACK = (function () {
         {
           group: 'Dấu hiệu chia thì chuẩn Task 2 & Speaking Part 1',
           items: [
-            { en: 'Present Simple: facts, habits, permanent advantages', vi: 'Online courses offer flexibility and save money.', ex: 'Timeless truths and regular routines.' },
-            { en: 'Present Continuous: currently, these days, increasingly', vi: 'Many universities are currently developing VR tools.', ex: 'Temporary situations and ongoing trends.' },
-            { en: 'Adverb position: BE + adv | adv + VERB', vi: 'My flat is usually quiet. / I rarely cook at night.', ex: 'Always check position relative to "to be".' }
+            { en: 'Present Simple: facts, habits, permanent advantages', vi: 'Sự thật hiển nhiên, thói quen, ưu điểm lâu dài', ex: 'Online courses offer flexibility and save money.' },
+            { en: 'Present Continuous: currently, these days, increasingly', vi: 'Xu hướng đang diễn ra ở hiện tại', ex: 'Many universities are currently developing VR tools.' },
+            { en: 'Adverb position: BE + adv | adv + VERB', vi: 'Trạng từ đứng SAU "to be", TRƯỚC động từ thường', ex: 'My flat is usually quiet. / I rarely cook at night.' }
           ]
         }
       ]

@@ -35,7 +35,7 @@ window.IELTS_PEDAGOGY = (function () {
       { tag: 'Intro (3 bước)', color: 'blue', text: 'It is often argued that governments should allocate more funding to public transport rather than building new roads. From my perspective, I strongly agree with this view because it helps reduce congestion and protects the environment.', note: 'Đủ 3 bước: Paraphrase + Lập trường rõ (strongly agree) + 2 lý do (congestion & environment).' },
       { tag: 'Point 1', color: 'teal', text: 'Firstly, investing in buses and trains is a more feasible way to solve traffic congestion.', note: 'Topic Sentence ngắn gọn, bám sát lý do 1 ở Mở bài.' },
       { tag: 'Explain + Ex + Result', color: 'amber', text: 'This is mainly because a single bus or train can carry dozens of commuters who would otherwise drive private cars. For example, cities with reliable metro systems tend to experience smoother traffic during rush hours. Consequently, people spend less time commuting and enjoy higher productivity.', note: 'Đủ chuỗi Explain → Example (có Hedging "tend to") → Result ("Consequently,").' },
-      { tag: 'Body 2 (P-E-R)', color: 'purple', text: 'Moreover, expanding public transport plays a crucial role in reducing carbon emissions. When trains and buses are affordable and convenient, many residents are willing to leave their cars at home. As a result, urban air quality improves significantly, which benefits public well-being.', note: 'Dùng "many residents" (tránh everyone) + mệnh đề quan hệ ", which benefits...".' },
+      { tag: 'Body 2 (P-E-E + Result)', color: 'purple', text: 'Moreover, expanding public transport plays a crucial role in reducing carbon emissions. When trains and buses are affordable and convenient, many residents are willing to leave their cars at home. As a result, urban air quality improves significantly, which benefits public well-being.', note: 'Dùng "many residents" (tránh everyone) + mệnh đề quan hệ ", which benefits...".' },
       { tag: 'Conclusion', color: 'blue', text: 'In conclusion, prioritizing public transport over road construction is a sustainable strategy for modern cities.', note: 'Giữ nguyên 1 lập trường từ đầu đến cuối, không thêm ý mới.' }
     ],
     'wt2-outweigh': [
@@ -122,80 +122,163 @@ window.IELTS_PEDAGOGY = (function () {
     ]
   };
 
-  // 3. 30-SECOND SPOT-THE-TRAP DRILLS (Active Reading / Listening / Grammar)
+  // 3. 30-SECOND SPOT-THE-TRAP DRILLS (Interactive Active Choice + Trap Breakdown)
   const SPOT_TRAPS = {
     'read-tfng-ynng': [
       {
-        q: 'Bài đọc: "Many zoos now focus on educating young visitors about conservation." | Câu hỏi (YNNG): "All zoos now concentrate on teaching young people about wildlife." → YES, NO hay NOT GIVEN?',
-        ans: 'NO — Bẫy Qualifiers! Bài đọc nói "many zoos" (nhiều sở thú), câu hỏi viết "All zoos" (TẤT CẢ sở thú) → mâu thuẫn trực tiếp về mức độ.'
+        passage: 'Many zoos now focus on educating young visitors about conservation.',
+        question: 'All zoos now concentrate on teaching young people about wildlife. (Dạng YNNG)',
+        options: ['YES', 'NO', 'NOT GIVEN'],
+        correct: 'NO',
+        ans: 'Bẫy từ tuyệt đối (Qualifiers)! Bài đọc nói "many zoos" (nhiều sở thú), câu hỏi viết "All zoos" (TẤT CẢ sở thú) → mâu thuẫn trực tiếp về mức độ.'
       },
       {
-        q: 'Bài đọc: "Early electric cars were quieter than petrol cars, though batteries were expensive." | Câu hỏi (TFNG): "Early electric cars were more reliable than petrol cars." → TRUE, FALSE hay NOT GIVEN?',
-        ans: 'NOT GIVEN — Bẫy so sánh! Bài đọc chỉ so sánh độ ồn (quieter), KHÔNG hề so sánh độ bền/tin cậy (reliable).'
+        passage: 'Early electric cars were quieter than petrol cars, though batteries were expensive.',
+        question: 'Early electric cars were more reliable than petrol cars. (Dạng TFNG)',
+        options: ['TRUE', 'FALSE', 'NOT GIVEN'],
+        correct: 'NOT GIVEN',
+        ans: 'Bẫy so sánh! Bài đọc chỉ so sánh độ ồn (quieter), KHÔNG hề so sánh độ bền hay tin cậy (reliable).'
       }
     ],
     'read-mcq': [
       {
-        q: 'Bài đọc: "The bulkhead tore open. The change in pressure blew off the tail fin and destroyed the hydraulic systems." | Câu hỏi: "Why did the plane crash?" — A) The tail fin blew off. B) The bulkhead tore open.',
-        ans: 'B — Sequence Trap! Đáp án A là HỆ QUẢ xảy ra sau đó; nguyên nhân ban đầu (initial cause) là vách ngăn bị rách (bulkhead tore open).'
+        passage: 'The bulkhead tore open. The change in pressure blew off the tail fin and destroyed the hydraulic systems.',
+        question: 'Why did the plane crash?',
+        options: ['A) The tail fin blew off', 'B) The bulkhead tore open'],
+        correct: 'B) The bulkhead tore open',
+        ans: 'Bẫy trình tự nhân-quả! Đáp án A là HỆ QUẢ xảy ra sau đó; nguyên nhân ban đầu (initial cause) là vách ngăn bị rách (bulkhead tore open).'
       },
       {
-        q: 'Bài đọc: "Rice paddies have a downside for the planet: they produce 17% of methane emissions." | Câu hỏi: "What is the negative effect of rice?" — Từ khóa nào được paraphrase?',
-        ans: '"downside" = "negative effect". Đáp án nói "more than half the world eats rice" là bẫy tích cực (positive, không phải negative).'
+        passage: 'Rice paddies have a downside for the planet: they produce 17% of methane emissions.',
+        question: 'Cụm nào trong bài đồng nghĩa với "negative effect" trong câu hỏi?',
+        options: ['A) a downside', 'B) rice paddies', 'C) the planet'],
+        correct: 'A) a downside',
+        ans: '"downside" = "negative effect" (mặt trái / tác động tiêu cực).'
       }
     ],
     'read-completion': [
       {
-        q: 'Đề yêu cầu: "NO MORE THAN TWO WORDS". Bài đọc: "Pandas at the zoo are on loan from China." | Câu hỏi: "Pandas are _______ from China." → Điền "are on loan" hay "on loan"?',
-        ans: '"on loan" (2 từ). Nếu điền "are on loan" vừa bị lặp chữ "are" bên ngoài chỗ trống, vừa vượt quá giới hạn 2 từ → 0 điểm!'
+        passage: 'Pandas at the zoo are on loan from China. (Giới hạn: NO MORE THAN TWO WORDS)',
+        question: 'Pandas are _______ from China.',
+        options: ['are on loan', 'on loan'],
+        correct: 'on loan',
+        ans: 'Chọn "on loan" (2 từ). Nếu điền "are on loan" vừa bị lặp chữ "are" bên ngoài chỗ trống, vừa vượt quá giới hạn 2 từ → 0 điểm!'
       }
     ],
     'read-headings': [
       {
-        q: 'Đoạn văn nói về lịch sử làm bản đồ từ bảng đất sét Babylon → học giả Hy Lạp → bản đồ biển thế kỷ 16. Heading A: "How clay tablets were made" | Heading B: "The historical evolution of map-making". Chọn cái nào?',
-        ans: 'Heading B (Luật Whole Aim). Heading A là bẫy từ khóa lặp (clay tablets chỉ là 1 chi tiết ở câu đầu tiên).'
+        passage: 'Đoạn văn kể lịch sử làm bản đồ từ bảng đất sét Babylon → học giả Hy Lạp → bản đồ biển thế kỷ 16.',
+        question: 'Chọn Heading đúng theo luật Whole Aim (Ý toàn đoạn):',
+        options: ['A) How clay tablets were made', 'B) The historical evolution of map-making'],
+        correct: 'B) The historical evolution of map-making',
+        ans: 'Heading A là bẫy lặp từ khóa (clay tablets chỉ là 1 chi tiết nhỏ ở câu đầu tiên). Heading B bao quát cả đoạn.'
       }
     ],
     'list-part1': [
       {
-        q: 'Audio: "The library coffee shop is on the ground floor, and the silent zone is on the fourth floor." | Câu hỏi: Tầng trệt ghi gì? Nếu đề hỏi số tầng trên mặt đường 4 tầng thì sao?',
-        ans: 'IELTS dùng Anh-Anh: Tầng trệt = "ground floor" (KHÔNG phải first floor). Nghe đúng chính xác từ speaker nói để điền!'
+        passage: 'Audio: "The library coffee shop is on the ground floor, and the silent zone is on the fourth floor."',
+        question: 'Tầng trệt sát mặt đường trong IELTS (Anh-Anh) ghi là gì?',
+        options: ['ground floor', 'first floor'],
+        correct: 'ground floor',
+        ans: 'IELTS dùng Anh-Anh: Tầng trệt = "ground floor" (KHÔNG ghi first floor).'
       },
       {
-        q: 'Audio: "The witness described the van as blue or green." (NO MORE THAN THREE WORDS). Nếu bạn chỉ ghi "blue" có được điểm không?',
-        ans: 'KHÔNG (0 điểm)! Bẫy "Or" answer: sự không chắc chắn chính là đáp án → bắt buộc ghi đầy đủ "blue or green".'
+        passage: 'Audio: "The witness described the van as blue or green." (NO MORE THAN THREE WORDS)',
+        question: 'Nên điền gì vào chỗ trống để ăn trọn điểm?',
+        options: ['blue', 'blue or green'],
+        correct: 'blue or green',
+        ans: 'Bẫy "Or" answer: sự không chắc chắn chính là đáp án → bắt buộc ghi đủ "blue or green"!'
       }
     ],
     'list-part3': [
       {
-        q: 'Audio: "Maria: I like the Pluto mission. Simon: That’s true, it’s exciting, but Mars gives us more data to track. Maria: On second thoughts, Mars is better." | Đáp án cuối cùng họ chọn là gì?',
-        ans: 'Mars! "Pluto" là bẫy First Idea, "That’s true, ... but" là bẫy Partly Agreeing, và "On second thoughts" chốt đáp án cuối.'
+        passage: 'Liam: "Let’s start with a 10-minute history of Pluto." | Maya: "That’s true, it’s exciting, but Mars gives us more data." | Liam: "On second thoughts, Mars is better."',
+        question: 'Đáp án cuối cùng 2 bạn thống nhất chọn là gì?',
+        options: ['Pluto', 'Mars'],
+        correct: 'Mars',
+        ans: '"Pluto" là bẫy ý đầu tiên, "That’s true, ... but" là bẫy đồng ý 1 phần, và "On second thoughts" chốt đáp án cuối là Mars.'
       }
     ],
     'list-mcq-matching': [
       {
-        q: 'Audio: "We’ve got the venue for three days, Wednesday to Friday. On Wednesday we set everything up, and the event itself is on the next two days." | Câu hỏi: "The fashion event will last: A) 2 days  B) 3 days  C) 5 days".',
-        ans: 'A (2 days) — Number Trap! 3 ngày là thời gian thuê địa điểm (gồm 1 ngày dựng sân khấu), sự kiện chính chỉ diễn ra 2 ngày.'
+        passage: 'Audio: "We’ve got the venue for three days, Wednesday to Friday. On Wednesday we set everything up, and the event itself is on the next two days."',
+        question: 'The fashion event will last:',
+        options: ['A) 2 days', 'B) 3 days', 'C) 5 days'],
+        correct: 'A) 2 days',
+        ans: 'Bẫy con số (Number Trap)! 3 ngày là thời gian thuê địa điểm (gồm 1 ngày dựng sân khấu), sự kiện chính chỉ diễn ra 2 ngày.'
       }
     ],
     'gram-relative': [
       {
-        q: 'Tìm lỗi sai trong câu: "Digital platforms, that provide access to global resources, attract many learners."',
-        ans: 'Sai ở ", that" → Đổi thành ", which". Mệnh đề quan hệ không xác định (có dấu phẩy) TUYỆT ĐỐI CẤM dùng "that".'
+        passage: '"Digital platforms, that provide access to global resources, attract many learners."',
+        question: 'Sửa lỗi sai trong câu trên thế nào cho chuẩn Band 6.5?',
+        options: ['Đổi ", that" → ", which"', 'Xóa "many"', 'Đổi "attract" → "attracts"'],
+        correct: 'Đổi ", that" → ", which"',
+        ans: 'Mệnh đề quan hệ không xác định (có dấu phẩy) TUYỆT ĐỐI CẤM dùng "that" → phải đổi sang ", which".'
       }
     ],
     'gram-although-despite': [
       {
-        q: 'Tìm lỗi sai: "Despite the maintenance costs can be higher, owning a house offers better privacy."',
-        ans: 'Sau "Despite" là mệnh đề (S+V: costs can be higher) → SAI! Sửa thành "Although the maintenance costs can be higher,..." hoặc "Despite the higher maintenance costs,..."'
+        passage: '"Despite the maintenance costs can be higher, owning a house offers better privacy."',
+        question: 'Vì sao câu trên bị trừ điểm ngữ pháp?',
+        options: ['Sau Despite là mệnh đề (S + V)', 'Thiếu chữ "but" ở giữa'],
+        correct: 'Sau Despite là mệnh đề (S + V)',
+        ans: 'Sau "Despite" chỉ đi với Cụm danh từ/V-ing! Sửa thành "Although the maintenance costs can be higher,..." hoặc "Despite the higher maintenance costs,..."'
       }
     ],
     'gram-present-tenses': [
       {
-        q: 'Tìm lỗi sai: "Currently, the number of online students increase rapidly, and many companies are belong to the digital economy."',
-        ans: '2 lỗi: (1) "Currently" + "the number of" → "is increasing"; (2) "belong" là Stative verb → "belong" (không dùng "are belong").'
+        passage: '"Currently, the number of online students increase rapidly, and many companies are belong to the digital economy."',
+        question: 'Câu này mắc bao nhiêu lỗi ngữ pháp?',
+        options: ['1 lỗi', '2 lỗi'],
+        correct: '2 lỗi',
+        ans: '2 lỗi: (1) "Currently" + "the number of" → "is increasing"; (2) "belong" là động từ trạng thái → "belong" (không chia "are belong").'
       }
     ]
+  };
+
+  // 3B. WRITING MINI PROMPTS & BUGGY TEST SAMPLES (Avoid blank-page syndrome in Tab 6)
+  const WRITING_PROMPTS = {
+    'wt1-dynamic': {
+      prompt: 'Viết thử 1 câu Overview hoặc 2 câu Body mô tả biểu đồ: Tỷ lệ đi ô tô giảm từ 60% (2000) xuống 35% (2020), còn xe buýt tăng từ 25% lên 48%.',
+      buggySample: "Overall, cars dropped from 60% to 35% and it's very interesting! In conclusion, buses went up a lot."
+    },
+    'wt1-static': {
+      prompt: 'Viết thử 2 câu so sánh chi tiêu năm 2020 (1 năm duy nhất): Nhà ở chiếm cao nhất 38%, còn Giải trí thấp nhất 14%.',
+      buggySample: 'In 2020, housing increased to 38% while entertainment decreased to 14%. It was a big trend!'
+    },
+    'wt1-process': {
+      prompt: 'Viết thử 2 câu bị động Hiện tại đơn mô tả bước: Chai nhựa được rửa sạch, sau đó nghiền nhỏ thành hạt.',
+      buggySample: "First, workers wash the bottles. Then, it's crushed into small pieces, that are very clean!"
+    },
+    'wt1-maps': {
+      prompt: 'Viết thử 2 câu mô tả bản đồ 1995 → 2015: Nông trại phía bắc bị phá để xây sân golf, còn con đường chính giữ nguyên.',
+      buggySample: 'In the north, the farmland was demolished and the main road was remained unchanged!'
+    },
+    'wt2-opinion': {
+      prompt: 'Đề luyện tập: "Governments should invest more money in public transport than in building new roads. To what extent do you agree or disagree?" — Hãy viết thử Mở bài 3 bước hoặc 1 đoạn Body.',
+      buggySample: "I think it's a great idea cuz everyone always loves cheap buses! Although building roads is good, but we should get rid of traffic stuff, e.g. cars, etc.!"
+    },
+    'wt2-discussion': {
+      prompt: 'Đề luyện tập: "Some people think students should go straight to university, while others believe working first is better. Discuss both views and give your opinion." — Viết thử Intro hoặc Body 1.',
+      buggySample: "Everyone knows going to university is super good for kids! However, you shouldn't forget that work experience is awesome too."
+    },
+    'wt2-outweigh': {
+      prompt: 'Đề luyện tập: "Working from home is becoming more common. Do the advantages outweigh the disadvantages?" — Viết thử Mở bài chốt rõ bên nào mạnh hơn.',
+      buggySample: "Remote work has a lot of good stuff for you, that makes everyone always happy! It's better for sure."
+    },
+    'wt2-problem-solution': {
+      prompt: 'Đề luyện tập: "Many city residents live an inactive lifestyle. What are the causes and what solutions can be suggested?" — Viết thử 1 cặp Nguyên nhân – Giải pháp khớp 1–1.',
+      buggySample: "Kids and adults don't exercise cuz they watch TV, etc. The government must get rid of this problem!"
+    },
+    'wt2-two-part': {
+      prompt: 'Đề luyện tập: "Why is online shopping growing so fast? Is this a positive or negative development?" — Viết thử Mở bài trả lời thẳng cả 2 câu hỏi.',
+      buggySample: "Online shopping is super popular cuz it's cheap and everyone buys stuff online! I think it's awesome."
+    },
+    'wt2-paragraph-style': {
+      prompt: 'Thử viết lại câu suồng sã sau sang văn phong học thuật: "Kids shouldn’t use phones too much cuz it causes bad stuff, e.g. tired eyes, etc.!"',
+      buggySample: "Kids shouldn't use phones too much cuz it causes bad stuff, e.g. tired eyes, etc.! You must get rid of this habit."
+    }
   };
 
   // 4. SPEAKING EXAM PROMPTS (For Timed Speaking Studio)
@@ -238,55 +321,55 @@ window.IELTS_PEDAGOGY = (function () {
     }
   };
 
-  // 5. PARAPHRASE MATRIX (40+ High-Frequency Reading & Listening Paraphrases)
+  // 5. PARAPHRASE MATRIX (High-Frequency Reading & Listening Paraphrases with Vietnamese meanings)
   const PARAPHRASE_MATRIX = [
     // Group 1: Synonyms
-    { type: 'Từ đồng nghĩa', q: 'negative effect', text: 'downside / drawback', skill: 'Reading' },
-    { type: 'Từ đồng nghĩa', q: 'organized', text: 'the structure was good', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'recalled (book)', text: 'requested by another borrower', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'suitable', text: 'appropriate / satisfactory', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'old-fashioned', text: 'dated', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'reasonable (price)', text: 'fair price', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'sufficient', text: 'adequate / enough', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'common', text: 'frequent', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'arrive', text: 'reach the destination / dock at', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'list of things to be done', text: 'a checklist', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'popular with thieves', text: 'attractive to thieves', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'most common', text: 'the general word / the majority', skill: 'Listening' },
-    { type: 'Từ đồng nghĩa', q: 'prevent reflection', text: 'inhibit reflection', skill: 'Reading' },
-    { type: 'Từ đồng nghĩa', q: 'expressed skepticism', text: 'doubted whether', skill: 'Reading' },
-    { type: 'Từ đồng nghĩa', q: 'repairing historical vessels', text: 'restoring ancient wooden boats', skill: 'Reading' },
-    { type: 'Từ đồng nghĩa', q: 'local governments', text: 'regional governments / authorities', skill: 'Reading' },
-    { type: 'Từ đồng nghĩa', q: 'fatal', text: 'deadly / life-threatening', skill: 'Reading' },
-    { type: 'Từ đồng nghĩa', q: 'well-known', text: 'famous / prominent', skill: 'Reading' },
+    { type: 'Từ đồng nghĩa', q: 'negative effect', text: 'downside / drawback', vi: 'tác động tiêu cực, mặt trái', skill: 'Reading' },
+    { type: 'Từ đồng nghĩa', q: 'organized', text: 'the structure was good', vi: 'có tổ chức, bố cục rõ ràng', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'recalled (book)', text: 'requested by another borrower', vi: 'sách bị thu hồi vì có người khác mượn', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'suitable', text: 'appropriate / satisfactory', vi: 'phù hợp, đạt yêu cầu', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'old-fashioned', text: 'dated', vi: 'lỗi thời, cũ kỹ', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'reasonable (price)', text: 'fair price', vi: 'giá cả hợp lý, phải chăng', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'sufficient', text: 'adequate / enough', vi: 'đầy đủ, vừa đủ', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'common', text: 'frequent', vi: 'phổ biến, thường xuyên', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'arrive', text: 'reach the destination / dock at', vi: 'đến nơi / cập bến', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'list of things to be done', text: 'a checklist', vi: 'danh sách việc cần làm', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'popular with thieves', text: 'attractive to thieves', vi: 'dễ bị trộm nhắm tới', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'most common', text: 'the general word / the majority', vi: 'phổ biến nhất, đa số', skill: 'Listening' },
+    { type: 'Từ đồng nghĩa', q: 'prevent reflection', text: 'inhibit reflection', vi: 'ngăn phản chiếu ánh sáng', skill: 'Reading' },
+    { type: 'Từ đồng nghĩa', q: 'expressed skepticism', text: 'doubted whether', vi: 'bày tỏ sự nghi ngờ liệu rằng', skill: 'Reading' },
+    { type: 'Từ đồng nghĩa', q: 'repairing historical vessels', text: 'restoring ancient wooden boats', vi: 'phục chế tàu thuyền gỗ cổ', skill: 'Reading' },
+    { type: 'Từ đồng nghĩa', q: 'local governments', text: 'regional governments / authorities', vi: 'chính quyền địa phương', skill: 'Reading' },
+    { type: 'Từ đồng nghĩa', q: 'fatal', text: 'deadly / life-threatening', vi: 'gây chết người, đe dọa tính mạng', skill: 'Reading' },
+    { type: 'Từ đồng nghĩa', q: 'well-known', text: 'famous / prominent', vi: 'nổi tiếng, nổi bật', skill: 'Reading' },
 
     // Group 2: Double Negatives / Opposite of Antonym
-    { type: 'Phủ định kép', q: 'cheap / affordable', text: 'not expensive / half price', skill: 'Listening' },
-    { type: 'Phủ định kép', q: 'rarely fatal', text: 'not usually fatal', skill: 'Reading' },
-    { type: 'Phủ định kép', q: 'different numbers', text: 'not the same', skill: 'Listening' },
-    { type: 'Phủ định kép', q: 'variety of work', text: 'never bored', skill: 'Listening' },
-    { type: 'Phủ định kép', q: 'unsuccessful', text: 'failed to / did not work properly', skill: 'Reading' },
-    { type: 'Phủ định kép', q: 'free of charge', text: 'without paying extra', skill: 'Reading' },
+    { type: 'Phủ định kép', q: 'cheap / affordable', text: 'not expensive / half price', vi: 'rẻ, giá phải chăng', skill: 'Listening' },
+    { type: 'Phủ định kép', q: 'rarely fatal', text: 'not usually fatal', vi: 'hiếm khi gây tử vong', skill: 'Reading' },
+    { type: 'Phủ định kép', q: 'different numbers', text: 'not the same', vi: 'số lượng khác nhau', skill: 'Listening' },
+    { type: 'Phủ định kép', q: 'variety of work', text: 'never bored', vi: 'công việc đa dạng, không nhàm chán', skill: 'Listening' },
+    { type: 'Phủ định kép', q: 'unsuccessful', text: 'failed to / did not work properly', vi: 'không thành công, thất bại', skill: 'Reading' },
+    { type: 'Phủ định kép', q: 'free of charge', text: 'without paying extra', vi: 'miễn phí, không mất thêm tiền', skill: 'Reading' },
 
     // Group 3: Specific Examples for General Nouns
-    { type: 'Ví dụ thay từ chung', q: 'animals / pets', text: 'dogs, cats, horses...', skill: 'Listening' },
-    { type: 'Ví dụ thay từ chung', q: 'children’s menu', text: 'special section with kid’s food', skill: 'Listening' },
-    { type: 'Ví dụ thay từ chung', q: 'a lot of information', text: 'so many details', skill: 'Listening' },
-    { type: 'Ví dụ thay từ chung', q: 'indoor agriculture', text: 'vertical farms', skill: 'Reading' },
-    { type: 'Ví dụ thay từ chung', q: 'energy costs', text: 'high electricity bills', skill: 'Reading' },
+    { type: 'Ví dụ thay từ chung', q: 'animals / pets', text: 'dogs, cats, horses...', vi: 'thú cưng / động vật', skill: 'Listening' },
+    { type: 'Ví dụ thay từ chung', q: 'children’s menu', text: 'special section with kid’s food', vi: 'thực đơn dành riêng cho trẻ em', skill: 'Listening' },
+    { type: 'Ví dụ thay từ chung', q: 'a lot of information', text: 'so many details', vi: 'rất nhiều thông tin chi tiết', skill: 'Listening' },
+    { type: 'Ví dụ thay từ chung', q: 'indoor agriculture', text: 'vertical farms', vi: 'nông nghiệp trong nhà', skill: 'Reading' },
+    { type: 'Ví dụ thay từ chung', q: 'energy costs', text: 'high electricity bills', vi: 'chi phí năng lượng / tiền điện', skill: 'Reading' },
 
     // Group 4: Qualifiers & Traps (TFNG/YNNG)
-    { type: 'Bẫy mức độ (YNNG)', q: 'all zoos (NO)', text: 'many zoos (chỉ một phần)', skill: 'Reading' },
-    { type: 'Bẫy mức độ (YNNG)', q: 'only / solely (FALSE)', text: 'one of several factors', skill: 'Reading' },
-    { type: 'Bẫy mức độ (YNNG)', q: 'always (FALSE)', text: 'often / tend to / occasionally', skill: 'Reading' },
-    { type: 'Bẫy mức độ (YNNG)', q: 'ensure animals survive (NO)', text: 'could become less able to survive', skill: 'Reading' },
+    { type: 'Bẫy mức độ (YNNG)', q: 'all zoos (NO)', text: 'many zoos (chỉ một phần)', vi: 'mâu thuẫn TẤT CẢ vs NHIỀU', skill: 'Reading' },
+    { type: 'Bẫy mức độ (YNNG)', q: 'only / solely (FALSE)', text: 'one of several factors', vi: 'mâu thuẫn DUY NHẤT vs MỘT TRONG NHIỀU', skill: 'Reading' },
+    { type: 'Bẫy mức độ (YNNG)', q: 'always (FALSE)', text: 'often / tend to / occasionally', vi: 'mâu thuẫn LUÔN LUÔN vs THƯỜNG/THI THOẢNG', skill: 'Reading' },
+    { type: 'Bẫy mức độ (YNNG)', q: 'ensure animals survive (NO)', text: 'could become less able to survive', vi: 'mâu thuẫn ĐẢM BẢO SỐNG vs KÉM KHẢ NĂNG SỐNG', skill: 'Reading' },
 
     // Group 5: Numbers & Time Paraphrases
-    { type: 'Số & Thời gian', q: '30 years ago', text: 'three decades ago', skill: 'Reading' },
-    { type: 'Số & Thời gian', q: 'every year', text: 'annual / each year', skill: 'Reading' },
-    { type: 'Số & Thời gian', q: 'close to / nearby', text: 'a lake nearby (vs river 20km away)', skill: 'Listening' },
-    { type: 'Số & Thời gian', q: 'event lasts 2 days', text: 'venue 3 days: 1 day setup + next 2 days event', skill: 'Listening' },
-    { type: 'Số & Thời gian', q: 'late at night', text: 'cross the campus late at night (≠ evening)', skill: 'Listening' }
+    { type: 'Số & Thời gian', q: '30 years ago', text: 'three decades ago', vi: '30 năm = 3 thập kỷ trước', skill: 'Reading' },
+    { type: 'Số & Thời gian', q: 'every year', text: 'annual / each year', vi: 'hằng năm', skill: 'Reading' },
+    { type: 'Số & Thời gian', q: 'close to / nearby', text: 'a lake nearby (vs river 20km away)', vi: 'gần ngay cạnh', skill: 'Listening' },
+    { type: 'Số & Thời gian', q: 'event lasts 2 days', text: 'venue 3 days: 1 day setup + next 2 days event', vi: 'sự kiện kéo dài 2 ngày (bẫy 3 ngày)', skill: 'Listening' },
+    { type: 'Số & Thời gian', q: 'late at night', text: 'cross the campus late at night (≠ evening)', vi: 'đêm muộn (khác buổi tối)', skill: 'Listening' }
   ];
 
   // =========================================================================
@@ -343,37 +426,38 @@ window.IELTS_PEDAGOGY = (function () {
   // 7. BLOOM'S TAXONOMY MEASURABLE LEARNING OBJECTIVES (per lesson)
   // =========================================================================
   const LEARNING_OBJECTIVES = {
-    'wt1-dynamic': { time: '5 phút', bloom: 'Áp dụng', goal: 'Viết được đủ 4 đoạn biểu đồ biến động (không Conclusion), gộp nhóm xu hướng ở Overview và dùng đúng 3 cấu trúc mô tả tăng/giảm.' },
-    'wt1-static': { time: '5 phút', bloom: 'Phân biệt', goal: 'So sánh được số liệu tại 1 thời điểm mà KHÔNG dùng nhầm động từ biến đổi (rose/fell), dùng chuẩn "accounted for" & "whereas".' },
-    'wt1-process': { time: '5 phút', bloom: 'Áp dụng', goal: 'Chuyển được sơ đồ quy trình sang bị động Hiện tại đơn và nối mượt các bước bằng Once / After which / Following this.' },
-    'wt1-maps': { time: '5 phút', bloom: 'Áp dụng', goal: 'Phân biệt được "in the north of" vs "to the north of", dùng đúng 12 động từ biến đổi và KHÔNG chia bị động cho "remain".' },
-    'wt1-mixed': { time: '5 phút', bloom: 'Tổng hợp', goal: 'Viết được Overview liên kết 2 biểu đồ khác loại và tách Body 1 – Body 2 mạch lạc không sót số liệu chính.' },
-    'wt1-future': { time: '5 phút', bloom: 'Áp dụng', goal: 'Dùng chuẩn 4 cấu trúc dự báo (is projected/expected/predicted/forecast to) thay cho "will" lặp lại nhàm chán.' },
-    'wt1-table-pie': { time: '4 phút', bloom: 'Phân tích', goal: 'Chọn lọc được số liệu nổi bật nhất (cao nhất, thấp nhất, chênh lệch lớn nhất) thay vì chép lại toàn bộ bảng.' },
-    'wt2-opinion': { time: '5 phút', bloom: 'Sáng tạo', goal: 'Viết được Mở bài 3 bước, giữ vững 1 lập trường xuyên suốt và triển khai 2 đoạn Body theo khung P-E-E + Result.' },
-    'wt2-discussion': { time: '5 phút', bloom: 'Đánh giá', goal: 'Phân tích công bằng 2 quan điểm ở Body 1–2 và chốt ý kiến cá nhân rõ ràng mà không bị thiên lệch hay lạc đề.' },
-    'wt2-adv-outweigh': { time: '5 phút', bloom: 'Đánh giá', goal: 'Trả lời dứt khoát câu hỏi "Outweigh" ngay từ Intro và chứng minh bên mạnh hơn bằng 2 luận điểm sắc nét.' },
-    'wt2-problem-solution': { time: '5 phút', bloom: 'Áp dụng', goal: 'Khớp 1–1 từng Nguyên nhân (Body 1) với đúng Giải pháp tương ứng (Body 2), tránh viết giải pháp chung chung.' },
-    'wt2-two-part': { time: '4 phút', bloom: 'Áp dụng', goal: 'Trả lời thẳng cả 2 câu hỏi trực tiếp ngay ở Mở bài và chia đều Body 1 cho câu 1, Body 2 cho câu 2.' },
-    'wt2-paragraph-style': { time: '5 phút', bloom: 'Áp dụng', goal: 'Xây dựng được đoạn văn chuẩn TS–SS–CS, loại bỏ 5 lỗi văn phong suồng sã và đặt đúng dấu câu cho từ nối.' },
-    'read-tfng-ynng': { time: '5 phút', bloom: 'Phân biệt', goal: 'Phân biệt rạch ròi Fact vs View/Claim và chọn đúng NO/FALSE thay vì nhầm sang NOT GIVEN nhờ soi từ mức độ.' },
-    'read-mcq': { time: '4 phút', bloom: 'Phân tích', goal: 'Loại bỏ được 4 bẫy nhiễu kinh điển (trùng từ nhưng sai nghĩa, đúng 1 nửa, suy diễn, ngược chiều) trong Reading MCQ.' },
-    'read-completion': { time: '4 phút', bloom: 'Áp dụng', goal: 'Dự đoán đúng từ loại cần điền, tuân thủ giới hạn từ và tìm chuẩn cụm Paraphrase quanh chỗ trống.' },
-    'read-headings': { time: '5 phút', bloom: 'Tổng hợp', goal: 'Áp dụng luật Whole Aim (đọc ý toàn đoạn) để chọn đúng Heading, không bị đánh lừa bởi 1 chi tiết nhỏ.' },
-    'list-part1': { time: '4 phút', bloom: 'Phân biệt', goal: 'Bắt trọn đáp án sau bẫy tự sửa (self-correction) và ghi chính xác chính tả tên riêng, số, ngày tháng.' },
-    'list-part2': { time: '5 phút', bloom: 'Áp dụng', goal: 'Theo kịp vị trí trên bản đồ Listening nhờ 10 cụm chỉ hướng (opposite, adjacent to, just past, on the far side).' },
-    'list-part3': { time: '5 phút', bloom: 'Phân biệt', goal: 'Phát hiện ngay bẫy đồng ý một phần ("That’s true, but...") để chốt đúng quyết định cuối cùng của 2 người nói.' },
-    'list-part4': { time: '5 phút', bloom: 'Phân tích', goal: 'Bám sát 4 nhóm từ dẫn đường (Signposting) để điền liên tục 10 câu bài giảng học thuật mà không bị mất dấu.' },
-    'speak-part1': { time: '5 phút', bloom: 'Áp dụng', goal: 'Mở rộng câu trả lời Part 1 tự nhiên 3–4 câu theo khung Then → Change → Now và dùng đúng used to / be used to.' },
-    'speak-part2': { time: '5 phút', bloom: 'Sáng tạo', goal: 'Kể được câu chuyện 2 phút mạch lạc theo Narrative Arc 4 chặng (Show, Don’t Tell) thay vì liệt kê tính từ rời rạc.' },
-    'speak-part3': { time: '5 phút', bloom: 'Đánh giá', goal: 'Trả lời sâu câu hỏi trừu tượng theo khung A–R–E (Answer–Reason–Example) kết hợp câu giờ tự nhiên.' },
-    'speak-pronunciation': { time: '5 phút', bloom: 'Áp dụng', goal: 'Sửa được 3 lỗi phát âm phổ biến của người Việt: âm cuối -s/-ed, trọng âm từ và ngắt cụm (chunking).' }
+    'wt1-dynamic': { time: '5 phút', tag: 'Cốt lõi', goal: 'Viết được đủ 4 đoạn biểu đồ biến động (không Conclusion), gộp nhóm xu hướng ở Overview và dùng đúng 3 cấu trúc mô tả tăng/giảm.' },
+    'wt1-static': { time: '5 phút', tag: 'Hay dính bẫy', goal: 'So sánh được số liệu tại 1 thời điểm mà KHÔNG dùng nhầm động từ biến đổi (rose/fell), dùng chuẩn "accounted for" & "whereas".' },
+    'wt1-process': { time: '5 phút', tag: 'Dễ ăn điểm', goal: 'Chuyển được sơ đồ quy trình sang bị động Hiện tại đơn và nối mượt các bước bằng Once / After which / Following this.' },
+    'wt1-maps': { time: '5 phút', tag: 'Hay dính bẫy', goal: 'Phân biệt được "in the north of" vs "to the north of", dùng đúng 12 động từ biến đổi và KHÔNG chia bị động cho "remain".' },
+    'wt1-mixed': { time: '5 phút', tag: 'Tăng Band', goal: 'Viết được Overview liên kết 2 biểu đồ khác loại và tách Body 1 – Body 2 mạch lạc không sót số liệu chính.' },
+    'wt1-future': { time: '5 phút', tag: 'Dễ ăn điểm', goal: 'Dùng chuẩn 4 cấu trúc dự báo (is projected/expected/predicted/forecast to) thay cho "will" lặp lại nhàm chán.' },
+    'wt1-table-pie': { time: '4 phút', tag: 'Cốt lõi', goal: 'Chọn lọc được số liệu nổi bật nhất (cao nhất, thấp nhất, chênh lệch lớn nhất) thay vì chép lại toàn bộ bảng.' },
+    'wt2-opinion': { time: '5 phút', tag: 'Cốt lõi', goal: 'Viết được Mở bài 3 bước, giữ vững 1 lập trường xuyên suốt và triển khai 2 đoạn Body theo khung P-E-E + Result.' },
+    'wt2-discussion': { time: '5 phút', tag: 'Tăng Band', goal: 'Phân tích công bằng 2 quan điểm ở Body 1–2 và chốt ý kiến cá nhân rõ ràng mà không bị thiên lệch hay lạc đề.' },
+    'wt2-outweigh': { time: '5 phút', tag: 'Hay dính bẫy', goal: 'Trả lời dứt khoát câu hỏi "Outweigh" ngay từ Intro và chứng minh bên mạnh hơn bằng 2 luận điểm sắc nét.' },
+    'wt2-problem-solution': { time: '5 phút', tag: 'Dễ ăn điểm', goal: 'Khớp 1–1 từng Nguyên nhân (Body 1) với đúng Giải pháp tương ứng (Body 2), tránh viết giải pháp chung chung.' },
+    'wt2-two-part': { time: '4 phút', tag: 'Dễ ăn điểm', goal: 'Trả lời thẳng cả 2 câu hỏi trực tiếp ngay ở Mở bài và chia đều Body 1 cho câu 1, Body 2 cho câu 2.' },
+    'wt2-paragraph-style': { time: '5 phút', tag: 'Nền tảng', goal: 'Viết được đoạn văn chuẩn 3 phần (Ý chính – Giải thích – Chốt), bỏ sạch 5 lỗi văn phong suồng sã và đặt đúng dấu câu.' },
+    'read-tfng-ynng': { time: '5 phút', tag: 'Hay dính bẫy', goal: 'Phân biệt rạch ròi Fact vs View/Claim và chọn đúng NO/FALSE thay vì nhầm sang NOT GIVEN nhờ soi từ mức độ.' },
+    'read-mcq': { time: '4 phút', tag: 'Hay dính bẫy', goal: 'Loại bỏ được 4 bẫy nhiễu kinh điển (trùng từ nhưng sai nghĩa, đúng 1 nửa, suy diễn, ngược chiều) trong Reading MCQ.' },
+    'read-completion': { time: '4 phút', tag: 'Dễ ăn điểm', goal: 'Dự đoán đúng từ loại cần điền, tuân thủ giới hạn từ và tìm chuẩn cụm Paraphrase quanh chỗ trống.' },
+    'read-headings': { time: '5 phút', tag: 'Tăng Band', goal: 'Áp dụng luật Whole Aim (đọc ý toàn đoạn) để chọn đúng Heading, không bị đánh lừa bởi 1 chi tiết nhỏ.' },
+    'list-part1': { time: '4 phút', tag: 'Dễ ăn điểm', goal: 'Bắt trọn đáp án sau bẫy tự sửa (self-correction) và ghi chính xác chính tả tên riêng, số, ngày tháng.' },
+    'list-part2': { time: '5 phút', tag: 'Hay dính bẫy', goal: 'Theo kịp vị trí trên bản đồ Listening nhờ 10 cụm chỉ hướng (opposite, adjacent to, just past, on the far side).' },
+    'list-part3': { time: '5 phút', tag: 'Hay dính bẫy', goal: 'Phát hiện ngay bẫy đồng ý một phần ("That’s true, but...") để chốt đúng quyết định cuối cùng của 2 người nói.' },
+    'list-part4': { time: '5 phút', tag: 'Tăng Band', goal: 'Bám sát 4 nhóm từ dẫn đường (Signposting) để điền liên tục 10 câu bài giảng học thuật mà không bị mất dấu.' },
+    'speak-part1': { time: '5 phút', tag: 'Dễ ăn điểm', goal: 'Mở rộng câu trả lời Part 1 tự nhiên 3–4 câu theo khung Then → Change → Now và dùng đúng used to / be used to.' },
+    'speak-part2': { time: '5 phút', tag: 'Thực chiến', goal: 'Kể được câu chuyện 2 phút mạch lạc theo 4 chặng (Show, Don’t Tell) thay vì liệt kê tính từ rời rạc.' },
+    'speak-part3': { time: '5 phút', tag: 'Tăng Band', goal: 'Trả lời sâu câu hỏi trừu tượng theo khung A–R–E (Answer–Reason–Example) kết hợp câu giờ tự nhiên.' },
+    'speak-pronunciation': { time: '5 phút', tag: 'Cốt lõi', goal: 'Sửa được 3 lỗi phát âm phổ biến của người Việt: âm cuối -s/-ed, trọng âm từ và ngắt cụm (chunking).' }
   };
 
   return {
     ANNOTATED_SAMPLES,
     CONTRAST_PAIRS,
     SPOT_TRAPS,
+    WRITING_PROMPTS,
     SPEAKING_PROMPTS,
     PARAPHRASE_MATRIX,
     ROADMAP_PHASES,
