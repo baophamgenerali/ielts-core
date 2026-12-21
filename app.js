@@ -209,15 +209,17 @@
     return KNOWLEDGE_BY_ID.get(idOrLegacy) || null;
   }
 
-  function renderLinkedKnowledgeStrip(knowIds, subtitle) {
+  function renderLinkedKnowledgeStrip(knowIds) {
     const items = (knowIds || []).map(resolveKnowledge).filter(Boolean);
     if (!items.length) return '';
     return `
-      <div class="ctx-know-bar" aria-label="Kiến thức khớp đề">
-        <div class="item-title">Kiến thức khớp đề</div>
-        <p class="helper-text">${escHtml(subtitle || 'Chạm để mở nhanh công thức 3 bước và lỗi sai mà không mất nội dung đang làm.')}</p>
-        <div class="ctx-know-links">
-          ${items.map((k) => `<button type="button" class="know-link-btn" data-open-know="${escHtml(k.knowId)}">${escHtml(k.shortLabel)}</button>`).join('')}
+      <div class="ctx-know-bar compact" aria-label="Kiến thức khớp đề">
+        <span class="ctx-label">Khớp đề:</span>
+        <div class="ctx-know-scroll">
+          ${items.map((k) => {
+            const short = k.shortLabel.replace(/^Writing · Task [12] · /, '').replace(/^Reading · Passage \d · /, '').replace(/^Listening · Part \d · /, '').replace(/^Speaking · Part \d · /, '').replace(/^Ngữ pháp:\s*/, 'NP: ');
+            return `<button type="button" class="know-link-btn" data-open-know="${escHtml(k.knowId)}">${escHtml(short)}</button>`;
+          }).join('')}
         </div>
       </div>
     `;
@@ -324,6 +326,7 @@
     kLessonId: null,          // null | lesson id
     kGrammarId: null,         // null | grammar lesson id
     kCurrGramId: null,        // null | curriculum-42 pillar 0 grammar id (g-tenses, g4, etc.)
+    kdTab: 'quick',           // quick | sample | deep (3 bite-sized tabs inside Level 4!)
     progSubTab: 'overview',   // overview | roadmap | tools
     mistakeFilter: 'all',     // all | New | Practising | Retested
     sampleBand: '6.5',        // '5.0' | '6.5' | '8.0'
@@ -885,19 +888,68 @@
     return ids.map((id) => CURR42.byId[id]).filter(Boolean);
   }
 
+  // Split a long Markdown lesson into clean bite-sized collapsible section cards!
+  function splitMarkdownIntoCards(md) {
+    if (!md) return [];
+    const lines = cleanDash(md).split('\n');
+    const sections = [];
+    let current = null;
+
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      // Top-level bullet with bold title (* **Heading:** ...) or ### Heading
+      const bulletHead = line.match(/^\*\s+\*\*([^*]{3,75})\*\*:?\s*(.*)$/);
+      const mdHead = line.match(/^#{2,4}\s+(.+)$/);
+      if (bulletHead) {
+        if (current) sections.push(current);
+        const title = bulletHead[1].replace(/[:：]\s*$/, '').trim();
+        const rest = bulletHead[2] ? [bulletHead[2]] : [];
+        current = { title, lines: rest };
+      } else if (mdHead) {
+        if (current) sections.push(current);
+        current = { title: mdHead[1].replace(/\*\*/g, '').trim(), lines: [] };
+      } else if (current) {
+        current.lines.push(line);
+      } else if (line.trim()) {
+        current = { title: 'Tổng quan nhanh', lines: [line] };
+      }
+    }
+    if (current) sections.push(current);
+    return sections.filter((s) => s.title || s.lines.join('').trim());
+  }
+
+  function renderBiteSizedMarkdown(md, openFirst) {
+    const cards = splitMarkdownIntoCards(md);
+    if (cards.length <= 1) return renderMarkdown(md);
+    return `
+      <div class="accordion-stack">
+        ${cards.map((c, idx) => {
+          const isAnswer = /đáp án|giải thích|mini check/i.test(c.title);
+          const shouldOpen = Boolean(openFirst && idx === 0 && !isAnswer);
+          return `
+            <details class="deep-md-details" ${shouldOpen ? 'open' : ''}>
+              <summary class="deep-md-summary ${isAnswer ? 'is-answer' : ''}">
+                <span>${escHtml(c.title)}</span>
+                <span class="helper-text">${isAnswer ? 'Xem đáp án' : 'Mở'}</span>
+              </summary>
+              <div class="deep-md-inner">
+                ${renderMarkdown(c.lines.join('\n'))}
+              </div>
+            </details>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
   function renderDeepCurriculumBlocks(knowId) {
     const items = getDeepCurriculumLessons(knowId);
-    if (!items.length) return '';
+    if (!items.length) return '<div class="empty-box"><div class="item-title">Đang cập nhật giáo án sâu</div></div>';
     return items.map((item) => `
-      <details class="deep-md-details" style="margin-top:8px;">
-        <summary class="deep-md-summary">
-          <span>Giáo án chuyên sâu: ${escHtml(item.title)}</span>
-          <span class="helper-text">Mở</span>
-        </summary>
-        <div class="deep-md-inner">
-          ${renderMarkdown(item.fullMd)}
-        </div>
-      </details>
+      <div style="margin-bottom:14px;">
+        <p class="helper-text" style="margin-bottom:8px;"><strong>${escHtml(item.title)}</strong> (chạm từng mục nhỏ bên dưới để đọc, không bị ngợp chữ)</p>
+        ${renderBiteSizedMarkdown(item.fullMd, true)}
+      </div>
     `).join('');
   }
 
@@ -983,11 +1035,9 @@
       </div>
 
       <div class="ks-block">
-        <div class="item-title" style="margin-bottom:6px;">Câu / Đoạn mẫu chuẩn Band 6.5</div>
-        <p class="helper-text" style="margin-bottom:6px;">Chạm từ gạch chân để mở ngăn kéo Từ vựng 360 độ.</p>
-        <div class="reading-serif">${highlightKnownVocab(samplePreview).replace(/\n\n/g, '<br><br>')}</div>
+        <div class="item-title" style="margin-bottom:6px;">Câu mẫu Band 6.5</div>
+        <div class="reading-serif">${highlightKnownVocab(String(sample65).split(/\n\s*\n/)[0] || '').replace(/\n/g, '<br>')}</div>
       </div>
-      ${renderDeepCurriculumBlocks(lesson.knowId)}
     `;
 
     knowledgeBackdrop.classList.add('open');
@@ -1360,7 +1410,7 @@
 
       <section class="hero-block" aria-label="Tìm kiếm nhanh">
         <h1 class="page-title">Luyện thi <span class="text-crimson">IELTS</span> đúng trọng tâm</h1>
-        <p class="helper-text">Gõ từ tiếng Anh để mở từ điển 360 độ, hoặc tìm nhanh dạng bài cần học.</p>
+        <p class="helper-text">Tra từ 360 độ hoặc tìm nhanh dạng đề trong 2 giây.</p>
         <form id="homeSearchForm" class="search-form" role="search">
           <label for="homeSearchInput" class="sr-only">Tìm từ vựng tiếng Anh hoặc dạng đề IELTS</label>
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1429,7 +1479,6 @@
           <h2 class="section-title">Bốn kỹ năng IELTS</h2>
           <span class="helper-text">Chuỗi ${store.streak} ngày</span>
         </div>
-        <p class="helper-text">Chọn kỹ năng để đi sâu theo từng phần thi và dạng đề cụ thể.</p>
       </div>
 
       <section class="skills-2x2" aria-label="Bốn kỹ năng IELTS">
@@ -1454,23 +1503,22 @@
       </section>
 
       <div class="section-head">
-        <h2 class="section-title">Hành động trọng tâm</h2>
-        <p class="helper-text">Luyện thi chuẩn hội đồng và ôn tập đúng từ hay quên mỗi ngày.</p>
+        <h2 class="section-title">Hành động nhanh</h2>
       </div>
 
       <div class="action-stack">
         <div class="action-row-card tint-navy">
           <div class="action-row-copy">
             <h3 class="item-title">Phòng Chấm Bài Chuẩn Hội Đồng</h3>
-            <p class="helper-text">Chấm Writing 4 tiêu chí, Speaking Voice Lab và Micro-Test 10 phút.</p>
+            <p class="helper-text">Writing 4 tiêu chí, Speaking Lab, Micro-Test</p>
           </div>
           <button type="button" class="btn-sm navy" id="homeGoGradeBtn">Chấm ngay</button>
         </div>
 
         <div class="action-row-card tint-crimson">
           <div class="action-row-copy">
-            <h3 class="item-title">Ôn Từ FSRS &amp; Sổ Lỗi Cá Nhân</h3>
-            <p class="helper-text">${dueCount} thẻ đến hạn hôm nay và ${mistakeCount} lỗi lặp lại cần xử lý.</p>
+            <h3 class="item-title">Ôn Từ FSRS &amp; Sổ Lỗi</h3>
+            <p class="helper-text">${dueCount} thẻ đến hạn · ${mistakeCount} lỗi cần vá</p>
           </div>
           <button type="button" class="btn-sm crimson" id="homeGoFsrsBtn">Ôn ngay</button>
         </div>
@@ -1525,34 +1573,28 @@
   function renderLevel4KnowledgeCard(lesson, breadcrumbHtml) {
     const isDone = store.masteredLessons.includes(lesson.id);
     const steps = extractThreeSteps(lesson);
-    const pairs = extractContrastPairs(lesson);
+    const pairs = extractContrastPairs(lesson).slice(0, 1);
     const visual = VISUALS[lesson.id];
     const morphPack = BAND_MORPH_SAMPLES[lesson.id];
     const activeBand = morphPack && morphPack[ui.sampleBand] ? ui.sampleBand : '6.5';
     const sampleText = (morphPack && morphPack[activeBand] && morphPack[activeBand].text) || (lesson.sample && lesson.sample.text) || '';
     const sampleWhy = (morphPack && morphPack[activeBand] && morphPack[activeBand].why) ||
       (ui.sampleBand === '5.0'
-        ? 'Mức Band 5.0 thường dùng câu đơn, lặp từ cơ bản và thiếu từ nối học thuật.'
+        ? 'Band 5.0: câu đơn, lặp từ cơ bản.'
         : ui.sampleBand === '8.0'
-          ? 'Mức Band 8.0 nâng cấp Collocation tự nhiên, câu phức linh hoạt và mạch lập luận sắc nét.'
-          : 'Mức Band 6.5 chuẩn mục tiêu: rõ cấu trúc, đủ dẫn chứng và từ vựng tự nhiên dễ nhớ.');
+          ? 'Band 8.0: Collocation tự nhiên, câu phức sắc nét.'
+          : 'Band 6.5: rõ cấu trúc, đủ dẫn chứng, dễ nhớ.');
     const sliderIdx = ui.sampleBand === '5.0' ? 0 : ui.sampleBand === '8.0' ? 2 : 1;
     const paras = String(sampleText).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    const tab = ui.kdTab || 'quick';
+    const hasDeep = getDeepCurriculumLessons(lesson.knowId).length > 0;
 
-    return `
-      ${breadcrumbHtml}
-      <div class="knowledge-detail">
-        <div>
-          <h2 class="page-title">${escHtml(lesson.title)}</h2>
-          <p class="helper-text" style="margin-top:4px;">${escHtml(lesson.subtitle)}</p>
-        </div>
-
-        <section class="kd-section" aria-label="Công thức 3 bước">
+    let tabBody = '';
+    if (tab === 'quick') {
+      tabBody = `
+        <section class="kd-section">
           <div class="kd-sec-head">
-            <div>
-              <h3 class="section-title">Công thức 3 bước</h3>
-              <p class="helper-text">Ghi nhớ nhanh trình tự triển khai trước khi làm bài.</p>
-            </div>
+            <h3 class="section-title">Công thức 3 bước</h3>
             <button type="button" class="btn-sm soft" id="copyFormula3Btn">Sao chép</button>
           </div>
           <ol class="step3-list">
@@ -1561,21 +1603,16 @@
                 <span class="step3-num">${idx + 1}</span>
                 <div class="step3-body">
                   <div class="item-title">${escHtml(st.title)}</div>
-                  <p class="step3-text">${escHtml(st.body)}</p>
+                  <p class="step3-text clamp-2">${escHtml(st.body)}</p>
                 </div>
               </li>
             `).join('')}
           </ol>
-          ${visual ? `<div class="visual-svg-wrap">${visual.svg}<p class="helper-text" style="margin-top:6px;">${escHtml(visual.caption)}</p></div>` : ''}
+          ${visual ? `<div class="visual-svg-wrap">${visual.svg}</div>` : ''}
         </section>
 
-        <section class="kd-section" aria-label="Cặp lỗi Sai sang Đúng">
-          <div class="kd-sec-head">
-            <div>
-              <h3 class="section-title">Cặp lỗi Sai sang Đúng</h3>
-              <p class="helper-text">Tránh lỗi mất điểm phổ biến ở trình độ Band 4.5 đến 5.0.</p>
-            </div>
-          </div>
+        <section class="kd-section">
+          <h3 class="section-title" style="margin-bottom:8px;">Lỗi hay mất điểm nhất</h3>
           <div class="contrast-pair">
             ${pairs.map((p) => `
               <div class="contrast-row bad"><span class="contrast-label">Sai:</span> ${escHtml(p.bad)}</div>
@@ -1583,20 +1620,16 @@
             `).join('')}
           </div>
         </section>
-
-        <section class="kd-section" aria-label="Bài mẫu theo mức Band">
-          <div class="kd-sec-head">
-            <div>
-              <h3 class="section-title">Bài mẫu theo Band</h3>
-              <p class="helper-text">Chạm từ gạch chân đỏ để mở ngăn kéo Từ vựng 360 độ.</p>
-            </div>
-          </div>
+      `;
+    } else if (tab === 'sample') {
+      tabBody = `
+        <section class="kd-section">
           <div class="band-switcher" role="tablist" aria-label="Chọn mức Band bài mẫu">
             <button type="button" class="band-btn ${ui.sampleBand === '5.0' ? 'active' : ''}" data-band-pick="5.0">Band 5.0</button>
             <button type="button" class="band-btn ${ui.sampleBand === '6.5' ? 'active' : ''}" data-band-pick="6.5">Band 6.5</button>
             <button type="button" class="band-btn ${ui.sampleBand === '8.0' ? 'active' : ''}" data-band-pick="8.0">Band 8.0</button>
           </div>
-          <input type="range" id="kdBandSlider" class="band-slider" min="0" max="2" step="1" value="${sliderIdx}" aria-label="Trượt đổi mức Band 5.0, 6.5, 8.0">
+          <input type="range" id="kdBandSlider" class="band-slider" min="0" max="2" step="1" value="${sliderIdx}" aria-label="Trượt đổi Band">
           <p class="helper-text">${escHtml(sampleWhy)}</p>
 
           <div class="sample-prose">
@@ -1604,12 +1637,34 @@
           </div>
           <div class="btn-row">
             <button type="button" class="btn-sm navy" id="kdSpeak10Btn">Nghe 1.0x</button>
-            <button type="button" class="btn-sm soft" id="kdSpeak085Btn">Nghe chậm 0.85x</button>
+            <button type="button" class="btn-sm soft" id="kdSpeak085Btn">Chậm 0.85x</button>
             <button type="button" class="btn-sm outline" id="kdStopSpeakBtn">Dừng</button>
           </div>
         </section>
+      `;
+    } else {
+      tabBody = `
+        <section class="kd-section">
+          ${renderDeepCurriculumBlocks(lesson.knowId)}
+        </section>
+      `;
+    }
 
-        ${renderDeepCurriculumBlocks(lesson.knowId)}
+    return `
+      ${breadcrumbHtml}
+      <div class="knowledge-detail">
+        <div>
+          <h2 class="page-title">${escHtml(lesson.title)}</h2>
+          <p class="helper-text clamp-1" style="margin-top:4px;">${escHtml(lesson.subtitle)}</p>
+        </div>
+
+        <div class="top-subtabs" style="margin:0;" role="tablist" aria-label="Chia nhỏ nội dung bài học">
+          <button type="button" class="subtab-btn ${tab === 'quick' ? 'active' : ''}" data-kd-tab="quick">1. Tóm tắt</button>
+          <button type="button" class="subtab-btn ${tab === 'sample' ? 'active' : ''}" data-kd-tab="sample">2. Bài mẫu</button>
+          <button type="button" class="subtab-btn ${tab === 'deep' ? 'active' : ''}" data-kd-tab="deep">${hasDeep ? '3. Sâu & Bài tập' : '3. Ghi chú'}</button>
+        </div>
+
+        ${tabBody}
 
         <div class="kd-bottom-actions">
           <button type="button" class="${isDone ? 'btn-secondary' : 'btn-outline'}" id="kdToggleDoneBtn" data-done-id="${escHtml(lesson.id)}">
@@ -1627,10 +1682,6 @@
     // LEVEL 1: ONLY 4 SKILL CARDS
     if (!ui.kSkill) {
       return `
-        <div class="section-head">
-          <h2 class="section-title">Chọn 1 trong 4 kỹ năng</h2>
-          <p class="helper-text">Đi từng cấp Kỹ năng, Phần thi, Dạng đề để học gọn không bị ngợp.</p>
-        </div>
         <div class="skills-2x2">
           ${SKILL_TREE.map((sk) => {
             const prog = getSkillProgress(sk);
@@ -1640,7 +1691,6 @@
                   <span class="skill-tile-name">${escHtml(sk.name)}</span>
                   <span class="corner-tag ${sk.color}">${escHtml(sk.tag)}</span>
                 </div>
-                <p class="helper-text">${escHtml(sk.desc)}</p>
                 <div class="skill-tile-stats">
                   <span>${prog.done} / ${prog.total} bài</span>
                   <span class="skill-tile-pct">${prog.pct}%</span>
@@ -1713,7 +1763,7 @@
               <button type="button" class="clean-list-item" data-k-lesson="${escHtml(l.id)}">
                 <div class="clean-list-main">
                   <div class="item-title">${escHtml(l.title)}</div>
-                  <p class="helper-text">${escHtml(l.subtitle)}</p>
+                  <p class="helper-text clamp-1">${escHtml(l.subtitle)}</p>
                 </div>
                 ${done ? '<span class="done-mark">Đã học</span>' : '<span class="helper-text">Mở</span>'}
               </button>
@@ -1746,33 +1796,40 @@
     if (ui.kCurrGramId && CURR42 && CURR42.byId[ui.kCurrGramId]) {
       const g = CURR42.byId[ui.kCurrGramId];
       const isDone = store.masteredLessons.includes(g.id);
+      const tab = ui.kdTab === 'deep' ? 'deep' : 'quick';
       return `
         <nav class="breadcrumb-nav" aria-label="Đường dẫn ngữ pháp">
-          <button type="button" class="bc-link" id="backGrammarListBtn">Ngữ pháp lõi (15 bài)</button>
+          <button type="button" class="bc-link" id="backGrammarListBtn">Ngữ pháp lõi</button>
           <span class="bc-sep" aria-hidden="true">/</span>
           <span class="bc-current">Bài ${g.num}</span>
         </nav>
         <div class="knowledge-detail">
           <div>
             <h2 class="page-title">${escHtml(g.title)}</h2>
-            <p class="helper-text" style="margin-top:4px;">${escHtml(g.sub || '')}</p>
+            <p class="helper-text clamp-1" style="margin-top:4px;">${escHtml(g.sub || '')}</p>
           </div>
-          <section class="kd-section">
-            <h3 class="section-title" style="margin-bottom:6px;">Công thức nhanh</h3>
-            <p class="prompt-strip" style="margin:0;">${escHtml(g.formula || '')}</p>
-          </section>
-          <section class="kd-section">
-            <h3 class="section-title" style="margin-bottom:8px;">Cặp lỗi Sai sang Đúng</h3>
-            <div class="contrast-pair">
-              <div class="contrast-row bad"><span class="contrast-label">Sai:</span> ${escHtml(g.wrong || '')}</div>
-              <div class="contrast-row good"><span class="contrast-label">Đúng:</span> ${escHtml(g.right || '')}</div>
-            </div>
-            ${g.example ? `<p class="reading-serif" style="margin-top:10px;">${highlightKnownVocab(g.example)}</p>` : ''}
-          </section>
-          <section class="kd-section">
-            <h3 class="section-title" style="margin-bottom:8px;">Giáo án chi tiết &amp; Bài tập có đáp án</h3>
-            ${renderMarkdown(g.fullMd)}
-          </section>
+          <div class="top-subtabs" style="grid-template-columns:1fr 1fr;margin:0;">
+            <button type="button" class="subtab-btn ${tab === 'quick' ? 'active' : ''}" data-kd-tab="quick">1. Tóm tắt nhanh</button>
+            <button type="button" class="subtab-btn ${tab === 'deep' ? 'active' : ''}" data-kd-tab="deep">2. Bảng &amp; Bài tập</button>
+          </div>
+          ${tab === 'quick' ? `
+            <section class="kd-section">
+              <h3 class="section-title" style="margin-bottom:6px;">Công thức cốt lõi</h3>
+              <p class="prompt-strip" style="margin:0;">${escHtml(g.formula || '')}</p>
+            </section>
+            <section class="kd-section">
+              <h3 class="section-title" style="margin-bottom:8px;">Lỗi hay sai nhất</h3>
+              <div class="contrast-pair">
+                <div class="contrast-row bad"><span class="contrast-label">Sai:</span> ${escHtml(g.wrong || '')}</div>
+                <div class="contrast-row good"><span class="contrast-label">Đúng:</span> ${escHtml(g.right || '')}</div>
+              </div>
+              ${g.example ? `<p class="reading-serif" style="margin-top:10px;">${highlightKnownVocab(g.example)}</p>` : ''}
+            </section>
+          ` : `
+            <section class="kd-section">
+              ${renderBiteSizedMarkdown(g.fullMd, true)}
+            </section>
+          `}
           <div class="kd-bottom-actions">
             <button type="button" class="${isDone ? 'btn-secondary' : 'btn-outline'}" id="kdToggleDoneBtn" data-done-id="${escHtml(g.id)}">
               ${isDone ? 'Đã học xong' : 'Đánh dấu đã học'}
@@ -1815,7 +1872,7 @@
             <button type="button" class="clean-list-item" data-k-curr-gram="${escHtml(g.id)}">
               <div class="clean-list-main">
                 <div class="item-title">${escHtml(g.title)}</div>
-                <p class="helper-text">${escHtml(g.sub || '')}</p>
+                <p class="helper-text clamp-1">${escHtml(g.formula || g.sub || '')}</p>
               </div>
               ${isDone ? '<span class="done-mark">Đã học</span>' : '<span class="helper-text">Mở</span>'}
             </button>
@@ -2726,32 +2783,37 @@
       const logs = store.studyLogs || [];
       bodyHtml = `
         <div class="surface-card">
-          <h2 class="section-title">Phụ lục A: Lộ trình tự học 90 ngày</h2>
-          <p class="helper-text">3 giai đoạn trong 13 tuần (30 đến 45 phút mỗi ngày cho người bận rộn).</p>
-          <div class="clean-list" style="margin-top:8px;">
-            ${appData.roadmap90.map((r) => `
-              <div class="clean-list-item" style="display:block;">
-                <div class="kd-sec-head" style="margin-bottom:4px;">
-                  <span class="item-title">${escHtml(r.phase)}</span>
+          <h2 class="section-title">Phụ lục A: Lộ trình 90 ngày</h2>
+          <p class="helper-text">Chạm từng giai đoạn để mở mục tiêu (30-45p/ngày).</p>
+          <div class="accordion-stack" style="margin-top:10px;">
+            ${appData.roadmap90.map((r, idx) => `
+              <details class="deep-md-details" ${idx === 0 ? 'open' : ''}>
+                <summary class="deep-md-summary">
+                  <span>${escHtml(r.phase)}</span>
                   <span class="tag-crimson">${escHtml(r.weeks)}</span>
+                </summary>
+                <div class="deep-md-inner">
+                  <p style="margin-bottom:4px;"><strong>Học gì:</strong> ${escHtml(r.focus)}</p>
+                  <p class="helper-text"><strong>Mục tiêu:</strong> ${escHtml(r.outcome)}</p>
                 </div>
-                <p style="margin-bottom:3px;"><strong>Trọng tâm:</strong> ${escHtml(r.focus)}</p>
-                <p class="helper-text"><strong>Đầu ra:</strong> ${escHtml(r.outcome)}</p>
-              </div>
+              </details>
             `).join('')}
-          </div>
-        </div>
-
-        <div class="surface-card">
-          <h2 class="section-title">Lịch tuần mẫu (Thứ 2 đến Chủ nhật)</h2>
-          <p class="helper-text">Xoay vòng đủ 4 kỹ năng + 1 ngày chữa Error Log để lên điểm bền vững.</p>
-          <div class="clean-list" style="margin-top:8px;">
-            ${appData.weeklyPlan.map((w) => `
-              <div class="clean-list-item">
-                <span class="tag-navy" style="flex-shrink:0;">${escHtml(w.day)}</span>
-                <span class="clean-list-main">${escHtml(w.task)}</span>
+            <details class="deep-md-details">
+              <summary class="deep-md-summary">
+                <span>Lịch học mẫu Thứ 2 đến Chủ nhật</span>
+                <span class="helper-text">7 ngày</span>
+              </summary>
+              <div class="deep-md-inner">
+                <div class="clean-list">
+                  ${appData.weeklyPlan.map((w) => `
+                    <div class="clean-list-item">
+                      <span class="tag-navy">${escHtml(w.day)}</span>
+                      <span class="clean-list-main">${escHtml(w.task)}</span>
+                    </div>
+                  `).join('')}
+                </div>
               </div>
-            `).join('')}
+            </details>
           </div>
         </div>
 
@@ -2801,50 +2863,62 @@
       const pl = store.planning || {};
       const sa = store.assessment || {};
       bodyHtml = `
-        <div class="surface-card">
-          <h2 class="section-title">Phụ lục D: Writing Planning Sheets</h2>
-          <p class="helper-text">Nháp nhanh 2-3 phút cho Task 1 và 5-8 phút cho Task 2 trước khi viết (tự động lưu).</p>
-          <div class="plan-form-grid">
-            <label class="field-label" for="plT1Meta">Task 1: Dạng bài, đơn vị &amp; thì chính</label>
-            <input id="plT1Meta" type="text" class="text-input" data-plan-field="t1Meta" value="${escHtml(pl.t1Meta || '')}" placeholder="VD: Dynamic Charts, %, 2000-2020 -> Quá khứ đơn">
-            <label class="field-label" for="plT1Ov">Task 1: Overview 2 ý (không số liệu)</label>
-            <textarea id="plT1Ov" class="text-area" style="min-height:64px;" data-plan-field="t1Ov" placeholder="Ý 1 (xu hướng chung)... Ý 2 (cao nhất / đổi ngôi)...">${escHtml(pl.t1Ov || '')}</textarea>
-            <label class="field-label" for="plT2Stance">Task 2: Lập trường &amp; 2 luận điểm Body (P-E-E + Result)</label>
-            <textarea id="plT2Stance" class="text-area" style="min-height:84px;" data-plan-field="t2Stance" placeholder="Lập trường... Body 1 (Point + Explain + Example)... Body 2...">${escHtml(pl.t2Stance || '')}</textarea>
-          </div>
-        </div>
+        <div class="accordion-stack" style="margin-bottom:14px;">
+          <details class="deep-md-details" open>
+            <summary class="deep-md-summary">
+              <span>Phụ lục D: Writing Planning Sheets</span>
+              <span class="helper-text">Tự lưu</span>
+            </summary>
+            <div class="deep-md-inner">
+              <div class="plan-form-grid" style="margin-top:0;">
+                <label class="field-label" for="plT1Meta">Task 1: Dạng bài, đơn vị &amp; thì</label>
+                <input id="plT1Meta" type="text" class="text-input" data-plan-field="t1Meta" value="${escHtml(pl.t1Meta || '')}" placeholder="VD: Dynamic Charts, %, 2000-2020">
+                <label class="field-label" for="plT1Ov">Task 1: Overview 2 ý (không số liệu)</label>
+                <textarea id="plT1Ov" class="text-area" style="min-height:60px;" data-plan-field="t1Ov" placeholder="Ý 1 (xu hướng)... Ý 2 (cao nhất)...">${escHtml(pl.t1Ov || '')}</textarea>
+                <label class="field-label" for="plT2Stance">Task 2: Lập trường &amp; 2 Body</label>
+                <textarea id="plT2Stance" class="text-area" style="min-height:76px;" data-plan-field="t2Stance" placeholder="Lập trường... Body 1... Body 2...">${escHtml(pl.t2Stance || '')}</textarea>
+              </div>
+            </div>
+          </details>
 
-        <div class="surface-card">
-          <h2 class="section-title">Phụ lục E: Speaking Practice Sheets</h2>
-          <p class="helper-text">Nháp từ khóa 60 giây Part 2 (Narrative Arc) và khung A-R-E Part 3 (tự động lưu).</p>
-          <div class="plan-form-grid">
-            <label class="field-label" for="plSp2">Part 2 Cue Card (Setting / Build-up / Climax / Reflection)</label>
-            <textarea id="plSp2" class="text-area" style="min-height:76px;" data-plan-field="sp2" placeholder="Chỉ ghi từ khóa ngắn cho 4 chặng kể chuyện 2 phút...">${escHtml(pl.sp2 || '')}</textarea>
-            <label class="field-label" for="plSp3">Part 3 A-R-E (Answer + 6-lens Reason + Example)</label>
-            <textarea id="plSp3" class="text-area" style="min-height:68px;" data-plan-field="sp3" placeholder="A: Khái quát... R: Lăng kính Money/Time/Health... E: Nhóm người cụ thể...">${escHtml(pl.sp3 || '')}</textarea>
-          </div>
-        </div>
+          <details class="deep-md-details">
+            <summary class="deep-md-summary">
+              <span>Phụ lục E: Speaking Practice Sheets</span>
+              <span class="helper-text">Part 2 &amp; 3</span>
+            </summary>
+            <div class="deep-md-inner">
+              <div class="plan-form-grid" style="margin-top:0;">
+                <label class="field-label" for="plSp2">Part 2: Từ khóa 60s (4 chặng)</label>
+                <textarea id="plSp2" class="text-area" style="min-height:70px;" data-plan-field="sp2" placeholder="Setting / Build-up / Climax / Reflection...">${escHtml(pl.sp2 || '')}</textarea>
+                <label class="field-label" for="plSp3">Part 3: Khung A-R-E</label>
+                <textarea id="plSp3" class="text-area" style="min-height:64px;" data-plan-field="sp3" placeholder="Answer + Reason (6-lens) + Example...">${escHtml(pl.sp3 || '')}</textarea>
+              </div>
+            </div>
+          </details>
 
-        <div class="surface-card">
-          <h2 class="section-title">Phụ lục G: Tự đánh giá năng lực (1 đến 5)</h2>
-          <p class="helper-text">1: Chưa hiểu · 2: Cần gợi ý · 3: Còn lỗi · 4: Độc lập ổn định · 5: Trơn tru đề mới.</p>
-          <div style="margin-top:8px;">
-            ${appData.assessmentItems.map((it) => {
-              const v = sa[it.id] || { start: '', mid: '', end: '' };
-              const opts = (cur) => [''].concat(['1', '2', '3', '4', '5']).map((n) => `<option value="${n}" ${String(cur) === n ? 'selected' : ''}>${n ? `Mức ${n}` : 'Chưa chấm'}</option>`).join('');
-              return `
-                <div class="sa-row">
-                  <div class="item-title">${escHtml(it.name)}</div>
-                  <p class="helper-text">${escHtml(it.desc)}</p>
-                  <div class="sa-grid-3">
-                    <div><span class="field-label">Đầu kỳ</span><select class="sa-select" data-sa-id="${it.id}" data-sa-col="start">${opts(v.start)}</select></div>
-                    <div><span class="field-label">Giữa kỳ</span><select class="sa-select" data-sa-id="${it.id}" data-sa-col="mid">${opts(v.mid)}</select></div>
-                    <div><span class="field-label">Cuối kỳ</span><select class="sa-select" data-sa-id="${it.id}" data-sa-col="end">${opts(v.end)}</select></div>
+          <details class="deep-md-details">
+            <summary class="deep-md-summary">
+              <span>Phụ lục G: Tự đánh giá năng lực (1-5)</span>
+              <span class="helper-text">9 tiêu chí</span>
+            </summary>
+            <div class="deep-md-inner">
+              ${appData.assessmentItems.map((it) => {
+                const v = sa[it.id] || { start: '', mid: '', end: '' };
+                const opts = (cur) => [''].concat(['1', '2', '3', '4', '5']).map((n) => `<option value="${n}" ${String(cur) === n ? 'selected' : ''}>${n ? `Mức ${n}` : '-'}</option>`).join('');
+                return `
+                  <div class="sa-row">
+                    <div class="item-title">${escHtml(it.name)}</div>
+                    <p class="helper-text clamp-1">${escHtml(it.desc)}</p>
+                    <div class="sa-grid-3">
+                      <div><span class="field-label">Đầu</span><select class="sa-select" data-sa-id="${it.id}" data-sa-col="start">${opts(v.start)}</select></div>
+                      <div><span class="field-label">Giữa</span><select class="sa-select" data-sa-id="${it.id}" data-sa-col="mid">${opts(v.mid)}</select></div>
+                      <div><span class="field-label">Cuối</span><select class="sa-select" data-sa-id="${it.id}" data-sa-col="end">${opts(v.end)}</select></div>
+                    </div>
                   </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
+                `;
+              }).join('')}
+            </div>
+          </details>
         </div>
 
         <div class="surface-card">
@@ -3475,7 +3549,9 @@
     const kPartBtn = t.closest('[data-k-part]');
     if (kPartBtn) { ui.kPart = kPartBtn.getAttribute('data-k-part'); ui.kLessonId = null; render(); return; }
     const kLessonBtn = t.closest('[data-k-lesson]');
-    if (kLessonBtn) { ui.kLessonId = kLessonBtn.getAttribute('data-k-lesson'); ui.sampleBand = '6.5'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (kLessonBtn) { ui.kLessonId = kLessonBtn.getAttribute('data-k-lesson'); ui.kdTab = 'quick'; ui.sampleBand = '6.5'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    const kdTabBtn = t.closest('[data-kd-tab]');
+    if (kdTabBtn) { ui.kdTab = kdTabBtn.getAttribute('data-kd-tab'); render(); return; }
     const bcBtn = t.closest('[data-bc-level]');
     if (bcBtn) {
       const lvl = bcBtn.getAttribute('data-bc-level');
@@ -3488,7 +3564,7 @@
     const kGramBtn = t.closest('[data-k-grammar]');
     if (kGramBtn) { ui.kGrammarId = kGramBtn.getAttribute('data-k-grammar'); ui.kCurrGramId = null; ui.sampleBand = '6.5'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     const kCurrGramBtn = t.closest('[data-k-curr-gram]');
-    if (kCurrGramBtn) { ui.kCurrGramId = kCurrGramBtn.getAttribute('data-k-curr-gram'); ui.kGrammarId = null; render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (kCurrGramBtn) { ui.kCurrGramId = kCurrGramBtn.getAttribute('data-k-curr-gram'); ui.kGrammarId = null; ui.kdTab = 'quick'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     if (t.closest('#backGrammarListBtn') || t.closest('#backGrammarListBtn2')) { ui.kGrammarId = null; ui.kCurrGramId = null; render(); return; }
 
     // Progress subtabs & Appendix A-G interactive actions
