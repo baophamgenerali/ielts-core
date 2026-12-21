@@ -481,6 +481,180 @@ window.IELTS_PEDAGOGY = (function () {
     'gram-inversion-cleft': { time: '4 phút', tag: 'Tăng Band', goal: 'Áp dụng tự nhiên 1 câu Đảo ngữ (Not only does...) hoặc Câu chẻ (It is... that...) để bứt điểm GRA.' }
   };
 
+  // =========================================================================
+  // 8. BAND MORPHING SLIDER (5.0 -> 6.5 -> 8.0 on the exact same prompt)
+  // =========================================================================
+  const BAND_MORPH_SAMPLES = {
+    'wt1-dynamic': {
+      '5.0': {
+        why: 'Band 5.0: Liệt kê số liệu rời rạc từng năm, lặp từ "went up / went down", Overview có lẫn số liệu cụ thể.',
+        text: 'The line graph shows people using cars, buses and bikes from 2000 to 2020.\n\nOverall, cars went down from 60% to 35% and buses went up from 25% to 48%.\n\nIn 2000, cars were 60%. In 2010, cars were 45%. In 2020, cars were 35%. Buses were 25% in 2000 and 48% in 2020. Bikes were 15% in 2000 and 17% in 2010 and 2020.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Đủ 4 đoạn sạch sẽ, Overview không số liệu, biết nhóm xu hướng tăng/giảm và đa dạng động từ (declined steadily, peaked, fluctuated).',
+        text: 'The line graph illustrates the proportion of commuters using three types of transport in a European city between 2000 and 2020.\n\nOverall, car usage followed a downward trend, whereas public transport and cycling both experienced an upward trend over the twenty-year period. Notably, cars remained the most popular choice at the start, but buses surpassed them by 2020.\n\nIn 2000, cars accounted for 60% of all commuters. However, this figure declined steadily to 45% in 2010 and dropped further to 35% by 2020.\n\nIn contrast, bus travel started at 25% before rising significantly to peak at 48% in the final year. Similarly, the proportion of cyclists grew from 15% to 17% in 2010, and subsequently fluctuated slightly around 17% until 2020.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Khái quát hóa sắc nét ("a clear modal shift"), dùng cụm danh từ hóa ("a sustained contraction"), phân từ rút gọn ("overtaking cars") và so sánh tỷ lệ mượt mà.',
+        text: 'The line graph tracks changes in the share of commuters relying on private cars, buses, and bicycles in a European city over a two-decade span from 2000 to 2020.\n\nOverall, the period witnessed a decisive shift away from private motoring toward public transit. While cars initially dominated urban travel, bus ridership expanded steadily, eventually overtaking cars to become the primary mode by the end of the timeframe.\n\nCar commuting experienced a sustained contraction throughout the twenty years. Accounting for three-fifths of all journeys in 2000, its share fell by 15 percentage points over the first decade before narrowing further to just over a third (35%) in 2020.\n\nBy contrast, bus travel nearly doubled, climbing from a quarter of commuters in 2000 to a peak of 48% by 2020. Cycling remained the least prevalent option, edging up modestly from 15% to 17% by 2010 and plateauing around that mark thereafter.'
+      }
+    },
+    'wt1-static': {
+      '5.0': {
+        why: 'Band 5.0: Lặp cấu trúc "X was 38%, Y was 28%", thiếu phép so sánh chéo giữa 2 quốc gia và dính từ vựng cơ bản.',
+        text: 'The bar chart shows money spent on four things in Country A and Country B in 2020.\n\nOverall, housing was the biggest in both countries. Entertainment was the smallest.\n\nIn Country A, housing was 38% and food was 28%. Healthcare was 20% and entertainment was 14%. In Country B, housing was 34% and food was 20%. Healthcare was 26% and entertainment was 20%.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Không dùng động từ tăng/giảm, so sánh song song 2 nước bằng "slightly higher than", "compared with", "respectively" và "whereas".',
+        text: 'The bar chart compares the proportion of household budgets allocated to four categories in Country A and Country B in 2020.\n\nOverall, housing accounted for the largest share of spending in both nations, whereas entertainment was the smallest category. Notably, residents in Country A spent a higher proportion on food than those in Country B.\n\nIn Country A, housing made up 38% of total expenses, which was slightly higher than the 34% recorded in Country B. Food ranked second in Country A at 28%, compared with 20% in Country B.\n\nBy contrast, healthcare and entertainment represented smaller shares. Country B allocated 26% and 20% to these two areas, respectively, whereas Country A spent only 20% on healthcare and 14% on leisure.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Nhóm dữ liệu cực thông minh theo điểm tương đồng & khác biệt, dùng "outpaced", "discretionary spending", phân số ("over a third") tự nhiên.',
+        text: 'The bar chart breaks down household expenditure across four key areas in Country A and Country B in 2020.\n\nOverall, accommodation absorbed the greatest share of domestic budgets in both economies, whereas leisure attracted the smallest outlay. The primary divergence lay in food and medical costs, with Country A prioritizing groceries and Country B dedicating more to healthcare.\n\nHousing led spending in Country A at 38%, marginally outpacing Country B’s figure of 34%. A wider gap emerged in food expenditure, which claimed 28% of budgets in Country A — eight percentage points above the proportion observed in Country B (20%).\n\nConversely, households in Country B directed over a quarter of their income (26%) to healthcare and a fifth to entertainment, exceeding Country A’s allocations of 20% and 14% in those respective categories.'
+      }
+    },
+    'wt1-process': {
+      '5.0': {
+        why: 'Band 5.0: Dùng chủ động ("workers wash"), lặp liên tục "Then... Then...", câu ngắn rời rạc.',
+        text: 'The picture shows how people recycle plastic bottles.\n\nOverall, there are nine steps from collecting bottles to making new things.\n\nFirst, people put bottles in bins. Then a truck takes them to a center. Then workers sort the bottles and make big blocks. Then a machine crushes and washes them. Then it heats the plastic to make pellets. Finally, factories make bags and clothes.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Chuyển 100% sang Bị động Hiện tại đơn (are placed, are compressed) và nối mượt bằng "Once + have been + V3" cùng ", after which".',
+        text: 'The diagram illustrates the process by which used plastic bottles are recycled into new products.\n\nOverall, the recycling process consists of nine main stages, beginning with the collection of discarded bottles and ending with the production of finished goods.\n\nInitially, used bottles are placed in recycling bins and subsequently transferred by truck to a sorting center. Once the bottles have been sorted by hand, they are compressed into large blocks. After this, the blocks are crushed into small pieces and washed thoroughly to remove dirt.\n\nIn the next phase, the clean plastic undergoes a heating process in a machine, after which it is turned into raw pellets. Finally, these pellets are heated again to form raw material, which is used to manufacture everyday items such as bags and clothing.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Đa dạng hóa bị động bằng danh từ hóa ("manual sorting", "thermal processing"), mệnh đề phân từ ("before being compressed") và liên kết mạch lạc tuyệt đối.',
+        text: 'The flow diagram outlines the nine-stage industrial cycle through which discarded plastic bottles are reprocessed into consumer goods.\n\nOverall, this closed-loop manufacturing sequence begins with household collection and manual sorting, progresses through mechanical crushing and thermal pelletizing, and culminates in the fabrication of new everyday items.\n\nAt the outset, used bottles deposited in recycling bins are transported by lorry to a sorting facility, where they are manually separated before being compressed into dense bales. These compacted blocks are then fed into a crusher, reduced to fine flakes, and thoroughly rinsed to eliminate impurities.\n\nOnce cleansed, the plastic fragments enter a heating unit and are extruded into uniform pellets. In the concluding stages, these pellets are melted once more to yield raw material, which is ultimately moulded into marketable products including clothing and reusable bags.'
+      }
+    },
+    'wt1-maps': {
+      '5.0': {
+        why: 'Band 5.0: Mắc lỗi bị động "was remained", thiếu định vị la bàn rõ ràng và lặp động từ "changed / built".',
+        text: 'The maps show a town in 1995 and 2015.\n\nOverall, the town changed a lot with many new buildings.\n\nIn 2015, the farmland was gone and there was a golf course and tennis courts. The houses were bigger. The main road was remained the same. Near the sea, the fish market changed to apartments. The cafe moved to the right. The hotel stayed there and a car park was built.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Chuẩn bị động quá khứ (was demolished, was expanded, was relocated), dùng đúng "remained unchanged" (chủ động) và định vị rõ Bắc/Nam/Đông/Tây.',
+        text: 'The two maps illustrate how a coastal town developed between 1995 and 2015.\n\nOverall, the town underwent significant modernization, with residential and leisure facilities replacing farmland and fishing areas. However, the main road running through the center remained unchanged.\n\nIn the north of the town, the farmland was demolished to make way for a golf course and tennis courts. Adjacent to the west side of the main road, the housing area was expanded considerably to accommodate more residents.\n\nTurning to the southern coastline, the fish market was removed and converted into modern apartments, while the nearby cafe was relocated to the east of the beach. In contrast, the hotel in the southeast corner stayed in its original location, though a new car park was constructed next to it.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Khái quát tinh tế ("reoriented from agriculture and fishing toward tourism and housing"), dùng "clearing space for", "flanking", "left intact".',
+        text: 'The two maps depict the spatial transformation of a coastal town over the twenty-year period from 1995 to 2015.\n\nOverall, the settlement was thoroughly reoriented away from agriculture and fishing toward residential living and leisure. Despite extensive redevelopment along the northern edge and southern waterfront, the central arterial road and the southeastern hotel were left intact.\n\nIn the northern sector, all former farmland was cleared to accommodate recreational amenities, namely a golf course and tennis courts. Directly west of the main road, the residential zone expanded substantially to house a growing population.\n\nAlong the southern seafront, the traditional fish market gave way to contemporary apartment blocks, while the adjacent cafe was repositioned east of the beach. Although the hotel in the southeast corner remained undisturbed, its accessibility was enhanced by the addition of a dedicated car park immediately beside it.'
+      }
+    },
+    'wt1-future': {
+      '5.0': {
+        why: 'Band 5.0: Lạm dụng "will" 5 lần liên tiếp, không tách rõ giai đoạn quá khứ và tương lai.',
+        text: 'The graph shows coal and solar power from 2010 to 2040.\n\nOverall, coal will go down and solar will go up.\n\nIn 2010, coal was 55% and in 2020 it was 40%. Solar was 5% in 2010 and 15% in 2020. In 2040, coal will drop to 18% and solar will rise to 42%. Solar will be higher than coal.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Luân phiên chuẩn 4 cụm dự báo (is expected to, is projected to, is forecast to, is predicted to) và chia thì Quá khứ / Tương lai sạch sẽ.',
+        text: 'The line graph illustrates the proportion of electricity generated from coal and solar power between 2010 and 2020, along with projections until 2040.\n\nOverall, coal usage is expected to follow a steady downward trend, whereas solar power is projected to grow significantly and surpass coal by 2040.\n\nBetween 2010 and 2020, coal accounted for the majority of electricity supply, although its share declined from 55% to 40%. During the same decade, solar energy started at just 5% before rising gradually to 15%.\n\nLooking ahead to 2040, coal is forecast to drop further to 18% of total generation. In contrast, solar power is predicted to expand rapidly, reaching 42% by the end of the period.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Diễn đạt dự báo linh hoạt ("anticipated to", "set to overtake", "on course to"), mô tả rõ tỷ lệ thu hẹp và bứt phá.',
+        text: 'The line graph charts historical electricity generation from coal and solar power between 2010 and 2020, together with official forecasts extending to 2040.\n\nOverall, the energy mix is anticipated to undergo a complete reversal: coal is on course for sustained decline, whereas solar energy is set to expand sharply and overtake coal well before 2040.\n\nThroughout the 2010s, coal remained the dominant fuel source, yet its share contracted from over half of total output (55%) to 40%. Over the same decade, solar generation tripled from a negligible 5% to 15%.\n\nAccording to projections, this divergence will accelerate markedly over the next twenty years. Coal is estimated to shrink to under a fifth of supply (18%) by 2040, while solar power is forecast to climb nearly threefold to 42%, securing its position as the primary source.'
+      }
+    },
+    'wt2-opinion': {
+      '5.0': {
+        why: 'Band 5.0: Dính viết tắt ("don’t"), vơ đũa cả nắm ("everyone always"), ý giải thích nông và lặp từ "cars / roads".',
+        text: 'Some people think governments should spend more money on public transport, not new roads. I agree with this idea.\n\nFirst, buses and trains are good for traffic jams. Many people can sit on one bus so there are fewer cars on the road. For example, in big cities, everyone always uses the metro so the roads are not busy.\n\nSecond, public transport is good for the environment. Private cars make a lot of bad smoke. If people don’t drive cars, the air is cleaner and people are healthier.\n\nIn conclusion, I think governments should build more buses and trains instead of roads.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Mở bài 3 bước rõ 2 lý do, mỗi đoạn Body đúng khung P-E-E + Result, có Hedging ("tend to", "many residents") và mệnh đề ", which".',
+        text: 'It is often argued that governments should allocate more funding to public transport rather than building new roads. From my perspective, I strongly agree with this view because it helps reduce congestion and protects the environment.\n\nFirstly, investing in buses and trains is a more feasible way to solve traffic congestion. This is mainly because a single bus or train can carry dozens of commuters who would otherwise drive private cars. For example, cities with reliable metro systems tend to experience smoother traffic during rush hours. Consequently, people spend less time commuting and enjoy higher productivity.\n\nMoreover, expanding public transport plays a crucial role in reducing carbon emissions. When trains and buses are affordable and convenient, many residents are willing to leave their cars at home. As a result, urban air quality improves significantly, which benefits public well-being.\n\nIn conclusion, prioritizing public transport over road construction is a sustainable strategy for modern cities.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Lập luận sâu có cơ chế kinh tế-đô thị ("induced demand"), collocation tự nhiên ("mass transit", "urban liveability") và đảo ngữ nhẹ "Not only does...".',
+        text: 'Whether municipal budgets should prioritize public transit over expanding road networks remains a pressing urban policy debate. I firmly contend that investing in mass transit is the far more effective long-term strategy, both for easing congestion and for curbing urban emissions.\n\nExpanding highways rarely resolves gridlock because wider roads tend to encourage additional car ownership — a phenomenon urban planners call induced demand. By contrast, a high-capacity metro or bus rapid transit line moves thousands of passengers per hour within a fraction of the road space. Cities such as Tokyo and Singapore demonstrate that when public transit is punctual and integrated, commuters willingly shift away from private vehicles, preserving valuable productive hours.\n\nEqually compelling is the environmental dividend. Not only does a shift toward electrified rail and buses sharply lower per-capita carbon emissions, but it also reduces particulate air pollution that drives respiratory illness. Over time, cleaner air and quieter streets translate directly into higher urban liveability and lower healthcare costs.\n\nIn conclusion, channelling public funds into reliable transit systems rather than new roads addresses the root causes of congestion while safeguarding public health.'
+      }
+    },
+    'wt2-discussion': {
+      '5.0': {
+        why: 'Band 5.0: Hai đoạn Body mất cân đối, thiếu câu chuyển ý khách quan và từ vựng lặp ("work", "study", "good").',
+        text: 'Some people think students should go to university after high school, while others think working first is better. I think working first is better.\n\nOn the one hand, going to university early is good because students still remember how to study. They can finish early and get a good job fast.\n\nOn the other hand, working for one year helps young people learn real skills and earn money. They know what they like before choosing a major, so they study better later.\n\nIn conclusion, I think working before university is a good choice for students.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Cân bằng 2 chiều rõ ràng ("proponents argue that..." vs "I believe that..."), đủ ví dụ và câu kết quả ("Consequently,").',
+        text: 'While some people believe that high school graduates should enter university immediately, others argue that gaining work experience first is more valuable. Although both perspectives have valid points, I believe that working before higher education can be more beneficial for many students.\n\nOn the one hand, proponents of attending university right away argue that students’ study habits are still fresh. Taking a break may reduce their motivation to return to academic life. For instance, teenagers who continue straight to college often finish their degrees earlier and start their careers sooner.\n\nOn the other hand, I believe that working for a year or two helps young people develop practical skills and financial discipline. By experiencing real workplaces, they gain a clearer perspective on which major truly fits their goals. Consequently, they tend to perform better when they eventually enroll in university.\n\nIn conclusion, although direct university entry saves time, working first provides maturity and clearer career direction.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Diễn đạt tinh tế ("academic momentum", "informed career choices"), cấu trúc nhượng bộ sắc bén và lập luận chặt chẽ.',
+        text: 'Opinion is divided on whether school leavers should transition directly into university or spend a period in employment first. While immediate enrolment preserves academic momentum, I am convinced that gaining workplace exposure beforehand equips young adults to make far more purposeful educational choices.\n\nAdvocates of uninterrupted schooling rightly note that recent graduates remain accustomed to exam preparation and structured study. Entering higher education without delay also enables students to complete qualifications earlier, which can be advantageous in competitive professions such as medicine or engineering where training is lengthy.\n\nNevertheless, spending a year or two in the workforce offers maturity that classrooms rarely replicate. Managing real deadlines, collaborating with diverse colleagues, and budgeting an earned income foster self-reliance. Crucially, firsthand exposure to an industry helps young people verify whether a chosen field genuinely suits them, reducing costly degree changes and boosting engagement once they do enrol.\n\nIn conclusion, despite the speed advantage of direct entry, a brief period of employment yields greater clarity, discipline, and long-term academic focus.'
+      }
+    },
+    'wt2-outweigh': {
+      '5.0': {
+        why: 'Band 5.0: Liệt kê ưu/nhược điểm đơn giản, thiếu từ nối nhượng bộ ("Admittedly / Nevertheless") và chưa nhấn mạnh được bên thắng thế.',
+        text: 'Nowadays, many people work from home. I think it has more advantages than disadvantages.\n\nWorking from home has some bad points. Workers stay alone at home and feel lonely. Sometimes it is hard to talk to coworkers quickly.\n\nHowever, working from home has many good points. People do not need to drive to work, so they save time and money. They can exercise or stay with their family. Also, they can work when they feel best.\n\nIn conclusion, remote work is mostly good for modern workers.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Chốt thẳng câu trả lời "outweigh" ở Intro, mở đoạn nhượng bộ bằng "Admittedly,", chuyển sang mặt thắng thế bằng "Nevertheless," dài và thuyết phục hơn.',
+        text: 'In recent years, working from home has become an increasingly common phenomenon. Although remote work brings certain drawbacks, I believe that its long-term advantages clearly outweigh the disadvantages.\n\nAdmittedly, working outside an office can lead to social isolation and weaker team bonding. Without daily face-to-face contact, some employees may feel disconnected from colleagues and struggle to collaborate quickly.\n\nNevertheless, the benefits of remote work are far more substantial. Firstly, it eliminates the daily commute, which saves both time and money while reducing traffic congestion. For instance, workers can use those extra hours to exercise or spend time with family, improving their overall well-being. Moreover, greater flexibility allows many professionals to work during their most focused hours, boosting productivity.\n\nIn conclusion, despite minor communication challenges, the time-saving and lifestyle benefits of remote work clearly outweigh its drawbacks.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Khai thác sâu góc nhìn cá nhân + xã hội ("commuting overhead", "hybrid safeguards"), cấu trúc phân từ & liên kết tự nhiên chuẩn Band 8.',
+        text: 'Remote employment has evolved from a rare perk into a defining feature of the modern workplace. While working away from a central office introduces genuine coordination hurdles, I believe its structural gains in productivity, well-being, and urban sustainability decisively outweigh these drawbacks.\n\nAdmittedly, prolonged distance from colleagues can erode informal mentorship and leave newer staff feeling socially detached. Complex creative brainstorming may also suffer when spontaneous desk-side conversations are replaced by scheduled video calls.\n\nYet these limitations are increasingly manageable through hybrid schedules, whereas the advantages of remote work are transformative. Removing the daily commute reclaims hours of personal time each week, lowers household transport costs, and eases peak-hour pressure on city infrastructure. Equally important, granting employees autonomy over their working environment enables deep, uninterrupted concentration, allowing organizations to attract talent regardless of geography.\n\nIn conclusion, although remote work demands deliberate team communication, its enduring benefits for workers and cities alike far exceed its disadvantages.'
+      }
+    },
+    'wt2-problem-solution': {
+      '5.0': {
+        why: 'Band 5.0: Giải pháp còn chung chung ("governments should help"), chưa khớp 1–1 trực tiếp với từng nguyên nhân ở Body 1.',
+        text: 'Today, many city people do not exercise enough. This essay will discuss the causes and solutions.\n\nFirst, people sit at computers all day for work and games. Second, cities do not have many parks so people cannot walk outside.\n\nTo solve this, companies and governments should help. Companies should tell workers to exercise more. Governments should build more gyms and parks so people can be healthy.\n\nIn conclusion, sitting too much is a big problem, but we can fix it with better habits.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Khớp 1–1 rõ ràng từng nguyên nhân (sitting hours → movement breaks/standing desks; lack of parks → public parks/pedestrian zones) với chủ thể cụ thể.',
+        text: 'Nowadays, a sedentary lifestyle has become a growing health concern in many modern cities. This essay will examine the main causes of this trend and propose feasible solutions to mitigate it.\n\nThere are two primary factors behind this problem. Firstly, office jobs and digital entertainment require people to sit in front of screens for long hours. Secondly, many urban areas lack safe parks or cycling lanes, which discourages residents from exercising outdoors.\n\nTo tackle these issues effectively, both employers and governments need to take action. To address long sitting hours at work, companies should encourage short movement breaks and provide standing desks or gym discounts. Regarding the lack of exercise spaces, local authorities could invest in public parks and pedestrian zones, making daily walking more accessible and enjoyable.\n\nIn conclusion, sedentary habits are largely caused by screen-based work and limited urban facilities, but workplace initiatives and better city planning can significantly improve public health.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Chỉ rõ cơ chế kép (lối sống số + quy hoạch đô thị ưu tiên xe hơi) và khớp giải pháp chính sách cụ thể, ngôn ngữ học thuật sắc nét.',
+        text: 'Physical inactivity has emerged as a silent public health crisis across rapidly urbanizing societies. This decline stems primarily from screen-centred occupations and car-dominated city design, yet targeted workplace policies and smarter urban planning can reverse the trend.\n\nTwo reinforcing forces explain why city dwellers move so little. Professionally and socially, daily life now revolves around desks and digital devices, leaving minimal incidental movement. Compounding this habit, densely built neighbourhoods frequently lack shaded pavements, protected cycleways, or nearby parks, rendering outdoor exercise inconvenient and even hazardous.\n\nAddressing these twin drivers requires coordinated intervention. At the workplace level, employers can normalize active routines by subsidizing fitness memberships, installing ergonomic standing desks, and scheduling brief stretch intervals between meetings. On a municipal scale, city councils should repurpose underused road lanes into pedestrian promenades and interconnected bike corridors, making active commuting the default, effortless choice.\n\nIn conclusion, curbing urban sedentarism depends on reshaping both workplace norms and physical infrastructure so that daily movement fits seamlessly into modern life.'
+      }
+    },
+    'speak-part1': {
+      '5.0': {
+        why: 'Band 5.0: Trả lời ngắn 2 câu đơn, lặp "like / read", chưa mở rộng theo khung Quá khứ → Hiện tại.',
+        text: 'Yes, I like reading books. I read books on my phone every day because it is convenient and helps me learn new things.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Áp dụng trọn khung Then → Change → Now, dùng chuẩn "used to + V0", "since + Past → Present Perfect", và "be used to + V-ing".',
+        text: 'Honestly, I am quite into reading these days, especially non-fiction. Back in high school, I used to read mostly comic books whenever I wanted to unwind. However, since I started working full-time, my interests have shifted a bit. Now I am used to reading e-books on my phone during my daily commute because it is much more convenient and helps me broaden my knowledge.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Diễn đạt cực kỳ tự nhiên, idiomatic vừa phải ("hooked on", "squeeze in a few chapters"), nhịp điệu sống động như người bản xứ.',
+        text: 'Actually, I have become pretty hooked on non-fiction over the last couple of years. When I was a teenager, I used to devour comic books just to switch off after school, and I barely touched anything serious. Once I started working full-time, though, my tastes gradually shifted toward psychology and productivity. These days I have got used to squeezing in a few chapters on my e-reader during my morning commute — it turns dead travel time into something genuinely rewarding.'
+      }
+    },
+    'speak-part2': {
+      '5.0': {
+        why: 'Band 5.0: Kể lướt qua các gạch đầu dòng, dùng nhiều tính từ chung chung ("nice, beautiful, happy, fun") thay vì kể 1 khoảnh khắc sống động.',
+        text: 'I want to talk about a nice trip to Da Lat two years ago with my two university friends. We went there by bus after our exams. At first I was very tired, but the weather was cool and nice. The best part was watching the sunrise and drinking soy milk. It was very beautiful and fun. I felt really happy and want to go again.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Đủ 4 chặng Narrative Arc (Set the scene → Build-up → Highlight → Reflection) với chi tiết cụ thể (5h sáng, sữa đậu nành nóng, sương sớm).',
+        text: 'I would like to talk about a memorable trip to Da Lat that I took about two years ago with two close friends from university. Actually, it was a spontaneous decision because we had just finished a stressful exam week and desperately needed to unwind.\n\nAt first, I felt slightly overwhelmed by the long overnight bus ride, as I am not really used to sleeping while travelling. However, the moment we stepped off the bus and breathed in the cool mountain air, all my tiredness disappeared.\n\nThe most memorable moment was on the second morning when we woke up at five to watch the sunrise over the pine hills. We drank hot soy milk from a tiny street stall while the mist was slowly lifting, and it felt completely peaceful compared to our hectic city life. Looking back, that short getaway helped me broaden my perspective on taking care of my mental well-being, and I would definitely love to return there someday.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Kể chuyện giàu hình ảnh ("blanket of mist", "recharge my batteries"), chuyển thì quá khứ hoàn thành / tiếp diễn mượt mà, cảm xúc chân thật.',
+        text: 'One getaway that immediately springs to mind is a spontaneous weekend trip to Da Lat that I took with two university friends about two years ago. We had just come out of an exhausting exam period and were desperate to escape the heat and noise of the city.\n\nTo be honest, the overnight sleeper bus got us off to a rough start — I barely slept a wink because I am not used to dozing off on the road. Yet the instant we stepped out at dawn and felt that crisp pine-scented breeze, my exhaustion vanished.\n\nThe absolute highlight came on our second morning, when we dragged ourselves out of bed at five to catch the sunrise from a hilltop. Sitting on plastic stools with steaming cups of fresh soy milk while a thick blanket of mist slowly lifted over the valley felt almost surreal compared to our hectic daily routine. Looking back, that brief escape reminded me how vital it is to slow down and recharge my batteries, and I would jump at the chance to go back.'
+      }
+    },
+    'speak-part3': {
+      '5.0': {
+        why: 'Band 5.0: Câu trả lời cụt, lặp "because", chỉ nhìn 1 chiều và thiếu ví dụ xã hội cụ thể.',
+        text: 'Yes, I think technology makes people talk less face to face because everyone uses smartphones. Young people like texting more than meeting friends. So technology is bad for communication.'
+      },
+      '6.5': {
+        why: 'Band 6.5: Dùng câu giờ tự nhiên, khung A-R-E rõ ràng, ví dụ xã hội chân thực và cân bằng 2 chiều bằng "On the other hand,".',
+        text: 'That is an interesting question. Honestly, I think it depends on how people use technology, though it can reduce face-to-face interaction in some cases. The main reason is that smartphones and social media are so convenient that many young people prefer texting rather than meeting in person. For instance, it is very common to see friends sitting at a cafe while everyone is looking at their own screen. On the other hand, from a positive perspective, digital tools make it much easier to stay connected with relatives who live abroad. So overall, technology changes how we socialize rather than completely replacing human connection.'
+      },
+      '8.0': {
+        why: 'Band 8.0: Tư duy phản biện sắc ("double-edged sword", "depth of presence"), diễn đạt mạch lạc tự nhiên không sáo rỗng.',
+        text: 'That is a tricky one, because technology really acts as a double-edged sword when it comes to human connection. On one level, it has undeniably eroded the quality of in-person conversations — you only have to glance around a busy coffee shop to see groups of friends half-listening while scrolling through their feeds. That happens largely because apps are engineered to compete for our attention. At the same time, it would be unfair to paint it as purely negative: video calls allow families separated by continents to share everyday moments that would have been impossible a generation ago. Ultimately, technology reshapes how we stay in touch; whether it deepens or weakens relationships comes down to our own boundaries.'
+      }
+    }
+  };
+
   return {
     ANNOTATED_SAMPLES,
     CONTRAST_PAIRS,
@@ -489,6 +663,7 @@ window.IELTS_PEDAGOGY = (function () {
     SPEAKING_PROMPTS,
     PARAPHRASE_MATRIX,
     ROADMAP_PHASES,
-    LEARNING_OBJECTIVES
+    LEARNING_OBJECTIVES,
+    BAND_MORPH_SAMPLES
   };
 })();

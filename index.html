@@ -116,7 +116,8 @@
           <h2 id="sheetVocabWord" class="vocab-word">word</h2>
           <p id="sheetVocabIpa" class="vocab-ipa"></p>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+          <span id="sheetVocabTags" class="vocab-tags-inline"></span>
           <span id="sheetVocabBand" class="band-pill">Band 6.0</span>
           <button id="sheetCloseBtn" class="icon-btn" type="button" aria-label="Đóng thẻ từ vựng">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -143,6 +144,17 @@
         <div id="sheetVocabCollocs" class="connector-wrap" style="margin-top:4px;"></div>
       </div>
 
+      <div class="sheet-context-links">
+        <a id="sheetYouGlishLink" class="ctx-link-btn" href="https://youglish.com" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Video thật (YouGlish)</span>
+        </a>
+        <a id="sheetSkellLink" class="ctx-link-btn" href="https://skell.sketchengine.eu" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Câu học thuật (SkELL)</span>
+        </a>
+      </div>
+
       <div class="sheet-actions">
         <button id="sheetSpeakBtn" class="pill-btn" type="button">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -166,11 +178,15 @@
     <button id="toastUndo" class="toast-undo hidden" type="button">Hoàn tác</button>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/dexie@4/dist/dexie.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7/dist/fuse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ts-fsrs@5/dist/index.umd.js"></script>
   <script src="data.js"></script>
   <script src="vocab-pack.js"></script>
   <script src="visuals.js"></script>
   <script src="pedagogy.js"></script>
   <script src="live-api.js"></script>
+  <script src="db.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

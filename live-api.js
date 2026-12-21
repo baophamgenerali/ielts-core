@@ -316,6 +316,8 @@ window.IELTS_LIVE_API = (function () {
     ])).slice(0, 8);
 
     const cefr = getWordCEFR(query);
+    const awlFlag = isAWLWord(query);
+    const aclFlag = isACLCollocation(query);
     const hasData = Boolean(dict || vi || collocations.length || synMerged.length);
     if (!hasData) return null;
 
@@ -328,6 +330,8 @@ window.IELTS_LIVE_API = (function () {
       example: (dict && dict.example) || '',
       vi,
       cefr,
+      isAWL: awlFlag,
+      isACL: aclFlag,
       collocations,
       synonyms: synMerged
     };
@@ -539,6 +543,97 @@ window.IELTS_LIVE_API = (function () {
     }
   }
 
+  // =========================================================================
+  // 10. AWL (570 ACADEMIC WORD LIST FAMILIES), ACL COLLOCATIONS, YOUGLISH & SKELL
+  // =========================================================================
+  const AWL_HEADWORDS = new Set((
+    'analyse analyze approach area assess assume authority available benefit concept consist constitute context contract create data define derive distribute economy environment establish estimate evident export factor finance formula function identify income indicate individual interpret involve issue labour labor legal legislate major method occur percent period policy principle proceed process policy require research respond role section sector significant similar source specific structure theory vary ' +
+    'achieve acquire administrate affect appropriate aspect assist category chapter commission community complex compute conclude conduct consequent construct consume credit culture design distinct element equate evaluate feature final focus impact injure institute invest item journal maintain normal obtain participate perceive positive potential previous primary purchase range region regulate relevant reside resource restrict secure seek select site strategy survey text tradition transfer ' +
+    'alternative circumstance comment compensate component consent considerable constant constrain contribute convene coordinate core corporate correspond criteria deduce demonstrate document dominate emphasis ensure exclude framework fund illustrate immigrate imply initial instance interact justify layer link locate maximise maximize minor negate outcome partner philosophy physical proportion publish react register rely remove scheme sequence sex shift specify sufficient task technical technique technology valid volume ' +
+    'access adequate annual apparent approximate attitude attribute civil code commit communicate concentrate confer contrast cycle debate despite dimension domestic emerge error ethnic goal grant hence hypothesis implement implicate impose integrate internal investigate job label mechanism obvious occupy option output overall parallel parameter phase predict principal prior professional project promote regime resolve retain series statistic status stress subsequent sum summary undertake ' +
+    'academy adjust alter amend aware capacity challenge clause compound conflict consult contact decline discrete draft enable energy enforce entity equivalent evolve expand expose external facilitate fundamental generate generation image liberal licence license logic margin medical mental modify monitor network notion objective orient perspective precise prime psychology pursue ratio reject revenue stable style substitute sustain symbol target transit trend version welfare whereas ' +
+    'abstract accurate acknowledge aggregate allocate assign attach author bond brief capable cite cooperate discriminate display diverse domain edit enhance estate exceed expert explicit federal fee flexible furthermore gender ignore incentive incidence incorporate index inhibit initiate input instruct intelligence interval lecture migrate minimum ministry motive neutral nevertheless overseas precede presume rational recover reveal scope subsidiary tape trace transform transport underlie utilise utilize ' +
+    'adapt adult advocate aid channel chemical classic comprehensive comprise confirm contrary convert couple decade definite deny differentiate dispose dynamic eliminate empirical equip extract file finite foundation globe grade guarantee hierarchy identical ideology infer innovate insert intervene isolate media mode paradigm phenomenon priority prohibit publication quote release reverse simulate sole somewhat submit successor survive thesis topic transmit ultimate unique visible voluntary ' +
+    'abandon accompany accumulate ambiguous append appreciate arbitrary automate bias chart clarify commodity complement conform contemporary contradict crucial currency denote detect deviate displace drama eventual exhibit exploit fluctuate guideline highlight implicit induce inevitable infrastructure inspect intense manipulate minimise minimize nuclear offset paragraph plus practitioner predominant prospect radical random reinforce restore revise schedule tense terminate theme thereby uniform vehicle via virtual visual widespread ' +
+    'accommodate analogy anticipate assure attain behalf bulk cease coherent coincide commence compatible concurrent confine controversy converse device devote diminish distort duration erode ethic format founded inherent insight integral intermediate manual mature mediate medium military minimal mutual norm overlap passive portion preliminary protocol qualitative refine relax restrain revolution rigid route scenario sphere subordinate supplement suspend team temporary trigger unify violate vision ' +
+    'adjacent albeit assemble collapse colleague compile conceive convince depress encounter enormous forthcoming incline integrity intrinsic invoke levy likewise nonetheless notwithstanding odd ongoing panel persist pose reluctance so-called straightforward undergo whereby'
+  ).trim().split(/\s+/));
+
+  const ACL_PHRASES = new Set([
+    'crucial role', 'vital role', 'significant increase', 'significant impact', 'significant proportion',
+    'adverse effect', 'detrimental effect', 'positive impact', 'negative impact', 'carbon emissions',
+    'renewable energy', 'public transport', 'social isolation', 'economic growth', 'living standards',
+    'mental health', 'mental well-being', 'public health', 'practical skills', 'academic performance',
+    'personal discipline', 'accessible education', 'higher education', 'conventional classrooms',
+    'sustainable development', 'sustainable lifestyle', 'traffic congestion', 'climate change',
+    'financial burden', 'data privacy', 'critical thinking', 'artificial intelligence', 'routine tasks',
+    'work-life balance', 'upward trend', 'downward trend', 'dominant share', 'largest share',
+    'allocate funding', 'implement regulations', 'stricter regulations', 'tax incentives',
+    'boost productivity', 'broaden horizons', 'public awareness', 'digital divide', 'human judgment',
+    'sedentary lifestyle', 'remote work', 'cost-effective', 'take measures', 'address an issue',
+    'pose a threat', 'conduct research', 'collect data', 'raise awareness', 'reduce emissions',
+    'draw a conclusion', 'make progress', 'gain experience', 'growing concern', 'long-term benefits',
+    'primary cause', 'feasible solution', 'heavily reliant', 'single-use plastics', 'urban sprawl',
+    'income inequality', 'quality of life', 'sense of community', 'face-to-face interaction'
+  ]);
+
+  const AWL_SUFFIXES = [
+    'isation', 'ization', 'ational', 'ibility', 'ability', 'iveness', 'fulness',
+    'ically', 'iously', 'ations', 'ments', 'ities', 'ances', 'ences', 'ative',
+    'ation', 'ition', 'ision', 'ingly', 'edly', 'ment', 'ness', 'able', 'ible',
+    'ance', 'ence', 'ally', 'ised', 'ized', 'ises', 'izes', 'ing', 'ion', 'ity',
+    'ive', 'ous', 'ial', 'ual', 'ary', 'ory', 'ize', 'ise', 'ate', 'ify', 'al',
+    'ic', 'ed', 'er', 'or', 'es', 'ly', 's'
+  ];
+
+  function isAWLWord(rawWord) {
+    const clean = String(rawWord || '').trim().toLowerCase().replace(/[^a-z -]/g, '');
+    if (!clean) return false;
+    const parts = clean.split(/\s+/);
+    for (let p = 0; p < parts.length; p += 1) {
+      const w = parts[p];
+      if (w.length < 3) continue;
+      if (AWL_HEADWORDS.has(w)) return true;
+      for (let i = 0; i < AWL_SUFFIXES.length; i += 1) {
+        const suf = AWL_SUFFIXES[i];
+        if (w.length - suf.length >= 3 && w.endsWith(suf)) {
+          const stem = w.slice(0, -suf.length);
+          if (AWL_HEADWORDS.has(stem) || AWL_HEADWORDS.has(stem + 'e') || AWL_HEADWORDS.has(stem + 'y')) {
+            return true;
+          }
+          if (stem.endsWith('i') && AWL_HEADWORDS.has(stem.slice(0, -1) + 'y')) return true;
+          if (stem.length >= 4 && stem[stem.length - 1] === stem[stem.length - 2] && AWL_HEADWORDS.has(stem.slice(0, -1))) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  function isACLCollocation(rawPhrase) {
+    const clean = String(rawPhrase || '').trim().toLowerCase().replace(/[^a-z -]/g, '').replace(/\s+/g, ' ');
+    if (!clean || !clean.includes(' ')) return false;
+    if (ACL_PHRASES.has(clean)) return true;
+    const words = clean.split(' ');
+    if (words.length >= 2 && words.length <= 4) {
+      // Multi-word academic collocation containing at least 1 AWL word and no trivial filler-only words
+      const awlHits = words.filter((w) => w.length >= 4 && isAWLWord(w)).length;
+      if (awlHits >= 1 && words.every((w) => w.length >= 2)) return true;
+    }
+    return false;
+  }
+
+  function getYouGlishUrl(rawWord) {
+    const clean = String(rawWord || '').trim().replace(/\s*\([^)]*\)/g, '');
+    return `https://youglish.com/pronounce/${encodeURIComponent(clean)}/english`;
+  }
+
+  function getSkellUrl(rawWord) {
+    const clean = String(rawWord || '').trim().replace(/\s*\([^)]*\)/g, '');
+    return `https://skell.sketchengine.eu/#result?lang=en&query=${encodeURIComponent(clean)}&f=concordance`;
+  }
+
   return {
     ACADEMIC_TOPICS,
     fetchDictionary,
@@ -550,6 +645,10 @@ window.IELTS_LIVE_API = (function () {
     getWordCEFR,
     isHardCEFR,
     isBasicCEFR,
+    isAWLWord,
+    isACLCollocation,
+    getYouGlishUrl,
+    getSkellUrl,
     fetchAcademicReading,
     playAudioUrl,
     getCacheStats,

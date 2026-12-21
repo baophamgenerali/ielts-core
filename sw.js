@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v5-live';
+const CACHE_NAME = 'ielts-core-v7-os';
 const ASSETS = [
   './',
   './index.html',
@@ -8,9 +8,16 @@ const ASSETS = [
   './visuals.js',
   './pedagogy.js',
   './live-api.js',
+  './db.js',
   './app.js',
   './manifest.json',
   './icon-192.png'
+];
+
+const CDN_LIBS = [
+  'https://cdn.jsdelivr.net/npm/dexie@4/dist/dexie.min.js',
+  'https://cdn.jsdelivr.net/npm/fuse.js@7/dist/fuse.min.js',
+  'https://cdn.jsdelivr.net/npm/ts-fsrs@5/dist/index.umd.js'
 ];
 
 const EXTERNAL_API_HOSTS = [
@@ -18,14 +25,13 @@ const EXTERNAL_API_HOSTS = [
   'api.datamuse.com',
   'api.mymemory.translated.net',
   'api.languagetool.org',
-  'en.wikipedia.org',
-  'cdn.jsdelivr.net'
+  'en.wikipedia.org'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) => cache.addAll(ASSETS).then(() => Promise.allSettled(CDN_LIBS.map((u) => cache.add(u)))))
       .catch(() => {})
   );
   self.skipWaiting();
@@ -50,8 +56,22 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Never cache external API calls (or API errors) in Service Worker
+  // Never cache live API responses or errors in Service Worker
   if (EXTERNAL_API_HOSTS.some((h) => reqUrl.hostname === h || reqUrl.hostname.endsWith('.' + h))) {
+    return;
+  }
+
+  // Cache-first for pinned CDN JS libraries so Dexie/Fuse/ts-fsrs work offline
+  if (CDN_LIBS.includes(e.request.url)) {
+    e.respondWith(
+      caches.match(e.request).then((cached) => cached || fetch(e.request).then((resp) => {
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
+        }
+        return resp;
+      }))
+    );
     return;
   }
 
