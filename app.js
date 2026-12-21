@@ -23,6 +23,7 @@
   const LIVE_API = window.IELTS_LIVE_API || null;
   const DB = window.IELTS_DB || null;
   const RUBRIC = window.IELTS_RUBRIC || null;
+  const CURR42 = window.IELTS_CURRICULUM_42 || null;
 
   // =========================================================================
   // 1. STRICT 3-LEVEL KNOWLEDGE ARCHITECTURE (SKILL -> PART -> QUESTION TYPE)
@@ -269,6 +270,11 @@
           lastWritingBands: p.lastWritingBands && typeof p.lastWritingBands === 'object' ? p.lastWritingBands : { wt1: null, wt2: null },
           fsrsCards: Array.isArray(p.fsrsCards) ? p.fsrsCards : [],
           mistakes: Array.isArray(p.mistakes) ? p.mistakes : [],
+          skillChecks: p.skillChecks && typeof p.skillChecks === 'object' ? p.skillChecks : {},
+          studyLogs: Array.isArray(p.studyLogs) ? p.studyLogs : [],
+          mistakeStatus: p.mistakeStatus && typeof p.mistakeStatus === 'object' ? p.mistakeStatus : {},
+          planning: p.planning && typeof p.planning === 'object' ? p.planning : {},
+          assessment: p.assessment && typeof p.assessment === 'object' ? p.assessment : {},
           streak: Number(p.streak) || 1,
           lastVisit: p.lastVisit || ''
         };
@@ -288,6 +294,11 @@
       lastWritingBands: { wt1: null, wt2: null },
       fsrsCards: [],
       mistakes: [],
+      skillChecks: {},
+      studyLogs: [],
+      mistakeStatus: {},
+      planning: {},
+      assessment: {},
       streak: 1,
       lastVisit: ''
     };
@@ -312,6 +323,9 @@
     kPart: null,              // null | task1 | task2 | p1 | p2 | p3 | part1..part4
     kLessonId: null,          // null | lesson id
     kGrammarId: null,         // null | grammar lesson id
+    kCurrGramId: null,        // null | curriculum-42 pillar 0 grammar id (g-tenses, g4, etc.)
+    progSubTab: 'overview',   // overview | roadmap | tools
+    mistakeFilter: 'all',     // all | New | Practising | Retested
     sampleBand: '6.5',        // '5.0' | '6.5' | '8.0'
     // Tab 2: Practice & Grading
     pSubTab: 'writing',       // writing | speaking | microtest | scanner
@@ -789,6 +803,139 @@
   });
 
   // =========================================================================
+  // 4A. MARKDOWN RENDERER FOR 42-MODULE DEEP CURRICULUM & CHECKLISTS
+  // =========================================================================
+  function formatInlineMd(raw) {
+    let s = escHtml(raw || '');
+    s = s.replace(/`([^`]+)`/g, '<span class="md-inline-tag">$1</span>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    return s;
+  }
+
+  function renderMarkdown(md) {
+    if (!md) return '';
+    const lines = cleanDash(md).split('\n');
+    const out = [];
+    let inUl = false;
+    let inOl = false;
+    let inTable = false;
+    let tableRows = [];
+
+    const flushLists = () => {
+      if (inUl) { out.push('</ul>'); inUl = false; }
+      if (inOl) { out.push('</ol>'); inOl = false; }
+    };
+    const flushTable = () => {
+      if (!inTable) return;
+      inTable = false;
+      const rows = tableRows.filter((r) => !/^\|\s*[-:]+/.test(r.trim()));
+      if (rows.length) {
+        const parseCells = (row) => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+        const head = parseCells(rows[0]);
+        const body = rows.slice(1).map(parseCells);
+        out.push(`<div class="md-table-wrap"><table class="md-table"><thead><tr>${head.map((c) => `<th>${formatInlineMd(c)}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${formatInlineMd(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      }
+      tableRows = [];
+    };
+
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      const trim = line.trim();
+      if (!trim) {
+        flushLists();
+        flushTable();
+        continue;
+      }
+      if (trim.startsWith('|') && trim.endsWith('|')) {
+        flushLists();
+        inTable = true;
+        tableRows.push(trim);
+        continue;
+      }
+      flushTable();
+
+      if (/^#{2,4}\s+/.test(trim)) {
+        flushLists();
+        out.push(`<h4>${formatInlineMd(trim.replace(/^#{2,4}\s+/, ''))}</h4>`);
+      } else if (trim.startsWith('>')) {
+        flushLists();
+        out.push(`<blockquote>${formatInlineMd(trim.replace(/^>\s*/, ''))}</blockquote>`);
+      } else if (/^[\*\-]\s+/.test(trim)) {
+        if (inOl) { out.push('</ol>'); inOl = false; }
+        if (!inUl) { out.push('<ul>'); inUl = true; }
+        out.push(`<li>${formatInlineMd(trim.replace(/^[\*\-]\s+/, ''))}</li>`);
+      } else if (/^\d+\.\s+/.test(trim)) {
+        if (inUl) { out.push('</ul>'); inUl = false; }
+        if (!inOl) { out.push('<ol>'); inOl = true; }
+        out.push(`<li>${formatInlineMd(trim.replace(/^\d+\.\s+/, ''))}</li>`);
+      } else {
+        flushLists();
+        out.push(`<p>${formatInlineMd(trim)}</p>`);
+      }
+    }
+    flushLists();
+    flushTable();
+    return `<div class="md-reader">${out.join('')}</div>`;
+  }
+
+  function getDeepCurriculumLessons(knowId) {
+    if (!CURR42 || !knowId) return [];
+    const ids = CURR42.KNOW_TO_CURR[knowId] || (CURR42.byId[knowId] ? [knowId] : []);
+    return ids.map((id) => CURR42.byId[id]).filter(Boolean);
+  }
+
+  function renderDeepCurriculumBlocks(knowId) {
+    const items = getDeepCurriculumLessons(knowId);
+    if (!items.length) return '';
+    return items.map((item) => `
+      <details class="deep-md-details" style="margin-top:8px;">
+        <summary class="deep-md-summary">
+          <span>Giáo án chuyên sâu: ${escHtml(item.title)}</span>
+          <span class="helper-text">Mở</span>
+        </summary>
+        <div class="deep-md-inner">
+          ${renderMarkdown(item.fullMd)}
+        </div>
+      </details>
+    `).join('');
+  }
+
+  function renderSkillChecklistBlock(skillKey) {
+    if (!CURR42 || !CURR42.skillChecklists || !CURR42.skillChecklists[skillKey]) return '';
+    const ck = CURR42.skillChecklists[skillKey];
+    const items = ck.items || [];
+    const checkedArr = Array.isArray(store.skillChecks[skillKey]) ? store.skillChecks[skillKey] : [];
+    return `
+      <details class="deep-md-details" style="margin-top:14px;">
+        <summary class="deep-md-summary">
+          <span>${escHtml(ck.title)} (${checkedArr.length}/${items.length})</span>
+          <span class="helper-text">Tự soát</span>
+        </summary>
+        <div class="deep-md-inner">
+          <div class="check-list" style="margin-bottom:12px;">
+            ${items.map((txt, idx) => `
+              <label class="check-row">
+                <input type="checkbox" data-skill-chk="${escHtml(skillKey)}" data-chk-idx="${idx}" ${checkedArr.includes(idx) ? 'checked' : ''}>
+                <span>${escHtml(txt)}</span>
+              </label>
+            `).join('')}
+          </div>
+          ${ck.extraMd ? `
+            <details class="deep-md-details">
+              <summary class="deep-md-summary">
+                <span>Công cụ &amp; Quy trình chuyên sâu (${escHtml(skillKey.toUpperCase())})</span>
+                <span class="helper-text">Xem</span>
+              </summary>
+              <div class="deep-md-inner">${renderMarkdown(ck.extraMd)}</div>
+            </details>
+          ` : ''}
+        </div>
+      </details>
+    `;
+  }
+
+  // =========================================================================
   // 4B. SHARED KNOWLEDGE CARD BOTTOM SHEET: openKnowledgeCardSheet(knowId)
   //     Non-destructive overlay so learner keeps all draft/test state!
   // =========================================================================
@@ -840,6 +987,7 @@
         <p class="helper-text" style="margin-bottom:6px;">Chạm từ gạch chân để mở ngăn kéo Từ vựng 360 độ.</p>
         <div class="reading-serif">${highlightKnownVocab(samplePreview).replace(/\n\n/g, '<br><br>')}</div>
       </div>
+      ${renderDeepCurriculumBlocks(lesson.knowId)}
     `;
 
     knowledgeBackdrop.classList.add('open');
@@ -1461,6 +1609,8 @@
           </div>
         </section>
 
+        ${renderDeepCurriculumBlocks(lesson.knowId)}
+
         <div class="kd-bottom-actions">
           <button type="button" class="${isDone ? 'btn-secondary' : 'btn-outline'}" id="kdToggleDoneBtn" data-done-id="${escHtml(lesson.id)}">
             ${isDone ? 'Đã học xong' : 'Đánh dấu đã học'}
@@ -1534,6 +1684,7 @@
             `;
           }).join('')}
         </div>
+        ${renderSkillChecklistBlock(skillObj.id)}
       `;
     }
 
@@ -1591,7 +1742,48 @@
   }
 
   function renderKnowledgeGrammarSubtab() {
-    const gramLessons = LESSONS.filter((l) => l.category === 'grammar');
+    // 1. If viewing a Pillar 0 deep curriculum grammar lesson (Bài 1..15)
+    if (ui.kCurrGramId && CURR42 && CURR42.byId[ui.kCurrGramId]) {
+      const g = CURR42.byId[ui.kCurrGramId];
+      const isDone = store.masteredLessons.includes(g.id);
+      return `
+        <nav class="breadcrumb-nav" aria-label="Đường dẫn ngữ pháp">
+          <button type="button" class="bc-link" id="backGrammarListBtn">Ngữ pháp lõi (15 bài)</button>
+          <span class="bc-sep" aria-hidden="true">/</span>
+          <span class="bc-current">Bài ${g.num}</span>
+        </nav>
+        <div class="knowledge-detail">
+          <div>
+            <h2 class="page-title">${escHtml(g.title)}</h2>
+            <p class="helper-text" style="margin-top:4px;">${escHtml(g.sub || '')}</p>
+          </div>
+          <section class="kd-section">
+            <h3 class="section-title" style="margin-bottom:6px;">Công thức nhanh</h3>
+            <p class="prompt-strip" style="margin:0;">${escHtml(g.formula || '')}</p>
+          </section>
+          <section class="kd-section">
+            <h3 class="section-title" style="margin-bottom:8px;">Cặp lỗi Sai sang Đúng</h3>
+            <div class="contrast-pair">
+              <div class="contrast-row bad"><span class="contrast-label">Sai:</span> ${escHtml(g.wrong || '')}</div>
+              <div class="contrast-row good"><span class="contrast-label">Đúng:</span> ${escHtml(g.right || '')}</div>
+            </div>
+            ${g.example ? `<p class="reading-serif" style="margin-top:10px;">${highlightKnownVocab(g.example)}</p>` : ''}
+          </section>
+          <section class="kd-section">
+            <h3 class="section-title" style="margin-bottom:8px;">Giáo án chi tiết &amp; Bài tập có đáp án</h3>
+            ${renderMarkdown(g.fullMd)}
+          </section>
+          <div class="kd-bottom-actions">
+            <button type="button" class="${isDone ? 'btn-secondary' : 'btn-outline'}" id="kdToggleDoneBtn" data-done-id="${escHtml(g.id)}">
+              ${isDone ? 'Đã học xong' : 'Đánh dấu đã học'}
+            </button>
+            <button type="button" class="btn-crimson" id="backGrammarListBtn2">Về danh sách</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. If jumped directly to a legacy grammar lesson from a link
     if (ui.kGrammarId) {
       const lesson = findLessonById(ui.kGrammarId);
       if (lesson) {
@@ -1605,29 +1797,32 @@
         return renderLevel4KnowledgeCard(lesson, bc);
       }
     }
-    const done = gramLessons.filter((l) => store.masteredLessons.includes(l.id)).length;
+
+    const pillar0 = (CURR42 && CURR42.grammarTopics) || [];
+    const done = pillar0.filter((g) => store.masteredLessons.includes(g.id)).length;
     return `
       <div class="section-head">
         <div class="section-head-row">
-          <h2 class="section-title">15 Chuyên đề Ngữ pháp lõi</h2>
-          <span class="helper-text">${done}/${gramLessons.length} xong</span>
+          <h2 class="section-title">Trụ cột 0: 15 Bài Ngữ pháp &amp; Từ vựng lõi</h2>
+          <span class="helper-text">${done}/${pillar0.length} xong</span>
         </div>
-        <p class="helper-text">Các cấu trúc quyết định Band 6.0+ trong cả Writing và Speaking.</p>
+        <p class="helper-text">Đầy đủ 15 học phần nền tảng GRA, bảng công thức, bài tập có đáp án và Vocabulary Bank 8 chủ đề.</p>
       </div>
       <div class="clean-list">
-        ${gramLessons.map((l, idx) => {
-          const isDone = store.masteredLessons.includes(l.id);
+        ${pillar0.map((g) => {
+          const isDone = store.masteredLessons.includes(g.id);
           return `
-            <button type="button" class="clean-list-item" data-k-grammar="${escHtml(l.id)}">
+            <button type="button" class="clean-list-item" data-k-curr-gram="${escHtml(g.id)}">
               <div class="clean-list-main">
-                <div class="item-title">${idx + 1}. ${escHtml(l.title)}</div>
-                <p class="helper-text">${escHtml(l.subtitle)}</p>
+                <div class="item-title">${escHtml(g.title)}</div>
+                <p class="helper-text">${escHtml(g.sub || '')}</p>
               </div>
-              ${isDone ? '<span class="done-mark">Đã học</span>' : '<span class="helper-text">Xem</span>'}
+              ${isDone ? '<span class="done-mark">Đã học</span>' : '<span class="helper-text">Mở</span>'}
             </button>
           `;
         }).join('')}
       </div>
+      ${renderSkillChecklistBlock('grammar')}
     `;
   }
 
@@ -2366,110 +2561,324 @@
     });
   }
 
+  function getMistakeStatus(m) {
+    const key = String(m.id || m.original || '');
+    return (store.mistakeStatus && store.mistakeStatus[key]) || m.status || 'New';
+  }
+
+  function inferErrorCode(m) {
+    if (m.code) return m.code;
+    const cat = String(m.category || '').toLowerCase();
+    const sk = String(m.skill || 'writing').toLowerCase();
+    if (sk === 'reading') {
+      if (cat.includes('từ') || cat.includes('paraphrase')) return 'R-V';
+      if (cat.includes('đoạn') || cat.includes('heading')) return 'R-L';
+      return 'R-R';
+    }
+    if (sk === 'listening') {
+      if (cat.includes('âm cuối') || cat.includes('-s')) return 'WF';
+      if (cat.includes('sửa') || cat.includes('đồng ý')) return 'AT';
+      return 'SR';
+    }
+    if (sk === 'speaking') return 'S-P1';
+    if (cat.includes('overview') || cat.includes('số liệu') || cat.includes('vế')) return 'W-TA';
+    if (cat.includes('mạo từ')) return 'W-AR';
+    if (cat.includes('sva') || cat.includes('chủ')) return 'W-SV';
+    if (cat.includes('phức') || cat.includes('although') || cat.includes('quan hệ')) return 'W-SB';
+    if (cat.includes('hedging') || cat.includes('vơ đũa')) return 'W-HD';
+    if (cat.includes('thì')) return 'W-T';
+    return 'W-WF';
+  }
+
   function renderProgressTab() {
     const an = computeAnalytics();
     const dueCount = ui.dueCards.length;
     const topErr = an.topMistake;
     const fixLessonId = (topErr && topErr.lessonId && findLessonById(topErr.lessonId)) ? topErr.lessonId : 'wt1-dynamic';
     const stats = LIVE_API ? LIVE_API.getCacheStats() : { count: 0, max: 300 };
+    const appData = (CURR42 && CURR42.APPENDIX) || { roadmap90: [], weeklyPlan: [], errorCodes: [], assessmentItems: [] };
 
-    appMain.innerHTML = `
-      <h1 class="page-title">Tiến độ &amp; Sổ Lỗi</h1>
-      <p class="helper-text">Theo dõi 4 kỹ năng, xử lý lỗi lặp lại và xuất tài liệu ôn thi.</p>
+    let bodyHtml = '';
 
-      <div class="surface-card" style="margin-top:12px;">
-        <h2 class="section-title">Band 4 kỹ năng &amp; Bản đồ nhiệt</h2>
-        <p class="helper-text">Ô nền đỏ nhạt là mảng cần ưu tiên vá ngay trong tuần này.</p>
-        <div class="band-4-strip">
-          <div class="band-4-cell"><span class="helper-text">Reading</span><span class="band-4-val">${an.radarBands.Reading.toFixed(1)}</span></div>
-          <div class="band-4-cell"><span class="helper-text">Writing</span><span class="band-4-val">${an.radarBands.Writing.toFixed(1)}</span></div>
-          <div class="band-4-cell"><span class="helper-text">Speaking</span><span class="band-4-val">${an.radarBands.Speaking.toFixed(1)}</span></div>
-          <div class="band-4-cell"><span class="helper-text">Listening</span><span class="band-4-val">${an.radarBands.Listening.toFixed(1)}</span></div>
-        </div>
-        <div class="radar-box"><canvas id="skillRadarCanvas" aria-label="Biểu đồ Radar 4 kỹ năng"></canvas></div>
-        <div class="heatmap-3">
-          ${an.catStats.map((s) => `
-            <div class="heat-cell ${s.heat}">
-              <div class="item-title">${escHtml(s.cat.short)}</div>
-              <div class="helper-text">${s.done}/${s.total}${s.errs ? `, ${s.errs} lỗi` : ''}</div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
+    if (ui.progSubTab === 'overview') {
+      const allM = ui.mistakes || [];
+      const filteredM = ui.mistakeFilter === 'all'
+        ? allM
+        : allM.filter((m) => getMistakeStatus(m) === ui.mistakeFilter);
+      const retestedCnt = allM.filter((m) => getMistakeStatus(m) === 'Retested').length;
 
-      <div class="surface-card">
-        <h2 class="section-title">Kế hoạch 25 phút hôm nay</h2>
-        <p class="helper-text">Ba bước ngắn giúp duy trì nhịp học đều đặn mỗi ngày.</p>
-        <div style="margin-top:6px;">
-          <button type="button" class="plan-row" id="planFsrsBtn">
-            <span class="plan-min">5p</span>
-            <div class="clean-list-main">
-              <div class="item-title">Ôn FSRS Spaced Repetition</div>
-              <p class="helper-text">${dueCount > 0 ? `${dueCount} thẻ đến hạn hôm nay` : 'Chơi nhanh 1 lượt Context Cloze'}</p>
-            </div>
-          </button>
-          <button type="button" class="plan-row" data-jump-lesson="${escHtml(fixLessonId)}">
-            <span class="plan-min crimson">10p</span>
-            <div class="clean-list-main">
-              <div class="item-title">${topErr ? `Vá lỗi: ${escHtml(topErr.category)}` : 'Vá dạng bài ưu tiên'}</div>
-              <p class="helper-text">${topErr ? escHtml(topErr.rule.slice(0, 72)) : 'Mở bài học còn yếu để ôn lại công thức 3 bước'}</p>
-            </div>
-          </button>
-          <button type="button" class="plan-row" id="planMicroBtn">
-            <span class="plan-min">10p</span>
-            <div class="clean-list-main">
-              <div class="item-title">Làm Micro-Test hoặc viết chấm Rubric</div>
-              <p class="helper-text">Kiểm tra phản xạ dưới áp lực đồng hồ đếm ngược</p>
-            </div>
-          </button>
-        </div>
-      </div>
-
-      <div class="surface-card">
-        <h2 class="section-title">Sổ Lỗi Cá Nhân (${ui.mistakes.length})</h2>
-        <p class="helper-text">Tự động gom lỗi từ chấm bài Writing, Micro-Test và Dictation.</p>
-        ${!ui.mistakes.length ? `
-          <div class="empty-box" style="margin-top:10px;">
-            <div class="item-title">Chưa có lỗi nào được ghi nhận</div>
-            <p class="helper-text">Hãy thử chấm 1 đoạn Writing hoặc làm 1 đề Micro-Test trong tab Luyện &amp; Chấm.</p>
+      bodyHtml = `
+        <div class="surface-card">
+          <h2 class="section-title">Band 4 kỹ năng &amp; Bản đồ nhiệt</h2>
+          <p class="helper-text">Ô nền đỏ nhạt là mảng cần ưu tiên vá ngay trong tuần này.</p>
+          <div class="band-4-strip">
+            <div class="band-4-cell"><span class="helper-text">Reading</span><span class="band-4-val">${an.radarBands.Reading.toFixed(1)}</span></div>
+            <div class="band-4-cell"><span class="helper-text">Writing</span><span class="band-4-val">${an.radarBands.Writing.toFixed(1)}</span></div>
+            <div class="band-4-cell"><span class="helper-text">Speaking</span><span class="band-4-val">${an.radarBands.Speaking.toFixed(1)}</span></div>
+            <div class="band-4-cell"><span class="helper-text">Listening</span><span class="band-4-val">${an.radarBands.Listening.toFixed(1)}</span></div>
           </div>
-        ` : `
+          <div class="radar-box"><canvas id="skillRadarCanvas" aria-label="Biểu đồ Radar 4 kỹ năng"></canvas></div>
+          <div class="heatmap-3">
+            ${an.catStats.map((s) => `
+              <div class="heat-cell ${s.heat}">
+                <div class="item-title">${escHtml(s.cat.short)}</div>
+                <div class="helper-text">${s.done}/${s.total}${s.errs ? `, ${s.errs} lỗi` : ''}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h2 class="section-title">Kế hoạch 25 phút hôm nay</h2>
+          <p class="helper-text">Ba bước ngắn giúp duy trì nhịp học đều đặn mỗi ngày.</p>
+          <div style="margin-top:6px;">
+            <button type="button" class="plan-row" id="planFsrsBtn">
+              <span class="plan-min">5p</span>
+              <div class="clean-list-main">
+                <div class="item-title">Ôn FSRS Spaced Repetition</div>
+                <p class="helper-text">${dueCount > 0 ? `${dueCount} thẻ đến hạn hôm nay` : 'Chơi nhanh 1 lượt Context Cloze'}</p>
+              </div>
+            </button>
+            <button type="button" class="plan-row" data-jump-lesson="${escHtml(fixLessonId)}">
+              <span class="plan-min crimson">10p</span>
+              <div class="clean-list-main">
+                <div class="item-title">${topErr ? `Vá lỗi: ${escHtml(topErr.category)}` : 'Vá dạng bài ưu tiên'}</div>
+                <p class="helper-text">${topErr ? escHtml(topErr.rule.slice(0, 72)) : 'Mở bài học còn yếu để ôn lại công thức 3 bước'}</p>
+              </div>
+            </button>
+            <button type="button" class="plan-row" id="planMicroBtn">
+              <span class="plan-min">10p</span>
+              <div class="clean-list-main">
+                <div class="item-title">Làm Micro-Test hoặc viết chấm Rubric</div>
+                <p class="helper-text">Kiểm tra phản xạ dưới áp lực đồng hồ đếm ngược</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="kd-sec-head">
+            <div>
+              <h2 class="section-title">Phụ lục C: Sổ Lỗi Cá Nhân (${allM.length})</h2>
+              <p class="helper-text">Chạm trạng thái để xoay vòng New -> Practising -> Retested (${retestedCnt} đã hết lỗi).</p>
+            </div>
+          </div>
+
+          <details class="deep-md-details" style="margin:8px 0 10px;">
+            <summary class="deep-md-summary">
+              <span>+ Ghi lỗi thủ công theo mã chuẩn (W-TA, R-R, SR, S-P1)</span>
+              <span class="helper-text">Mở</span>
+            </summary>
+            <div class="deep-md-inner">
+              <form id="addManualErrorForm" class="plan-form-grid">
+                <label for="errCodeSel" class="field-label">Mã lỗi chuẩn 4 kỹ năng</label>
+                <select id="errCodeSel" class="text-input">
+                  ${appData.errorCodes.map((ec) => `<option value="${escHtml(ec.code)}">${escHtml(ec.code)} (${escHtml(ec.skill.toUpperCase())}): ${escHtml(ec.label)}</option>`).join('')}
+                </select>
+                <input id="errOrigInput" type="text" class="text-input" placeholder="Câu / Lỗi sai gốc..." required>
+                <input id="errFixInput" type="text" class="text-input" placeholder="Cách sửa đúng..." required>
+                <button type="submit" class="btn-crimson full-width">Lưu vào Error Log</button>
+              </form>
+            </div>
+          </details>
+
+          <div class="btn-row" style="margin-top:0;margin-bottom:8px;">
+            ${['all', 'New', 'Practising', 'Retested'].map((st) => `
+              <button type="button" class="btn-sm outline ${ui.mistakeFilter === st ? 'active' : ''}" data-mistake-filter="${st}">${st === 'all' ? 'Tất cả' : st}</button>
+            `).join('')}
+          </div>
+
+          ${!filteredM.length ? `
+            <div class="empty-box">
+              <div class="item-title">Không có lỗi nào ở mục này</div>
+              <p class="helper-text">Chấm 1 bài Writing, nộp Micro-Test hoặc ghi lỗi thủ công ở trên để bắt đầu theo dõi.</p>
+            </div>
+          ` : `
+            <div class="clean-list">
+              ${filteredM.slice(0, 20).map((m) => {
+                const know = resolveKnowledge(m.lessonId);
+                const code = inferErrorCode(m);
+                const st = getMistakeStatus(m);
+                const stCls = st === 'Retested' ? 'st-retested' : st === 'Practising' ? 'st-practising' : 'st-new';
+                const key = String(m.id || m.original || '');
+                return `
+                  <div class="clean-list-item">
+                    <div class="clean-list-main">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                        <span class="tag-navy">${escHtml(code)}</span>
+                        <span class="item-title">${escHtml(m.category)} (x${m.count || 1})</span>
+                      </div>
+                      <p class="helper-text">Sai: ${escHtml(m.original || '')} -> Sửa: ${escHtml(m.fix || '')}</p>
+                      <div class="btn-row" style="margin-top:6px;">
+                        <button type="button" class="status-cycle-btn ${stCls}" data-cycle-status="${escHtml(key)}">${escHtml(st)}</button>
+                        ${know ? `<button type="button" class="btn-sm crimson" data-open-know="${escHtml(know.knowId)}">Vá lỗi</button>` : ''}
+                      </div>
+                    </div>
+                    <button type="button" class="icon-btn" data-del-mistake="${m.id}" aria-label="Xóa lỗi này">×</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    } else if (ui.progSubTab === 'roadmap') {
+      const logs = store.studyLogs || [];
+      bodyHtml = `
+        <div class="surface-card">
+          <h2 class="section-title">Phụ lục A: Lộ trình tự học 90 ngày</h2>
+          <p class="helper-text">3 giai đoạn trong 13 tuần (30 đến 45 phút mỗi ngày cho người bận rộn).</p>
           <div class="clean-list" style="margin-top:8px;">
-            ${ui.mistakes.slice(0, 15).map((m) => {
-              const know = resolveKnowledge(m.lessonId);
-              return `
+            ${appData.roadmap90.map((r) => `
+              <div class="clean-list-item" style="display:block;">
+                <div class="kd-sec-head" style="margin-bottom:4px;">
+                  <span class="item-title">${escHtml(r.phase)}</span>
+                  <span class="tag-crimson">${escHtml(r.weeks)}</span>
+                </div>
+                <p style="margin-bottom:3px;"><strong>Trọng tâm:</strong> ${escHtml(r.focus)}</p>
+                <p class="helper-text"><strong>Đầu ra:</strong> ${escHtml(r.outcome)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h2 class="section-title">Lịch tuần mẫu (Thứ 2 đến Chủ nhật)</h2>
+          <p class="helper-text">Xoay vòng đủ 4 kỹ năng + 1 ngày chữa Error Log để lên điểm bền vững.</p>
+          <div class="clean-list" style="margin-top:8px;">
+            ${appData.weeklyPlan.map((w) => `
+              <div class="clean-list-item">
+                <span class="tag-navy" style="flex-shrink:0;">${escHtml(w.day)}</span>
+                <span class="clean-list-main">${escHtml(w.task)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h2 class="section-title">Phụ lục B: Study Log (${logs.length} buổi)</h2>
+          <p class="helper-text">Ghi lại mỗi phiên học 30-45 phút để theo dõi mức độ tự làm (1 đến 5).</p>
+          <form id="studyLogForm" class="plan-form-grid">
+            <select id="slSkill" class="text-input">
+              <option value="Writing">Writing Academic</option>
+              <option value="Reading">Reading Academic</option>
+              <option value="Listening">Listening</option>
+              <option value="Speaking">Speaking &amp; Phát âm</option>
+              <option value="Grammar & Vocab">Ngữ pháp lõi &amp; Từ vựng</option>
+            </select>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input id="slMins" type="number" min="5" max="240" value="35" class="text-input" placeholder="Số phút">
+              <select id="slLevel" class="text-input">
+                <option value="1">Mức 1: Chưa hiểu</option>
+                <option value="2">Mức 2: Cần gợi ý</option>
+                <option value="3" selected>Mức 3: Tự làm còn lỗi</option>
+                <option value="4">Mức 4: Độc lập ổn định</option>
+                <option value="5">Mức 5: Trơn tru đề mới</option>
+              </select>
+            </div>
+            <input id="slActivity" type="text" class="text-input" placeholder="Hoạt động chính (VD: Bài 16 Dynamic Charts + chữa 6 lượt)" required>
+            <input id="slNext" type="text" class="text-input" placeholder="Việc cần làm buổi sau...">
+            <button type="submit" class="btn-primary full-width">Lưu buổi học vào Study Log</button>
+          </form>
+
+          ${logs.length ? `
+            <div class="clean-list" style="margin-top:12px;">
+              ${logs.slice(0, 15).map((lg, idx) => `
                 <div class="clean-list-item">
                   <div class="clean-list-main">
-                    <div class="item-title">${escHtml(m.category)} (x${m.count || 1})</div>
-                    <p class="helper-text">Sai: ${escHtml(m.original || '')} -> Sửa: ${escHtml(m.fix || '')}</p>
-                    ${know ? `<div class="btn-row" style="margin-top:6px;"><button type="button" class="btn-sm crimson" data-open-know="${escHtml(know.knowId)}">Vá lỗi</button><button type="button" class="btn-sm soft" data-jump-lesson="${escHtml(know.knowId)}">${escHtml(know.shortLabel)}</button></div>` : ''}
+                    <div class="item-title">${escHtml(lg.date)} · ${escHtml(lg.skill)} (${lg.mins}p · Mức ${lg.level}/5)</div>
+                    <p>${escHtml(lg.activity)}</p>
+                    ${lg.next ? `<p class="helper-text">Buổi sau: ${escHtml(lg.next)}</p>` : ''}
                   </div>
-                  <button type="button" class="icon-btn" data-del-mistake="${m.id}" aria-label="Xóa lỗi này">×</button>
+                  <button type="button" class="icon-btn" data-del-studylog="${idx}" aria-label="Xóa dòng nhật ký">×</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    } else {
+      const pl = store.planning || {};
+      const sa = store.assessment || {};
+      bodyHtml = `
+        <div class="surface-card">
+          <h2 class="section-title">Phụ lục D: Writing Planning Sheets</h2>
+          <p class="helper-text">Nháp nhanh 2-3 phút cho Task 1 và 5-8 phút cho Task 2 trước khi viết (tự động lưu).</p>
+          <div class="plan-form-grid">
+            <label class="field-label" for="plT1Meta">Task 1: Dạng bài, đơn vị &amp; thì chính</label>
+            <input id="plT1Meta" type="text" class="text-input" data-plan-field="t1Meta" value="${escHtml(pl.t1Meta || '')}" placeholder="VD: Dynamic Charts, %, 2000-2020 -> Quá khứ đơn">
+            <label class="field-label" for="plT1Ov">Task 1: Overview 2 ý (không số liệu)</label>
+            <textarea id="plT1Ov" class="text-area" style="min-height:64px;" data-plan-field="t1Ov" placeholder="Ý 1 (xu hướng chung)... Ý 2 (cao nhất / đổi ngôi)...">${escHtml(pl.t1Ov || '')}</textarea>
+            <label class="field-label" for="plT2Stance">Task 2: Lập trường &amp; 2 luận điểm Body (P-E-E + Result)</label>
+            <textarea id="plT2Stance" class="text-area" style="min-height:84px;" data-plan-field="t2Stance" placeholder="Lập trường... Body 1 (Point + Explain + Example)... Body 2...">${escHtml(pl.t2Stance || '')}</textarea>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h2 class="section-title">Phụ lục E: Speaking Practice Sheets</h2>
+          <p class="helper-text">Nháp từ khóa 60 giây Part 2 (Narrative Arc) và khung A-R-E Part 3 (tự động lưu).</p>
+          <div class="plan-form-grid">
+            <label class="field-label" for="plSp2">Part 2 Cue Card (Setting / Build-up / Climax / Reflection)</label>
+            <textarea id="plSp2" class="text-area" style="min-height:76px;" data-plan-field="sp2" placeholder="Chỉ ghi từ khóa ngắn cho 4 chặng kể chuyện 2 phút...">${escHtml(pl.sp2 || '')}</textarea>
+            <label class="field-label" for="plSp3">Part 3 A-R-E (Answer + 6-lens Reason + Example)</label>
+            <textarea id="plSp3" class="text-area" style="min-height:68px;" data-plan-field="sp3" placeholder="A: Khái quát... R: Lăng kính Money/Time/Health... E: Nhóm người cụ thể...">${escHtml(pl.sp3 || '')}</textarea>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h2 class="section-title">Phụ lục G: Tự đánh giá năng lực (1 đến 5)</h2>
+          <p class="helper-text">1: Chưa hiểu · 2: Cần gợi ý · 3: Còn lỗi · 4: Độc lập ổn định · 5: Trơn tru đề mới.</p>
+          <div style="margin-top:8px;">
+            ${appData.assessmentItems.map((it) => {
+              const v = sa[it.id] || { start: '', mid: '', end: '' };
+              const opts = (cur) => [''].concat(['1', '2', '3', '4', '5']).map((n) => `<option value="${n}" ${String(cur) === n ? 'selected' : ''}>${n ? `Mức ${n}` : 'Chưa chấm'}</option>`).join('');
+              return `
+                <div class="sa-row">
+                  <div class="item-title">${escHtml(it.name)}</div>
+                  <p class="helper-text">${escHtml(it.desc)}</p>
+                  <div class="sa-grid-3">
+                    <div><span class="field-label">Đầu kỳ</span><select class="sa-select" data-sa-id="${it.id}" data-sa-col="start">${opts(v.start)}</select></div>
+                    <div><span class="field-label">Giữa kỳ</span><select class="sa-select" data-sa-id="${it.id}" data-sa-col="mid">${opts(v.mid)}</select></div>
+                    <div><span class="field-label">Cuối kỳ</span><select class="sa-select" data-sa-id="${it.id}" data-sa-col="end">${opts(v.end)}</select></div>
+                  </div>
                 </div>
               `;
             }).join('')}
           </div>
-        `}
-      </div>
+        </div>
 
-      <div class="surface-card">
-        <h2 class="section-title">Xuất tài liệu &amp; Sao lưu</h2>
-        <p class="helper-text">In Sổ Lỗi ra PDF, đưa bộ từ sang Anki hoặc sao lưu dữ liệu sang máy mới.</p>
-        <div class="btn-row">
-          <button type="button" class="btn-crimson" id="exportPdfBtn">Xuất PDF</button>
-          <button type="button" class="btn-primary" id="exportAnkiCsvBtn">Xuất Anki (.csv)</button>
-          <button type="button" class="btn-outline" id="exportBackupBtn">Sao lưu (.json)</button>
-          <label class="btn-outline" for="importBackupInput" style="cursor:pointer;">Khôi phục</label>
-          <input id="importBackupInput" type="file" accept=".json,application/json" class="sr-only">
+        <div class="surface-card">
+          <h2 class="section-title">Xuất tài liệu &amp; Sao lưu</h2>
+          <p class="helper-text">In Sổ Lỗi ra PDF, xuất ielts_fsrs_anki.csv sang Anki hoặc sao lưu toàn bộ máy.</p>
+          <div class="btn-row">
+            <button type="button" class="btn-crimson" id="exportPdfBtn">Xuất PDF</button>
+            <button type="button" class="btn-primary" id="exportAnkiCsvBtn">Xuất ielts_fsrs_anki.csv</button>
+            <button type="button" class="btn-outline" id="exportBackupBtn">Sao lưu (.json)</button>
+            <label class="btn-outline" for="importBackupInput" style="cursor:pointer;">Khôi phục</label>
+            <input id="importBackupInput" type="file" accept=".json,application/json" class="sr-only">
+          </div>
+          <div class="kd-sec-head" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+            <span class="helper-text">Cache API offline: ${stats.count}/${stats.max} mục</span>
+            <button type="button" class="btn-sm outline" id="clearApiCacheBtn">Xóa cache</button>
+          </div>
         </div>
-        <div class="kd-sec-head" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-          <span class="helper-text">Cache API offline: ${stats.count}/${stats.max} mục</span>
-          <button type="button" class="btn-sm outline" id="clearApiCacheBtn">Xóa cache</button>
-        </div>
+      `;
+    }
+
+    appMain.innerHTML = `
+      <h1 class="page-title">Tiến độ &amp; Study Tools</h1>
+      <p class="helper-text">Band 4 kỹ năng, Sổ Lỗi Phụ lục C, Lộ trình 90 ngày và Planning Sheets A-G.</p>
+      <div class="top-subtabs" role="tablist" aria-label="Phân mục tiến độ">
+        <button type="button" class="subtab-btn ${ui.progSubTab === 'overview' ? 'active' : ''}" data-prog-subtab="overview">Tổng quan &amp; Lỗi</button>
+        <button type="button" class="subtab-btn ${ui.progSubTab === 'roadmap' ? 'active' : ''}" data-prog-subtab="roadmap">Lộ trình 90 ngày</button>
+        <button type="button" class="subtab-btn ${ui.progSubTab === 'tools' ? 'active' : ''}" data-prog-subtab="tools">Planning &amp; Đánh giá</button>
       </div>
+      ${bodyHtml}
     `;
 
-    requestAnimationFrame(() => mountRadarChart(an.radarBands));
+    if (ui.progSubTab === 'overview') {
+      requestAnimationFrame(() => mountRadarChart(an.radarBands));
+    }
   }
 
   // =========================================================================
@@ -2840,6 +3249,34 @@
       const inp = document.getElementById('vocabSearchInput');
       const w = (inp ? inp.value : ui.vocabQuery).trim();
       if (w) openLiveVocabWord(w, '');
+    } else if (e.target.id === 'addManualErrorForm') {
+      e.preventDefault();
+      const code = (document.getElementById('errCodeSel') || {}).value || 'W-TA';
+      const orig = ((document.getElementById('errOrigInput') || {}).value || '').trim();
+      const fix = ((document.getElementById('errFixInput') || {}).value || '').trim();
+      if (!orig || !fix) return;
+      const meta = ((CURR42 && CURR42.APPENDIX && CURR42.APPENDIX.errorCodes) || []).find((x) => x.code === code) || { code, skill: 'writing', label: code, knowId: 'writing-t1-dynamic' };
+      pushManualMistake({
+        code: meta.code,
+        skill: meta.skill,
+        category: `${meta.code}: ${meta.label}`,
+        lessonId: meta.knowId,
+        original: orig,
+        fix,
+        rule: meta.label
+      }).then(() => render());
+    } else if (e.target.id === 'studyLogForm') {
+      e.preventDefault();
+      const skill = (document.getElementById('slSkill') || {}).value || 'Writing';
+      const mins = Number((document.getElementById('slMins') || {}).value) || 30;
+      const level = Number((document.getElementById('slLevel') || {}).value) || 3;
+      const activity = ((document.getElementById('slActivity') || {}).value || '').trim();
+      const next = ((document.getElementById('slNext') || {}).value || '').trim();
+      if (!activity) return;
+      store.studyLogs.unshift({ date: new Date().toISOString().slice(0, 10), skill, mins, level, activity, next });
+      saveStore();
+      render();
+      showToast('Đã lưu buổi học vào Study Log');
     }
   });
 
@@ -2870,6 +3307,10 @@
       ui.dicInput = e.target.value;
     } else if (e.target.id === 'scannerInput') {
       ui.scannerInput = e.target.value;
+    } else if (e.target.matches('[data-plan-field]')) {
+      const k = e.target.getAttribute('data-plan-field');
+      store.planning[k] = e.target.value;
+      saveStore();
     }
   });
 
@@ -2885,6 +3326,21 @@
     } else if (e.target.matches('[data-pron-chk]')) {
       ui.speakPronChecks[e.target.getAttribute('data-pron-chk')] = Boolean(e.target.checked);
       render();
+    } else if (e.target.matches('[data-skill-chk]')) {
+      const sk = e.target.getAttribute('data-skill-chk');
+      const idx = Number(e.target.getAttribute('data-chk-idx'));
+      const arr = Array.isArray(store.skillChecks[sk]) ? store.skillChecks[sk] : [];
+      if (e.target.checked && !arr.includes(idx)) arr.push(idx);
+      else if (!e.target.checked) { const p = arr.indexOf(idx); if (p >= 0) arr.splice(p, 1); }
+      store.skillChecks[sk] = arr;
+      saveStore();
+      render();
+    } else if (e.target.matches('[data-sa-id]')) {
+      const id = e.target.getAttribute('data-sa-id');
+      const col = e.target.getAttribute('data-sa-col');
+      if (!store.assessment[id]) store.assessment[id] = { start: '', mid: '', end: '' };
+      store.assessment[id][col] = e.target.value;
+      saveStore();
     } else if (e.target.id === 'mp3FileInput' && e.target.files && e.target.files[0]) {
       const f = e.target.files[0];
       if (ui.mp3Url) URL.revokeObjectURL(ui.mp3Url);
@@ -3030,8 +3486,38 @@
       return;
     }
     const kGramBtn = t.closest('[data-k-grammar]');
-    if (kGramBtn) { ui.kGrammarId = kGramBtn.getAttribute('data-k-grammar'); ui.sampleBand = '6.5'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
-    if (t.closest('#backGrammarListBtn')) { ui.kGrammarId = null; render(); return; }
+    if (kGramBtn) { ui.kGrammarId = kGramBtn.getAttribute('data-k-grammar'); ui.kCurrGramId = null; ui.sampleBand = '6.5'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    const kCurrGramBtn = t.closest('[data-k-curr-gram]');
+    if (kCurrGramBtn) { ui.kCurrGramId = kCurrGramBtn.getAttribute('data-k-curr-gram'); ui.kGrammarId = null; render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (t.closest('#backGrammarListBtn') || t.closest('#backGrammarListBtn2')) { ui.kGrammarId = null; ui.kCurrGramId = null; render(); return; }
+
+    // Progress subtabs & Appendix A-G interactive actions
+    const progSub = t.closest('[data-prog-subtab]');
+    if (progSub) { ui.progSubTab = progSub.getAttribute('data-prog-subtab'); render(); return; }
+    const mfBtn = t.closest('[data-mistake-filter]');
+    if (mfBtn) { ui.mistakeFilter = mfBtn.getAttribute('data-mistake-filter'); render(); return; }
+    const cycBtn = t.closest('[data-cycle-status]');
+    if (cycBtn) {
+      const key = cycBtn.getAttribute('data-cycle-status');
+      const curr = store.mistakeStatus[key] || 'New';
+      const next = curr === 'New' ? 'Practising' : curr === 'Practising' ? 'Retested' : 'New';
+      store.mistakeStatus[key] = next;
+      saveStore();
+      render();
+      showToast(`Trạng thái lỗi: ${next}`);
+      return;
+    }
+    const delSl = t.closest('[data-del-studylog]');
+    if (delSl) {
+      const idx = Number(delSl.getAttribute('data-del-studylog'));
+      if (idx >= 0 && idx < store.studyLogs.length) {
+        store.studyLogs.splice(idx, 1);
+        saveStore();
+        render();
+        showToast('Đã xóa dòng nhật ký học');
+      }
+      return;
+    }
 
     // Level 4 Knowledge Card controls
     const bandPick = t.closest('[data-band-pick]');

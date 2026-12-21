@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v11-linked';
+const CACHE_NAME = 'ielts-core-v12-42full';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './vocab-pack.js',
   './visuals.js',
   './pedagogy.js',
+  './curriculum-42.js',
   './live-api.js',
   './db.js',
   './rubric-engine.js',

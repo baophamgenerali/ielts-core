@@ -1204,6 +1204,180 @@ a {
   z-index: 98;
 }
 
+/* ==========================================================================
+   42-MODULE DEEP CURRICULUM MARKDOWN READER, CHECKLISTS & APPENDIX A-G
+   (Strictly 4 sizes: 22/16/14/12px, 2 weights: 400/700, Navy/Crimson)
+   ========================================================================== */
+.deep-md-details {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.deep-md-summary {
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--navy-soft);
+  color: var(--navy);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+}
+
+.deep-md-summary::-webkit-details-marker {
+  display: none;
+}
+
+.deep-md-inner {
+  padding: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.md-reader {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--navy);
+}
+
+.md-reader h3,
+.md-reader h4 {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--navy);
+  margin-top: 6px;
+}
+
+.md-reader ul,
+.md-reader ol {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.md-reader blockquote {
+  margin: 4px 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--crimson);
+  background: var(--bg-page);
+  border-radius: var(--r-sm);
+  font-family: var(--font-reading);
+  font-size: var(--fs-lg);
+  line-height: 1.68;
+}
+
+.md-inline-tag {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--navy-soft);
+  color: var(--navy);
+  font-weight: var(--fw-bold);
+}
+
+.md-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+.md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+.md-table th,
+.md-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.md-table th {
+  background: var(--navy-soft);
+  color: var(--navy);
+  font-weight: var(--fw-bold);
+}
+
+.md-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Error Status Cycle Buttons (New -> Practising -> Retested) */
+.status-cycle-btn {
+  min-height: 30px;
+  padding: 2px 9px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.status-cycle-btn.st-new {
+  background: var(--crimson-soft);
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.status-cycle-btn.st-practising {
+  background: var(--navy-soft);
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.status-cycle-btn.st-retested {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* Self-Assessment 1-5 Scale Row (Appendix G) */
+.sa-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sa-row:last-child {
+  border-bottom: none;
+}
+
+.sa-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sa-select {
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 6px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--white);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--navy);
+}
+
+.plan-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 .cap-alert {
   margin-top: 10px;
   padding: 12px;
@@ -1755,6 +1929,8 @@ a {
   color: var(--navy);
   font-size: var(--fs-sm);
   font-weight: var(--fw-bold);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tag-crimson {
@@ -1764,6 +1940,8 @@ a {
   color: var(--crimson);
   font-size: var(--fs-sm);
   font-weight: var(--fw-bold);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sheet-tags-row {
