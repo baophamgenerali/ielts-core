@@ -261,43 +261,68 @@ window.IELTS_PEDAGOGY = (function () {
   // 3B. WRITING MINI PROMPTS & BUGGY TEST SAMPLES (Avoid blank-page syndrome in Tab 6)
   const WRITING_PROMPTS = {
     'wt1-dynamic': {
+      linkedKnowledgeIds: ['writing-t1-dynamic', 'grammar-comparison', 'grammar-past-perfect'],
       prompt: 'Viết thử 1 câu Overview hoặc 2 câu Body mô tả biểu đồ: Tỷ lệ đi ô tô giảm từ 60% (2000) xuống 35% (2020), còn xe buýt tăng từ 25% lên 48%.',
       buggySample: "Overall, cars dropped from 60% to 35% and it's very interesting! In conclusion, buses went up a lot."
     },
     'wt1-static': {
+      linkedKnowledgeIds: ['writing-t1-static', 'grammar-comparison', 'grammar-articles'],
       prompt: 'Viết thử 2 câu so sánh chi tiêu năm 2020 (1 năm duy nhất): Nhà ở chiếm cao nhất 38%, còn Giải trí thấp nhất 14%.',
       buggySample: 'In 2020, housing increased to 38% while entertainment decreased to 14%. It was a big trend!'
     },
     'wt1-process': {
+      linkedKnowledgeIds: ['writing-t1-process', 'grammar-passive-maps', 'grammar-participle'],
       prompt: 'Viết thử 2 câu bị động Hiện tại đơn mô tả bước: Chai nhựa được rửa sạch, sau đó nghiền nhỏ thành hạt.',
       buggySample: "First, workers wash the bottles. Then, it's crushed into small pieces, that are very clean!"
     },
     'wt1-maps': {
-      prompt: 'Viết thử 2 câu mô tả bản đồ 1995 → 2015: Nông trại phía bắc bị phá để xây sân golf, còn con đường chính giữ nguyên.',
+      linkedKnowledgeIds: ['writing-t1-maps', 'grammar-passive-maps', 'grammar-past-perfect'],
+      prompt: 'Viết thử 2 câu mô tả bản đồ 1995 đến 2015: Nông trại phía bắc bị phá để xây sân golf, còn con đường chính giữ nguyên.',
       buggySample: 'In the north, the farmland was demolished and the main road was remained unchanged!'
     },
+    'wt1-mixed': {
+      linkedKnowledgeIds: ['writing-t1-mixed', 'grammar-comparison', 'grammar-concession'],
+      prompt: 'Viết thử câu Overview kết nối 2 biểu đồ: Biểu đồ đường (lượng rác nhựa tăng) và biểu đồ tròn (65% từ bao bì thực phẩm).',
+      buggySample: 'Overall, plastic waste increased a lot. Food packaging was 65%.'
+    },
+    'wt1-future': {
+      linkedKnowledgeIds: ['writing-t1-future', 'grammar-passive-maps', 'grammar-hedging'],
+      prompt: 'Viết thử 2 câu dự báo năm 2040: Năng lượng mặt trời dự kiến tăng gấp đôi lên 40%, còn than đá dự báo giảm mạnh.',
+      buggySample: 'In 2040, solar energy will go up to 40%. Coal will drop a lot.'
+    },
+    'wt1-table-pie': {
+      linkedKnowledgeIds: ['writing-t1-table-pie', 'grammar-comparison', 'grammar-articles'],
+      prompt: 'Viết thử 2 câu chọn lọc số liệu cao nhất và thấp nhất trong bảng chi tiêu sinh viên 5 nước năm 2022.',
+      buggySample: 'Country A spent 45%. Country B spent 40%. Country C spent 35%. Country D spent 20%.'
+    },
     'wt2-opinion': {
-      prompt: 'Đề luyện tập: "Governments should invest more money in public transport than in building new roads. To what extent do you agree or disagree?" — Hãy viết thử Mở bài 3 bước hoặc 1 đoạn Body.',
+      linkedKnowledgeIds: ['writing-t2-opinion', 'grammar-hedging', 'grammar-concession'],
+      prompt: 'Đề luyện tập: "Governments should invest more money in public transport than in building new roads. To what extent do you agree or disagree?" Hãy viết Mở bài 3 bước hoặc 1 đoạn Body.',
       buggySample: "I think it's a great idea cuz everyone always loves cheap buses! Although building roads is good, but we should get rid of traffic stuff, e.g. cars, etc.!"
     },
     'wt2-discussion': {
-      prompt: 'Đề luyện tập: "Some people think students should go straight to university, while others believe working first is better. Discuss both views and give your opinion." — Viết thử Intro hoặc Body 1.',
+      linkedKnowledgeIds: ['writing-t2-discussion', 'grammar-concession', 'grammar-relative'],
+      prompt: 'Đề luyện tập: "Some people think students should go straight to university, while others believe working first is better. Discuss both views and give your opinion."',
       buggySample: "Everyone knows going to university is super good for kids! However, you shouldn't forget that work experience is awesome too."
     },
     'wt2-outweigh': {
-      prompt: 'Đề luyện tập: "Working from home is becoming more common. Do the advantages outweigh the disadvantages?" — Viết thử Mở bài chốt rõ bên nào mạnh hơn.',
+      linkedKnowledgeIds: ['writing-t2-outweigh', 'grammar-concession', 'grammar-hedging'],
+      prompt: 'Đề luyện tập: "Working from home is becoming more common. Do the advantages outweigh the disadvantages?" Hãy viết Mở bài và Body chốt rõ bên nào mạnh hơn.',
       buggySample: "Remote work has a lot of good stuff for you, that makes everyone always happy! It's better for sure."
     },
     'wt2-problem-solution': {
-      prompt: 'Đề luyện tập: "Many city residents live an inactive lifestyle. What are the causes and what solutions can be suggested?" — Viết thử 1 cặp Nguyên nhân – Giải pháp khớp 1–1.',
+      linkedKnowledgeIds: ['writing-t2-problem-solution', 'grammar-conditionals', 'grammar-passive-maps'],
+      prompt: 'Đề luyện tập: "Many city residents live an inactive lifestyle. What are the causes and what solutions can be suggested?" Hãy viết 1 cặp Nguyên nhân và Giải pháp khớp 1-1.',
       buggySample: "Kids and adults don't exercise cuz they watch TV, etc. The government must get rid of this problem!"
     },
     'wt2-two-part': {
-      prompt: 'Đề luyện tập: "Why is online shopping growing so fast? Is this a positive or negative development?" — Viết thử Mở bài trả lời thẳng cả 2 câu hỏi.',
+      linkedKnowledgeIds: ['writing-t2-two-part', 'grammar-concession', 'grammar-articles'],
+      prompt: 'Đề luyện tập: "Why is online shopping growing so fast? Is this a positive or negative development?" Hãy trả lời thẳng cả 2 câu hỏi.',
       buggySample: "Online shopping is super popular cuz it's cheap and everyone buys stuff online! I think it's awesome."
     },
     'wt2-paragraph-style': {
-      prompt: 'Thử viết lại câu suồng sã sau sang văn phong học thuật: "Kids shouldn’t use phones too much cuz it causes bad stuff, e.g. tired eyes, etc.!"',
+      linkedKnowledgeIds: ['writing-t2-academic-style', 'grammar-hedging', 'grammar-relative'],
+      prompt: 'Viết lại câu suồng sã sang văn phong học thuật: "Kids shouldn’t use phones too much cuz it causes bad stuff, e.g. tired eyes, etc.!"',
       buggySample: "Kids shouldn't use phones too much cuz it causes bad stuff, e.g. tired eyes, etc.! You must get rid of this habit."
     }
   };
@@ -665,6 +690,7 @@ window.IELTS_PEDAGOGY = (function () {
         title: 'Micro-Test Reading: Vertical Farming in Modern Cities',
         durationSec: 600,
         skill: 'reading',
+        linkedKnowledgeIds: ['reading-p1-tfng', 'reading-p2-headings', 'reading-p3-mcq'],
         sentences: [
           'As urban populations expand rapidly, traditional horizontal agriculture struggles to meet growing food demand without clearing more forests.',
           'Vertical farming, which grows crops in stacked indoor layers under LED lights, has emerged as a promising supplement to conventional farms.',
@@ -678,6 +704,7 @@ window.IELTS_PEDAGOGY = (function () {
           {
             id: 'q1',
             type: 'TFNG',
+            linkedKnowledgeIds: ['reading-p1-tfng', 'grammar-comparison'],
             prompt: 'Vertical farms require significantly less water than traditional outdoor fields.',
             options: ['TRUE', 'FALSE', 'NOT GIVEN'],
             correct: 'TRUE',
@@ -689,6 +716,7 @@ window.IELTS_PEDAGOGY = (function () {
           {
             id: 'q2',
             type: 'TFNG',
+            linkedKnowledgeIds: ['reading-p1-tfng'],
             prompt: 'All types of staple crops such as wheat and rice are now profitably grown in vertical farms.',
             options: ['TRUE', 'FALSE', 'NOT GIVEN'],
             correct: 'FALSE',
@@ -700,6 +728,7 @@ window.IELTS_PEDAGOGY = (function () {
           {
             id: 'q3',
             type: 'TFNG',
+            linkedKnowledgeIds: ['reading-p1-tfng', 'grammar-comparison'],
             prompt: 'Vegetables grown in vertical farms taste noticeably sweeter than conventionally grown ones.',
             options: ['TRUE', 'FALSE', 'NOT GIVEN'],
             correct: 'NOT GIVEN',
@@ -711,6 +740,7 @@ window.IELTS_PEDAGOGY = (function () {
           {
             id: 'q4',
             type: 'MCQ',
+            linkedKnowledgeIds: ['reading-p3-mcq'],
             prompt: 'What is identified as a major financial drawback of indoor vertical farming?',
             options: [
               'A) High water recycling fees',
@@ -726,6 +756,7 @@ window.IELTS_PEDAGOGY = (function () {
           {
             id: 'q5',
             type: 'YNNG',
+            linkedKnowledgeIds: ['reading-p1-tfng', 'grammar-concession'],
             prompt: 'Researchers agree that vertical farming will soon completely replace traditional agriculture.',
             options: ['YES', 'NO', 'NOT GIVEN'],
             correct: 'NO',
@@ -733,6 +764,22 @@ window.IELTS_PEDAGOGY = (function () {
             trapType: 'Bẫy quan điểm (Investors vs Researchers)',
             paraphrase: 'completely replace ↔ unlikely to replace open-field agriculture completely',
             why: 'Câu 7 đối lập trực tiếp: các nhà nghiên cứu cảnh báo rằng nó KHÔNG có khả năng thay thế hoàn toàn nông nghiệp truyền thống.'
+          },
+          {
+            id: 'q6',
+            type: 'Matching Headings',
+            linkedKnowledgeIds: ['reading-p2-headings'],
+            prompt: 'Choose the best heading for the entire passage using the Whole Aim rule:',
+            options: [
+              'A) Why LED bulbs cost more than sunlight',
+              'B) Environmental advantages and practical limitations of vertical farming',
+              'C) How to grow wheat inside urban warehouses'
+            ],
+            correct: 'B) Environmental advantages and practical limitations of vertical farming',
+            evIdx: 1,
+            trapType: 'Bẫy chi tiết nhỏ vs Ý toàn bài (Whole Aim)',
+            paraphrase: 'promising supplement + water/emissions + major barriers',
+            why: 'Heading A chỉ nói 1 chi tiết nhỏ ở câu 6, Heading C sai nội dung; Heading B bao quát cả lợi ích môi trường và rào cản thực tế.'
           }
         ]
       }
@@ -743,6 +790,7 @@ window.IELTS_PEDAGOGY = (function () {
         title: 'Micro-Test Listening: Campus Fitness & Project Briefing',
         durationSec: 600,
         skill: 'listening',
+        linkedKnowledgeIds: ['listening-p1-distractor', 'listening-p3-partly-agree', 'listening-p4-signposting'],
         sentences: [
           'Receptionist: Welcome to Greenfield Sports Centre! Our student membership used to be thirty-five pounds a month, but from this term we lowered it to twenty-eight pounds.',
           'Student: Great! Can I book the swimming pool for Tuesday morning at eight thirty?',
@@ -756,6 +804,7 @@ window.IELTS_PEDAGOGY = (function () {
           {
             id: 'lq1',
             type: 'MCQ',
+            linkedKnowledgeIds: ['listening-p1-distractor', 'grammar-usedto-would'],
             prompt: 'How much does a student membership cost per month right now?',
             options: ['A) £35', 'B) £28', 'C) £30'],
             correct: 'B) £28',
@@ -767,6 +816,7 @@ window.IELTS_PEDAGOGY = (function () {
           {
             id: 'lq2',
             type: 'MCQ',
+            linkedKnowledgeIds: ['listening-p1-distractor'],
             prompt: 'When will the student use the swimming pool?',
             options: ['A) Tuesday at 8:30', 'B) Thursday at 8:30', 'C) Friday at 8:30'],
             correct: 'B) Thursday at 8:30',
@@ -778,6 +828,7 @@ window.IELTS_PEDAGOGY = (function () {
           {
             id: 'lq3',
             type: 'MCQ',
+            linkedKnowledgeIds: ['listening-p3-partly-agree'],
             prompt: 'What do Liam and Maya finally decide for their presentation?',
             options: ['A) Cover five countries', 'B) Compare two cities in depth', 'C) Extend the talk to 20 minutes'],
             correct: 'B) Compare two cities in depth',
@@ -789,6 +840,7 @@ window.IELTS_PEDAGOGY = (function () {
           {
             id: 'lq4',
             type: 'MCQ',
+            linkedKnowledgeIds: ['listening-p4-signposting', 'listening-p4-mcq-matching'],
             prompt: 'According to the lecturer, what is the primary obstacle for urban wind turbines?',
             options: ['A) Noise complaints', 'B) Irregular wind speed from tall buildings', 'C) High land taxes'],
             correct: 'B) Irregular wind speed from tall buildings',
@@ -808,31 +860,36 @@ window.IELTS_PEDAGOGY = (function () {
   const DICTATION_SETS = [
     {
       id: 'dic-1',
-      part: 'Part 1 • Bẫy giá cũ & số',
+      part: 'Part 1: Bẫy giá cũ & số',
+      linkedKnowledgeIds: ['listening-p1-distractor', 'grammar-usedto-would'],
       hint: 'Chú ý quá khứ "used to", âm cuối -s và con số.',
       text: 'The student membership used to cost thirty pounds, but from this month it is twenty-five pounds.'
     },
     {
       id: 'dic-2',
-      part: 'Part 2 • Bản đồ & giới từ vị trí',
+      part: 'Part 2: Bản đồ & giới từ vị trí',
+      linkedKnowledgeIds: ['listening-p2-maps', 'grammar-passive-maps'],
       hint: 'Nghe kỹ cụm "adjacent to", "opposite" và âm cuối -ed.',
       text: 'The new picnic area is located adjacent to the duck pond and directly opposite the wooden bridge.'
     },
     {
       id: 'dic-3',
-      part: 'Part 3 • Bẫy đồng ý một phần',
-      hint: 'Chú ý "That’s true, but..." và cụm chốt ý.',
+      part: 'Part 3: Bẫy đồng ý một phần',
+      linkedKnowledgeIds: ['listening-p3-partly-agree', 'grammar-concession'],
+      hint: 'Chú ý "That is true, ... but" và cụm chốt ý.',
       text: 'That is true, historical background is useful, but our tutor advised us to focus on recent costs instead.'
     },
     {
       id: 'dic-4',
-      part: 'Part 4 • Signposting & âm cuối -s/-ed',
+      part: 'Part 4: Signposting & âm cuối -s/-ed',
+      linkedKnowledgeIds: ['listening-p4-signposting', 'grammar-sva'],
       hint: 'Bắt chuẩn từ dẫn đường và phân biệt danh từ số nhiều.',
       text: 'Turning now to environmental benefits, vertical forests significantly lower indoor temperatures and absorb carbon emissions.'
     },
     {
       id: 'dic-5',
-      part: 'Part 1 • Bẫy tự sửa & chính tả',
+      part: 'Part 1: Bẫy tự sửa & chính tả',
+      linkedKnowledgeIds: ['listening-p1-distractor', 'grammar-past-perfect'],
       hint: 'Nghe kỹ cụm tự sửa "actually" và ngày trong tuần.',
       text: 'I booked the seminar room for Wednesday afternoon, actually make that Thursday morning at nine fifteen.'
     }

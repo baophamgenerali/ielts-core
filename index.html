@@ -104,6 +104,32 @@
     </div>
   </div>
 
+  <!-- Shared Knowledge Card Quick-View Bottom Sheet (Non-destructive overlay) -->
+  <div id="knowledgeBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="ksTitle" aria-hidden="true">
+    <div class="sheet" id="knowledgeSheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div class="sheet-head-main">
+          <p id="ksPath" class="sheet-meta"></p>
+          <h2 id="ksTitle" class="sheet-title">Thẻ kiến thức</h2>
+        </div>
+        <div class="sheet-head-right">
+          <span id="ksIdTag" class="tag-navy">id</span>
+          <button id="ksCloseBtn" class="icon-btn" type="button" aria-label="Đóng thẻ kiến thức nhanh">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="ksBody" class="ks-body"></div>
+      <div class="sheet-actions-row">
+        <button id="ksCopyBtn" class="btn-secondary" type="button">Sao chép công thức</button>
+        <button id="ksOpenFullBtn" class="btn-primary" type="button">Mở trong Kiến thức</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Target Band & Exam Date Settings Modal -->
   <div id="settingsBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
     <div class="sheet" id="settingsSheet">

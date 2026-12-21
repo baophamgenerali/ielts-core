@@ -1061,6 +1061,149 @@ a {
   flex-shrink: 0;
 }
 
+/* 4-Column Horizontal Rubric KPI Bar (25% each) */
+.kpi-4-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.kpi-cell {
+  padding: 10px 4px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--white);
+  text-align: center;
+}
+
+.kpi-cell.capped {
+  background: var(--crimson-soft);
+  border-color: var(--crimson);
+}
+
+.kpi-code {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--text-muted);
+}
+
+.kpi-band {
+  display: block;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--navy);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.kpi-cell.capped .kpi-band,
+.kpi-cell.capped .kpi-code {
+  color: var(--crimson);
+}
+
+.kpi-weight {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* Contextual Linked Knowledge Strip above Practice Workspaces */
+.ctx-know-bar {
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--navy-soft);
+  border: 1px solid #DCE6F5;
+  margin-bottom: 12px;
+}
+
+.ctx-know-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.know-link-btn {
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  background: var(--white);
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-align: left;
+}
+
+.know-link-btn.crimson {
+  border-color: var(--crimson);
+  color: var(--crimson);
+  background: var(--crimson-soft);
+}
+
+.know-link-btn:active {
+  transform: scale(0.98);
+}
+
+/* Shared Knowledge Card Quick-View Sheet body */
+.ks-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.ks-block {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Speaking Pronunciation Audio-Only Rule Box */
+.pron-notice {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--navy-soft);
+  border-left: 3px solid var(--navy);
+  font-size: var(--fs-sm);
+  color: var(--navy);
+}
+
+/* 4-Skill Band Strip in Progress Tab */
+.band-4-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.band-4-cell {
+  padding: 10px 4px;
+  border-radius: var(--r-md);
+  background: var(--bg-page);
+  text-align: center;
+}
+
+.band-4-val {
+  display: block;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--navy);
+}
+
+/* Ensure Knowledge Sheet can stack cleanly above Micro-Test modal */
+#knowledgeBackdrop {
+  z-index: 95;
+}
+#vocabBackdrop {
+  z-index: 98;
+}
+
 .cap-alert {
   margin-top: 10px;
   padding: 12px;

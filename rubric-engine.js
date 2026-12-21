@@ -197,15 +197,52 @@ window.IELTS_RUBRIC = (function () {
   // =========================================================================
   // MAP LANGUAGE TOOL / RUBRIC MISTAKES TO REMEDY LESSONS
   // =========================================================================
+  const LEGACY_TO_KNOW_ID = {
+    'wt1-dynamic': 'writing-t1-dynamic',
+    'wt1-static': 'writing-t1-static',
+    'wt1-process': 'writing-t1-process',
+    'wt1-maps': 'writing-t1-maps',
+    'wt1-mixed': 'writing-t1-mixed',
+    'wt1-future': 'writing-t1-future',
+    'wt1-table-pie': 'writing-t1-table-pie',
+    'wt2-opinion': 'writing-t2-opinion',
+    'wt2-discussion': 'writing-t2-discussion',
+    'wt2-outweigh': 'writing-t2-outweigh',
+    'wt2-problem-solution': 'writing-t2-problem-solution',
+    'wt2-two-part': 'writing-t2-two-part',
+    'wt2-paragraph-style': 'writing-t2-academic-style',
+    'gram-relative': 'grammar-relative',
+    'gram-although-despite': 'grammar-concession',
+    'gram-concession': 'grammar-concession',
+    'gram-stative': 'grammar-stative',
+    'gram-passive': 'grammar-passive-maps',
+    'gram-hedging': 'grammar-hedging',
+    'gram-usedto-would': 'grammar-usedto-would',
+    'gram-sva': 'grammar-sva',
+    'gram-present-tenses': 'grammar-present-tenses',
+    'gram-conditionals': 'grammar-conditionals',
+    'gram-participle': 'grammar-participle',
+    'gram-articles': 'grammar-articles',
+    'gram-comparisons': 'grammar-comparison',
+    'gram-past-perfect': 'grammar-past-perfect',
+    'gram-tenses': 'grammar-past-perfect',
+    'gram-gerund-inf': 'grammar-gerund-inf',
+    'gram-inversion-cleft': 'grammar-inversion-cleft'
+  };
+
+  function toKnowId(id) {
+    return LEGACY_TO_KNOW_ID[id] || id || 'writing-t2-opinion';
+  }
+
   function mapLtCategoryToLesson(cat, msg) {
     const blob = `${cat || ''} ${msg || ''}`.toLowerCase();
-    if (/article|determiner|\ba\b|\ban\b|\bthe\b/.test(blob)) return { category: 'Mạo từ (Articles)', lessonId: 'gram-articles' };
-    if (/agreement|subject|singular|plural|verb/.test(blob)) return { category: 'Hòa hợp Chủ – Vị (SVA)', lessonId: 'gram-sva' };
-    if (/passive|participle/.test(blob)) return { category: 'Bị động (Passive)', lessonId: 'gram-passive' };
-    if (/tense|past|present|perfect/.test(blob)) return { category: 'Thì động từ (Tenses)', lessonId: 'gram-tenses' };
-    if (/relative|which|that|who/.test(blob)) return { category: 'Mệnh đề quan hệ', lessonId: 'gram-relative' };
-    if (/spelling|typo/.test(blob)) return { category: 'Chính tả (Spelling)', lessonId: 'wt2-paragraph-style' };
-    return { category: cat || 'Ngữ pháp (Grammar)', lessonId: 'gram-sva' };
+    if (/article|determiner|\ba\b|\ban\b|\bthe\b/.test(blob)) return { category: 'Mạo từ (Articles)', lessonId: 'grammar-articles' };
+    if (/agreement|subject|singular|plural|verb/.test(blob)) return { category: 'Hòa hợp Chủ - Vị (SVA)', lessonId: 'grammar-sva' };
+    if (/passive|participle/.test(blob)) return { category: 'Bị động (Passive)', lessonId: 'grammar-passive-maps' };
+    if (/tense|past|present|perfect/.test(blob)) return { category: 'Thì động từ (Tenses)', lessonId: 'grammar-past-perfect' };
+    if (/relative|which|that|who/.test(blob)) return { category: 'Mệnh đề quan hệ', lessonId: 'grammar-relative' };
+    if (/spelling|typo/.test(blob)) return { category: 'Chính tả (Spelling)', lessonId: 'writing-t2-academic-style' };
+    return { category: cat || 'Ngữ pháp (Grammar)', lessonId: 'grammar-sva' };
   }
 
   // =========================================================================
@@ -248,6 +285,8 @@ window.IELTS_RUBRIC = (function () {
     let capTA = 9;
     let capGRA = 9;
 
+    const lessonKnowId = toKnowId(lesson.knowId || lesson.id);
+
     // -----------------------------------------------------------------------
     // STEP 1: HARD CAP GATE (QUÉT TRẦN ĐIỂM)
     // -----------------------------------------------------------------------
@@ -256,7 +295,8 @@ window.IELTS_RUBRIC = (function () {
       hardCaps.push({
         code: 'ALL ≤ 1',
         maxBand: 1,
-        reason: `Bài chỉ có ${wcInfo.effectiveWords} từ thực (sau khi trừ ${wcInfo.copiedWords} từ chép từ đề) ≤ 20 từ → Hội đồng thi áp trần Band 1 toàn bộ 4 tiêu chí.`
+        knowId: lessonKnowId,
+        reason: `Bài chỉ có ${wcInfo.effectiveWords} từ thực (trừ ${wcInfo.copiedWords} từ chép đề) <= 20 từ: khóa tối đa Band 1 cả 4 tiêu chí.`
       });
     }
 
@@ -270,12 +310,13 @@ window.IELTS_RUBRIC = (function () {
         hardCaps.push({
           code: 'TA ≤ 5',
           maxBand: 5,
-          reason: 'Writing Task 1 THIẾU câu Overview (Overall / In general / It is clear that...) → Trần Task Achievement tối đa Band 5.'
+          knowId: lessonKnowId,
+          reason: 'Task 1 thiếu đoạn/tín hiệu Overview (Overall, In general, It is clear that...): khóa TA tối đa Band 5.'
         });
         detectedMistakes.push({
           skill: 'writing',
           category: 'Thiếu Overview (Task 1)',
-          lessonId: lesson.id,
+          lessonId: lessonKnowId,
           original: (sentences[0] || text).slice(0, 100),
           fix: 'Overall, it is clear that [xu hướng 1] while [xu hướng 2].',
           rule: 'Task 1 Academic bắt buộc có đoạn Overview không ghi số liệu để vượt trần TA Band 5.'
@@ -286,12 +327,13 @@ window.IELTS_RUBRIC = (function () {
         hardCaps.push({
           code: 'TA ≤ 5',
           maxBand: 5,
-          reason: 'Writing Task 1 THIẾU số liệu minh chứng (con số / %) → Trần Task Achievement tối đa Band 5.'
+          knowId: lessonKnowId,
+          reason: 'Task 1 thiếu số liệu dẫn chứng (con số / %): khóa TA tối đa Band 5.'
         });
         detectedMistakes.push({
           skill: 'writing',
           category: 'Thiếu số liệu (Task 1)',
-          lessonId: lesson.id,
+          lessonId: lessonKnowId,
           original: (sentences[sentences.length - 1] || text).slice(0, 100),
           fix: 'Minh họa bằng số liệu cụ thể (VD: rose from 20% to 45% in 2020).',
           rule: 'Body Task 1 phải có số liệu dẫn chứng chính xác từ biểu đồ để vượt TA Band 5.'
@@ -302,7 +344,8 @@ window.IELTS_RUBRIC = (function () {
         hardCaps.push({
           code: 'TA ≤ 5',
           maxBand: 5,
-          reason: 'Dạng Static Chart (1 mốc thời gian) nhưng lại dùng động từ xu hướng (rose/fell/increased) → Sai bản chất số liệu, trần TA ≤ 5.'
+          knowId: 'writing-t1-static',
+          reason: 'Biểu đồ Static (1 mốc thời gian) nhưng dùng động từ biến đổi (rose/fell/increased): khóa TA tối đa Band 5.'
         });
       }
     }
@@ -328,14 +371,13 @@ window.IELTS_RUBRIC = (function () {
         const hasProb = /\b(cause|reason|problem|issue|challenge|lead to|result in)\b/i.test(lower);
         const hasSol = /\b(solution|measure|government|should|tackle|address|solve|implement|policy)\b/i.test(lower);
         if (!hasProb || !hasSol) {
-          t2MissingPart = 'Dạng Problem–Solution cần đủ cả 2 vế: Nguyên nhân/Vấn đề VÀ Giải pháp khớp 1–1.';
+          t2MissingPart = 'Dạng Problem-Solution cần đủ cả 2 vế: Nguyên nhân/Vấn đề VÀ Giải pháp khớp 1-1.';
         }
       } else if (lesson.id === 'wt2-two-part') {
         if (paragraphs.length < 2 && sentences.length < 4) {
           t2MissingPart = 'Dạng Two-Part Question cần chia rõ 2 đoạn trả lời đủ cả 2 câu hỏi của đề.';
         }
       } else {
-        // Opinion & general Task 2
         const hasStance = /\b(agree|disagree|believe|opinion|view|convinced|support|oppose|argue that)\b/i.test(lower);
         if (!hasStance) {
           t2MissingPart = 'Chưa thấy câu nêu lập trường rõ ràng (I completely agree / strongly disagree / I believe that...).';
@@ -347,12 +389,13 @@ window.IELTS_RUBRIC = (function () {
         hardCaps.push({
           code: 'TR ≤ 5',
           maxBand: 5,
-          reason: `Thiếu vế yêu cầu đề bài: ${t2MissingPart} → Trần Task Response tối đa Band 5.`
+          knowId: lessonKnowId,
+          reason: `Thiếu vế yêu cầu đề bài: ${t2MissingPart} Khóa TR tối đa Band 5.`
         });
         detectedMistakes.push({
           skill: 'writing',
           category: 'Thiếu vế / Lập trường (Task 2)',
-          lessonId: lesson.id,
+          lessonId: lessonKnowId,
           original: (sentences[0] || text).slice(0, 100),
           fix: t2MissingPart,
           rule: 'Task 2 thiếu 1 vế câu hỏi hoặc thiếu lập trường rõ ràng bị chặn TR tối đa Band 5.'
@@ -368,12 +411,13 @@ window.IELTS_RUBRIC = (function () {
       hardCaps.push({
         code: 'GRA ≤ 4',
         maxBand: 4,
-        reason: `Tỷ lệ câu phức quá thấp (${complexSentences.length}/${sentences.length} câu dùng mệnh đề phụ/quan hệ) → Trần GRA tối đa Band 4.`
+        knowId: 'grammar-concession',
+        reason: `Thiếu câu phức (${complexSentences.length}/${sentences.length} câu dùng while, although, which, whereas...): khóa GRA tối đa Band 4.`
       });
       detectedMistakes.push({
         skill: 'writing',
         category: 'Thiếu câu phức (GRA)',
-        lessonId: 'gram-concession',
+        lessonId: 'grammar-concession',
         original: (sentences[0] || text).slice(0, 100),
         fix: 'Gộp 2 câu đơn bằng Although / Whereas / While / , which / because.',
         rule: 'Ít hơn 25% câu phức khiến điểm Grammatical Range bị khóa ở Band 4.'
@@ -393,7 +437,7 @@ window.IELTS_RUBRIC = (function () {
       detectedMistakes.push({
         skill: 'writing',
         category: 'Văn phong suồng sã / Viết tắt',
-        lessonId: 'wt2-paragraph-style',
+        lessonId: 'writing-t2-academic-style',
         original: sample,
         fix: 'Viết đầy đủ (do not, cannot, children, eliminate, factors) và bỏ dấu "!".',
         rule: 'IELTS Writing Academic cấm viết tắt (don’t, it’s) và từ suồng sã (kids, stuff, a lot of).'
@@ -403,7 +447,7 @@ window.IELTS_RUBRIC = (function () {
       detectedMistakes.push({
         skill: 'writing',
         category: 'Vơ đũa cả nắm (Thiếu Hedging)',
-        lessonId: 'gram-hedging',
+        lessonId: 'grammar-hedging',
         original: [...new Set(overgens)].join(', '),
         fix: 'Đổi sang Hedging: many people / tend to / often / may.',
         rule: 'Tránh everyone/always/never trong Writing Task 2 bằng ngôn ngữ trung dung (Hedging).'
@@ -413,7 +457,7 @@ window.IELTS_RUBRIC = (function () {
       detectedMistakes.push({
         skill: 'writing',
         category: 'Mệnh đề quan hệ (, that)',
-        lessonId: 'gram-relative',
+        lessonId: 'grammar-relative',
         original: ', that',
         fix: ', which',
         rule: 'Tuyệt đối CẤM dùng "that" sau dấu phẩy trong mệnh đề quan hệ không xác định.'
@@ -423,7 +467,7 @@ window.IELTS_RUBRIC = (function () {
       detectedMistakes.push({
         skill: 'writing',
         category: 'Although ... but',
-        lessonId: 'gram-concession',
+        lessonId: 'grammar-concession',
         original: 'Although ..., but ...',
         fix: 'Although [S+V], [S+V] (bỏ "but").',
         rule: 'Không bao giờ dùng "but" trong cùng câu đã có "Although / Even though".'
@@ -433,7 +477,7 @@ window.IELTS_RUBRIC = (function () {
       detectedMistakes.push({
         skill: 'writing',
         category: 'Bị động Nội động từ',
-        lessonId: 'gram-passive',
+        lessonId: 'grammar-passive-maps',
         original: badPassives[0],
         fix: 'remained / happened / occurred (chủ động)',
         rule: 'Các nội động từ remain, happen, occur, appear KHÔNG chia bị động.'
@@ -642,6 +686,7 @@ window.IELTS_RUBRIC = (function () {
       foundAcademicWords,
       ltUsed: Boolean(ltData && ltData.ok),
       ltCount: ltMatches.length,
+      ltMatches,
       originalText: text,
       correctedText,
       diffView,
@@ -743,6 +788,8 @@ window.IELTS_RUBRIC = (function () {
     computeWritingComposite,
     computeEffectiveWordCount,
     gradeWriting,
-    analyzeSpeakingTranscript
+    analyzeSpeakingTranscript,
+    toKnowId,
+    mapLtCategoryToLesson
   };
 })();

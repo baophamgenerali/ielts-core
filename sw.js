@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v10-exam';
+const CACHE_NAME = 'ielts-core-v11-linked';
 const ASSETS = [
   './',
   './index.html',

@@ -138,6 +138,90 @@
     }
   ];
 
+  // =========================================================================
+  // 1B. SINGLE SOURCE OF TRUTH: CANONICAL KNOWLEDGE IDs (skill-part-type)
+  // =========================================================================
+  const KNOWLEDGE_META = {
+    'wt1-dynamic':          { knowId: 'writing-t1-dynamic',        label: 'Writing · Task 1 · Dynamic Charts' },
+    'wt1-static':           { knowId: 'writing-t1-static',         label: 'Writing · Task 1 · Static Charts' },
+    'wt1-process':          { knowId: 'writing-t1-process',        label: 'Writing · Task 1 · Process' },
+    'wt1-maps':             { knowId: 'writing-t1-maps',           label: 'Writing · Task 1 · Maps' },
+    'wt1-mixed':            { knowId: 'writing-t1-mixed',          label: 'Writing · Task 1 · Mixed Charts' },
+    'wt1-future':           { knowId: 'writing-t1-future',         label: 'Writing · Task 1 · Future' },
+    'wt1-table-pie':        { knowId: 'writing-t1-table-pie',      label: 'Writing · Task 1 · Tables & Pies' },
+    'wt2-opinion':          { knowId: 'writing-t2-opinion',        label: 'Writing · Task 2 · Opinion' },
+    'wt2-discussion':       { knowId: 'writing-t2-discussion',     label: 'Writing · Task 2 · Discussion' },
+    'wt2-outweigh':         { knowId: 'writing-t2-outweigh',       label: 'Writing · Task 2 · Outweigh' },
+    'wt2-problem-solution': { knowId: 'writing-t2-problem-solution', label: 'Writing · Task 2 · Problem-Solution' },
+    'wt2-two-part':         { knowId: 'writing-t2-two-part',       label: 'Writing · Task 2 · Two-Part' },
+    'wt2-paragraph-style':  { knowId: 'writing-t2-academic-style', label: 'Writing · Task 2 · Văn phong học thuật' },
+    'read-tfng-ynng':       { knowId: 'reading-p1-tfng',           label: 'Reading · Passage 1 · TFNG & YNNG' },
+    'read-completion':      { knowId: 'reading-p1-completion',     label: 'Reading · Passage 1 · Completion' },
+    'read-headings':        { knowId: 'reading-p2-headings',       label: 'Reading · Passage 2 · Matching Headings' },
+    'read-features-info':   { knowId: 'reading-p2-features',       label: 'Reading · Passage 2 · Features & Info' },
+    'read-mcq':             { knowId: 'reading-p3-mcq',            label: 'Reading · Passage 3 · MCQ 4 bẫy' },
+    'read-endings':         { knowId: 'reading-p3-endings',        label: 'Reading · Passage 3 · Sentence Endings' },
+    'speak-part1':          { knowId: 'speaking-p1-interview',     label: 'Speaking · Part 1 · Then-Change-Now' },
+    'speak-pronunciation':  { knowId: 'speaking-p1-pronunciation', label: 'Speaking · Part 1 · 3 lỗi phát âm' },
+    'speak-part2':          { knowId: 'speaking-p2-narrative',     label: 'Speaking · Part 2 · Narrative Arc' },
+    'speak-part3':          { knowId: 'speaking-p3-discussion',    label: 'Speaking · Part 3 · Công thức A-R-E' },
+    'list-part1':           { knowId: 'listening-p1-distractor',   label: 'Listening · Part 1 · Bẫy tự sửa' },
+    'list-part2':           { knowId: 'listening-p2-maps',         label: 'Listening · Part 2 · Maps' },
+    'list-part3':           { knowId: 'listening-p3-partly-agree', label: 'Listening · Part 3 · Partly Agreeing' },
+    'list-part4':           { knowId: 'listening-p4-signposting',  label: 'Listening · Part 4 · Signposting' },
+    'list-mcq-matching':    { knowId: 'listening-p4-mcq-matching', label: 'Listening · Part 4 · MCQ & Matching' },
+    'gram-relative':        { knowId: 'grammar-relative',          label: 'Ngữ pháp: Mệnh đề quan hệ' },
+    'gram-although-despite':{ knowId: 'grammar-concession',        label: 'Ngữ pháp: Mệnh đề nhượng bộ' },
+    'gram-stative':         { knowId: 'grammar-stative',           label: 'Ngữ pháp: Động từ trạng thái' },
+    'gram-passive':         { knowId: 'grammar-passive-maps',      label: 'Ngữ pháp: Bị động quá khứ & hiện tại' },
+    'gram-hedging':         { knowId: 'grammar-hedging',           label: 'Ngữ pháp: Modals & Hedging' },
+    'gram-usedto-would':    { knowId: 'grammar-usedto-would',      label: 'Ngữ pháp: Used to vs Would' },
+    'gram-sva':             { knowId: 'grammar-sva',               label: 'Ngữ pháp: Hòa hợp Chủ - Vị' },
+    'gram-present-tenses':  { knowId: 'grammar-present-tenses',    label: 'Ngữ pháp: Hiện tại đơn & tiếp diễn' },
+    'gram-conditionals':    { knowId: 'grammar-conditionals',      label: 'Ngữ pháp: Câu điều kiện 1-2-3' },
+    'gram-participle':      { knowId: 'grammar-participle',        label: 'Ngữ pháp: Mệnh đề phân từ' },
+    'gram-articles':        { knowId: 'grammar-articles',          label: 'Ngữ pháp: Mạo từ a/an/the' },
+    'gram-comparisons':     { knowId: 'grammar-comparison',        label: 'Ngữ pháp: So sánh nâng cao' },
+    'gram-past-perfect':    { knowId: 'grammar-past-perfect',      label: 'Ngữ pháp: Quá khứ đơn vs HTHT' },
+    'gram-gerund-inf':      { knowId: 'grammar-gerund-inf',        label: 'Ngữ pháp: Gerund vs To-V' },
+    'gram-inversion-cleft': { knowId: 'grammar-inversion-cleft',   label: 'Ngữ pháp: Đảo ngữ & Câu chẻ' }
+  };
+
+  const SPEAKING_LINKED_KNOWLEDGE = {
+    part1: ['speaking-p1-interview', 'grammar-usedto-would', 'speaking-p1-pronunciation'],
+    part2: ['speaking-p2-narrative', 'grammar-past-perfect', 'speaking-p1-pronunciation'],
+    part3: ['speaking-p3-discussion', 'grammar-hedging', 'grammar-concession']
+  };
+
+  // Enrich LESSONS in-place (Single Source of Truth) + build fast lookup by canonical & legacy IDs
+  const KNOWLEDGE_BY_ID = new Map();
+  LESSONS.forEach((l) => {
+    const meta = KNOWLEDGE_META[l.id] || { knowId: l.id, label: cleanDash(l.title) };
+    l.knowId = meta.knowId;
+    l.shortLabel = meta.label;
+    KNOWLEDGE_BY_ID.set(l.id, l);
+    KNOWLEDGE_BY_ID.set(l.knowId, l);
+  });
+
+  function resolveKnowledge(idOrLegacy) {
+    if (!idOrLegacy) return null;
+    return KNOWLEDGE_BY_ID.get(idOrLegacy) || null;
+  }
+
+  function renderLinkedKnowledgeStrip(knowIds, subtitle) {
+    const items = (knowIds || []).map(resolveKnowledge).filter(Boolean);
+    if (!items.length) return '';
+    return `
+      <div class="ctx-know-bar" aria-label="Kiến thức khớp đề">
+        <div class="item-title">Kiến thức khớp đề</div>
+        <p class="helper-text">${escHtml(subtitle || 'Chạm để mở nhanh công thức 3 bước và lỗi sai mà không mất nội dung đang làm.')}</p>
+        <div class="ctx-know-links">
+          ${items.map((k) => `<button type="button" class="know-link-btn" data-open-know="${escHtml(k.knowId)}">${escHtml(k.shortLabel)}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   const OFFICIAL_PRACTICE_LINKS = [
     { badge: 'British Council', title: 'Academic Listening (Audio + Transcript + Key)', url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening' },
     { badge: 'British Council', title: 'Academic Reading & Mock Tests', url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic' },
@@ -183,6 +267,8 @@
           drafts: p.drafts && typeof p.drafts === 'object' ? p.drafts : {},
           masteredLessons: Array.isArray(p.masteredLessons) ? p.masteredLessons : [],
           lastWritingBands: p.lastWritingBands && typeof p.lastWritingBands === 'object' ? p.lastWritingBands : { wt1: null, wt2: null },
+          fsrsCards: Array.isArray(p.fsrsCards) ? p.fsrsCards : [],
+          mistakes: Array.isArray(p.mistakes) ? p.mistakes : [],
           streak: Number(p.streak) || 1,
           lastVisit: p.lastVisit || ''
         };
@@ -200,6 +286,8 @@
       drafts: {},
       masteredLessons: [],
       lastWritingBands: { wt1: null, wt2: null },
+      fsrsCards: [],
+      mistakes: [],
       streak: 1,
       lastVisit: ''
     };
@@ -330,6 +418,17 @@
   const sheetSpeakBtn = document.getElementById('sheetSpeakBtn');
   const sheetSaveBtn = document.getElementById('sheetSaveBtn');
   const sheetSaveLabel = document.getElementById('sheetSaveLabel');
+
+  // Shared Knowledge Card Quick-View Bottom Sheet DOM
+  const knowledgeBackdrop = document.getElementById('knowledgeBackdrop');
+  const ksCloseBtn = document.getElementById('ksCloseBtn');
+  const ksPath = document.getElementById('ksPath');
+  const ksTitle = document.getElementById('ksTitle');
+  const ksIdTag = document.getElementById('ksIdTag');
+  const ksBody = document.getElementById('ksBody');
+  const ksCopyBtn = document.getElementById('ksCopyBtn');
+  const ksOpenFullBtn = document.getElementById('ksOpenFullBtn');
+  let activeQuickKnow = null;
 
   // Settings Modal DOM
   const settingsBackdrop = document.getElementById('settingsBackdrop');
@@ -689,6 +788,98 @@
     }
   });
 
+  // =========================================================================
+  // 4B. SHARED KNOWLEDGE CARD BOTTOM SHEET: openKnowledgeCardSheet(knowId)
+  //     Non-destructive overlay so learner keeps all draft/test state!
+  // =========================================================================
+  function openKnowledgeCardSheet(knowId) {
+    const lesson = resolveKnowledge(knowId);
+    if (!lesson) {
+      showToast('Không tìm thấy thẻ kiến thức tương ứng');
+      return;
+    }
+    activeQuickKnow = lesson;
+    const steps = extractThreeSteps(lesson);
+    const pairs = extractContrastPairs(lesson);
+    const mp = BAND_MORPH_SAMPLES[lesson.id];
+    const sample65 = (mp && mp['6.5'] && mp['6.5'].text) || (lesson.sample && lesson.sample.text) || '';
+    const samplePreview = String(sample65).split(/\n\s*\n/).slice(0, 2).join('\n\n');
+
+    ksPath.textContent = lesson.shortLabel || cleanDash(lesson.badge || 'Kiến thức IELTS');
+    ksTitle.textContent = cleanDash(lesson.title);
+    ksIdTag.textContent = lesson.knowId;
+
+    ksBody.innerHTML = `
+      <div class="ks-block">
+        <div class="item-title" style="margin-bottom:8px;">Công thức 3 bước</div>
+        <ol class="step3-list">
+          ${steps.map((st, idx) => `
+            <li class="step3-item">
+              <span class="step3-num">${idx + 1}</span>
+              <div class="step3-body">
+                <div class="item-title">${escHtml(st.title)}</div>
+                <p class="step3-text">${escHtml(st.body)}</p>
+              </div>
+            </li>
+          `).join('')}
+        </ol>
+      </div>
+
+      <div class="ks-block">
+        <div class="item-title" style="margin-bottom:8px;">Cặp lỗi Sai sang Đúng</div>
+        <div class="contrast-pair">
+          ${pairs.map((p) => `
+            <div class="contrast-row bad"><span class="contrast-label">Sai:</span> ${escHtml(p.bad)}</div>
+            <div class="contrast-row good"><span class="contrast-label">Đúng:</span> ${escHtml(p.good)}</div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="ks-block">
+        <div class="item-title" style="margin-bottom:6px;">Câu / Đoạn mẫu chuẩn Band 6.5</div>
+        <p class="helper-text" style="margin-bottom:6px;">Chạm từ gạch chân để mở ngăn kéo Từ vựng 360 độ.</p>
+        <div class="reading-serif">${highlightKnownVocab(samplePreview).replace(/\n\n/g, '<br><br>')}</div>
+      </div>
+    `;
+
+    knowledgeBackdrop.classList.add('open');
+    knowledgeBackdrop.setAttribute('aria-hidden', 'false');
+    ksCloseBtn.focus();
+  }
+
+  function closeKnowledgeCardSheet() {
+    if (document.activeElement && knowledgeBackdrop.contains(document.activeElement)) document.activeElement.blur();
+    knowledgeBackdrop.classList.remove('open');
+    knowledgeBackdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  window.openKnowledgeCardSheet = openKnowledgeCardSheet;
+
+  ksCloseBtn.addEventListener('click', closeKnowledgeCardSheet);
+  knowledgeBackdrop.addEventListener('click', (e) => { if (e.target === knowledgeBackdrop) closeKnowledgeCardSheet(); });
+  ksBody.addEventListener('click', (e) => {
+    const vh = e.target.closest('.vocab-hit');
+    if (vh) {
+      const k = vh.getAttribute('data-vocab-key');
+      const custom = vh.getAttribute('data-vocab-custom');
+      if (k && vocabLookup.has(k)) openVocabSheet(vocabLookup.get(k));
+      else if (custom) openLiveVocabWord(custom, '');
+    }
+  });
+  ksCopyBtn.addEventListener('click', () => {
+    if (!activeQuickKnow) return;
+    const txt = extractThreeSteps(activeQuickKnow).map((s, i) => `${i + 1}. ${s.title}: ${s.body}`).join('\n');
+    copyText(txt, 'Đã sao chép công thức 3 bước');
+  });
+  ksOpenFullBtn.addEventListener('click', () => {
+    if (!activeQuickKnow) return;
+    const id = activeQuickKnow.id;
+    closeKnowledgeCardSheet();
+    ui.mtActive = null;
+    stopMtTimer();
+    openLessonDirectly(id);
+  });
+
   // Settings Modal (Target Band & Exam Date)
   function openSettingsModal() {
     setLearnerName.value = store.learnerName || 'Học viên IELTS';
@@ -720,15 +911,60 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (vocabBackdrop.classList.contains('open')) closeVocabSheet();
-      if (settingsBackdrop.classList.contains('open')) closeSettingsModal();
+      else if (knowledgeBackdrop.classList.contains('open')) closeKnowledgeCardSheet();
+      else if (settingsBackdrop.classList.contains('open')) closeSettingsModal();
     }
   });
 
   // =========================================================================
   // 5. DEXIE SYNC & FUSE.JS SEARCH INDEX
   // =========================================================================
+  function syncLocalFsrsAndMistakes() {
+    store.fsrsCards = (ui.dbCards || []).map((c) => ({
+      id: c.id, word: c.word || c.base, ipa: c.ipa || '', band: c.band || '6.0+',
+      cefr: c.cefr || '', vi: c.vi || '', simple45: c.simple45 || '', ex: c.ex || '',
+      audio: c.audio || '', due: c.due || Date.now(), stability: c.stability || 0,
+      difficulty: c.difficulty || 5, reps: c.reps || 0, state: c.state || 0
+    }));
+    store.mistakes = (ui.mistakes || []).slice(0, 60);
+    saveStore();
+  }
+
+  async function pushManualMistake(entry) {
+    if (!entry) return;
+    const know = resolveKnowledge(entry.lessonId);
+    const normalized = {
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      skill: entry.skill || 'writing',
+      category: entry.category || 'Lỗi ngữ pháp',
+      lessonId: know ? know.knowId : (entry.lessonId || 'grammar-sva'),
+      original: String(entry.original || '').slice(0, 120),
+      fix: String(entry.fix || '').slice(0, 120),
+      rule: String(entry.rule || '').slice(0, 220),
+      count: 1,
+      lastSeen: Date.now()
+    };
+    if (DB && DB.isAvailable) {
+      await DB.logMistake(normalized);
+      await refreshDbState(false);
+    } else {
+      const existing = ui.mistakes.find((m) => m.original === normalized.original && m.category === normalized.category);
+      if (existing) { existing.count = (existing.count || 1) + 1; existing.lastSeen = Date.now(); }
+      else ui.mistakes.unshift(normalized);
+      syncLocalFsrsAndMistakes();
+    }
+    showToast(`Đã đẩy "${normalized.category}" vào Sổ Lỗi Cá Nhân`);
+  }
+
   async function refreshDbState(shouldRender) {
-    if (!DB || !DB.isAvailable) return;
+    if (!DB || !DB.isAvailable) {
+      if (store.fsrsCards && store.fsrsCards.length) {
+        ui.dbCards = store.fsrsCards;
+        ui.dueCards = ui.dbCards.filter((c) => (c.due || 0) <= Date.now());
+      }
+      if (store.mistakes && store.mistakes.length) ui.mistakes = store.mistakes;
+      return;
+    }
     const [all, due, mistakes, logs, customs] = await Promise.all([
       DB.getAllVocabCards(),
       DB.getDueCards(Date.now()),
@@ -747,7 +983,7 @@
       vi: c.vi || '', simple45: c.simple45 || '', ex: c.ex || '', audio: c.audio || '',
       due: c.due, reps: c.reps || 0
     }));
-    saveStore();
+    syncLocalFsrsAndMistakes();
     if (shouldRender) render();
   }
 
@@ -793,18 +1029,18 @@
   }
 
   function findLessonById(id) {
-    return LESSONS.find((l) => l.id === id) || null;
+    return resolveKnowledge(id);
   }
 
   function findLessonRoute(lessonId) {
-    const l = findLessonById(lessonId);
+    const l = resolveKnowledge(lessonId);
     if (!l) return null;
     if (l.category === 'grammar') return { subTab: 'grammar', grammarId: l.id };
     for (let s = 0; s < SKILL_TREE.length; s += 1) {
       const sk = SKILL_TREE[s];
       for (let p = 0; p < sk.parts.length; p += 1) {
-        if (sk.parts[p].lessonIds.includes(lessonId)) {
-          return { subTab: 'skills', skill: sk.id, part: sk.parts[p].id, lessonId };
+        if (sk.parts[p].lessonIds.includes(l.id)) {
+          return { subTab: 'skills', skill: sk.id, part: sk.parts[p].id, lessonId: l.id };
         }
       }
     }
@@ -1600,8 +1836,11 @@
       </form>
 
       <div class="section-head">
-        <h3 class="section-title">Sổ từ vựng đã lưu</h3>
-        <p class="helper-text">Chạm vào từ để mở ngăn kéo Từ vựng 360 độ.</p>
+        <div class="section-head-row">
+          <h3 class="section-title">Sổ từ vựng đã lưu</h3>
+          <button type="button" class="btn-sm soft" id="exportAnkiCsvBtn">Xuất Anki (.csv)</button>
+        </div>
+        <p class="helper-text">Lịch ôn FSRS được lưu an toàn trên thiết bị. Chạm vào từ để mở thẻ 360 độ.</p>
       </div>
 
       ${!cards.length ? `
@@ -1655,6 +1894,9 @@
     const writingLessons = LESSONS.filter((l) => l.category === 'wt1' || l.category === 'wt2');
     const lesson = findLessonById(ui.pWritingLessonId) || writingLessons[0];
     const wp = WRITING_PROMPTS[lesson.id];
+    const linkedIds = (wp && Array.isArray(wp.linkedKnowledgeIds) && wp.linkedKnowledgeIds.length)
+      ? wp.linkedKnowledgeIds
+      : [lesson.knowId, lesson.category === 'wt1' ? 'grammar-comparison' : 'grammar-concession'];
     const draft = store.drafts[lesson.id] || '';
     const wc = draft.trim() ? draft.trim().split(/\s+/).length : 0;
     const targetWc = lesson.category === 'wt1' ? 150 : 250;
@@ -1664,6 +1906,7 @@
       : null;
 
     return `
+      ${renderLinkedKnowledgeStrip(linkedIds, 'Mở nhanh công thức 3 bước và ngữ pháp áp dụng cho đúng đề đang viết.')}
       <div class="surface-card">
         <label for="writingLessonSelect" class="field-label">Chọn dạng bài Writing</label>
         <select id="writingLessonSelect" class="text-input">
@@ -1687,15 +1930,33 @@
             <div>
               <div class="item-title" style="color:#FFFFFF;">Kết quả chuẩn Hội đồng thi</div>
               <p class="countdown-sub">${res.wcInfo.effectiveWords} từ thực, ${res.complexCount}/${res.sentencesCount} câu phức, B2/C1: ${res.academicPct}%</p>
-              ${comp ? `<p class="countdown-sub">Tổng Writing (T1 + 2xT2)/3: Band ${comp.toFixed(1)}</p>` : ''}
+              <p class="countdown-sub">Tổng Writing: (Task 1 + 2 x Task 2) / 3${comp ? ` = Band ${comp.toFixed(1)}` : ' (cần chấm đủ cả T1 & T2)'}</p>
             </div>
             <div class="rubric-band-box">${res.overallBand.toFixed(1)}</div>
           </div>
 
+          <div class="kpi-4-bar" aria-label="4 tiêu chí chấm điểm ngang trọng số 25%">
+            ${res.criteria.map((cr) => `
+              <div class="kpi-cell ${cr.capped ? 'capped' : ''}">
+                <span class="kpi-code">${escHtml(cr.code)}</span>
+                <span class="kpi-band">${cr.band}</span>
+                <span class="kpi-weight">${cr.capped ? 'Khóa trần' : '25%'}</span>
+              </div>
+            `).join('')}
+          </div>
+
           ${res.hardCaps.length ? `
             <div class="cap-alert" role="alert">
-              <div class="cap-alert-title">Cảnh báo Trần điểm (Hard Cap Gate)</div>
-              ${res.hardCaps.map((c) => `<p><strong>${escHtml(c.code)}:</strong> ${escHtml(c.reason)}</p>`).join('')}
+              <div class="cap-alert-title">Cảnh báo Trần điểm (Hard Caps)</div>
+              ${res.hardCaps.map((c) => {
+                const know = resolveKnowledge(c.knowId);
+                return `
+                  <div style="margin-top:6px;">
+                    <p><strong>${escHtml(c.code)}:</strong> ${escHtml(c.reason)}</p>
+                    ${know ? `<button type="button" class="know-link-btn crimson" style="margin-top:6px;" data-open-know="${escHtml(know.knowId)}">Xem lại kiến thức: ${escHtml(know.shortLabel)}</button>` : ''}
+                  </div>
+                `;
+              }).join('')}
             </div>
           ` : ''}
 
@@ -1711,6 +1972,26 @@
               </div>
             `).join('')}
           </div>
+
+          ${res.detectedMistakes && res.detectedMistakes.length ? `
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+              <div class="item-title">Lỗi phát hiện (${res.detectedMistakes.length})</div>
+              <p class="helper-text">Mở nhanh thẻ kiến thức tương ứng hoặc đẩy từng lỗi vào Sổ Lỗi Cá Nhân.</p>
+              ${res.detectedMistakes.slice(0, 6).map((m, mIdx) => {
+                const know = resolveKnowledge(m.lessonId);
+                return `
+                  <div class="criteria-item">
+                    <div class="item-title">${escHtml(m.category)}</div>
+                    <p class="helper-text">${escHtml(m.rule)}</p>
+                    <div class="btn-row">
+                      <button type="button" class="btn-sm crimson" data-push-rubric-err="${mIdx}">Đẩy lỗi này vào Sổ Lỗi Cá Nhân</button>
+                      ${know ? `<button type="button" class="know-link-btn" data-open-know="${escHtml(know.knowId)}">Xem lại kiến thức: ${escHtml(know.shortLabel)}</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
 
           ${res.diffView && res.diffView.hasChanges ? `
             <div style="margin-top:12px;">
@@ -1728,15 +2009,22 @@
 
         ${ui.ltResult ? `
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-            <div class="item-title">LanguageTool (en-GB): ${ui.ltResult.ok ? `${ui.ltResult.matches.length} gợi ý` : 'Lỗi mạng'}</div>
-            ${ui.ltResult.ok && ui.ltResult.matches.length ? ui.ltResult.matches.slice(0, 6).map((m, idx) => `
-              <div class="criteria-item">
-                <p class="helper-text">${escHtml(m.message)}</p>
-                <div class="btn-row">
-                  ${m.replacements.map((rep) => `<button type="button" class="btn-sm soft" data-lt-idx="${idx}" data-lt-rep="${escHtml(rep)}">${escHtml(rep)}</button>`).join('')}
+            <div class="item-title">LanguageTool (en-GB): ${ui.ltResult.ok ? `${ui.ltResult.matches.length} gợi ý` : 'Chế độ Offline'}</div>
+            ${ui.ltResult.ok && ui.ltResult.matches.length ? ui.ltResult.matches.slice(0, 6).map((m, idx) => {
+              const mapped = RUBRIC && RUBRIC.mapLtCategoryToLesson ? RUBRIC.mapLtCategoryToLesson(m.category, m.message) : { category: m.category, lessonId: 'grammar-sva' };
+              const know = resolveKnowledge(mapped.lessonId);
+              return `
+                <div class="criteria-item">
+                  <div class="item-title">${escHtml(mapped.category)}: "${escHtml(m.bad || m.contextTarget)}"</div>
+                  <p class="helper-text">${escHtml(m.message)}</p>
+                  <div class="btn-row">
+                    ${m.replacements.map((rep) => `<button type="button" class="btn-sm soft" data-lt-idx="${idx}" data-lt-rep="${escHtml(rep)}">Sửa: ${escHtml(rep)}</button>`).join('')}
+                    <button type="button" class="btn-sm crimson" data-push-lt-err="${idx}">Đẩy lỗi này vào Sổ Lỗi Cá Nhân</button>
+                    ${know ? `<button type="button" class="know-link-btn" data-open-know="${escHtml(know.knowId)}">Xem lại kiến thức: ${escHtml(know.shortLabel)}</button>` : ''}
+                  </div>
                 </div>
-              </div>
-            `).join('') : `<p class="helper-text" style="margin-top:4px;">${escHtml(ui.ltResult.error || 'Không phát hiện lỗi ngữ pháp.')}</p>`}
+              `;
+            }).join('') : `<p class="helper-text" style="margin-top:4px;">${escHtml(ui.ltResult.error || 'Không phát hiện lỗi ngữ pháp hay chính tả.')}</p>`}
           </div>
         ` : ''}
       </div>
@@ -1750,10 +2038,16 @@
     const pronCnt = (ui.speakPronChecks.endings ? 1 : 0) + (ui.speakPronChecks.stress ? 1 : 0) + (ui.speakPronChecks.chunking ? 1 : 0);
     const pronBand = pronCnt === 3 ? '7.0' : pronCnt === 2 ? '6.5' : pronCnt === 1 ? '6.0' : '5.0';
 
+    const speakLinked = SPEAKING_LINKED_KNOWLEDGE[partKey] || SPEAKING_LINKED_KNOWLEDGE.part1;
+
     return `
+      ${renderLinkedKnowledgeStrip(speakLinked, 'Mở nhanh công thức trả lời Speaking cho phần đang luyện.')}
       <div class="surface-card">
         <h2 class="section-title">Speaking Voice Lab</h2>
-        <p class="helper-text">Mô phỏng Part 1, Part 2 và Part 3. Riêng Pronunciation chỉ chấm qua audio nghe lại.</p>
+        <p class="helper-text">Mô phỏng Part 1, Part 2 và Part 3 theo chuẩn giám khảo IELTS.</p>
+        <div class="pron-notice">
+          <strong>Quy tắc Pronunciation (P):</strong> Tiêu chí phát âm chỉ chấm khi có âm thanh thực tế, hệ thống không tự suy diễn điểm phát âm từ văn bản.
+        </div>
 
         <div class="top-subtabs" style="margin-top:10px;">
           <button type="button" class="subtab-btn ${partKey === 'part1' ? 'active' : ''}" data-speak-part="part1">Part 1</button>
@@ -1830,6 +2124,7 @@
 
       ${currDic ? `
         <div class="surface-card">
+          ${renderLinkedKnowledgeStrip(currDic.linkedKnowledgeIds || ['listening-p1-distractor'], 'Kiến thức khớp bẫy nghe của câu Dictation hiện tại.')}
           <div class="kd-sec-head">
             <div>
               <h3 class="section-title">Dictation Studio (${ui.dicIdx + 1}/${sets.length})</h3>
@@ -1851,6 +2146,12 @@
               <div class="item-title">Độ chính xác: ${ui.dicResult.pct}% (${ui.dicResult.matchedWords}/${ui.dicResult.totalWords} từ)</div>
               <div class="reading-serif" style="margin-top:6px;">${ui.dicResult.html}</div>
               ${ui.dicResult.endingAlerts.length ? `<p class="helper-text text-crimson" style="margin-top:6px;">Thiếu âm cuối (-s/-ed): ${escHtml(ui.dicResult.endingAlerts.join(', '))}</p>` : ''}
+              <div class="btn-row">
+                ${(currDic.linkedKnowledgeIds || []).map((kid) => {
+                  const k = resolveKnowledge(kid);
+                  return k ? `<button type="button" class="know-link-btn" data-open-know="${escHtml(k.knowId)}">Xem lại kiến thức: ${escHtml(k.shortLabel)}</button>` : '';
+                }).join('')}
+              </div>
             </div>
           ` : ''}
         </div>
@@ -2077,8 +2378,14 @@
       <p class="helper-text">Theo dõi 4 kỹ năng, xử lý lỗi lặp lại và xuất tài liệu ôn thi.</p>
 
       <div class="surface-card" style="margin-top:12px;">
-        <h2 class="section-title">Biểu đồ Radar &amp; Bản đồ nhiệt</h2>
+        <h2 class="section-title">Band 4 kỹ năng &amp; Bản đồ nhiệt</h2>
         <p class="helper-text">Ô nền đỏ nhạt là mảng cần ưu tiên vá ngay trong tuần này.</p>
+        <div class="band-4-strip">
+          <div class="band-4-cell"><span class="helper-text">Reading</span><span class="band-4-val">${an.radarBands.Reading.toFixed(1)}</span></div>
+          <div class="band-4-cell"><span class="helper-text">Writing</span><span class="band-4-val">${an.radarBands.Writing.toFixed(1)}</span></div>
+          <div class="band-4-cell"><span class="helper-text">Speaking</span><span class="band-4-val">${an.radarBands.Speaking.toFixed(1)}</span></div>
+          <div class="band-4-cell"><span class="helper-text">Listening</span><span class="band-4-val">${an.radarBands.Listening.toFixed(1)}</span></div>
+        </div>
         <div class="radar-box"><canvas id="skillRadarCanvas" aria-label="Biểu đồ Radar 4 kỹ năng"></canvas></div>
         <div class="heatmap-3">
           ${an.catStats.map((s) => `
@@ -2128,16 +2435,19 @@
           </div>
         ` : `
           <div class="clean-list" style="margin-top:8px;">
-            ${ui.mistakes.slice(0, 15).map((m) => `
-              <div class="clean-list-item">
-                <div class="clean-list-main">
-                  <div class="item-title">${escHtml(m.category)} (x${m.count || 1})</div>
-                  <p class="helper-text">Sai: ${escHtml(m.original || '')} -> Sửa: ${escHtml(m.fix || '')}</p>
-                  ${m.lessonId && findLessonById(m.lessonId) ? `<button type="button" class="btn-sm soft" style="margin-top:6px;" data-jump-lesson="${escHtml(m.lessonId)}">Vá lỗi ngay</button>` : ''}
+            ${ui.mistakes.slice(0, 15).map((m) => {
+              const know = resolveKnowledge(m.lessonId);
+              return `
+                <div class="clean-list-item">
+                  <div class="clean-list-main">
+                    <div class="item-title">${escHtml(m.category)} (x${m.count || 1})</div>
+                    <p class="helper-text">Sai: ${escHtml(m.original || '')} -> Sửa: ${escHtml(m.fix || '')}</p>
+                    ${know ? `<div class="btn-row" style="margin-top:6px;"><button type="button" class="btn-sm crimson" data-open-know="${escHtml(know.knowId)}">Vá lỗi</button><button type="button" class="btn-sm soft" data-jump-lesson="${escHtml(know.knowId)}">${escHtml(know.shortLabel)}</button></div>` : ''}
+                  </div>
+                  <button type="button" class="icon-btn" data-del-mistake="${m.id}" aria-label="Xóa lỗi này">×</button>
                 </div>
-                <button type="button" class="icon-btn" data-del-mistake="${m.id}" aria-label="Xóa lỗi này">×</button>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         `}
       </div>
@@ -2252,11 +2562,14 @@
     for (let i = 0; i < qs.length; i += 1) {
       const q = qs[i];
       if (ui.mtAnswers[q.id] === q.correct) score += 1;
-      else if (DB && DB.isAvailable) {
-        await DB.logMistake({
-          skill: ui.mtActive.skill, category: q.trapType, lessonId: ui.mtActive.skill === 'reading' ? 'read-tfng-ynng' : 'list-part3',
-          original: `${q.prompt.slice(0, 60)} (${ui.mtAnswers[q.id] || 'Trống'})`, fix: q.correct, rule: q.why
-        });
+      else {
+        const primaryKnow = (q.linkedKnowledgeIds && q.linkedKnowledgeIds[0]) || (ui.mtActive.skill === 'reading' ? 'reading-p1-tfng' : 'listening-p3-partly-agree');
+        if (DB && DB.isAvailable) {
+          await DB.logMistake({
+            skill: ui.mtActive.skill, category: q.trapType, lessonId: primaryKnow,
+            original: `${q.prompt.slice(0, 60)} (${ui.mtAnswers[q.id] || 'Trống'})`, fix: q.correct, rule: q.why
+          });
+        }
       }
     }
     await refreshDbState(false);
@@ -2293,6 +2606,7 @@
           </div>
 
           <div class="mt-body">
+            ${renderLinkedKnowledgeStrip(mt.linkedKnowledgeIds || [], 'Xem nhanh chiến thuật dạng đề mà không mất tiến độ bài thi.')}
             ${ui.mtPane === 'passage' ? `
               <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
                 ${isList ? `
@@ -2331,7 +2645,13 @@
                       ${ui.mtSubmitted ? `
                         <div style="margin-top:8px;">
                           <p class="helper-text"><strong>${escHtml(q.trapType)}:</strong> ${escHtml(q.paraphrase)}. ${escHtml(q.why)}</p>
-                          <button type="button" class="btn-sm soft" style="margin-top:6px;" data-mt-ev="${q.evIdx}">Soi câu dẫn chứng</button>
+                          <div class="btn-row" style="margin-top:6px;">
+                            <button type="button" class="btn-sm soft" data-mt-ev="${q.evIdx}">Soi câu dẫn chứng</button>
+                            ${(q.linkedKnowledgeIds || []).map((kid) => {
+                              const k = resolveKnowledge(kid);
+                              return k ? `<button type="button" class="know-link-btn" data-open-know="${escHtml(k.knowId)}">Xem lại kiến thức: ${escHtml(k.shortLabel)}</button>` : '';
+                            }).join('')}
+                          </div>
                         </div>
                       ` : ''}
                     </div>
@@ -2496,10 +2816,10 @@
     });
     const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `ielts-core-anki-${new Date().toISOString().slice(0, 10)}.csv`;
+    const a = document.createElement('a'); a.href = url; a.download = 'ielts_fsrs_anki.csv';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast(`Đã xuất ${cards.length} thẻ sang Anki (.csv)`);
+    showToast(`Đã xuất ${cards.length} thẻ sang ielts_fsrs_anki.csv`);
   }
 
   // =========================================================================
@@ -2630,6 +2950,37 @@
       ui.kPart = null;
       ui.kLessonId = null;
       switchTab('knowledge', true);
+      return;
+    }
+
+    // Shared Knowledge Card Quick-View Bottom Sheet trigger (non-destructive)
+    const openKnowBtn = t.closest('[data-open-know]');
+    if (openKnowBtn) {
+      openKnowledgeCardSheet(openKnowBtn.getAttribute('data-open-know'));
+      return;
+    }
+
+    // 1-tap Push detected Rubric or LanguageTool mistake to Personal Mistake Bank
+    const pushRubricBtn = t.closest('[data-push-rubric-err]');
+    if (pushRubricBtn && ui.rubricResult && Array.isArray(ui.rubricResult.detectedMistakes)) {
+      const m = ui.rubricResult.detectedMistakes[Number(pushRubricBtn.getAttribute('data-push-rubric-err'))];
+      if (m) pushManualMistake(m).then(() => render());
+      return;
+    }
+    const pushLtBtn = t.closest('[data-push-lt-err]');
+    if (pushLtBtn && ui.ltResult && Array.isArray(ui.ltResult.matches)) {
+      const m = ui.ltResult.matches[Number(pushLtBtn.getAttribute('data-push-lt-err'))];
+      if (m) {
+        const mapped = RUBRIC && RUBRIC.mapLtCategoryToLesson ? RUBRIC.mapLtCategoryToLesson(m.category, m.message) : { category: m.category, lessonId: 'grammar-sva' };
+        pushManualMistake({
+          skill: 'writing',
+          category: mapped.category,
+          lessonId: mapped.lessonId,
+          original: m.bad || m.contextTarget || '',
+          fix: (m.replacements && m.replacements[0]) || 'Kiểm tra lại ngữ pháp câu này',
+          rule: m.message
+        }).then(() => render());
+      }
       return;
     }
 
@@ -2942,6 +3293,12 @@
       const curr = ui.reviewQueue[ui.reviewIdx];
       (async () => {
         if (DB && curr && curr.id) { await DB.reviewCard(curr.id, rating); await refreshDbState(false); }
+        else if (curr) {
+          const day = 86400000;
+          curr.due = Date.now() + (rating === 1 ? 600000 : rating === 2 ? 43200000 : rating === 3 ? 2 * day : 4 * day);
+          curr.reps = (curr.reps || 0) + 1;
+          syncLocalFsrsAndMistakes();
+        }
         if (rating === 1) ui.reviewQueue.push(curr);
         if (ui.reviewIdx + 1 >= ui.reviewQueue.length) {
           ui.reviewMode = null; ui.reviewRevealed = false;
