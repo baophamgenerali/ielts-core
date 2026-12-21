@@ -3,172 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#2554C7">
+  <meta name="theme-color" content="#0F2647">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="IELTS Core">
-  <meta name="description" content="Hệ thống Tra cứu & Học Kiến thức Cốt Lõi IELTS (Band 4.5-5.0 lên 6.0+) — Tìm nhanh trong 2 giây.">
-  <title>IELTS Core — Tra cứu Kiến thức Band 6.0+</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232554C7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'%3E6.0%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Ung dung luyen thi IELTS di dong: tra cuu 3 cap, cham bai chuan Hoi dong thi va on tu FSRS.">
+  <title>IELTS Core: Exam Dashboard Band 6.0+</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2647'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='700' font-size='24'%3E6.0%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Sticky Top Header + 2-Second Instant Search -->
-    <header class="topbar">
-      <div class="topbar-row">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-              <path d="M8 7h8"/><path d="M8 11h5"/>
-            </svg>
-          </div>
-          <div class="brand-text">
-            <h1 class="brand-title">IELTS Core</h1>
-            <p class="brand-sub">Tra cứu 2 giây • Band 4.5 → 6.0+</p>
-          </div>
-        </div>
-        <button id="themeToggle" class="vibe-btn" type="button" aria-label="Đổi giao diện học tập (Cobalt / Matcha / Dark)">
-          <span class="vibe-dot" aria-hidden="true"></span>
-          <span id="vibeLabel">Cobalt</span>
-        </button>
-      </div>
+  <div class="app-frame">
+    <main id="appMain" class="app-main" tabindex="-1"></main>
 
-      <!-- Instant Search Bar (Shown on Library tab) -->
-      <div id="globalSearchWrap" class="search-wrap">
-        <label for="searchInput" class="sr-only">Tìm nhanh dạng đề hoặc ngữ pháp IELTS</label>
-        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+    <!-- Fixed 4-Tab Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <button class="nav-item active" type="button" data-tab="home" aria-current="page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
         </svg>
-        <input id="searchInput" class="search-input" type="search" autocomplete="off" placeholder="Tìm Map, Process, Outweigh...">
-        <button id="searchClear" class="search-clear hidden" type="button" aria-label="Xóa từ khóa tìm kiếm">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-          </svg>
-        </button>
-        <div id="quickChips" class="chip-row" aria-label="Từ khóa tra cứu nhanh">
-          <button class="chip" type="button" data-q="Map">Map</button>
-          <button class="chip" type="button" data-q="Static">Static</button>
-          <button class="chip" type="button" data-q="Process">Process</button>
-          <button class="chip" type="button" data-q="Outweigh">Outweigh</button>
-          <button class="chip" type="button" data-q="YNNG">YNNG</button>
-          <button class="chip" type="button" data-q="Headings">Headings</button>
-          <button class="chip" type="button" data-q="Part 3">Part 3</button>
-          <button class="chip" type="button" data-q="Although">Although</button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main Dynamic Viewport -->
-    <main id="appMain" class="main-content" tabindex="-1"></main>
-  </div>
-
-  <!-- Bottom Navigation Bar (5 Primary Destinations) -->
-  <nav class="bottom-nav" aria-label="Điều hướng chính">
-    <div class="bottom-nav-inner">
-      <button class="nav-item active" type="button" data-tab="library" aria-current="page">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <span>Trang chủ</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="practice">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+        <span>Luyện &amp; Chấm</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="knowledge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
         </svg>
-        <span>Thư viện</span>
+        <span>Kiến thức</span>
+        <span id="knowledgeBadge" class="nav-badge hidden" aria-hidden="true">0</span>
       </button>
-      <button class="nav-item" type="button" data-tab="vocab">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+      <button class="nav-item" type="button" data-tab="progress">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
         </svg>
-        <span>Từ vựng</span>
+        <span>Tiến độ</span>
       </button>
-      <button class="nav-item" type="button" data-tab="scanner">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>
-        </svg>
-        <span>Quét từ</span>
-      </button>
-      <button class="nav-item" type="button" data-tab="ideas">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>
-        </svg>
-        <span>Ý tưởng</span>
-      </button>
-      <button class="nav-item" type="button" data-tab="notebook">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-        </svg>
-        <span>Sổ tay</span>
-        <span id="notebookBadge" class="nav-badge hidden" aria-hidden="true">0</span>
-      </button>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
-  <!-- Vocab Inspector Bottom Sheet -->
+  <!-- Vocab 360 Bottom Drawer -->
   <div id="vocabBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetVocabWord" aria-hidden="true">
     <div class="sheet" id="vocabSheet">
       <div class="sheet-handle" aria-hidden="true"></div>
-      <div class="vocab-head">
-        <div>
-          <h2 id="sheetVocabWord" class="vocab-word">word</h2>
-          <p id="sheetVocabIpa" class="vocab-ipa"></p>
+      <div class="sheet-head">
+        <div class="sheet-head-main">
+          <h2 id="sheetVocabWord" class="sheet-word">word</h2>
+          <p id="sheetVocabIpa" class="sheet-meta"></p>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-          <span id="sheetVocabTags" class="vocab-tags-inline"></span>
-          <span id="sheetVocabBand" class="band-pill">Band 6.0</span>
-          <button id="sheetCloseBtn" class="icon-btn" type="button" aria-label="Đóng thẻ từ vựng">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="sheet-head-right">
+          <span id="sheetVocabBand" class="tag-navy">Band 6.0</span>
+          <button id="sheetCloseBtn" class="icon-btn" type="button" aria-label="Đóng ngăn kéo từ vựng">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
             </svg>
           </button>
         </div>
       </div>
 
-      <div class="vocab-row">
-        <p class="vocab-row-label">Nghĩa tiếng Việt</p>
-        <p id="sheetVocabVi" class="vocab-row-val"></p>
+      <div id="sheetVocabTags" class="sheet-tags-row"></div>
+
+      <div class="sheet-field">
+        <p class="field-label">Nghĩa tiếng Việt</p>
+        <p id="sheetVocabVi" class="field-val"></p>
       </div>
-      <div class="vocab-row">
-        <p class="vocab-row-label">Từ dễ tương đương (Mức 4.5)</p>
-        <p id="sheetVocabSimple" class="vocab-row-val"></p>
+      <div class="sheet-field">
+        <p class="field-label">Từ dễ tương đương (Mức 4.5)</p>
+        <p id="sheetVocabSimple" class="field-val"></p>
       </div>
-      <div class="vocab-row">
-        <p class="vocab-row-label">Cách dùng trong câu</p>
-        <p id="sheetVocabEx" class="vocab-row-val" style="font-family: var(--font-reading);"></p>
+      <div class="sheet-field">
+        <p class="field-label">Ví dụ thực tế</p>
+        <p id="sheetVocabEx" class="field-val reading-serif"></p>
       </div>
-      <div id="sheetVocabCollocRow" class="vocab-row hidden">
-        <p class="vocab-row-label">Collocation &amp; Đồng nghĩa (Live)</p>
-        <div id="sheetVocabCollocs" class="connector-wrap" style="margin-top:4px;"></div>
+      <div id="sheetVocabCollocRow" class="sheet-field hidden">
+        <p class="field-label">Collocation và từ đồng nghĩa (Live)</p>
+        <div id="sheetVocabCollocs" class="inline-chip-list"></div>
       </div>
 
-      <div class="sheet-context-links">
-        <a id="sheetYouGlishLink" class="ctx-link-btn" href="https://youglish.com" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          <span>Video thật (YouGlish)</span>
-        </a>
-        <a id="sheetSkellLink" class="ctx-link-btn" href="https://skell.sketchengine.eu" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          <span>Câu học thuật (SkELL)</span>
-        </a>
+      <div class="sheet-links-row">
+        <a id="sheetYouGlishLink" class="btn-outline" href="https://youglish.com" target="_blank" rel="noopener noreferrer">Video YouGlish</a>
+        <a id="sheetSkellLink" class="btn-outline" href="https://skell.sketchengine.eu" target="_blank" rel="noopener noreferrer">Câu SkELL</a>
       </div>
 
-      <div class="sheet-actions">
-        <button id="sheetSpeakBtn" class="pill-btn" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-          </svg>
-          <span>Nghe phát âm</span>
-        </button>
-        <button id="sheetSaveBtn" class="pill-btn primary" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-          </svg>
-          <span id="sheetSaveLabel">Lưu vào sổ tay</span>
+      <div class="sheet-actions-row">
+        <button id="sheetSpeakBtn" class="btn-secondary" type="button">Nghe phát âm</button>
+        <button id="sheetSaveBtn" class="btn-primary" type="button">
+          <span id="sheetSaveLabel">Lưu vào FSRS</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Target Band & Exam Date Settings Modal -->
+  <div id="settingsBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
+    <div class="sheet" id="settingsSheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <h2 id="settingsTitle" class="sheet-title">Mục tiêu &amp; Ngày thi IELTS</h2>
+          <p class="helper-text">Thay đổi lưu tự động trên thiết bị của bạn</p>
+        </div>
+        <button id="settingsCloseBtn" class="icon-btn" type="button" aria-label="Đóng cài đặt mục tiêu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="settingsForm" class="settings-form">
+        <div class="form-group">
+          <label for="setLearnerName" class="field-label">Tên học viên</label>
+          <input id="setLearnerName" name="learnerName" type="text" class="text-input" maxlength="40" required placeholder="Nhập tên của bạn">
+        </div>
+        <div class="form-group">
+          <label for="setTargetBand" class="field-label">Mục tiêu Band điểm</label>
+          <select id="setTargetBand" name="targetBand" class="text-input">
+            <option value="5.5">Band 5.5</option>
+            <option value="6.0">Band 6.0</option>
+            <option value="6.5">Band 6.5</option>
+            <option value="7.0">Band 7.0</option>
+            <option value="7.5">Band 7.5</option>
+            <option value="8.0">Band 8.0+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="setExamDate" class="field-label">Ngày dự kiến thi</label>
+          <input id="setExamDate" name="examDate" type="date" class="text-input" required>
+        </div>
+        <button type="submit" class="btn-crimson full-width">Lưu mục tiêu</button>
+      </form>
     </div>
   </div>
 
