@@ -2377,6 +2377,144 @@ window.IELTS_DATA = (function () {
         { en: 'high property prices', vi: 'giá nhà đất cao' },
         { en: 'low maintenance', vi: 'ít tốn công bảo trì' }
       ]
+    },
+    {
+      id: 'government',
+      title: 'Government & Public Spending',
+      vi: 'Chính phủ & Chi tiêu công',
+      lenses: {
+        money: 'Ngân sách công có hạn (limited public budgets), nên chính phủ phải ưu tiên thiết yếu (y tế, giáo dục, hạ tầng) trước khi chi cho dự án biểu tượng hay nghệ thuật.',
+        health: 'Đầu tư phòng bệnh và bệnh viện công giúp giảm gánh nặng chi phí y tế dài hạn cho toàn xã hội.',
+        time: 'Các dự án hạ tầng công cộng (metro, điện sạch) cần nhiều năm để thấy hiệu quả nhưng mang lại lợi ích hàng thập kỷ.',
+        education: 'Học bổng công lập và trường miễn phí tạo cơ hội bình đẳng cho học sinh thu nhập thấp phát huy tài năng.',
+        society: 'Thuế công bằng và trợ cấp đúng đối tượng (targeted subsidies) giúp thu hẹp bất bình đẳng giàu nghèo và ổn định xã hội.',
+        environment: 'Nhà nước có thể dùng thuế carbon và trợ giá năng lượng xanh để thúc đẩy doanh nghiệp chuyển đổi bền vững.'
+      },
+      collocations: [
+        { en: 'allocate public funds', vi: 'phân bổ ngân sách công' },
+        { en: 'taxpayers’ money', vi: 'tiền thuế của người dân' },
+        { en: 'essential public services', vi: 'dịch vụ công thiết yếu' },
+        { en: 'targeted subsidies', vi: 'trợ cấp đúng đối tượng' },
+        { en: 'government intervention', vi: 'sự can thiệp của chính phủ' },
+        { en: 'long-term investment', vi: 'đầu tư dài hạn' },
+        { en: 'enforce strict laws', vi: 'thực thi luật nghiêm ngặt' },
+        { en: 'financial priorities', vi: 'ưu tiên tài chính' }
+      ]
+    },
+    {
+      id: 'crime',
+      title: 'Crime & Law',
+      vi: 'Tội phạm & Pháp luật',
+      lenses: {
+        money: 'Nghèo đói và thất nghiệp là nguyên nhân gốc đẩy nhiều người vào con đường phạm pháp; nuôi tù nhân cũng tiêu tốn ngân sách công lớn.',
+        health: 'Lạm dụng chất kích thích và rối loạn tâm lý không được điều trị làm gia tăng nguy cơ bạo lực và tái phạm.',
+        time: 'Án tù dài chỉ răn đe ngắn hạn; các chương trình giáo dục & dạy nghề trong trại giam mất thời gian hơn nhưng giảm tỷ lệ tái phạm bền vững.',
+        education: 'Đào tạo nghề và phục hồi nhân phẩm (rehabilitation programs) giúp người từng phạm tội tái hòa nhập và kiếm sống lương thiện.',
+        society: 'Kết hợp giữa hình phạt đủ sức răn đe (deterrent) cho tội nghiêm trọng và lao động công ích cho tội nhẹ giúp giữ an toàn cộng đồng.',
+        environment: 'Chiếu sáng đường phố tốt, không gian công cộng sạch đẹp và camera giám sát giúp giảm rõ rệt tội phạm đường phố.'
+      },
+      collocations: [
+        { en: 'commit a crime', vi: 'phạm tội' },
+        { en: 'rehabilitation programs', vi: 'chương trình cải tạo / phục hồi' },
+        { en: 'act as a deterrent', vi: 'đóng vai trò răn đe' },
+        { en: 'juvenile delinquency', vi: 'tội phạm vị thành niên' },
+        { en: 'reoffending rate', vi: 'tỷ lệ tái phạm' },
+        { en: 'community service', vi: 'lao động công ích' },
+        { en: 'law-abiding citizens', vi: 'công dân tuân thủ pháp luật' },
+        { en: 'root causes of crime', vi: 'nguyên nhân gốc rễ của tội phạm' }
+      ]
+    },
+    {
+      id: 'economy',
+      title: 'Economy & Globalization',
+      vi: 'Kinh tế & Toàn cầu hóa',
+      lenses: {
+        money: 'Thương mại quốc tế mang lại hàng hóa giá rẻ và vốn đầu tư nước ngoài, nhưng tạo áp lực cạnh tranh gay gắt lên doanh nghiệp nhỏ trong nước.',
+        health: 'Tăng trưởng kinh tế nâng cao mức sống và khả năng tiếp cận chăm sóc y tế, song áp lực cạnh tranh dễ gây căng thẳng nghề nghiệp.',
+        time: 'Chuỗi cung ứng toàn cầu giúp vận chuyển hàng hóa nhanh chóng xuyên biên giới chỉ trong vài ngày.',
+        education: 'Toàn cầu hóa mở rộng cơ hội du học, trao đổi học thuật và nâng chuẩn kỹ năng lao động quốc tế.',
+        society: 'Tạo hàng triệu việc làm mới nhưng có nguy cơ gia tăng bất bình đẳng thu nhập (income inequality) và làm đồng nhất văn hóa tiêu dùng.',
+        environment: 'Vận tải hàng hóa đường dài xuyên lục địa làm tăng mạnh khí thải carbon và khai thác tài nguyên quá mức.'
+      },
+      collocations: [
+        { en: 'economic growth', vi: 'tăng trưởng kinh tế' },
+        { en: 'multinational corporations', vi: 'các tập đoàn đa quốc gia' },
+        { en: 'income inequality', vi: 'bất bình đẳng thu nhập' },
+        { en: 'cost of living', vi: 'chi phí sinh hoạt' },
+        { en: 'global supply chains', vi: 'chuỗi cung ứng toàn cầu' },
+        { en: 'small local businesses', vi: 'doanh nghiệp nhỏ địa phương' },
+        { en: 'living standards', vi: 'mức sống' },
+        { en: 'competitive job market', vi: 'thị trường lao động cạnh tranh' }
+      ]
+    },
+    {
+      id: 'media',
+      title: 'Media & Social Networks',
+      vi: 'Truyền thông & Mạng xã hội',
+      lenses: {
+        money: 'Mạng xã hội giúp doanh nghiệp nhỏ quảng cáo chi phí thấp (cost-effective marketing), nhưng thuật toán quảng cáo dễ kích thích mua sắm bốc đồng.',
+        health: 'So sánh ngoại hình và lối sống hào nhoáng trên mạng gây tự ti, lo âu và thiếu ngủ ở giới trẻ.',
+        time: 'Cập nhật tin tức tức thời mọi lúc mọi nơi, nhưng lướt video ngắn dễ gây nghiện và ngốn hàng giờ mỗi ngày.',
+        education: 'Học hỏi miễn phí từ chuyên gia toàn cầu, nhưng cần kỹ năng kiểm chứng thông tin (media literacy) để tránh tin giả.',
+        society: 'Kết nối cộng đồng cùng sở thích và lan tỏa chiến dịch thiện nguyện nhanh chóng; mặt trái là bắt nạt mạng (cyberbullying) và phân cực ý kiến.',
+        environment: 'Báo điện tử giảm đáng kể lượng giấy in báo truyền thống hàng ngày.'
+      },
+      collocations: [
+        { en: 'spread of misinformation', vi: 'sự lan truyền tin giả' },
+        { en: 'verify reliable sources', vi: 'kiểm chứng nguồn tin đáng tin cậy' },
+        { en: 'media literacy', vi: 'kỹ năng đọc hiểu & lọc tin truyền thông' },
+        { en: 'social comparison', vi: 'sự so sánh bản thân trên mạng xã hội' },
+        { en: 'online privacy', vi: 'quyền riêng tư trực tuyến' },
+        { en: 'target audience', vi: 'khán giả / khách hàng mục tiêu' },
+        { en: 'viral content', vi: 'nội dung lan truyền mạnh' },
+        { en: 'face-to-face communication', vi: 'giao tiếp trực tiếp mặt đối mặt' }
+      ]
+    },
+    {
+      id: 'science-health',
+      title: 'Science & Public Health',
+      vi: 'Khoa học & Y tế cộng đồng',
+      lenses: {
+        money: 'Nghiên cứu khoa học và vắc-xin tốn chi phí R&D lớn ban đầu nhưng tiết kiệm hàng tỷ đô la chi phí điều trị bệnh về sau.',
+        health: 'Tiến bộ y sinh kéo dài tuổi thọ trung bình (life expectancy), kiểm soát dịch bệnh và điều trị sớm nhiều căn bệnh hiểm nghèo.',
+        time: 'Chẩn đoán sớm bằng công nghệ và khám bệnh từ xa (telemedicine) rút ngắn thời gian chờ đợi ở bệnh viện.',
+        education: 'Truyền thông sức khỏe cộng đồng giúp người dân hiểu về dinh dưỡng cân bằng và phòng ngừa bệnh mãn tính.',
+        society: 'Dân số già hóa (ageing population) đặt áp lực lớn lên hệ thống y tế công và quỹ hưu trí quốc gia.',
+        environment: 'Nghiên cứu khoa học giúp phát triển vật liệu sinh học phân hủy tự nhiên và công nghệ lọc nước sạch.'
+      },
+      collocations: [
+        { en: 'scientific breakthroughs', vi: 'đột phá khoa học' },
+        { en: 'preventive healthcare', vi: 'y tế dự phòng' },
+        { en: 'life expectancy', vi: 'tuổi thọ trung bình' },
+        { en: 'ageing population', vi: 'dân số già hóa' },
+        { en: 'medical funding', vi: 'ngân sách y tế' },
+        { en: 'balanced diet', vi: 'chế độ ăn cân bằng' },
+        { en: 'chronic illnesses', vi: 'bệnh mãn tính' },
+        { en: 'public health campaigns', vi: 'chiến dịch y tế cộng đồng' }
+      ]
+    },
+    {
+      id: 'family',
+      title: 'Family & Generations',
+      vi: 'Gia đình & Thế hệ',
+      lenses: {
+        money: 'Gia đình đa thế hệ (extended families) chia sẻ tiền nhà và chi phí chăm trẻ; ngược lại gia đình hạt nhân có tự chủ tài chính cao hơn.',
+        health: 'Bữa cơm gia đình đều đặn và sự quan tâm từ người thân giúp cải thiện sức khỏe tinh thần cho cả trẻ nhỏ lẫn người cao tuổi.',
+        time: 'Áp lực công việc khiến cha mẹ ít thời gian chất lượng (quality time) trò chuyện cùng con cái mỗi tối.',
+        education: 'Gia đình là môi trường đầu tiên hình thành nhân cách, thói quen đọc sách và kỹ năng ứng xử cho trẻ.',
+        society: 'Khoảng cách thế hệ (generation gap) về quan điểm nghề nghiệp và công nghệ cần được thu hẹp bằng sự lắng nghe tôn trọng từ hai phía.',
+        environment: 'Thói quen tiết kiệm điện, hạn chế rác thải và ăn uống lành mạnh được truyền tự nhiên nhất từ cha mẹ sang con cái.'
+      },
+      collocations: [
+        { en: 'generation gap', vi: 'khoảng cách thế hệ' },
+        { en: 'nuclear / extended family', vi: 'gia đình hạt nhân / đa thế hệ' },
+        { en: 'spend quality time', vi: 'dành thời gian chất lượng bên nhau' },
+        { en: 'parental guidance', vi: 'sự định hướng từ cha mẹ' },
+        { en: 'upbringing', vi: 'sự nuôi dạy từ nhỏ' },
+        { en: 'close-knit family', vi: 'gia đình gắn bó khăng khít' },
+        { en: 'bridge the gap', vi: 'thu hẹp khoảng cách' },
+        { en: 'mutual respect', vi: 'sự tôn trọng lẫn nhau' }
+      ]
     }
   ];
 

@@ -17,7 +17,9 @@
     PARAPHRASE_MATRIX = [],
     ROADMAP_PHASES = [],
     LEARNING_OBJECTIVES = {},
-    BAND_MORPH_SAMPLES = {}
+    BAND_MORPH_SAMPLES = {},
+    MICRO_TESTS = { reading: [], listening: [] },
+    DICTATION_SETS = []
   } = window.IELTS_PEDAGOGY || {};
   const LIVE_API = window.IELTS_LIVE_API || null;
   const DB = window.IELTS_DB || null;
@@ -38,18 +40,39 @@
       skills: ['reading']
     },
     {
-      badge: 'British Council • Computer IELTS',
-      title: 'IELTS Familiarisation Test (Giao diện thi máy thật)',
+      badge: 'British Council • Thi máy thật',
+      title: 'IELTS Familiarisation Test (Giao diện thi máy tính)',
       desc: 'Trải nghiệm đúng giao diện phòng thi IELTS trên máy tính chính thức.',
       url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test',
-      skills: ['reading', 'listening']
+      skills: ['reading', 'listening', 'computer']
     },
     {
       badge: 'IDP Official • 75 Free Tests',
       title: 'IDP 75 Free IELTS Practice Tests (All Skills)',
       desc: 'Kho 75 đề luyện tập miễn phí chính thức từ IDP cho đủ 4 kỹ năng.',
       url: 'https://ielts.idp.com/prepare/all-test-types/all-skills/practice-test',
-      skills: ['reading', 'listening']
+      skills: ['reading', 'listening', 'computer']
+    },
+    {
+      badge: 'DOL Tự học • Linearthinking',
+      title: 'DOL Tự học — Free IELTS Online Test',
+      desc: 'Kho đề Cambridge miễn phí kèm giải thích chi tiết từng câu & Linearthinking.',
+      url: 'https://tuhoc.dolenglish.vn/luyen-thi-ielts/free-ielts-online-test',
+      skills: ['reading', 'listening', 'computer']
+    },
+    {
+      badge: 'STUDY4 • Luyện đề & Micro-Test',
+      title: 'STUDY4 — Luyện thi IELTS Online',
+      desc: 'Luyện từng Part/Passage riêng lẻ, chấm điểm tự động & có cộng đồng giải thích.',
+      url: 'https://study4.com/',
+      skills: ['reading', 'listening', 'computer']
+    },
+    {
+      badge: 'IELTS Online Tests • Kho đề lớn',
+      title: 'IELTS Online Tests (Computer Simulator)',
+      desc: 'Hàng trăm đề thi thử Reading & Listening mô phỏng giao diện thi máy quốc tế.',
+      url: 'https://ieltsonlinetests.com/',
+      skills: ['reading', 'listening', 'computer']
     }
   ];
 
@@ -93,7 +116,14 @@
     'transport': 'transport',
     'culture': 'culture',
     'hobbies': 'leisure',
-    'housing': 'housing'
+    'accommodation': 'housing',
+    'housing': 'housing',
+    'government': 'government',
+    'crime': 'crime',
+    'economy': 'economy',
+    'media': 'media',
+    'science-health': 'medicine',
+    'family': 'family'
   };
 
   // =========================================================================
@@ -151,6 +181,24 @@
     linearMode: false,
     customLessons: [],
     customModalOpen: false,
+    mtActive: null,          // active Micro-Test object
+    mtPane: 'passage',       // 'passage' | 'questions' (mobile switch)
+    mtTimerId: null,
+    mtSec: 600,
+    mtAnswers: {},
+    mtSubmitted: false,
+    mtFocusEvIdx: null,
+    mtHighlightMode: false,
+    mtHighlightedSents: {},
+    mtShowTranscript: false,
+    dicIdx: 0,
+    dicInput: '',
+    dicRate: 1.0,
+    dicResult: null,
+    linksFilter: 'all',      // 'all' | 'reading' | 'listening' | 'computer'
+    wsLoopA: null,
+    wsLoopB: null,
+    wsRate: 1.0,
     drillMode: 'off',        // off | hide-vi | hide-en
     vocabHubCat: 'all',      // all | paraphrase | wt1 | wt2 | reading | listening | speaking | grammar
     vocabHubQuery: '',
@@ -1883,6 +1931,410 @@
     appMain.innerHTML = html + renderCustomLessonModal();
   }
 
+  // =========================================================================
+  // 8C. PHASE 3: MICRO-TEST 10M SIMULATOR, WAVESURFER & DIFF DICTATION ENGINE
+  // =========================================================================
+  let wsInstance = null;
+
+  function destroyWaveSurfer() {
+    if (wsInstance) {
+      try { wsInstance.destroy(); } catch (_) {}
+      wsInstance = null;
+    }
+  }
+
+  function mountWaveSurfer(containerId, audioUrl) {
+    const el = document.getElementById(containerId);
+    if (!el || !audioUrl || typeof window.WaveSurfer === 'undefined') return;
+    destroyWaveSurfer();
+    try {
+      const style = getComputedStyle(document.documentElement);
+      const primary = style.getPropertyValue('--primary').trim() || '#2554C7';
+      const muted = style.getPropertyValue('--border-strong').trim() || '#CBD5E1';
+      wsInstance = window.WaveSurfer.create({
+        container: el,
+        waveColor: muted,
+        progressColor: primary,
+        cursorColor: primary,
+        barWidth: 2,
+        barGap: 2,
+        barRadius: 2,
+        height: 56,
+        url: audioUrl
+      });
+      wsInstance.on('audioprocess', (sec) => {
+        if (ui.wsLoopA !== null && ui.wsLoopB !== null && ui.wsLoopB > ui.wsLoopA && sec >= ui.wsLoopB) {
+          wsInstance.setTime(ui.wsLoopA);
+        }
+      });
+      wsInstance.on('ready', () => {
+        if (ui.wsRate && wsInstance) wsInstance.setPlaybackRate(ui.wsRate);
+      });
+    } catch (_) {}
+  }
+
+  function computeDictationDiff(expectedRaw, typedRaw) {
+    const norm = (s) => String(s || '').replace(/[.,!?;:"“”‘’]/g, '').replace(/\s+/g, ' ').trim();
+    const expected = norm(expectedRaw);
+    const typed = norm(typedRaw);
+    const expWords = expected ? expected.split(' ') : [];
+    const typWords = typed ? typed.split(' ') : [];
+
+    let parts = [];
+    if (window.Diff && typeof window.Diff.diffWords === 'function') {
+      parts = window.Diff.diffWords(expected, typed, { ignoreCase: true });
+    } else {
+      // Pure-JS word fallback if CDN offline
+      const maxLen = Math.max(expWords.length, typWords.length);
+      for (let i = 0; i < maxLen; i += 1) {
+        const ew = expWords[i] || '';
+        const tw = typWords[i] || '';
+        if (ew.toLowerCase() === tw.toLowerCase() && ew) parts.push({ value: ew + ' ' });
+        else {
+          if (ew) parts.push({ removed: true, value: ew + ' ' });
+          if (tw) parts.push({ added: true, value: tw + ' ' });
+        }
+      }
+    }
+
+    let matchedWords = 0;
+    const missedWords = [];
+    const extraWords = [];
+    const html = parts.map((p) => {
+      const txt = escHtml(p.value);
+      const tokens = p.value.trim() ? p.value.trim().split(/\s+/) : [];
+      if (p.removed) {
+        tokens.forEach((w) => missedWords.push(w));
+        return `<span class="diff-miss" title="Từ nghe thiếu">${txt}</span>`;
+      }
+      if (p.added) {
+        tokens.forEach((w) => extraWords.push(w));
+        return `<span class="diff-wrong" title="Từ gõ dư/sai">${txt}</span>`;
+      }
+      matchedWords += tokens.length;
+      return `<span class="diff-ok">${txt}</span>`;
+    }).join('');
+
+    // Detect missed -s / -ed endings specifically!
+    const endingAlerts = [];
+    missedWords.forEach((mw) => {
+      const lowM = mw.toLowerCase();
+      if (/(s|es|ed|d)$/.test(lowM)) {
+        const stem = lowM.replace(/(es|ed|s|d)$/, '');
+        if (stem.length >= 3 && extraWords.some((ew) => ew.toLowerCase().startsWith(stem))) {
+          endingAlerts.push(mw);
+        }
+      }
+    });
+
+    const pct = expWords.length ? Math.min(100, Math.round((matchedWords / expWords.length) * 100)) : 0;
+    return { html, pct, matchedWords, totalWords: expWords.length, endingAlerts: Array.from(new Set(endingAlerts)), missedWords };
+  }
+
+  function stopMtTimer() {
+    if (ui.mtTimerId) {
+      clearInterval(ui.mtTimerId);
+      ui.mtTimerId = null;
+    }
+  }
+
+  function startMicroTest(skill) {
+    const pool = MICRO_TESTS[skill] || MICRO_TESTS.reading || [];
+    if (!pool.length) return;
+    stopSpeech();
+    stopMtTimer();
+    const test = pool[0];
+    ui.mtActive = test;
+    ui.mtPane = 'passage';
+    ui.mtSec = test.durationSec || 600;
+    ui.mtAnswers = {};
+    ui.mtSubmitted = false;
+    ui.mtFocusEvIdx = null;
+    ui.mtHighlightMode = false;
+    ui.mtHighlightedSents = {};
+    ui.mtShowTranscript = skill === 'reading';
+    render();
+    ui.mtTimerId = setInterval(() => {
+      ui.mtSec -= 1;
+      const el = document.getElementById('mtTimerVal');
+      if (el) el.textContent = formatSec(Math.max(0, ui.mtSec));
+      if (ui.mtSec <= 0) {
+        stopMtTimer();
+        submitMicroTest();
+      }
+    }, 1000);
+  }
+
+  async function submitMicroTest() {
+    if (!ui.mtActive || ui.mtSubmitted) return;
+    stopMtTimer();
+    ui.mtSubmitted = true;
+    ui.mtShowTranscript = true;
+    const qs = ui.mtActive.questions || [];
+    let score = 0;
+    const weakTypes = [];
+    for (let i = 0; i < qs.length; i += 1) {
+      const q = qs[i];
+      const userAns = ui.mtAnswers[q.id] || '(Chưa chọn)';
+      if (userAns === q.correct) {
+        score += 1;
+      } else {
+        weakTypes.push(q.trapType);
+        if (DB && DB.isAvailable) {
+          await DB.logMistake({
+            skill: ui.mtActive.skill,
+            category: q.trapType,
+            lessonId: ui.activeLessonId || ui.mtActive.id,
+            original: `${q.prompt} -> ${userAns}`,
+            fix: q.correct,
+            rule: `${q.paraphrase} | ${q.why}`
+          });
+        }
+      }
+    }
+    const ratio = qs.length ? score / qs.length : 0;
+    const estBand = ratio >= 0.95 ? '7.5+' : ratio >= 0.75 ? '6.5' : ratio >= 0.5 ? '5.5' : '4.5';
+    if (DB && DB.isAvailable) {
+      await DB.logTestSession({
+        skill: ui.mtActive.skill,
+        mode: 'micro-test-10m',
+        rawScore: score,
+        band: estBand,
+        weakTypes
+      });
+    }
+    render();
+    showToast(`Đã nộp bài: ${score}/${qs.length} câu đúng (Ước lượng Band ${estBand})!`);
+  }
+
+  function renderMicroTestModal() {
+    if (!ui.mtActive) return '';
+    const mt = ui.mtActive;
+    const qs = mt.questions || [];
+    const correctCount = ui.mtSubmitted ? qs.filter((q) => ui.mtAnswers[q.id] === q.correct).length : 0;
+    const isList = mt.skill === 'listening';
+
+    return `
+      <div class="mt-overlay" role="dialog" aria-modal="true" aria-labelledby="mtModalTitle">
+        <div class="mt-shell">
+          <header class="mt-topbar">
+            <div style="min-width:0;">
+              <span class="goal-kicker">IELTS ON COMPUTER • MICRO-TEST 10 PHÚT</span>
+              <h3 id="mtModalTitle" class="mt-title">${escHtml(mt.title)}</h3>
+            </div>
+            <div class="mt-top-actions">
+              <span class="sprint-timer-pill" id="mtTimerVal">${formatSec(Math.max(0, ui.mtSec))}</span>
+              <button type="button" class="icon-btn" id="closeMtBtn" aria-label="Đóng phòng thi thử">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="mt-mobile-tabs" role="tablist">
+            <button type="button" class="home-mode-btn ${ui.mtPane === 'passage' ? 'active' : ''}" data-mt-pane="passage">${isList ? 'Audio & Transcript' : 'Bài đọc (Highlight)'}</button>
+            <button type="button" class="home-mode-btn ${ui.mtPane === 'questions' ? 'active' : ''}" data-mt-pane="questions">Câu hỏi (${Object.keys(ui.mtAnswers).length}/${qs.length})</button>
+          </div>
+
+          <div class="mt-split">
+            <section class="mt-pane mt-passage-pane ${ui.mtPane === 'passage' ? 'mob-show' : ''}">
+              <div class="mt-toolbar">
+                ${isList ? `
+                  <button type="button" class="pill-btn primary" id="mtPlayAudio10">Nghe 1.0x</button>
+                  <button type="button" class="pill-btn" id="mtPlayAudio085">Chậm 0.85x</button>
+                  <button type="button" class="pill-btn" id="mtStopAudio">Dừng</button>
+                  <button type="button" class="copy-btn" id="mtToggleScript">${ui.mtShowTranscript ? 'Ẩn Transcript' : 'Hiện Transcript'}</button>
+                ` : `
+                  <button type="button" class="copy-btn ${ui.mtHighlightMode ? 'active' : ''}" id="mtToggleHlBtn">${ui.mtHighlightMode ? 'Đang bật Bôi vàng (chạm câu)' : 'Bôi vàng Highlight'}</button>
+                  <button type="button" class="copy-btn" id="mtHlSelectionBtn">Bôi chữ đang chọn</button>
+                `}
+              </div>
+
+              ${(!isList || ui.mtShowTranscript) ? `
+                <div class="mt-passage-body" id="mtPassageBody">
+                  ${mt.sentences.map((sent, idx) => {
+                    const isEv = ui.mtSubmitted && ui.mtFocusEvIdx === idx;
+                    const isHl = Boolean(ui.mtHighlightedSents[idx]);
+                    return `<span id="mtSent_${idx}" class="mt-sent ${isHl ? 'user-hl' : ''} ${isEv ? 'ev-glow' : ''}" data-mt-sent="${idx}">${escHtml(sent)}</span> `;
+                  }).join('')}
+                </div>
+              ` : `
+                <div class="empty-state" style="margin-top:10px;">
+                  <h3>Đang ẩn Transcript như thi thật</h3>
+                  <p>Bấm <strong>Nghe 1.0x</strong> phía trên rồi chuyển sang tab <strong>Câu hỏi</strong> để chọn đáp án. Sau khi nộp bài, Transcript sẽ tự mở kèm tô sáng dẫn chứng!</p>
+                </div>
+              `}
+            </section>
+
+            <section class="mt-pane mt-questions-pane ${ui.mtPane === 'questions' ? 'mob-show' : ''}">
+              ${ui.mtSubmitted ? `
+                <div class="mt-score-banner">
+                  <div>
+                    <strong>Kết quả Hậu kiểm: ${correctCount}/${qs.length} câu đúng</strong>
+                    <p style="margin:2px 0 0;font-size:0.79rem;opacity:0.9;">Lỗi sai đã tự động ghi vào sổ lỗi <strong>Dexie (mistakes)</strong>. Bấm <em>Soi câu dẫn chứng</em> để nhảy tới đúng câu trong bài!</p>
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="mt-q-list">
+                ${qs.map((q, qIdx) => {
+                  const picked = ui.mtAnswers[q.id];
+                  const isOk = picked === q.correct;
+                  return `
+                    <article class="mt-q-card ${ui.mtSubmitted ? (isOk ? 'q-ok' : 'q-err') : ''}">
+                      <div class="mt-q-top">
+                        <span class="trap-num-badge">Câu ${qIdx + 1} • ${escHtml(q.type)}</span>
+                        ${ui.mtSubmitted ? `<span class="status-tag ${isOk ? 'done' : 'doing'}">${isOk ? 'Đúng ✓' : 'Sai ✗'}</span>` : ''}
+                      </div>
+                      <p class="mt-q-prompt">${escHtml(q.prompt)}</p>
+                      <div class="trap-choices">
+                        ${q.options.map((opt) => {
+                          let cls = 'trap-choice-btn';
+                          if (ui.mtSubmitted) {
+                            if (opt === q.correct) cls += ' correct';
+                            else if (opt === picked) cls += ' wrong';
+                          } else if (opt === picked) {
+                            cls += ' picked';
+                          }
+                          return `<button type="button" class="${cls}" data-mt-ans="${escHtml(q.id)}" data-mt-val="${escHtml(opt)}" ${ui.mtSubmitted ? 'disabled' : ''}>${escHtml(opt)}</button>`;
+                        }).join('')}
+                      </div>
+                      ${ui.mtSubmitted ? `
+                        <div class="mt-forensics">
+                          <div class="mt-forensics-top">
+                            <span class="lt-cat-pill">${escHtml(q.trapType)}</span>
+                            <button type="button" class="copy-btn active" data-mt-ev="${q.evIdx}">Soi câu dẫn chứng ↗</button>
+                          </div>
+                          <p class="mt-para-line"><strong>Paraphrase:</strong> ${escHtml(q.paraphrase)}</p>
+                          <p class="mt-why-line">${escHtml(q.why)}</p>
+                        </div>
+                      ` : ''}
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="mt-footer-bar">
+                ${!ui.mtSubmitted
+                  ? `<button type="button" class="pill-btn primary" id="submitMtBtn" style="width:100%;justify-content:center;">Nộp bài &amp; Giải phẫu đáp án</button>`
+                  : `<button type="button" class="pill-btn primary" id="restartMtBtn" style="width:100%;justify-content:center;">Làm lại Micro-Test</button>`
+                }
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderDictationStudio() {
+    const sets = DICTATION_SETS || [];
+    const curr = sets[ui.dicIdx % (sets.length || 1)];
+    if (!curr) return '';
+    return `
+      <div class="card dictation-card">
+        <div class="template-head" style="margin-bottom:6px;">
+          <div>
+            <span class="goal-kicker">DICTATION STUDIO • DIFF CHÍNH TẢ</span>
+            <h3 class="card-title" style="margin:2px 0 0;">Chép chính tả từng câu (${ui.dicIdx + 1}/${sets.length})</h3>
+          </div>
+          <button type="button" class="copy-btn" id="nextDicBtn">Câu tiếp →</button>
+        </div>
+        <div class="lesson-pill-row" style="margin-bottom:6px;">
+          <span class="goal-meta-pill bloom">${escHtml(curr.part)}</span>
+          <span class="section-meta">${escHtml(curr.hint)}</span>
+        </div>
+        <div class="mp3-controls" style="margin-bottom:10px;">
+          <button type="button" class="pill-btn primary" id="playDicBtn">Nghe câu (${ui.dicRate}x)</button>
+          ${[0.75, 0.85, 1.0, 1.25].map((r) => `
+            <button type="button" class="chip ${ui.dicRate === r ? 'active' : ''}" data-dic-rate="${r}">${r}x</button>
+          `).join('')}
+        </div>
+        <textarea id="dictationInput" class="scanner-textarea" style="min-height:84px;" placeholder="Nghe kỹ và gõ lại chính xác từng từ (chú ý âm cuối -s / -ed và con số)...">${escHtml(ui.dicInput)}</textarea>
+        <div class="scanner-actions" style="margin-top:8px;">
+          <button type="button" class="pill-btn primary" id="checkDicBtn">Chấm chính tả (Diff)</button>
+          <button type="button" class="pill-btn" id="revealDicBtn">Hiện đáp án gốc</button>
+        </div>
+        ${ui.dicResult ? `
+          <div class="dic-result-box">
+            <div class="lt-report-head" style="margin-bottom:6px;">
+              <strong>Độ chính xác: ${ui.dicResult.pct}% (${ui.dicResult.matchedWords}/${ui.dicResult.totalWords} từ)</strong>
+              <span class="section-meta">Xanh = Đúng • Đỏ = Thiếu/Sai</span>
+            </div>
+            <div class="dic-diff-view">${ui.dicResult.html}</div>
+            ${ui.dicResult.endingAlerts.length ? `
+              <div class="trap-takeaway" style="margin-top:8px;">
+                <strong>⚠ Thiếu âm cuối (-s / -ed):</strong> ${escHtml(ui.dicResult.endingAlerts.join(', '))}
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function renderWaveMp3Studio() {
+    return `
+      <div class="studio-card">
+        <div class="template-head" style="margin-bottom:6px;">
+          <div>
+            <span class="goal-kicker">WAVESURFER.JS • A–B LOOP</span>
+            <h3 class="card-title" style="margin:2px 0 0;">Luyện nghe sóng âm MP3 từ máy</h3>
+          </div>
+          <label class="copy-btn" for="mp3FileInput" style="cursor:pointer;">${ui.mp3Name ? 'Đổi file' : 'Mở MP3'}</label>
+        </div>
+        <input id="mp3FileInput" type="file" accept="audio/*" class="sr-only">
+        ${ui.mp3Url ? `
+          <p class="section-meta" style="margin:0 0 6px;">Đang nạp: <strong>${escHtml(ui.mp3Name)}</strong>${ui.wsLoopA !== null ? ` • Lặp A (${ui.wsLoopA.toFixed(1)}s)${ui.wsLoopB !== null ? ` → B (${ui.wsLoopB.toFixed(1)}s)` : ''}` : ''}</p>
+          <div id="mp3WaveBox" class="wave-box"></div>
+          <audio id="localAudioEl" class="audio-native" controls src="${ui.mp3Url}"></audio>
+          <div class="mp3-controls">
+            <button type="button" class="pill-btn primary" id="wsPlayToggleBtn">Phát / Dừng sóng</button>
+            <button type="button" class="pill-btn" id="seekBack3">-3s</button>
+            <button type="button" class="pill-btn" id="seekBack5">-5s</button>
+            <button type="button" class="pill-btn" id="seekFwd5">+5s</button>
+          </div>
+          <div class="mp3-controls" style="margin-top:6px;">
+            <button type="button" class="chip ${ui.wsLoopA !== null ? 'active' : ''}" id="wsSetABtn">Đặt điểm A</button>
+            <button type="button" class="chip ${ui.wsLoopB !== null ? 'active' : ''}" id="wsSetBBtn">Đặt điểm B</button>
+            ${ui.wsLoopA !== null ? `<button type="button" class="chip" id="wsClearLoopBtn">Tắt lặp A–B</button>` : ''}
+            ${[0.75, 0.85, 1.0, 1.25].map((r) => `<button type="button" class="chip ${ui.wsRate === r ? 'active' : ''}" data-mp3-rate="${r}">${r}x</button>`).join('')}
+          </div>
+        ` : `<p class="section-meta" style="margin:0;">Chọn file MP3/M4A bài nghe từ điện thoại để vẽ sóng âm WaveSurfer, tua -3s/-5s và lặp đoạn A–B nghe bẫy.</p>`}
+      </div>
+    `;
+  }
+
+  function renderOfficialPracticeHub(defaultSkill) {
+    const activeF = ui.linksFilter || 'all';
+    const filtered = activeF === 'all'
+      ? OFFICIAL_PRACTICE_LINKS
+      : OFFICIAL_PRACTICE_LINKS.filter((lk) => lk.skills.includes(activeF));
+    return `
+      <div class="card official-links-card">
+        <span class="goal-kicker">KHO ĐỀ THI THẬT MIỄN PHÍ (7 NGUỒN CHỌN LỌC)</span>
+        <h3 class="card-title" style="margin:3px 0 8px;">Luyện Full Test (British Council • IDP • DOL • STUDY4)</h3>
+        <div class="chip-row" style="padding:0 0 10px;">
+          <button type="button" class="chip ${activeF === 'all' ? 'active' : ''}" data-links-filter="all">Tất cả (7)</button>
+          <button type="button" class="chip ${activeF === 'reading' ? 'active' : ''}" data-links-filter="reading">Reading</button>
+          <button type="button" class="chip ${activeF === 'listening' ? 'active' : ''}" data-links-filter="listening">Listening</button>
+          <button type="button" class="chip ${activeF === 'computer' ? 'active' : ''}" data-links-filter="computer">Thi máy thật</button>
+        </div>
+        <div class="official-links-list">
+          ${filtered.map((lk) => `
+            <a class="official-link-item" href="${escHtml(lk.url)}" target="_blank" rel="noopener noreferrer">
+              <div class="official-link-body">
+                <span class="official-link-badge">${escHtml(lk.badge)}</span>
+                <strong class="official-link-title">${escHtml(lk.title)}</strong>
+                <span class="official-link-desc">${escHtml(lk.desc)}</span>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   // --- VIEW B: LESSON DETAIL (PEDAGOGICAL MICRO-CARDS + 4-CRITERIA X-RAY + BAND SLIDER) ---
   function renderLessonDetail(lessonId) {
     const lesson = getAllLessons().find((l) => l.id === lessonId);
@@ -2122,38 +2574,19 @@
         </div>
       `;
 
-      // Listening MP3 Local Player with -5s seek
+      // Listening MP3 WaveSurfer Studio
       if (isListening) {
-        segHtml += `
-          <div class="studio-card">
-            <h3 class="card-title">Luyện nghe file MP3 từ điện thoại</h3>
-            <p class="section-meta" style="margin:0 0 10px;">Mở file audio giáo trình trên máy, hỗ trợ tua lùi 5 giây để nghe lại bẫy distractors.</p>
-            <label class="pill-btn" for="mp3FileInput" style="display:inline-flex;cursor:pointer;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <span>${ui.mp3Name ? escHtml(ui.mp3Name) : 'Chọn file MP3 / M4A'}</span>
-            </label>
-            <input id="mp3FileInput" type="file" accept="audio/*" class="sr-only">
-            ${ui.mp3Url ? `
-              <audio id="localAudioEl" class="audio-native" controls src="${ui.mp3Url}"></audio>
-              <div class="mp3-controls">
-                <button type="button" class="pill-btn" id="seekBack5">-5 giây</button>
-                <button type="button" class="pill-btn" id="seekFwd5">+5 giây</button>
-                <button type="button" class="pill-btn" data-mp3-rate="0.85">0.85x</button>
-                <button type="button" class="pill-btn" data-mp3-rate="1.0">1.0x</button>
-              </div>
-            ` : ''}
-          </div>
-        `;
+        segHtml += renderWaveMp3Studio();
       }
 
-      // Speaking Voice Recorder
+      // Speaking Voice Recorder + WaveSurfer Waveform
       if (isSpeaking) {
         segHtml += `
           <div class="studio-card">
-            <h3 class="card-title">Ghi âm giọng nói & Nghe lại tại chỗ</h3>
+            <h3 class="card-title">Ghi âm giọng nói &amp; Sóng âm (WaveSurfer)</h3>
             <div class="recorder-status">
               <span class="rec-dot ${ui.isRecording ? 'recording' : ''}"></span>
-              <span id="recStatusText">${ui.isRecording ? `Đang ghi âm... ${formatSec(ui.recSeconds)}` : (ui.recUrl ? 'Đã ghi âm xong — bấm Play để nghe lại âm cuối!' : 'Bấm Bắt đầu để nói thử câu trả lời của bạn.')}</span>
+              <span id="recStatusText">${ui.isRecording ? `Đang ghi âm... ${formatSec(ui.recSeconds)}` : (ui.recUrl ? 'Đã ghi âm xong — xem sóng âm & bấm Play kiểm tra âm cuối!' : 'Bấm Bắt đầu để nói thử câu trả lời của bạn.')}</span>
             </div>
             <div class="mp3-controls">
               ${!ui.isRecording
@@ -2161,7 +2594,7 @@
                 : `<button type="button" class="pill-btn danger" id="stopRecBtn">Dừng ghi âm</button>`
               }
             </div>
-            ${ui.recUrl ? `<audio class="audio-native" controls src="${ui.recUrl}"></audio>` : ''}
+            ${ui.recUrl ? `<div id="speakWaveBox" class="wave-box"></div><audio class="audio-native" controls src="${ui.recUrl}"></audio>` : ''}
           </div>
         `;
       }
@@ -2226,13 +2659,19 @@
         </summary>
         <textarea id="lessonNoteInput" class="note-area" style="margin-top:10px;" placeholder="Ghi lại lỗi bạn hay sai hoặc cụm từ tâm đắc cho dạng này...">${escHtml(noteVal)}</textarea>
       </details>
+      ${renderMicroTestModal()}
     `;
 
-    // Auto-scroll active tab into view so tabs 4, 5, 6 are always clearly visible
+    // Auto-scroll active tab & mount WaveSurfer waveforms if present
     requestAnimationFrame(() => {
       const activeTabEl = appMain.querySelector('.detail-tab.active');
       if (activeTabEl) {
         activeTabEl.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+      }
+      if (ui.mp3Url && document.getElementById('mp3WaveBox')) {
+        mountWaveSurfer('mp3WaveBox', ui.mp3Url);
+      } else if (ui.recUrl && document.getElementById('speakWaveBox')) {
+        mountWaveSurfer('speakWaveBox', ui.recUrl);
       }
     });
   }
@@ -2430,9 +2869,28 @@
               : `<button type="button" class="pill-btn danger" id="stopRecBtn">Dừng ghi âm</button>`
             }
           </div>
-          ${ui.recUrl ? `<audio class="audio-native" controls src="${ui.recUrl}"></audio>` : ''}
+          ${ui.recUrl ? `<div id="speakWaveBox" class="wave-box"></div><audio class="audio-native" controls src="${ui.recUrl}"></audio>` : ''}
         </div>
       `;
+    }
+
+    // 2B. MICRO-TEST 10-MINUTE COMPUTER SIMULATOR + DICTATION STUDIO (READING & LISTENING)
+    if (lesson.category === 'reading' || lesson.category === 'listening') {
+      const isList = lesson.category === 'listening';
+      html += `
+        <div class="card micro-test-banner">
+          <span class="goal-kicker">PHÒNG THI THỬ CHUẨN MÁY TÍNH • HẬU KIỂM FORENSICS</span>
+          <h3 class="card-title" style="margin:3px 0 6px;">Micro-Test 10 phút (${isList ? 'Listening Part 1–4' : 'Reading Academic'})</h3>
+          <p class="section-meta" style="margin:0 0 10px;">Chia đôi màn hình / trượt nhanh Đọc ↔ Câu hỏi, bôi vàng Highlight trực tiếp, nộp bài tự cuộn &amp; tô sáng đúng câu dẫn chứng + ghi lỗi vào Dexie.</p>
+          <button type="button" class="pill-btn primary" data-start-mt="${lesson.category}" style="width:100%;justify-content:center;">
+            Bắt đầu Micro-Test 10 phút →
+          </button>
+        </div>
+      `;
+      if (isList) {
+        html += renderDictationStudio();
+        html += renderWaveMp3Studio();
+      }
     }
 
     // 3. 30-SECOND INTERACTIVE SPOT-THE-TRAP DRILLS
@@ -2477,11 +2935,10 @@
       `;
     }
 
-    // 4. PARAPHRASE MATRIX + OFFICIAL FREE PRACTICE LINKS (READING & LISTENING)
+    // 4. PARAPHRASE MATRIX + 7-PORTAL FREE PRACTICE HUB (READING & LISTENING)
     if (lesson.category === 'reading' || lesson.category === 'listening') {
       const skillName = lesson.category === 'reading' ? 'Reading' : 'Listening';
       const subset = PARAPHRASE_MATRIX.filter((p) => p.skill === skillName).slice(0, 8);
-      const links = OFFICIAL_PRACTICE_LINKS.filter((lk) => lk.skills.includes(lesson.category));
       html += `
         <div class="card">
           <div class="template-head">
@@ -2502,22 +2959,7 @@
           </div>
         </div>
 
-        <div class="card official-links-card">
-          <span class="goal-kicker">NGUỒN CHÍNH THỐNG MIỄN PHÍ</span>
-          <h3 class="card-title" style="margin:3px 0 8px;">Kho Đề Thi Thật Miễn Phí (British Council &amp; IDP)</h3>
-          <div class="official-links-list">
-            ${links.map((lk) => `
-              <a class="official-link-item" href="${escHtml(lk.url)}" target="_blank" rel="noopener noreferrer">
-                <div class="official-link-body">
-                  <span class="official-link-badge">${escHtml(lk.badge)}</span>
-                  <strong class="official-link-title">${escHtml(lk.title)}</strong>
-                  <span class="official-link-desc">${escHtml(lk.desc)}</span>
-                </div>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
-            `).join('')}
-          </div>
-        </div>
+        ${renderOfficialPracticeHub(lesson.category)}
       `;
     }
 
@@ -4202,25 +4644,221 @@
       return;
     }
 
-    // 9. MP3 Seek & Speed
+    // 9. Phase 3: Micro-Test 10m, Dictation Studio, WaveSurfer A-B Loop & Links Filter
+    const startMtBtn = target.closest('[data-start-mt]');
+    if (startMtBtn) {
+      startMicroTest(startMtBtn.getAttribute('data-start-mt'));
+      return;
+    }
+    if (target.closest('#closeMtBtn')) {
+      stopSpeech();
+      stopMtTimer();
+      ui.mtActive = null;
+      render();
+      return;
+    }
+    const mtPaneBtn = target.closest('[data-mt-pane]');
+    if (mtPaneBtn) {
+      ui.mtPane = mtPaneBtn.getAttribute('data-mt-pane');
+      render();
+      return;
+    }
+    if (target.closest('#mtToggleHlBtn')) {
+      ui.mtHighlightMode = !ui.mtHighlightMode;
+      render();
+      return;
+    }
+    if (target.closest('#mtHlSelectionBtn')) {
+      const sel = window.getSelection && window.getSelection();
+      if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+        const range = sel.getRangeAt(0);
+        const bodyEl = document.getElementById('mtPassageBody');
+        if (bodyEl && bodyEl.contains(range.commonAncestorContainer)) {
+          try {
+            const mark = document.createElement('mark');
+            mark.className = 'mt-user-mark';
+            range.surroundContents(mark);
+            sel.removeAllRanges();
+            showToast('Đã bôi vàng đoạn chữ chọn!');
+          } catch (_) {
+            showToast('Hãy chọn trong cùng 1 câu hoặc bật "Bôi vàng (chạm câu)"!');
+          }
+        }
+      } else {
+        showToast('Hãy bôi đen 1 cụm từ trong bài đọc trước, hoặc bật chế độ chạm câu!');
+      }
+      return;
+    }
+    const mtSentEl = target.closest('[data-mt-sent]');
+    if (mtSentEl && ui.mtHighlightMode) {
+      const idx = Number(mtSentEl.getAttribute('data-mt-sent'));
+      ui.mtHighlightedSents[idx] = !ui.mtHighlightedSents[idx];
+      render();
+      return;
+    }
+    const mtAnsBtn = target.closest('[data-mt-ans]');
+    if (mtAnsBtn && !ui.mtSubmitted) {
+      ui.mtAnswers[mtAnsBtn.getAttribute('data-mt-ans')] = mtAnsBtn.getAttribute('data-mt-val');
+      render();
+      return;
+    }
+    if (target.closest('#submitMtBtn')) {
+      submitMicroTest();
+      return;
+    }
+    if (target.closest('#restartMtBtn') && ui.mtActive) {
+      startMicroTest(ui.mtActive.skill);
+      return;
+    }
+    const mtEvBtn = target.closest('[data-mt-ev]');
+    if (mtEvBtn) {
+      const evIdx = Number(mtEvBtn.getAttribute('data-mt-ev'));
+      ui.mtFocusEvIdx = evIdx;
+      ui.mtPane = 'passage';
+      ui.mtShowTranscript = true;
+      render();
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`mtSent_${evIdx}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      return;
+    }
+    if (target.closest('#mtPlayAudio10') && ui.mtActive) {
+      speakText(ui.mtActive.sentences.join(' '), 1.0, ui.voiceGender);
+      return;
+    }
+    if (target.closest('#mtPlayAudio085') && ui.mtActive) {
+      speakText(ui.mtActive.sentences.join(' '), 0.85, ui.voiceGender);
+      return;
+    }
+    if (target.closest('#mtStopAudio')) {
+      stopSpeech();
+      return;
+    }
+    if (target.closest('#mtToggleScript')) {
+      ui.mtShowTranscript = !ui.mtShowTranscript;
+      render();
+      return;
+    }
+
+    // Dictation Studio handlers
+    if (target.closest('#playDicBtn') && DICTATION_SETS.length) {
+      const curr = DICTATION_SETS[ui.dicIdx % DICTATION_SETS.length];
+      speakText(curr.text, ui.dicRate, ui.voiceGender);
+      return;
+    }
+    const dicRateBtn = target.closest('[data-dic-rate]');
+    if (dicRateBtn) {
+      ui.dicRate = Number(dicRateBtn.getAttribute('data-dic-rate')) || 1.0;
+      render();
+      return;
+    }
+    if (target.closest('#checkDicBtn') && DICTATION_SETS.length) {
+      const curr = DICTATION_SETS[ui.dicIdx % DICTATION_SETS.length];
+      const ta = document.getElementById('dictationInput');
+      const typed = (ta ? ta.value : ui.dicInput || '').trim();
+      if (!typed) {
+        showToast('Hãy gõ những gì bạn nghe được trước khi chấm!');
+        return;
+      }
+      ui.dicInput = typed;
+      ui.dicResult = computeDictationDiff(curr.text, typed);
+      if (DB && DB.isAvailable) {
+        DB.logTestSession({ skill: 'listening', mode: 'dictation', rawScore: ui.dicResult.pct, band: `${ui.dicResult.pct}%` });
+        if (ui.dicResult.endingAlerts.length) {
+          DB.logMistake({
+            skill: 'listening',
+            category: 'Thiếu âm cuối -s/-ed',
+            lessonId: ui.activeLessonId || 'dictation',
+            original: typed.slice(0, 100),
+            fix: ui.dicResult.endingAlerts.join(', '),
+            rule: `Dictation thiếu âm cuối -s/-ed ở: ${ui.dicResult.endingAlerts.join(', ')}`
+          });
+        }
+      }
+      render();
+      return;
+    }
+    if (target.closest('#revealDicBtn') && DICTATION_SETS.length) {
+      const curr = DICTATION_SETS[ui.dicIdx % DICTATION_SETS.length];
+      ui.dicResult = computeDictationDiff(curr.text, curr.text);
+      ui.dicInput = curr.text;
+      render();
+      return;
+    }
+    if (target.closest('#nextDicBtn') && DICTATION_SETS.length) {
+      ui.dicIdx = (ui.dicIdx + 1) % DICTATION_SETS.length;
+      ui.dicInput = '';
+      ui.dicResult = null;
+      render();
+      return;
+    }
+
+    // Official Practice Links skill filter
+    const linksFBtn = target.closest('[data-links-filter]');
+    if (linksFBtn) {
+      ui.linksFilter = linksFBtn.getAttribute('data-links-filter');
+      render();
+      return;
+    }
+
+    // WaveSurfer & MP3 Seek / A-B Loop / Speed
+    if (target.closest('#wsPlayToggleBtn')) {
+      if (wsInstance) wsInstance.playPause();
+      else {
+        const audio = document.getElementById('localAudioEl');
+        if (audio) audio.paused ? audio.play() : audio.pause();
+      }
+      return;
+    }
+    if (target.closest('#seekBack3')) {
+      if (wsInstance) wsInstance.setTime(Math.max(0, wsInstance.getCurrentTime() - 3));
+      const audio = document.getElementById('localAudioEl');
+      if (audio) audio.currentTime = Math.max(0, audio.currentTime - 3);
+      return;
+    }
     if (target.closest('#seekBack5')) {
+      if (wsInstance) wsInstance.setTime(Math.max(0, wsInstance.getCurrentTime() - 5));
       const audio = document.getElementById('localAudioEl');
       if (audio) audio.currentTime = Math.max(0, audio.currentTime - 5);
       return;
     }
     if (target.closest('#seekFwd5')) {
+      if (wsInstance) wsInstance.setTime(Math.min(wsInstance.getDuration() || 9999, wsInstance.getCurrentTime() + 5));
       const audio = document.getElementById('localAudioEl');
       if (audio) audio.currentTime = Math.min(audio.duration || audio.currentTime + 5, audio.currentTime + 5);
       return;
     }
+    if (target.closest('#wsSetABtn')) {
+      const t = wsInstance ? wsInstance.getCurrentTime() : ((document.getElementById('localAudioEl') || {}).currentTime || 0);
+      ui.wsLoopA = t;
+      showToast(`Đã đặt điểm lặp A tại ${t.toFixed(1)}s`);
+      render();
+      return;
+    }
+    if (target.closest('#wsSetBBtn')) {
+      const t = wsInstance ? wsInstance.getCurrentTime() : ((document.getElementById('localAudioEl') || {}).currentTime || 0);
+      ui.wsLoopB = t;
+      showToast(`Đã đặt điểm lặp B tại ${t.toFixed(1)}s — đang lặp A–B!`);
+      render();
+      return;
+    }
+    if (target.closest('#wsClearLoopBtn')) {
+      ui.wsLoopA = null;
+      ui.wsLoopB = null;
+      showToast('Đã tắt lặp đoạn A–B');
+      render();
+      return;
+    }
     const rateBtn = target.closest('[data-mp3-rate]');
     if (rateBtn) {
-      const audio = document.getElementById('localAudioEl');
       const r = Number(rateBtn.getAttribute('data-mp3-rate'));
-      if (audio) {
-        audio.playbackRate = r;
-        showToast(`Tốc độ phát MP3: ${r}x`);
-      }
+      ui.wsRate = r;
+      if (wsInstance) wsInstance.setPlaybackRate(r);
+      const audio = document.getElementById('localAudioEl');
+      if (audio) audio.playbackRate = r;
+      showToast(`Tốc độ phát: ${r}x`);
+      render();
       return;
     }
 
@@ -4453,6 +5091,8 @@
       const ph = e.target.getAttribute('data-placeholder') || '';
       const val = e.target.textContent.trim();
       e.target.classList.toggle('filled', val.length > 0 && val !== ph);
+    } else if (e.target.id === 'dictationInput') {
+      ui.dicInput = e.target.value;
     } else if (e.target.id === 'scannerInput') {
       ui.scannerInput = e.target.value;
     } else if (e.target.id === 'vocabHubSearch') {

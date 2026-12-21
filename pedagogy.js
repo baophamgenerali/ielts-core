@@ -655,6 +655,189 @@ window.IELTS_PEDAGOGY = (function () {
     }
   };
 
+  // =========================================================================
+  // 9. MICRO-TESTS (10-MINUTE COMPUTER-DELIVERED SIMULATOR + POST-TEST FORENSICS)
+  // =========================================================================
+  const MICRO_TESTS = {
+    reading: [
+      {
+        id: 'mt-read-vertical',
+        title: 'Micro-Test Reading: Vertical Farming in Modern Cities',
+        durationSec: 600,
+        skill: 'reading',
+        sentences: [
+          'As urban populations expand rapidly, traditional horizontal agriculture struggles to meet growing food demand without clearing more forests.',
+          'Vertical farming, which grows crops in stacked indoor layers under LED lights, has emerged as a promising supplement to conventional farms.',
+          'Proponents highlight that indoor farms use up to 90 percent less water than open fields because moisture is continuously recycled.',
+          'Furthermore, locating farms inside city warehouses dramatically reduces transport distances, keeping leafy greens fresher while cutting delivery emissions.',
+          'However, critics point out that vertical farms are currently limited mainly to fast-growing herbs and lettuce rather than staple grains like wheat or rice.',
+          'Another major barrier is high electricity bills, since artificial lighting and climate control systems consume far more power than free sunlight.',
+          'Although many investors believe renewable energy will eventually make indoor farming affordable for everyone, researchers caution that it is unlikely to replace open-field agriculture completely.'
+        ],
+        questions: [
+          {
+            id: 'q1',
+            type: 'TFNG',
+            prompt: 'Vertical farms require significantly less water than traditional outdoor fields.',
+            options: ['TRUE', 'FALSE', 'NOT GIVEN'],
+            correct: 'TRUE',
+            evIdx: 2,
+            trapType: 'Paraphrase trực tiếp (Số liệu)',
+            paraphrase: 'significantly less water ↔ up to 90 percent less water | outdoor fields ↔ open fields',
+            why: 'Câu 3 nêu rõ trang trại thẳng đứng dùng ít hơn tới 90% nước so với ruộng ngoài trời nhờ tái tuần hoàn độ ẩm.'
+          },
+          {
+            id: 'q2',
+            type: 'TFNG',
+            prompt: 'All types of staple crops such as wheat and rice are now profitably grown in vertical farms.',
+            options: ['TRUE', 'FALSE', 'NOT GIVEN'],
+            correct: 'FALSE',
+            evIdx: 4,
+            trapType: 'Bẫy lượng từ (All vs limited mainly to)',
+            paraphrase: 'All types of staple crops ↔ limited mainly to herbs and lettuce rather than wheat or rice',
+            why: 'Câu 5 mâu thuẫn trực tiếp: hiện tại mới chủ yếu trồng rau thơm và xà lách, KHÔNG phải lúa mì hay gạo.'
+          },
+          {
+            id: 'q3',
+            type: 'TFNG',
+            prompt: 'Vegetables grown in vertical farms taste noticeably sweeter than conventionally grown ones.',
+            options: ['TRUE', 'FALSE', 'NOT GIVEN'],
+            correct: 'NOT GIVEN',
+            evIdx: 3,
+            trapType: 'Bẫy so sánh ngoài bài (Not Given)',
+            paraphrase: 'fresher (tươi hơn) ≠ sweeter (ngọt hơn)',
+            why: 'Câu 4 chỉ nói rau xanh tươi hơn (fresher), hoàn toàn KHÔNG đề cập đến vị ngọt (sweeter).'
+          },
+          {
+            id: 'q4',
+            type: 'MCQ',
+            prompt: 'What is identified as a major financial drawback of indoor vertical farming?',
+            options: [
+              'A) High water recycling fees',
+              'B) Expensive electricity consumption for lighting and climate control',
+              'C) Long-distance shipping to supermarkets'
+            ],
+            correct: 'B) Expensive electricity consumption for lighting and climate control',
+            evIdx: 5,
+            trapType: 'Bẫy trùng từ / Trái ngược',
+            paraphrase: 'major financial drawback ↔ Another major barrier is high electricity bills',
+            why: 'Câu 6 nêu thẳng rào cản lớn là hóa đơn tiền điện cao cho hệ thống đèn LED và điều hòa khí hậu.'
+          },
+          {
+            id: 'q5',
+            type: 'YNNG',
+            prompt: 'Researchers agree that vertical farming will soon completely replace traditional agriculture.',
+            options: ['YES', 'NO', 'NOT GIVEN'],
+            correct: 'NO',
+            evIdx: 6,
+            trapType: 'Bẫy quan điểm (Investors vs Researchers)',
+            paraphrase: 'completely replace ↔ unlikely to replace open-field agriculture completely',
+            why: 'Câu 7 đối lập trực tiếp: các nhà nghiên cứu cảnh báo rằng nó KHÔNG có khả năng thay thế hoàn toàn nông nghiệp truyền thống.'
+          }
+        ]
+      }
+    ],
+    listening: [
+      {
+        id: 'mt-list-campus',
+        title: 'Micro-Test Listening: Campus Fitness & Project Briefing',
+        durationSec: 600,
+        skill: 'listening',
+        sentences: [
+          'Receptionist: Welcome to Greenfield Sports Centre! Our student membership used to be thirty-five pounds a month, but from this term we lowered it to twenty-eight pounds.',
+          'Student: Great! Can I book the swimming pool for Tuesday morning at eight thirty?',
+          'Receptionist: Let me check... Oh, sorry, Tuesday morning is reserved for school training. We have open lanes on Thursday morning at eight thirty instead.',
+          'Tutor: For your renewable energy group presentation, Liam suggested covering five different countries.',
+          'Maya: That’s true, five countries sounds impressive, but we only have ten minutes, so comparing just two cities in depth would be much clearer.',
+          'Liam: Fair point. On second thoughts, focusing on two cities is definitely the smarter plan.',
+          'Lecturer: Turning now to the main challenge of urban wind turbines, noise complaints are actually minor; the primary obstacle is irregular wind speed caused by tall surrounding buildings.'
+        ],
+        questions: [
+          {
+            id: 'lq1',
+            type: 'MCQ',
+            prompt: 'How much does a student membership cost per month right now?',
+            options: ['A) £35', 'B) £28', 'C) £30'],
+            correct: 'B) £28',
+            evIdx: 0,
+            trapType: 'Bẫy thông tin cũ (used to be)',
+            paraphrase: 'right now ↔ from this term we lowered it to twenty-eight pounds',
+            why: '£35 là giá cũ ("used to be"). Đáp án hiện tại là £28.'
+          },
+          {
+            id: 'lq2',
+            type: 'MCQ',
+            prompt: 'When will the student use the swimming pool?',
+            options: ['A) Tuesday at 8:30', 'B) Thursday at 8:30', 'C) Friday at 8:30'],
+            correct: 'B) Thursday at 8:30',
+            evIdx: 2,
+            trapType: 'Bẫy tự sửa (Oh, sorry... instead)',
+            paraphrase: 'open lanes on Thursday morning instead',
+            why: 'Sáng thứ Ba đã kín lịch trường học; nhân viên sửa sang sáng thứ Năm ("instead").'
+          },
+          {
+            id: 'lq3',
+            type: 'MCQ',
+            prompt: 'What do Liam and Maya finally decide for their presentation?',
+            options: ['A) Cover five countries', 'B) Compare two cities in depth', 'C) Extend the talk to 20 minutes'],
+            correct: 'B) Compare two cities in depth',
+            evIdx: 5,
+            trapType: 'Bẫy đồng ý một phần (That’s true, but...)',
+            paraphrase: 'On second thoughts, focusing on two cities is the smarter plan',
+            why: 'Maya đồng ý 1 phần rồi phản bác 5 quốc gia; Liam chốt "On second thoughts" chọn 2 thành phố.'
+          },
+          {
+            id: 'lq4',
+            type: 'MCQ',
+            prompt: 'According to the lecturer, what is the primary obstacle for urban wind turbines?',
+            options: ['A) Noise complaints', 'B) Irregular wind speed from tall buildings', 'C) High land taxes'],
+            correct: 'B) Irregular wind speed from tall buildings',
+            evIdx: 6,
+            trapType: 'Bẫy Signposting & Phủ định nhẹ (actually minor)',
+            paraphrase: 'primary obstacle ↔ irregular wind speed caused by tall surrounding buildings',
+            why: 'Signpost "Turning now to..." dẫn vào mục thách thức; tiếng ồn chỉ là vấn đề nhỏ (minor), rào cản chính là tốc độ gió thất thường.'
+          }
+        ]
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 10. LISTENING DICTATION SETS (Trap-rich IELTS Part 1-4 Sentences)
+  // =========================================================================
+  const DICTATION_SETS = [
+    {
+      id: 'dic-1',
+      part: 'Part 1 • Bẫy giá cũ & số',
+      hint: 'Chú ý quá khứ "used to", âm cuối -s và con số.',
+      text: 'The student membership used to cost thirty pounds, but from this month it is twenty-five pounds.'
+    },
+    {
+      id: 'dic-2',
+      part: 'Part 2 • Bản đồ & giới từ vị trí',
+      hint: 'Nghe kỹ cụm "adjacent to", "opposite" và âm cuối -ed.',
+      text: 'The new picnic area is located adjacent to the duck pond and directly opposite the wooden bridge.'
+    },
+    {
+      id: 'dic-3',
+      part: 'Part 3 • Bẫy đồng ý một phần',
+      hint: 'Chú ý "That’s true, but..." và cụm chốt ý.',
+      text: 'That is true, historical background is useful, but our tutor advised us to focus on recent costs instead.'
+    },
+    {
+      id: 'dic-4',
+      part: 'Part 4 • Signposting & âm cuối -s/-ed',
+      hint: 'Bắt chuẩn từ dẫn đường và phân biệt danh từ số nhiều.',
+      text: 'Turning now to environmental benefits, vertical forests significantly lower indoor temperatures and absorb carbon emissions.'
+    },
+    {
+      id: 'dic-5',
+      part: 'Part 1 • Bẫy tự sửa & chính tả',
+      hint: 'Nghe kỹ cụm tự sửa "actually" và ngày trong tuần.',
+      text: 'I booked the seminar room for Wednesday afternoon, actually make that Thursday morning at nine fifteen.'
+    }
+  ];
+
   return {
     ANNOTATED_SAMPLES,
     CONTRAST_PAIRS,
@@ -664,6 +847,8 @@ window.IELTS_PEDAGOGY = (function () {
     PARAPHRASE_MATRIX,
     ROADMAP_PHASES,
     LEARNING_OBJECTIVES,
-    BAND_MORPH_SAMPLES
+    BAND_MORPH_SAMPLES,
+    MICRO_TESTS,
+    DICTATION_SETS
   };
 })();

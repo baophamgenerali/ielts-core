@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v7-os';
+const CACHE_NAME = 'ielts-core-v8-os';
 const ASSETS = [
   './',
   './index.html',
@@ -17,7 +17,9 @@ const ASSETS = [
 const CDN_LIBS = [
   'https://cdn.jsdelivr.net/npm/dexie@4/dist/dexie.min.js',
   'https://cdn.jsdelivr.net/npm/fuse.js@7/dist/fuse.min.js',
-  'https://cdn.jsdelivr.net/npm/ts-fsrs@5/dist/index.umd.js'
+  'https://cdn.jsdelivr.net/npm/ts-fsrs@5/dist/index.umd.js',
+  'https://cdn.jsdelivr.net/npm/wavesurfer.js@7/dist/wavesurfer.min.js',
+  'https://cdn.jsdelivr.net/npm/diff@5/dist/diff.min.js'
 ];
 
 const EXTERNAL_API_HOSTS = [
