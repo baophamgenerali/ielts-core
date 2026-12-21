@@ -416,6 +416,27 @@ window.IELTS_DB = (function () {
     }
   }
 
+  async function getMistakes(limit) {
+    if (!db) return [];
+    try {
+      const list = await db.mistakes.toArray();
+      list.sort((a, b) => (b.count || 1) - (a.count || 1) || (b.lastSeen || 0) - (a.lastSeen || 0));
+      return limit ? list.slice(0, limit) : list;
+    } catch (_) {
+      return [];
+    }
+  }
+
+  async function deleteMistake(id) {
+    if (!db || !id) return false;
+    try {
+      await db.mistakes.delete(Number(id));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   async function getTestLogs(limit) {
     if (!db) return [];
     try {
@@ -534,6 +555,8 @@ window.IELTS_DB = (function () {
     reviewCard,
     previewIntervals,
     logMistake,
+    getMistakes,
+    deleteMistake,
     logTestSession,
     getTestLogs,
     getAllCustomLessons,

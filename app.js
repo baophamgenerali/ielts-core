@@ -23,6 +23,7 @@
   } = window.IELTS_PEDAGOGY || {};
   const LIVE_API = window.IELTS_LIVE_API || null;
   const DB = window.IELTS_DB || null;
+  const RUBRIC = window.IELTS_RUBRIC || null;
 
   const OFFICIAL_PRACTICE_LINKS = [
     {
@@ -146,12 +147,13 @@
           mastered: Array.isArray(parsed.mastered) ? parsed.mastered : [],
           progress: parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
           masteredLessons: Array.isArray(parsed.masteredLessons) ? parsed.masteredLessons : [],
+          lastWritingBands: parsed.lastWritingBands && typeof parsed.lastWritingBands === 'object' ? parsed.lastWritingBands : { wt1: null, wt2: null },
           streak: Number(parsed.streak) || 1,
           lastVisit: parsed.lastVisit || ''
         };
       }
     } catch (_) {}
-    return { theme: 'light', pinned: [], savedVocab: [], notes: {}, checks: {}, drafts: {}, mastered: [], progress: {}, masteredLessons: [], streak: 1, lastVisit: '' };
+    return { theme: 'light', pinned: [], savedVocab: [], notes: {}, checks: {}, drafts: {}, mastered: [], progress: {}, masteredLessons: [], lastWritingBands: { wt1: null, wt2: null }, streak: 1, lastVisit: '' };
   }
 
   let store = loadStore();
@@ -209,6 +211,18 @@
     linterResults: null,
     ltLoading: false,
     ltResult: null,
+    rubricLoading: false,
+    rubricResult: null,
+    mistakes: [],
+    testLogs: [],
+    speakLabPart: 'part1',
+    speakTranscript: '',
+    speakInterim: '',
+    speakDurationSec: 30,
+    speakAnalysis: null,
+    speakPronChecks: { endings: false, stress: false, chunking: false },
+    speechRec: null,
+    speechRecSupported: Boolean(window.SpeechRecognition || window.webkitSpeechRecognition),
     lessonCollocLoading: false,
     lessonCollocs: {},
     scannerReadingLoading: false,
@@ -679,9 +693,16 @@
 
   async function refreshDbCards(shouldRender) {
     if (!DB || !DB.isAvailable) return;
-    const [all, due] = await Promise.all([DB.getAllVocabCards(), DB.getDueCards(Date.now())]);
+    const [all, due, mistakes, logs] = await Promise.all([
+      DB.getAllVocabCards(),
+      DB.getDueCards(Date.now()),
+      DB.getMistakes(40),
+      DB.getTestLogs(30)
+    ]);
     ui.dbCards = all;
     ui.dueCards = due;
+    ui.mistakes = mistakes || [];
+    ui.testLogs = logs || [];
     ui.dbReady = true;
     store.savedVocab = all.map((c) => ({
       id: c.id,
@@ -819,6 +840,9 @@
     store.theme = next.id;
     applyTheme();
     saveStore();
+    if (ui.tab === 'library' && !ui.activeLessonId && ui.homeView === 'roadmap') {
+      requestAnimationFrame(() => mountSkillRadarChart(computeSkillHeatmapData().radarBands));
+    }
     showToast(`Giao diện: ${next.label}`);
   });
 
@@ -1594,6 +1618,191 @@
     `;
   }
 
+  let radarChartInstance = null;
+
+  function computeSkillHeatmapData() {
+    const mistakesBySkill = { writing: 0, reading: 0, listening: 0, speaking: 0 };
+    (ui.mistakes || []).forEach((m) => {
+      const sk = (m.skill || 'writing').toLowerCase();
+      if (mistakesBySkill[sk] !== undefined) mistakesBySkill[sk] += (m.count || 1);
+    });
+
+    const catStats = CATEGORIES.map((c) => {
+      const catLessons = LESSONS.filter((l) => l.category === c.id);
+      const done = catLessons.filter((l) => getLessonMastery(l).isMastered).length;
+      const doing = catLessons.filter((l) => getLessonMastery(l).status === 'doing').length;
+      const masteryPct = catLessons.length ? Math.round(((done + doing * 0.4) / catLessons.length) * 100) : 0;
+      const errCount = (ui.mistakes || []).filter((m) => {
+        if (m.lessonId && catLessons.some((l) => l.id === m.lessonId)) return true;
+        if ((c.id === 'wt1' || c.id === 'wt2') && m.skill === 'writing') return true;
+        return m.skill === c.id;
+      }).reduce((acc, m) => acc + (m.count || 1), 0);
+
+      let heat = 'amber';
+      if (errCount >= 3 || (masteryPct < 20 && errCount >= 1)) heat = 'red';
+      else if (masteryPct >= 65 && errCount === 0) heat = 'green';
+      else if (masteryPct < 15) heat = 'red';
+      return { cat: c, done, total: catLessons.length, masteryPct, errCount, heat };
+    });
+
+    const calcBand = (catIds, skillKey) => {
+      const subset = catStats.filter((s) => catIds.includes(s.cat.id));
+      const avgPct = subset.length ? subset.reduce((a, b) => a + b.masteryPct, 0) / subset.length : 0;
+      const penalty = Math.min(1.0, (mistakesBySkill[skillKey] || 0) * 0.12);
+      const recentLog = (ui.testLogs || []).find((t) => t.skill === skillKey && Number(t.band) >= 3);
+      let base = 4.5 + (avgPct / 100) * 2.5 - penalty;
+      if (recentLog) base = (base + Number(recentLog.band)) / 2;
+      return Math.max(4.0, Math.min(8.5, Math.round(base * 2) / 2));
+    };
+
+    const radarBands = {
+      Writing: calcBand(['wt1', 'wt2'], 'writing'),
+      Reading: calcBand(['reading'], 'reading'),
+      Listening: calcBand(['listening'], 'listening'),
+      Speaking: calcBand(['speaking'], 'speaking')
+    };
+
+    const topMistake = (ui.mistakes && ui.mistakes[0]) || null;
+    const redCat = catStats.find((s) => s.heat === 'red') || catStats[0];
+    return { catStats, radarBands, topMistake, redCat };
+  }
+
+  function mountSkillRadarChart(radarBands) {
+    const canvas = document.getElementById('skillRadarCanvas');
+    if (!canvas || typeof window.Chart === 'undefined') return;
+    if (radarChartInstance) {
+      try { radarChartInstance.destroy(); } catch (_) {}
+      radarChartInstance = null;
+    }
+    const style = getComputedStyle(document.documentElement);
+    const primary = style.getPropertyValue('--primary').trim() || '#2554C7';
+    const textCol = style.getPropertyValue('--text-secondary').trim() || '#475569';
+    const gridCol = style.getPropertyValue('--border-strong').trim() || '#CBD5E1';
+
+    radarChartInstance = new window.Chart(canvas.getContext('2d'), {
+      type: 'radar',
+      data: {
+        labels: ['Writing', 'Reading', 'Listening', 'Speaking'],
+        datasets: [
+          {
+            label: 'Hiện tại',
+            data: [radarBands.Writing, radarBands.Reading, radarBands.Listening, radarBands.Speaking],
+            fill: true,
+            backgroundColor: 'rgba(37, 84, 199, 0.22)',
+            borderColor: primary,
+            pointBackgroundColor: primary,
+            borderWidth: 2.2,
+            pointRadius: 3.5
+          },
+          {
+            label: 'Mục tiêu 6.5',
+            data: [6.5, 6.5, 6.5, 6.5],
+            fill: false,
+            borderColor: 'rgba(16, 185, 129, 0.72)',
+            borderDash: [4, 4],
+            borderWidth: 1.6,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: textCol, boxWidth: 12, font: { size: 11, weight: '600' } }
+          }
+        },
+        scales: {
+          r: {
+            min: 3.5,
+            max: 8.5,
+            ticks: { stepSize: 1, display: false },
+            grid: { color: gridCol },
+            angleLines: { color: gridCol },
+            pointLabels: { color: textCol, font: { size: 11.5, weight: '700' } }
+          }
+        }
+      }
+    });
+  }
+
+  function renderSkillRadarAndPlan() {
+    const analytics = computeSkillHeatmapData();
+    const dueCount = ui.dueCards ? ui.dueCards.length : 0;
+    const topErr = analytics.topMistake;
+    const redFirst = LESSONS.find((l) => l.category === analytics.redCat.cat.id);
+    const fixLessonId = (topErr && topErr.lessonId && getAllLessons().some((l) => l.id === topErr.lessonId))
+      ? topErr.lessonId
+      : (redFirst ? redFirst.id : 'wt1-dynamic');
+    const fixLabel = topErr
+      ? `Vá lỗi "${topErr.category}" (${topErr.count} lần)`
+      : `Vá vùng Đỏ: ${analytics.redCat.cat.short} (${analytics.redCat.done}/${analytics.redCat.total})`;
+
+    return `
+      <section class="card plan25-card" aria-label="Kế hoạch 25 phút hôm nay">
+        <div class="template-head" style="margin-bottom:8px;">
+          <div>
+            <span class="goal-kicker">KẾ HOẠCH 25 PHÚT HÔM NAY</span>
+            <h3 class="card-title" style="margin:2px 0 0;">Menu 3 việc học đúng trọng tâm</h3>
+          </div>
+          <span class="check-count-pill">25 phút</span>
+        </div>
+        <div class="plan25-list">
+          <button type="button" class="plan25-item" id="planStartFsrsBtn">
+            <span class="plan25-time">5p</span>
+            <div class="plan25-body">
+              <strong>Ôn FSRS Spaced Repetition</strong>
+              <span>${dueCount > 0 ? `${dueCount} thẻ đến hạn hôm nay — ôn ngay kẻo quên!` : 'Chơi nhanh 1 lượt Context Cloze / Paraphrase Sprint'}</span>
+            </div>
+            <span class="plan25-go">→</span>
+          </button>
+          <button type="button" class="plan25-item is-red" data-open-lesson="${escHtml(fixLessonId)}">
+            <span class="plan25-time red">10p</span>
+            <div class="plan25-body">
+              <strong>${escHtml(fixLabel)}</strong>
+              <span>${topErr ? escHtml(topErr.rule.slice(0, 74)) : 'Ưu tiên dứt điểm dạng yếu nhất trên bản đồ nhiệt'}</span>
+            </div>
+            <span class="plan25-go">→</span>
+          </button>
+          <button type="button" class="plan25-item" id="planStartTestBtn">
+            <span class="plan25-time teal">10p</span>
+            <div class="plan25-body">
+              <strong>Thực chiến Micro-Test / Chấm Rubric</strong>
+              <span>Làm nhanh 1 đề Reading 10 phút hoặc viết 1 đoạn chấm 4 tiêu chí</span>
+            </div>
+            <span class="plan25-go">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card heatmap-radar-card" aria-label="Bản đồ nhiệt kỹ năng và Radar Chart">
+        <div class="template-head" style="margin-bottom:8px;">
+          <div>
+            <span class="goal-kicker">SKILL HEATMAP &amp; RADAR (CHART.JS)</span>
+            <h3 class="card-title" style="margin:2px 0 0;">Bản đồ nhiệt 6 mảng &amp; Biểu đồ 4 kỹ năng</h3>
+          </div>
+          <span class="section-meta">${(ui.mistakes || []).length} lỗi đã ghi</span>
+        </div>
+        <div class="radar-canvas-wrap">
+          <canvas id="skillRadarCanvas" aria-label="Biểu đồ Radar 4 kỹ năng IELTS"></canvas>
+        </div>
+        <div class="heatmap-grid">
+          ${analytics.catStats.map((s) => `
+            <button type="button" class="heat-tile heat-${s.heat}" data-skill-jump="${s.cat.id}">
+              <div class="heat-top">
+                <span class="heat-name">${escHtml(s.cat.short)}</span>
+                <span class="heat-dot" aria-hidden="true"></span>
+              </div>
+              <div class="heat-meta">${s.done}/${s.total} vững${s.errCount ? ` • ${s.errCount} lỗi` : ''}</div>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  }
+
   // --- VIEW A: LIBRARY HOME (VISUAL ROADMAP + 2-SECOND FUSE LOOKUP) ---
   function renderLibraryHome() {
     const q = ui.searchQuery.trim();
@@ -1700,6 +1909,8 @@
             </div>
           </section>
 
+          ${renderSkillRadarAndPlan()}
+
           <div class="section-header">
             <h2 class="section-title">Tiến độ 6 Kỹ năng</h2>
             <span class="section-meta">Chạm để lọc bài</span>
@@ -1797,6 +2008,9 @@
         `;
 
         appMain.innerHTML = html + renderCustomLessonModal();
+        requestAnimationFrame(() => {
+          mountSkillRadarChart(computeSkillHeatmapData().radarBands);
+        });
         return;
       }
 
@@ -2758,6 +2972,88 @@
     }, 1000);
   }
 
+  function renderRubricReport(res) {
+    if (!res) return '';
+    const comp = (RUBRIC && store.lastWritingBands && store.lastWritingBands.wt1 && store.lastWritingBands.wt2)
+      ? RUBRIC.computeWritingComposite(store.lastWritingBands.wt1, store.lastWritingBands.wt2)
+      : null;
+
+    return `
+      <section class="rubric-report" aria-label="Bảng điểm chuẩn IELTS Band Descriptors">
+        <div class="rubric-score-hero">
+          <div>
+            <span class="goal-kicker" style="color:rgba(255,255,255,0.86);">CHẤM BÀI CHUẨN HỘI ĐỒNG THI IELTS (2023–2025)</span>
+            <h4 class="rubric-hero-title">Điểm bài này: Band ${res.overallBand.toFixed(1)}</h4>
+            <p class="rubric-hero-sub">${res.wcInfo.effectiveWords} từ thực${res.wcInfo.copiedWords ? ` (đã trừ ${res.wcInfo.copiedWords} từ chép đề)` : ''} • ${res.paragraphsCount} đoạn • ${res.complexCount}/${res.sentencesCount} câu phức • B2/C1+AWL: ${res.academicPct}%${res.ltUsed ? ` • LT: ${res.ltCount} lỗi` : ' • Offline'}</p>
+            ${comp ? `<p class="rubric-comp-pill">Tổng Writing chuẩn (1×T1 + 2×T2)/3: <strong>Band ${comp.toFixed(1)}</strong> (T1: ${store.lastWritingBands.wt1.toFixed(1)} • T2: ${store.lastWritingBands.wt2.toFixed(1)})</p>` : ''}
+          </div>
+          <div class="rubric-band-circle">${res.overallBand.toFixed(1)}</div>
+        </div>
+
+        ${res.hardCaps.length ? `
+          <div class="rubric-cap-box" role="alert">
+            <div class="rubric-cap-title">⚠ CẢNH BÁO TRẦN ĐIỂM (HARD CAP GATE)</div>
+            ${res.hardCaps.map((c) => `
+              <div class="rubric-cap-row">
+                <span class="rubric-cap-badge">${escHtml(c.code)}</span>
+                <span>${escHtml(c.reason)}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div class="linter-ok" style="margin:8px 0;">✓ Vượt qua Cổng Trần Điểm (Hard Cap Gate) — Không bị khóa trần Band 4 hay Band 5!</div>`}
+
+        <div class="rubric-crit-grid">
+          ${res.criteria.map((cr) => `
+            <article class="rubric-crit-card ${cr.capped ? 'is-capped' : ''}">
+              <div class="rubric-crit-head">
+                <div>
+                  <span class="rubric-crit-code">${escHtml(cr.code)}</span>
+                  <strong class="rubric-crit-name">${escHtml(cr.name)}</strong>
+                </div>
+                <span class="rubric-crit-band">Band ${cr.band}${cr.capped ? ' (Cap)' : ''}</span>
+              </div>
+              <p class="rubric-ev"><strong>Bằng chứng trong bài:</strong> “${escHtml(cr.evidence)}”</p>
+              <p class="rubric-act"><strong>+0.5 Band:</strong> ${escHtml(cr.nextAction)}</p>
+            </article>
+          `).join('')}
+        </div>
+
+        ${res.diffView && res.diffView.hasChanges ? `
+          <div class="rubric-diff-card">
+            <div class="template-head" style="margin-bottom:8px;">
+              <div>
+                <span class="goal-kicker">SO SÁNH DIFF (GIỮ NGUYÊN Ý NGƯỜI VIẾT)</span>
+                <h4 class="card-title" style="margin:2px 0 0;">Bài gốc bôi lỗi vs Bản đã sửa</h4>
+              </div>
+              <button type="button" class="copy-btn active" id="applyRubricFixBtn">Áp dụng bản sửa</button>
+            </div>
+            <div class="rubric-diff-grid">
+              <div class="rubric-diff-col">
+                <span class="rubric-diff-label err">Bài gốc (bôi đỏ chỗ sai)</span>
+                <div class="rubric-diff-text">${res.diffView.origHtml}</div>
+              </div>
+              <div class="rubric-diff-col">
+                <span class="rubric-diff-label ok">Bản đã sửa (bôi xanh chỗ nâng)</span>
+                <div class="rubric-diff-text">${res.diffView.corrHtml}</div>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${res.detectedMistakes.length ? `
+          <div class="rubric-logged-bar">
+            <strong>Đã tự động ghi ${res.detectedMistakes.length} lỗi vào Sổ Lỗi (Dexie):</strong>
+            <div class="connector-wrap" style="margin-top:6px;">
+              ${res.detectedMistakes.slice(0, 5).map((m) => `
+                <button type="button" class="live-chip-btn" data-open-lesson="${escHtml(m.lessonId)}">${escHtml(m.category)} → Vá ngay</button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </section>
+    `;
+  }
+
   function renderPracticeSection(lesson) {
     const isWriting = lesson.category === 'wt1' || lesson.category === 'wt2' || Boolean(lesson.isCustom);
     const isSpeaking = lesson.category === 'speaking';
@@ -2785,11 +3081,13 @@
             <span id="draftWordCount"><strong>${wc}</strong> từ (mục tiêu cả bài: ${targetWc}+ từ)</span>
           </div>
           <div class="scanner-actions" style="margin:8px 0 0;">
-            <button type="button" class="pill-btn primary" id="runLinterBtn">Kiểm tra lỗi nhanh</button>
-            <button type="button" class="pill-btn" id="runLtBtn" ${ui.ltLoading ? 'disabled' : ''}>${ui.ltLoading ? 'Đang chấm...' : 'Chấm Ngữ pháp sâu (LanguageTool)'}</button>
-            ${wp ? `<button type="button" class="pill-btn" id="loadBuggySampleBtn">Thử câu mẫu có lỗi</button>` : ''}
+            <button type="button" class="pill-btn primary" id="runRubricBtn" ${ui.rubricLoading ? 'disabled' : ''}>${ui.rubricLoading ? 'Đang chấm 4 tiêu chí...' : 'Chấm bài Chuẩn IELTS (4 Tiêu chí)'}</button>
+            <button type="button" class="pill-btn" id="runLinterBtn">Soi lỗi nhanh</button>
+            <button type="button" class="pill-btn" id="runLtBtn" ${ui.ltLoading ? 'disabled' : ''}>${ui.ltLoading ? 'Đang chấm...' : 'LanguageTool'}</button>
+            ${wp ? `<button type="button" class="pill-btn" id="loadBuggySampleBtn">Thử câu có lỗi</button>` : ''}
             ${draft ? `<button type="button" class="pill-btn" id="clearDraftBtn">Xóa nháp</button>` : ''}
           </div>
+          ${ui.rubricResult && ui.rubricResult.lessonId === lesson.id ? renderRubricReport(ui.rubricResult) : ''}
           ${ui.linterResults ? `
             <div class="linter-report">
               ${ui.linterResults.issues.length
@@ -2829,19 +3127,31 @@
       `;
     }
 
-    // 2. SPEAKING TIMED EXAM STUDIO
+    // 2. SPEAKING VOICE LAB (PART 1 -> PART 2 -> PART 3 + FC·LR·GRA·P)
     if (isSpeaking) {
-      const sp = SPEAKING_PROMPTS[lesson.id];
+      const partKey = ui.speakLabPart || (lesson.id === 'speak-part2' ? 'part2' : lesson.id === 'speak-part3' ? 'part3' : 'part1');
+      const sp = SPEAKING_PROMPTS[`speak-${partKey}`] || SPEAKING_PROMPTS[lesson.id];
+      const pronCount = (ui.speakPronChecks.endings ? 1 : 0) + (ui.speakPronChecks.stress ? 1 : 0) + (ui.speakPronChecks.chunking ? 1 : 0);
+      const pronSelfBand = pronCount === 3 ? '7.0' : pronCount === 2 ? '6.5' : pronCount === 1 ? '6.0' : '5.0';
+      const sa = ui.speakAnalysis;
+
       html += `
         <div class="card">
-          <h3 class="card-title">${escHtml(sp ? sp.title : 'Phòng Tập Nói Chuẩn Giờ Thi')}</h3>
+          <span class="goal-kicker">SPEAKING VOICE LAB • MÔ PHỎNG PHÒNG THI THẬT</span>
+          <h3 class="card-title" style="margin:3px 0 8px;">${escHtml(sp ? sp.title : 'Phòng Tập Nói Chuẩn Giờ Thi')}</h3>
+          <div class="segmented" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;" role="tablist" aria-label="Chọn chặng thi Speaking">
+            <button type="button" class="seg-btn ${partKey === 'part1' ? 'active' : ''}" data-speak-part="part1">Part 1 (30s)</button>
+            <button type="button" class="seg-btn ${partKey === 'part2' ? 'active' : ''}" data-speak-part="part2">Part 2 (1m+2m)</button>
+            <button type="button" class="seg-btn ${partKey === 'part3' ? 'active' : ''}" data-speak-part="part3">Part 3 (45s)</button>
+          </div>
+
           ${sp && sp.cueCard ? `<div class="cue-card-box">${escHtml(sp.cueCard)}</div>` : ''}
           ${sp && sp.prompts ? `
             <ul class="bullet-list" style="margin-bottom:12px;">
               ${sp.prompts.map((p) => `<li>${escHtml(p)}</li>`).join('')}
             </ul>
           ` : ''}
-          ${lesson.id === 'speak-part2' ? `
+          ${partKey === 'part2' ? `
             <p class="section-meta" style="margin:0 0 6px;">Ghi nhanh 2–4 từ khóa cho 4 chặng Narrative Arc (trong 1 phút chuẩn bị):</p>
             <div class="stage-pad-grid">
               <input type="text" id="stagePad1" name="stagePad1" class="stage-pad-input" placeholder="1. Set the scene (Ai? Khi nào? Ở đâu?)">
@@ -2850,26 +3160,75 @@
               <input type="text" id="stagePad4" name="stagePad4" class="stage-pad-input" placeholder="4. Why it matters (Ảnh hưởng / bài học)">
             </div>
           ` : ''}
-          <div class="timer-display" id="examTimerVal">${ui.examTimerSec > 0 ? `${ui.examTimerLabel}: ${formatSec(ui.examTimerSec)}` : (lesson.id === 'speak-part2' ? '01:00 / 02:00' : formatSec(sp ? sp.speakSec : 30))}</div>
+          <div class="timer-display" id="examTimerVal">${ui.examTimerSec > 0 ? `${ui.examTimerLabel}: ${formatSec(ui.examTimerSec)}` : (partKey === 'part2' ? '01:00 / 02:00' : formatSec(sp ? sp.speakSec : 30))}</div>
           <div class="mp3-controls" style="justify-content:center;">
-            ${lesson.id === 'speak-part2' ? `<button type="button" class="pill-btn" data-start-timer="60" data-timer-label="Chuẩn bị 1 phút">Đếm 1 phút chuẩn bị</button>` : ''}
-            <button type="button" class="pill-btn primary" data-start-timer="${sp ? sp.speakSec : 30}" data-timer-label="Đang nói">Bắt đầu đếm giờ nói</button>
+            ${partKey === 'part2' ? `<button type="button" class="pill-btn" data-start-timer="60" data-timer-label="Chuẩn bị 1 phút">Đếm 1 phút chuẩn bị</button>` : ''}
+            <button type="button" class="pill-btn primary" data-start-timer="${sp ? sp.speakSec : 30}" data-timer-label="Đang nói (${partKey.toUpperCase()})">Bắt đầu đếm giờ nói</button>
             ${ui.examTimerId ? `<button type="button" class="pill-btn" id="stopTimerBtn">Dừng giờ</button>` : ''}
           </div>
         </div>
+
         <div class="studio-card">
-          <h3 class="card-title">Ghi âm & Nghe lại ngay</h3>
+          <div class="template-head" style="margin-bottom:6px;">
+            <div>
+              <span class="goal-kicker">MEDIARECORDER + WAVESURFER + LIVE TRANSCRIPT</span>
+              <h3 class="card-title" style="margin:2px 0 0;">Ghi âm &amp; Phân tích 4 tiêu chí (FC · LR · GRA · P)</h3>
+            </div>
+            <span class="goal-meta-pill">${ui.speechRecSupported ? 'Speech-to-Text ✓' : 'Nhập tay'}</span>
+          </div>
           <div class="recorder-status">
             <span class="rec-dot ${ui.isRecording ? 'recording' : ''}"></span>
-            <span id="recStatusText">${ui.isRecording ? `Đang ghi âm... ${formatSec(ui.recSeconds)}` : (ui.recUrl ? 'Đã ghi âm xong — bấm Play kiểm tra âm cuối & trọng âm!' : 'Bấm Bắt đầu ghi âm cùng lúc với đồng hồ đếm giờ.')}</span>
+            <span id="recStatusText">${ui.isRecording ? `Đang ghi âm &amp; nhận diện lời nói... ${formatSec(ui.recSeconds)}` : (ui.recUrl ? `Đã ghi âm (${formatSec(ui.speakDurationSec)}) — nghe lại sóng âm &amp; tự kiểm phát âm!` : 'Bấm Bắt đầu ghi âm để tự động ghi giọng + tạo transcript thời gian thực.')}</span>
           </div>
           <div class="mp3-controls">
             ${!ui.isRecording
-              ? `<button type="button" class="pill-btn primary" id="startRecBtn">Bắt đầu ghi âm</button>`
-              : `<button type="button" class="pill-btn danger" id="stopRecBtn">Dừng ghi âm</button>`
+              ? `<button type="button" class="pill-btn primary" id="startRecBtn">Bắt đầu ghi âm + Transcript</button>`
+              : `<button type="button" class="pill-btn danger" id="stopRecBtn">Dừng &amp; Phân tích</button>`
             }
+            <button type="button" class="pill-btn" id="analyzeSpeakBtn">Phân tích Transcript</button>
           </div>
           ${ui.recUrl ? `<div id="speakWaveBox" class="wave-box"></div><audio class="audio-native" controls src="${ui.recUrl}"></audio>` : ''}
+
+          <label for="speakTranscriptInput" class="vocab-row-label" style="display:block;margin-top:10px;">Transcript bài nói (tự động ghi nhận hoặc chỉnh/dán thêm)</label>
+          <textarea id="speakTranscriptInput" class="scanner-textarea" style="min-height:84px;margin-top:4px;" placeholder="Lời bạn nói sẽ hiện tự động ở đây (hoặc gõ/dán đoạn trả lời để đo WPM, từ ngập ngừng &amp; % từ vựng B2/C1)...">${escHtml(ui.speakTranscript + (ui.speakInterim ? ' ' + ui.speakInterim : ''))}</textarea>
+
+          ${sa ? `
+            <div class="speak-metrics-strip">
+              <div class="speak-metric"><strong>${sa.wpm}</strong><span>WPM (${escHtml(sa.wpmStatus.split(' ')[0])})</span></div>
+              <div class="speak-metric"><strong>${sa.fillersCount + sa.repeatsCount}</strong><span>Ngập ngừng / lặp</span></div>
+              <div class="speak-metric"><strong>${sa.b2c1Pct}%</strong><span>Từ vựng B2/C1</span></div>
+              <div class="speak-metric"><strong>${sa.complexCount}</strong><span>Câu phức</span></div>
+            </div>
+
+            <div class="rubric-crit-grid" style="margin-top:10px;">
+              <div class="rubric-crit-card">
+                <div class="rubric-crit-head"><strong class="rubric-crit-name">FC • Độ trôi chảy</strong><span class="rubric-crit-band">Band ${sa.scores.fc}</span></div>
+                <p class="rubric-act">${escHtml(sa.notes.fc)}</p>
+              </div>
+              <div class="rubric-crit-card">
+                <div class="rubric-crit-head"><strong class="rubric-crit-name">LR • Từ vựng (${sa.b2c1Pct}% B2/C1)</strong><span class="rubric-crit-band">Band ${sa.scores.lr}</span></div>
+                <p class="rubric-act">${escHtml(sa.notes.lr)}</p>
+                ${sa.b2c1List.length ? `<div class="connector-wrap" style="margin-top:6px;">${sa.b2c1List.map((w) => `<span class="connector-tag">${escHtml(w.word)} (${escHtml(w.tag)})</span>`).join('')}</div>` : ''}
+              </div>
+              <div class="rubric-crit-card">
+                <div class="rubric-crit-head"><strong class="rubric-crit-name">GRA • Ngữ pháp</strong><span class="rubric-crit-band">Band ${sa.scores.gra}</span></div>
+                <p class="rubric-act">${escHtml(sa.notes.gra)}</p>
+              </div>
+              <div class="rubric-crit-card pron-card">
+                <div class="rubric-crit-head"><strong class="rubric-crit-name">P • Phát âm (Chỉ chấm qua Audio)</strong><span class="rubric-crit-band">Tự chấm: ${pronSelfBand}</span></div>
+                <p class="rubric-ev" style="margin-bottom:6px;">${escHtml(sa.notes.p)}</p>
+                <div class="pron-check-list">
+                  <label class="pron-check-item"><input type="checkbox" data-pron-chk="endings" ${ui.speakPronChecks.endings ? 'checked' : ''}><span>Đã bật rõ âm cuối <strong>-s / -ed / -t / -k</strong></span></label>
+                  <label class="pron-check-item"><input type="checkbox" data-pron-chk="stress" ${ui.speakPronChecks.stress ? 'checked' : ''}><span>Nhấn đúng <strong>trọng âm từ</strong> (không đọc đều ngang)</span></label>
+                  <label class="pron-check-item"><input type="checkbox" data-pron-chk="chunking" ${ui.speakPronChecks.chunking ? 'checked' : ''}><span>Ngắt nhịp theo <strong>cụm ý (chunking)</strong> tự nhiên</span></label>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div class="pron-rule-note">
+              <strong>Nguyên tắc Hội đồng thi về Pronunciation (P):</strong> Hệ thống KHÔNG bao giờ chấm phát âm qua chữ transcript. Sau khi ghi âm, hãy nghe lại sóng âm và tự tích 3 lỗi phát âm người Việt!
+            </div>
+          `}
         </div>
       `;
     }
@@ -3740,6 +4099,35 @@
           }).join('');
         }
       }
+    } else if (ui.activeNotebookTab === 'mistakes') {
+      const mList = ui.mistakes || [];
+      if (!mList.length) {
+        content = `
+          <div class="empty-state">
+            <h3>Sổ Lỗi Cá Nhân đang sạch bóng!</h3>
+            <p>Khi bạn chấm bài ở <strong>Writing Rubric 4 Tiêu chí</strong>, nộp bài <strong>Micro-Test</strong> hoặc làm <strong>Dictation</strong>, các lỗi lặp lại sẽ tự động gom về đây kèm link tới đúng bài học vá lỗi.</p>
+          </div>
+        `;
+      } else {
+        content = mList.map((m) => `
+          <div class="card mistake-card">
+            <div class="template-head" style="margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="lt-cat-pill">${escHtml(m.category)}</span>
+                <span class="status-tag doing">Sai ${m.count || 1} lần</span>
+                <span class="goal-meta-pill">${escHtml((m.skill || 'writing').toUpperCase())}</span>
+              </div>
+              <button type="button" class="icon-btn" data-del-mistake="${m.id}" aria-label="Xóa lỗi này" style="min-width:30px;min-height:30px;">×</button>
+            </div>
+            ${m.original ? `<p class="contrast-bad" style="margin:0 0 6px;"><strong>✗ Lỗi gặp phải:</strong> ${escHtml(m.original)}</p>` : ''}
+            ${m.fix ? `<p class="contrast-good" style="margin:0 0 6px;"><strong>✓ Cách sửa chuẩn:</strong> ${escHtml(m.fix)}</p>` : ''}
+            ${m.rule ? `<p class="contrast-why" style="margin:0 0 8px;">${escHtml(m.rule)}</p>` : ''}
+            ${m.lessonId && getAllLessons().some((l) => l.id === m.lessonId) ? `
+              <button type="button" class="copy-btn active" data-open-lesson="${escHtml(m.lessonId)}">Vá lỗi ngay (Mở bài học) →</button>
+            ` : ''}
+          </div>
+        `).join('');
+      }
     } else {
       if (!noteEntries.length) {
         content = `
@@ -3764,14 +4152,16 @@
       }
     }
 
+    const mistakeCount = (ui.mistakes || []).length;
     appMain.innerHTML = `
       <div class="section-header">
         <h2 class="section-title">Sổ tay &amp; Ôn tập FSRS</h2>
         <span class="section-meta">${dueCount > 0 ? `${dueCount} đến hạn` : 'IndexedDB Ready'}</span>
       </div>
-      <div class="segmented" style="grid-template-columns:repeat(3,1fr);" role="tablist">
-        <button type="button" role="tab" class="seg-btn ${ui.activeNotebookTab === 'vocab' ? 'active' : ''}" data-nb-tab="vocab">Ôn FSRS (${totalCards})</button>
-        <button type="button" role="tab" class="seg-btn ${ui.activeNotebookTab === 'pinned' ? 'active' : ''}" data-nb-tab="pinned">Đã ghim (${pinnedLessons.length})</button>
+      <div class="segmented" style="grid-template-columns:repeat(4,1fr);" role="tablist">
+        <button type="button" role="tab" class="seg-btn ${ui.activeNotebookTab === 'vocab' ? 'active' : ''}" data-nb-tab="vocab">FSRS (${totalCards})</button>
+        <button type="button" role="tab" class="seg-btn ${ui.activeNotebookTab === 'mistakes' ? 'active' : ''}" data-nb-tab="mistakes">Sổ lỗi (${mistakeCount})</button>
+        <button type="button" role="tab" class="seg-btn ${ui.activeNotebookTab === 'pinned' ? 'active' : ''}" data-nb-tab="pinned">Ghim (${pinnedLessons.length})</button>
         <button type="button" role="tab" class="seg-btn ${ui.activeNotebookTab === 'notes' ? 'active' : ''}" data-nb-tab="notes">Ghi chú (${noteEntries.length})</button>
       </div>
       ${content}
@@ -3780,11 +4170,16 @@
         const stats = LIVE_API ? LIVE_API.getCacheStats() : { count: 0, max: 300, oxfordLoaded: false };
         return `
           <div class="card backup-card" style="margin-top:16px;">
-            <h3 class="card-title">Sao lưu dữ liệu &amp; Bộ nhớ đệm API</h3>
-            <p class="section-meta" style="margin:0 0 10px;">Xuất file JSON để sao lưu toàn bộ từ vựng, ghi chú và tiến độ học khi đổi điện thoại.</p>
+            <span class="goal-kicker">XUẤT TÀI LIỆU ÔN THI &amp; SAO LƯU</span>
+            <h3 class="card-title" style="margin:3px 0 6px;">Xuất PDF / Anki CSV &amp; Quản lý dữ liệu</h3>
+            <p class="section-meta" style="margin:0 0 10px;">Xuất Sổ Lỗi &amp; Từ yếu ra PDF để in ôn, hoặc xuất bộ thẻ FSRS sang Anki (.csv).</p>
+            <div class="scanner-actions" style="margin:0 0 10px;">
+              <button type="button" class="pill-btn primary" id="exportPdfBtn">Xuất Sổ Lỗi &amp; Từ yếu (.PDF)</button>
+              <button type="button" class="pill-btn" id="exportAnkiCsvBtn">Xuất thẻ Anki (.CSV)</button>
+            </div>
             <div class="scanner-actions" style="margin:0 0 12px;">
-              <button type="button" class="pill-btn primary" id="exportBackupBtn">Xuất dữ liệu (.json)</button>
-              <label class="pill-btn" for="importBackupInput" style="display:inline-flex;cursor:pointer;">Nhập dữ liệu (.json)</label>
+              <button type="button" class="pill-btn" id="exportBackupBtn">Sao lưu (.json)</button>
+              <label class="pill-btn" for="importBackupInput" style="display:inline-flex;cursor:pointer;">Khôi phục (.json)</label>
               <input id="importBackupInput" type="file" accept=".json,application/json" class="sr-only">
             </div>
             <div class="cache-row">
@@ -3798,12 +4193,198 @@
   }
 
   // =========================================================================
-  // 9. VOICE RECORDER (SPEAKING)
+  // 9. VOICE RECORDER + SPEECH RECOGNITION + PDF / ANKI EXPORTERS
   // =========================================================================
   function formatSec(sec) {
     const m = String(Math.floor(sec / 60)).padStart(2, '0');
     const s = String(sec % 60).padStart(2, '0');
     return `${m}:${s}`;
+  }
+
+  function toAsciiSafe(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D')
+      .replace(/[^\x20-\x7E]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function exportStudyPdf() {
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      showToast('Chưa nạp được thư viện jsPDF (kiểm tra mạng rồi tải lại trang)');
+      return;
+    }
+    try {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+      const pageW = 210;
+      const margin = 15;
+      const maxW = pageW - margin * 2;
+      let y = 18;
+
+      const checkPage = (need) => {
+        if (y + (need || 12) > 282) {
+          doc.addPage();
+          y = 18;
+        }
+      };
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(16);
+      doc.setTextColor(37, 84, 199);
+      doc.text('IELTS CORE OS - STUDY & MISTAKE SHEET (BAND 6.0+)', margin, y);
+      y += 7;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(90, 100, 115);
+      doc.text(`Exported: ${new Date().toISOString().slice(0, 10)}  |  Saved Vocab: ${store.savedVocab.length}  |  Logged Mistakes: ${(ui.mistakes || []).length}`, margin, y);
+      y += 8;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.setTextColor(185, 28, 28);
+      doc.text('1. PERSONAL MISTAKE BANK (PRIORITY FIXES)', margin, y);
+      y += 6;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(25, 30, 40);
+
+      const mistakes = (ui.mistakes || []).slice(0, 25);
+      if (!mistakes.length) {
+        doc.text('- No logged mistakes yet. Grade a Writing draft or finish a Micro-Test to populate.', margin, y);
+        y += 7;
+      } else {
+        mistakes.forEach((m, idx) => {
+          checkPage(16);
+          const head = `${idx + 1}. [${toAsciiSafe(m.category)} - x${m.count || 1}] (${toAsciiSafe((m.skill || 'writing').toUpperCase())})`;
+          doc.setFont('helvetica', 'bold');
+          doc.text(head, margin, y);
+          y += 4.6;
+          doc.setFont('helvetica', 'normal');
+          const detail = `Original: ${toAsciiSafe(m.original || '-')}  ->  Fix: ${toAsciiSafe(m.fix || '-')}`;
+          const lines = doc.splitTextToSize(detail, maxW);
+          doc.text(lines, margin + 2, y);
+          y += lines.length * 4.4 + 2;
+        });
+      }
+
+      y += 4;
+      checkPage(18);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.setTextColor(15, 118, 110);
+      doc.text('2. SAVED VOCABULARY & COLLOCATIONS (BAND 6.0+)', margin, y);
+      y += 6;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(25, 30, 40);
+
+      const cards = (ui.dbCards.length ? ui.dbCards : store.savedVocab).slice(0, 40);
+      const vocabSource = cards.length ? cards : VOCAB_BANK.slice(0, 15);
+      vocabSource.forEach((c, idx) => {
+        checkPage(12);
+        const w = toAsciiSafe(c.word || c.base || '');
+        const tag = c.cefr ? `[${c.cefr}]` : `[Band ${toAsciiSafe(c.band || '6.0+')}]`;
+        const vi = toAsciiSafe(c.vi || '');
+        const simple = toAsciiSafe(c.simple45 || '');
+        const line = `${idx + 1}. ${w} ${tag} - ${vi}${simple ? ` (4.5: ${simple})` : ''}`;
+        const wrapped = doc.splitTextToSize(line, maxW);
+        doc.text(wrapped, margin, y);
+        y += wrapped.length * 4.5 + 1.5;
+      });
+
+      y += 4;
+      checkPage(22);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.setTextColor(37, 84, 199);
+      doc.text('3. IELTS HARD CAP GOLDEN RULES (NEVER LOSE BAND 5)', margin, y);
+      y += 6;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(25, 30, 40);
+      const rules = [
+        '- WT1 Academic: Always include an Overview (Overall, it is clear that...) without data + accurate figures in Body.',
+        '- WT1 Static Charts: NEVER use change verbs (rose/fell/increased). Use static comparison only.',
+        '- WT2 Essays: Answer ALL parts of the prompt clearly, keep 1 consistent stance, use Hedging (tend to/many people).',
+        '- GRA Band 6+: At least 35-50% complex sentences (although, whereas, while, , which) + zero ", that" or "although...but".'
+      ];
+      rules.forEach((r) => {
+        checkPage(9);
+        const wrapped = doc.splitTextToSize(r, maxW);
+        doc.text(wrapped, margin, y);
+        y += wrapped.length * 4.5 + 1.5;
+      });
+
+      doc.save(`ielts-core-study-sheet-${new Date().toISOString().slice(0, 10)}.pdf`);
+      showToast('Đã xuất file PDF Sổ Lỗi & Từ yếu!');
+    } catch (_) {
+      showToast('Không thể tạo file PDF trên trình duyệt này');
+    }
+  }
+
+  function exportAnkiCsv() {
+    const cards = ui.dbCards.length ? ui.dbCards : (store.savedVocab.length ? store.savedVocab : VOCAB_BANK.slice(0, 20));
+    const csvCell = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+    const rows = ['Front,Back,Tags'];
+    cards.forEach((c) => {
+      const word = c.word || c.base || '';
+      const front = `${word}${c.ipa ? ` ${c.ipa}` : ''}${c.simple45 ? ` (Band 4.5: ${c.simple45})` : ''}`;
+      const back = `${c.vi || ''}${c.ex ? ` | Ex: ${c.ex}` : ''}`;
+      const tags = ['ielts-core', c.cefr || '', c.isAWL ? 'AWL' : '', c.isACL ? 'ACL' : ''].filter(Boolean).join(' ');
+      rows.push([csvCell(front), csvCell(back), csvCell(tags)].join(','));
+    });
+    const csv = '\uFEFF' + rows.join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ielts-core-anki-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`Đã xuất ${cards.length} thẻ sang file Anki (.csv)!`);
+  }
+
+  function startSpeechRecognition() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return;
+    try {
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.onresult = (evt) => {
+        let finalTxt = '';
+        let interimTxt = '';
+        for (let i = evt.resultIndex; i < evt.results.length; i += 1) {
+          const t = evt.results[i][0] ? evt.results[i][0].transcript : '';
+          if (evt.results[i].isFinal) finalTxt += t + ' ';
+          else interimTxt += t;
+        }
+        if (finalTxt.trim()) {
+          ui.speakTranscript = (ui.speakTranscript ? ui.speakTranscript + ' ' : '') + finalTxt.trim();
+        }
+        ui.speakInterim = interimTxt;
+        const ta = document.getElementById('speakTranscriptInput');
+        if (ta) ta.value = (ui.speakTranscript + (ui.speakInterim ? ' ' + ui.speakInterim : '')).trim();
+      };
+      rec.onerror = () => {};
+      rec.start();
+      ui.speechRec = rec;
+    } catch (_) {}
+  }
+
+  function stopSpeechRecognition() {
+    if (ui.speechRec) {
+      try { ui.speechRec.stop(); } catch (_) {}
+      ui.speechRec = null;
+      ui.speakInterim = '';
+    }
   }
 
   async function startRecording() {
@@ -3814,27 +4395,36 @@
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       ui.recChunks = [];
+      ui.speakTranscript = '';
+      ui.speakInterim = '';
+      ui.speakAnalysis = null;
       ui.recorder = new MediaRecorder(stream);
       ui.recorder.ondataavailable = (e) => {
         if (e.data.size > 0) ui.recChunks.push(e.data);
       };
       ui.recorder.onstop = () => {
+        stopSpeechRecognition();
         const blob = new Blob(ui.recChunks, { type: 'audio/webm' });
         if (ui.recUrl) URL.revokeObjectURL(ui.recUrl);
         ui.recUrl = URL.createObjectURL(blob);
         stream.getTracks().forEach((t) => t.stop());
         ui.isRecording = false;
+        ui.speakDurationSec = Math.max(5, ui.recSeconds || 10);
         clearInterval(ui.recTimer);
+        if (RUBRIC && ui.speakTranscript.trim()) {
+          ui.speakAnalysis = RUBRIC.analyzeSpeakingTranscript(ui.speakTranscript, ui.speakDurationSec);
+        }
         render();
       };
       ui.recorder.start();
+      startSpeechRecognition();
       ui.isRecording = true;
       ui.recSeconds = 0;
       render();
       ui.recTimer = setInterval(() => {
         ui.recSeconds += 1;
         const st = document.getElementById('recStatusText');
-        if (st) st.textContent = `Đang ghi âm... ${formatSec(ui.recSeconds)}`;
+        if (st) st.textContent = `Đang ghi âm & nhận diện lời nói... ${formatSec(ui.recSeconds)}`;
       }, 1000);
     } catch (_) {
       showToast('Vui lòng cấp quyền Micro để ghi âm Speaking');
@@ -3842,6 +4432,7 @@
   }
 
   function stopRecording() {
+    stopSpeechRecognition();
     if (ui.recorder && ui.recorder.state !== 'inactive') {
       ui.recorder.stop();
     }
@@ -3877,6 +4468,114 @@
   // =========================================================================
   appMain.addEventListener('click', (e) => {
     const target = e.target;
+
+    // Phase 4: Official IELTS Rubric Grader, Speaking Voice Lab, 25m Plan, Mistakes & PDF/Anki Export
+    if (target.closest('#runRubricBtn') && ui.activeLessonId && RUBRIC) {
+      const lesson = getAllLessons().find((l) => l.id === ui.activeLessonId);
+      const ta = document.getElementById('practiceDraftInput');
+      const text = ta ? ta.value : (store.drafts[ui.activeLessonId] || '');
+      if (!text.trim()) {
+        showToast('Hãy viết bài hoặc bấm "Thử câu có lỗi" trước khi chấm 4 tiêu chí!');
+        return;
+      }
+      store.drafts[ui.activeLessonId] = text;
+      saveStore();
+      ui.rubricLoading = true;
+      render();
+      const wp = WRITING_PROMPTS[ui.activeLessonId];
+      RUBRIC.gradeWriting({
+        text,
+        lesson,
+        prompt: wp ? wp.prompt : '',
+        useLiveLT: true
+      }).then(async (res) => {
+        ui.rubricLoading = false;
+        ui.rubricResult = res;
+        if (!store.lastWritingBands) store.lastWritingBands = { wt1: null, wt2: null };
+        if (lesson.category === 'wt1') store.lastWritingBands.wt1 = res.overallBand;
+        else store.lastWritingBands.wt2 = res.overallBand;
+        saveStore();
+        recordMilestone(ui.activeLessonId, 'practice');
+        await refreshDbCards(false);
+        render();
+        showToast(`Đã chấm chuẩn IELTS: Band ${res.overallBand.toFixed(1)}${res.hardCaps.length ? ` (${res.hardCaps[0].code})` : ''}!`);
+      });
+      return;
+    }
+
+    if (target.closest('#applyRubricFixBtn') && ui.activeLessonId && ui.rubricResult && ui.rubricResult.correctedText) {
+      store.drafts[ui.activeLessonId] = ui.rubricResult.correctedText;
+      saveStore();
+      ui.rubricResult = null;
+      ui.linterResults = null;
+      ui.ltResult = null;
+      render();
+      showToast('Đã áp dụng bản sửa lỗi vào khung viết (giữ nguyên ý của bạn)!');
+      return;
+    }
+
+    const speakPartBtn = target.closest('[data-speak-part]');
+    if (speakPartBtn) {
+      stopExamTimer();
+      ui.speakLabPart = speakPartBtn.getAttribute('data-speak-part');
+      render();
+      return;
+    }
+
+    if (target.closest('#analyzeSpeakBtn') && RUBRIC) {
+      const ta = document.getElementById('speakTranscriptInput');
+      const txt = (ta ? ta.value : ui.speakTranscript || '').trim();
+      if (!txt) {
+        showToast('Hãy ghi âm hoặc nhập/dán câu trả lời tiếng Anh để phân tích FC · LR · GRA!');
+        return;
+      }
+      ui.speakTranscript = txt;
+      ui.speakAnalysis = RUBRIC.analyzeSpeakingTranscript(txt, ui.speakDurationSec || 30);
+      if (DB && DB.isAvailable) {
+        const avg = RUBRIC.roundIeltsBand((ui.speakAnalysis.scores.fc + ui.speakAnalysis.scores.lr + ui.speakAnalysis.scores.gra) / 3);
+        DB.logTestSession({ skill: 'speaking', mode: `voice-lab-${ui.speakLabPart}`, rawScore: ui.speakAnalysis.wpm, band: avg.toFixed(1) });
+      }
+      if (ui.activeLessonId) recordMilestone(ui.activeLessonId, 'practice');
+      render();
+      showToast(`Đã phân tích: ${ui.speakAnalysis.wpm} WPM • B2/C1: ${ui.speakAnalysis.b2c1Pct}%!`);
+      return;
+    }
+
+    if (target.closest('#planStartFsrsBtn')) {
+      ui.tab = 'notebook';
+      ui.activeNotebookTab = 'vocab';
+      ui.activeLessonId = null;
+      navButtons.forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === 'notebook'));
+      startReviewMode('cloze');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    if (target.closest('#planStartTestBtn')) {
+      ui.activeLessonId = 'read-tfng-ynng';
+      ui.activeSegment = 'practice';
+      render();
+      startMicroTest('reading');
+      return;
+    }
+
+    if (target.closest('#exportPdfBtn')) {
+      exportStudyPdf();
+      return;
+    }
+
+    if (target.closest('#exportAnkiCsvBtn')) {
+      exportAnkiCsv();
+      return;
+    }
+
+    const delMistakeBtn = target.closest('[data-del-mistake]');
+    if (delMistakeBtn && DB) {
+      const mid = Number(delMistakeBtn.getAttribute('data-del-mistake'));
+      DB.deleteMistake(mid).then(() => refreshDbCards(true));
+      showToast('Đã xóa mục khỏi Sổ Lỗi');
+      return;
+    }
 
     // Phase 2: Custom Knowledge Builder Modal
     if (target.closest('#openCustomLessonBtn')) {
@@ -5093,6 +5792,8 @@
       e.target.classList.toggle('filled', val.length > 0 && val !== ph);
     } else if (e.target.id === 'dictationInput') {
       ui.dicInput = e.target.value;
+    } else if (e.target.id === 'speakTranscriptInput') {
+      ui.speakTranscript = e.target.value;
     } else if (e.target.id === 'scannerInput') {
       ui.scannerInput = e.target.value;
     } else if (e.target.id === 'vocabHubSearch') {
@@ -5108,6 +5809,12 @@
   });
 
   appMain.addEventListener('change', (e) => {
+    if (e.target.matches('[data-pron-chk]')) {
+      const k = e.target.getAttribute('data-pron-chk');
+      ui.speakPronChecks[k] = Boolean(e.target.checked);
+      render();
+      return;
+    }
     if (e.target.matches('[data-check-idx]') && ui.activeLessonId) {
       const idx = Number(e.target.getAttribute('data-check-idx'));
       const arr = Array.isArray(store.checks[ui.activeLessonId]) ? store.checks[ui.activeLessonId] : [];

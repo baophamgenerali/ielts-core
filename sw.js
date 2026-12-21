@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v8-os';
+const CACHE_NAME = 'ielts-core-v6-os';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './pedagogy.js',
   './live-api.js',
   './db.js',
+  './rubric-engine.js',
   './app.js',
   './manifest.json',
   './icon-192.png'
@@ -19,7 +20,9 @@ const CDN_LIBS = [
   'https://cdn.jsdelivr.net/npm/fuse.js@7/dist/fuse.min.js',
   'https://cdn.jsdelivr.net/npm/ts-fsrs@5/dist/index.umd.js',
   'https://cdn.jsdelivr.net/npm/wavesurfer.js@7/dist/wavesurfer.min.js',
-  'https://cdn.jsdelivr.net/npm/diff@5/dist/diff.min.js'
+  'https://cdn.jsdelivr.net/npm/diff@5/dist/diff.min.js',
+  'https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js',
+  'https://cdn.jsdelivr.net/npm/jspdf@2/dist/jspdf.umd.min.js'
 ];
 
 const EXTERNAL_API_HOSTS = [

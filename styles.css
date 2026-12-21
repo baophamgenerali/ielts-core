@@ -4385,6 +4385,469 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 [data-theme="dark"] .diff-miss { color: #FCA5A5; }
 [data-theme="dark"] .diff-wrong { color: #FCD34D; }
 
+/* ==========================================================================
+   PHASE 4: OFFICIAL IELTS RUBRIC ENGINE, SPEAKING VOICE LAB, HEATMAP & RADAR
+   ========================================================================== */
+.rubric-report {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rubric-score-hero {
+  background: linear-gradient(135deg, var(--primary), #0F766E);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rubric-hero-title {
+  margin: 2px 0 4px;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.rubric-hero-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  opacity: 0.92;
+  line-height: 1.45;
+}
+
+.rubric-comp-pill {
+  margin: 7px 0 0;
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.76rem;
+}
+
+.rubric-band-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2.5px solid rgba(255, 255, 255, 0.85);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.rubric-cap-box {
+  background: var(--danger-soft);
+  border: 1.5px solid var(--danger);
+  border-radius: 13px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rubric-cap-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--danger);
+}
+
+.rubric-cap-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.rubric-cap-badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--danger);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.rubric-crit-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+@media (min-width: 600px) {
+  .rubric-crit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rubric-crit-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 11px 12px;
+}
+
+.rubric-crit-card.is-capped {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger-soft) 45%, var(--surface));
+}
+
+.rubric-crit-card.pron-card {
+  border-color: var(--primary-border);
+  background: color-mix(in srgb, var(--primary-soft) 55%, var(--surface));
+}
+
+.rubric-crit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rubric-crit-code {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-right: 5px;
+}
+
+.rubric-crit-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rubric-crit-band {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.rubric-crit-card.is-capped .rubric-crit-band {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.rubric-ev {
+  margin: 0 0 5px;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.rubric-act {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text);
+  line-height: 1.48;
+}
+
+.rubric-diff-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.rubric-diff-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .rubric-diff-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rubric-diff-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 11px;
+}
+
+.rubric-diff-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.rubric-diff-label.err { color: var(--danger); }
+.rubric-diff-label.ok { color: #047857; }
+[data-theme="dark"] .rubric-diff-label.ok { color: #6EE7B7; }
+
+.rubric-diff-text {
+  font-family: var(--font-reading);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  word-break: break-word;
+}
+
+.rubric-del {
+  background: rgba(239, 68, 68, 0.18);
+  color: #B91C1C;
+  text-decoration: line-through;
+  border-radius: 4px;
+  padding: 0 3px;
+}
+
+.rubric-add {
+  background: rgba(16, 185, 129, 0.2);
+  color: #047857;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 0 3px;
+}
+
+[data-theme="dark"] .rubric-del { color: #FCA5A5; }
+[data-theme="dark"] .rubric-add { color: #6EE7B7; }
+
+.rubric-logged-bar {
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Speaking Voice Lab Metrics & Audio-Only Pronunciation Checklist */
+.speak-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.speak-metric {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.speak-metric strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.speak-metric span {
+  font-size: 0.67rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.pron-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pron-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.pron-check-item input {
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.pron-rule-note {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--primary);
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* 25-Minute Daily Plan + Skill Heatmap + Radar Chart */
+.plan25-card,
+.heatmap-radar-card {
+  margin-bottom: 14px;
+}
+
+.plan25-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plan25-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 13px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  text-align: left;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.plan25-item:active {
+  transform: scale(0.985);
+}
+
+.plan25-item.is-red {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: color-mix(in srgb, var(--danger-soft) 35%, var(--surface));
+}
+
+.plan25-time {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.plan25-time.red { background: #DC2626; }
+.plan25-time.teal { background: #0F766E; }
+
+.plan25-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.plan25-body strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.plan25-body span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.38;
+  margin-top: 2px;
+}
+
+.plan25-go {
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.radar-canvas-wrap {
+  position: relative;
+  height: 225px;
+  width: 100%;
+  margin: 4px 0 12px;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.heat-tile {
+  border-radius: 11px;
+  padding: 9px 9px;
+  text-align: left;
+  border: 1px solid var(--border);
+  transition: transform 0.14s ease;
+}
+
+.heat-tile:active {
+  transform: scale(0.97);
+}
+
+.heat-tile.heat-red {
+  background: rgba(239, 68, 68, 0.11);
+  border-color: rgba(239, 68, 68, 0.38);
+}
+
+.heat-tile.heat-amber {
+  background: rgba(245, 158, 11, 0.11);
+  border-color: rgba(245, 158, 11, 0.38);
+}
+
+.heat-tile.heat-green {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.heat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+
+.heat-name {
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.heat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.heat-red .heat-dot { background: #EF4444; }
+.heat-amber .heat-dot { background: #F59E0B; }
+.heat-green .heat-dot { background: #10B981; }
+
+.heat-meta {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.mistake-card {
+  margin-bottom: 10px;
+}
+
 @media (min-width: 560px) {
   .stage-pad-grid {
     grid-template-columns: repeat(2, 1fr);
