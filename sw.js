@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v13-airy';
+const CACHE_NAME = 'ielts-core-v14-hig42';
 const ASSETS = [
   './',
   './index.html',
@@ -8,10 +8,12 @@ const ASSETS = [
   './visuals.js',
   './pedagogy.js',
   './curriculum-42.js',
+  './deck-42.js',
   './live-api.js',
   './db.js',
   './rubric-engine.js',
   './app.js',
+  './data/ielts_curriculum_42.json',
   './manifest.json',
   './icon-192.png'
 ];

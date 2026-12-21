@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IELTS CORE OS — IndexedDB Storage (Dexie.js v4) + FSRS Scheduler (ts-fsrs)
+   IELTS CORE OS: IndexedDB Storage (Dexie.js v4) + FSRS Scheduler (ts-fsrs)
    Database: IeltsCoreOS (vocabCards, mistakes, customLessons, testLogs)
    Auto-migrates legacy localStorage data without losing any user progress.
    ========================================================================== */
@@ -183,7 +183,8 @@ window.IELTS_DB = (function () {
     readyPromise = (async () => {
       try {
         await db.open();
-        const migrated = localStorage.getItem(MIGRATION_FLAG);
+        let migrated = null;
+        try { migrated = localStorage.getItem(MIGRATION_FLAG); } catch (_) {}
         const existingCards = await db.vocabCards.toArray();
         const existingWordSet = new Set(existingCards.map((c) => String(c.word || '').toLowerCase()));
 

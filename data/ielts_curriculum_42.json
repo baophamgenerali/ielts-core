@@ -1,0 +1,807 @@
+{
+  "version": "2.0-full-42",
+  "targetBand": "4.5-5.0 -> 6.0+",
+  "grammarTopics": [
+    {
+      "id": "g-tenses",
+      "num": 1,
+      "title": "Bài 1. Thì trong biểu đồ Task 1",
+      "sub": "Chọn đúng thì Quá khứ / Hiện tại / Dự báo trong 3 giây cho Task 1",
+      "formula": "Góc nhìn giám khảo (GRA): Sai thì 1 câu là lỗi trượt tay (*slip*), giám khảo có thể châm chước. Nhưng sai thì rải rác cả bài (đề năm 2005 mà câu dùng quá khứ, câu nhảy về hiện tại) bị xếp vào lỗi hệ thống · kéo GRA tụt t",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Góc nhìn giám khảo (GRA):** Sai thì 1 câu là lỗi trượt tay (*slip*), giám khảo có thể châm chước. Nhưng sai thì rải rác cả bài (đề năm 2005 mà câu dùng quá khứ, câu nhảy về hiện tại) bị xếp vào lỗi hệ thống · **kéo GRA tụt thẳng xuống Band 5**.\n\n* **Quy tắc chọn thì 3 giây trước khi đặt bút viết:**\n\n  1. **Mọi mốc năm đều ở quá khứ** (ví dụ `1990–2010`, `in 2005`): chia toàn bộ phần mô tả số liệu ở **Quá khứ đơn** (`rose`, `fell`, `accounted for`, `was/were`). Riêng **câu Mở bài** giới thiệu biểu đồ luôn dùng **Hiện tại đơn** (`The line graph illustrates...`).\n\n  2. **Không có mốc năm** (hoặc năm hiện tại): chia **Hiện tại đơn** (`shows`, `stands at`, `accounts for`, `makes up`).\n\n  3. **Vắt từ quá khứ sang tương lai** (`2000–2035`): chia đôi rạch ròi · giai đoạn đã qua dùng **Quá khứ đơn**, giai đoạn tương lai dùng **ngôn ngữ dự báo** (`is projected to`, `is expected to`, `is forecast to`).\n\n* **Bảng động từ bất quy tắc Task 1 bắt buộc thuộc lòng:**\n\n  | Nguyên mẫu (V1) | Quá khứ đơn (V2) | Phân từ 2 (V3) | Nghĩa & Ghi chú giáo viên | \n  | ----- | ----- | ----- | ----- | \n  | `rise` | `rose` | `risen` | tăng (nội động từ · **không** có tân ngữ phía sau, không chia bị động) | \n  | `fall` | `fell` | `fallen` | giảm (nhiều bạn hay viết nhầm thành `felt` · `felt` là quá khứ của `feel`!) | \n  | `grow` | `grew` | `grown` | tăng trưởng (thường dùng cho số lượng, dân số, doanh thu) | \n  | `go up / down` | `went up / down` | `gone up / down` | tăng / giảm (dùng được ở Band 6.0, nhưng đừng lạm dụng quá 1–2 lần/bài) | \n  | `become` | `became` | `become` | trở thành (hay dùng cho Maps: *became more commercialised*) | \n  | `build` | `built` | `built` | xây dựng (hay dùng bị động Maps: *was built*) | \n  | `overtake` | `overtook` | `overtaken` | vượt qua (rất ăn điểm khi 2 đường cắt nhau đổi ngôi) | \n\n* **Bẫy học sinh Việt Nam hay dính (`Sai → Đúng → Lý do`):**\n\n  * *Sai:* `In 2010, car ownership increase to 40%.` → *Đúng:* `In 2010, car ownership increased to 40%.` *(Thói quen tiếng Việt không chia thì động từ; cứ thấy mốc năm quá khứ là phải kiểm tra `-ed` hoặc V2).*\n\n  * *Sai:* `The chart showed the percentage of students today.` → *Đúng:* `The chart shows the percentage of students today.` *(Biểu đồ đang nằm ngay trước mặt bạn khi bạn viết bài → câu Mở bài luôn dùng hiện tại đơn).*\n\n  * *Sai:* `Sales were rose sharply in 2015.` → *Đúng:* `Sales rose sharply in 2015.` *(Tuyệt đối không ghép `was/were` trước động từ xu hướng `rise / fall / increase / decrease`).*\n\n* **Bài tập tự luyện:** Chia đúng thì động từ trong ngoặc:\n\n  1. The bar chart \\_____\\_ (compare) electricity consumption in 2000 and 2020.\n\n  2. Between 2000 and 2015, coal usage \\_____\\_ (fall) steadily from 60% to 35%.\n\n  3. In 2018, solar power \\_____\\_ (overtake) wind energy to become the leading source.\n\n  4. By 2035, electric cars \\_____\\_ (project) to make up half of all vehicle sales.\n\n* **Đáp án & Giải thích:** (1) `compares` (Mở bài luôn hiện tại đơn); (2) `fell` (giai đoạn đã kết thúc trong quá khứ); (3) `overtook` (quá khứ đơn của `overtake`); (4) `are projected` (bị động dự báo cho tương lai, chủ ngữ số nhiều `cars`)."
+    },
+    {
+      "id": "g4",
+      "num": 2,
+      "title": "Bài 2. Cấu trúc so sánh số liệu",
+      "sub": "So sánh gấp đôi, gấp ba, compared with và whereas tránh listing",
+      "formula": "Góc nhìn giám khảo: Đề Task 1 nào cũng có câu lệnh *\"...make comparisons where relevant\"*. Nếu bạn viết kiểu liệt kê từng con số rời rạc (*\"Country A was 60%. Country B was 20%. Country C was 10%.\"*), giám khảo chấm đây ",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Góc nhìn giám khảo:** Đề Task 1 nào cũng có câu lệnh *\"...make comparisons where relevant\"*. Nếu bạn viết kiểu liệt kê từng con số rời rạc (*\"Country A was 60%. Country B was 20%. Country C was 10%.\"*), giám khảo chấm đây là **listing (liệt kê cơ học)** → **TA bị khóa ở Band 5** dù không sai ngữ pháp.\n\n* **5 khung câu so sánh cốt lõi (chỉ cần xoay vòng 5 khung này là đủ mượt Band 6.5):**\n\n  1. **Chênh lệch tuyệt đối:** `A was higher/lower than B (by X%).` · *Housing spending was higher than food spending by 10 percentage points.*\n\n  2. **So sánh gấp bội:** `A was twice / three times as high as B.` hoặc `A was more than double that of B.` · *The figure for Country A was three times as high as that of Country B.*\n\n  3. **Đối chiếu trực tiếp bằng `compared with`:** `A stood at 40%, compared with just 20% for B.` *(Rất gọn, tự nhiên và cực kỳ an toàn).*\n\n  4. **Tương phản 2 chiều bằng `while / whereas`:** `While A increased sharply, B remained stable.` *(Vừa có so sánh vừa ăn điểm câu phức GRA!).*\n\n  5. **Đứng ngay sau / thấp hơn nhẹ:** `A ranked second at 30%, slightly below B (34%).`\n\n* **Bẫy kinh điển (`Sai → Đúng → Lý do`):**\n\n  * *Sai:* `Solar output was more double than coal.` → *Đúng:* `Solar output was more than double that of coal.` *(Cụm cố định là `more than double`, không dùng `more double than`).*\n\n  * *Sai:* `The rate of women was higher than men.` → *Đúng:* `The rate of women was higher than that of men.` *(Phải so sánh `tỷ lệ` với `tỷ lệ`, không so sánh `tỷ lệ` với `đàn ông`; dùng `that of` cho danh từ số ít và `those of` cho số nhiều).*\n\n  * *Sai:* `Compared with 2000, car sales in 2020 was double.` → *Đúng:* `Compared with 2000, car sales in 2020 were double.` *(`sales` số nhiều → `were`).*\n\n* **Bài tập tự luyện:** Viết lại các cặp số liệu sau thành 1 câu so sánh mạch lạc:\n\n  1. Country A: 60% · Country B: 20% (dùng so sánh gấp bội).\n\n  2. Online shopping: 45% · In-store shopping: 55% (dùng `compared with`).\n\n  3. Bus users: tăng mạnh · Train users: giữ ổn định (dùng `whereas`).\n\n* **Đáp án gợi ý:** (1) *The figure for Country A stood at 60%, which was three times as high as that of Country B (20%).* (2) *Online shopping accounted for 45% of total purchases, compared with 55% for in-store shopping.* (3) *Whereas the number of bus users rose sharply, train ridership remained stable.*"
+    },
+    {
+      "id": "g-superlatives",
+      "num": 3,
+      "title": "Bài 3. So sánh nhất & tỷ trọng",
+      "sub": "Tỷ trọng lớn nhất/nhỏ nhất và từ thay thế percentage",
+      "formula": "Bản chất: Mọi câu Overview và câu mở đầu Body 1 của biểu đồ tròn/cột/bảng đều cần chỉ mặt đặt tên kẻ dẫn đầu và kẻ đứng chót.",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Bản chất:** Mọi câu Overview và câu mở đầu Body 1 của biểu đồ tròn/cột/bảng đều cần chỉ mặt đặt tên **kẻ dẫn đầu** và **kẻ đứng chót**.\n\n* **Bảng cụm từ tỷ trọng tự nhiên (dùng luân phiên để tránh lặp `percentage` 10 lần):**\n\n  | Chức năng | Cụm từ chuẩn Band 6.5 | Ví dụ áp dụng | \n  | ----- | ----- | ----- | \n  | Chiếm phần lớn nhất | `accounted for the largest share at X%` | *Housing accounted for the largest share at 40%.* | \n  | Chiếm phần nhỏ nhất | `represented the smallest proportion at X%` | *Leisure represented the smallest proportion at just 10%.* | \n  | Phổ biến nhất / ít nhất | `was the most popular / least common choice` | *Driving was by far the most popular commuting method.* | \n  | Xếp hạng nối tiếp | `ranked first / second, followed closely by...` | *Food ranked second at 30%, followed closely by transport at 26%.* | \n  | Thay thế từ `percentage` | `proportion`, `share`, `figure`, `rate` | *The share of older residents rose steadily.* | \n\n* **Bẫy kinh điển:**\n\n  * *Sai:* `Housing was most highest cost.` → *Đúng:* `Housing was the highest cost.` *(Không bao giờ ghép `most` với tính từ đuôi `-est`, và luôn có mạo từ `the`).*\n\n  * *Sai:* `Food accounted 35% of spending.` → *Đúng:* `Food accounted for 35% of spending.` *(Thiếu giới từ `for` là lỗi cực kỳ phổ biến).*\n\n  * *Sai:* `Transport was least popular choice.` → *Đúng:* `Transport was the least popular choice.` *(Quên `the` trước so sánh nhất).*\n\n* **Bài tập tự luyện:** Sửa lỗi 3 câu sau:\n\n  1. *Education represented smallest share at 8%.*\n\n  2. *Coal accounted 55% of electricity production in 1990.*\n\n  3. *Smartphone was the most cheapest device in the survey.*\n\n* **Đáp án:** (1) thêm `the` → `the smallest share`; (2) thêm `for` → `accounted for 55%`; (3) bỏ `most` → `the cheapest device`."
+    },
+    {
+      "id": "g1",
+      "num": 4,
+      "title": "Bài 4. Bị động quá khứ cho Task 1 Maps",
+      "sub": "was / were + V3 cho công trình và bẫy remained unchanged",
+      "formula": "Tâm sự giáo viên: Học sinh rất hay viết *\"In 2020, the old school demolished and built a supermarket\"*. Giám khảo đọc sẽ cười trừ vì ngôi trường không có chân tay để tự phá chính nó. Với bản đồ 2 mốc quá khứ (`1995 → 202",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Tâm sự giáo viên:** Học sinh rất hay viết *\"In 2020, the old school demolished and built a supermarket\"*. Giám khảo đọc sẽ cười trừ vì **ngôi trường không có chân tay để tự phá chính nó**. Với bản đồ 2 mốc quá khứ (`1995 → 2020`), **80% động từ mô tả công trình phải là bị động quá khứ (`was / were + V3/ed`)**.\n\n* **Bảng động từ bản đồ cốt lõi (học thuộc 6 cụm này là cân hết mọi đề Maps):**\n\n  | Loại thay đổi | Cấu trúc chuẩn | Ví dụ thực chiến | \n  | ----- | ----- | ----- | \n  | Phá bỏ để xây cái mới | `was demolished / knocked down to make way for` | *The old factory was demolished to make way for a residential complex.* | \n  | Bị thay thế trực tiếp | `was replaced by` | *The eastern farmland was replaced by a golf course.* | \n  | Cải tạo đổi công năng | `was converted / transformed into` | *The historic warehouse was converted into a modern art gallery.* | \n  | Xây mới hoàn toàn | `was constructed / built / added` | *A new pedestrian bridge was constructed across the river.* | \n  | Mở rộng / Kéo dài | `was expanded / extended / widened` | *The main road was widened to accommodate heavier traffic.* | \n  | Giữ nguyên (CHỦ ĐỘNG!) | `remained unchanged / stayed in its original location` | *The central park remained unchanged over the 20-year period.* | \n\n* **2 lỗi chết người cần né bằng mọi giá:**\n\n  * Viết `was demolish` / `was replace` (quên `-ed` · lỗi mất điểm GRA oan nhất).\n\n  * Viết `was remained unchanged` (`remain` và `stay` là nội động từ · **tuyệt đối không chia bị động**).\n\n* **Bài tập tự luyện:** Chuyển các ghi chú bản đồ sau thành câu hoàn chỉnh (mốc 2000 → 2020):\n\n  1. *old cinema → modern gym* (dùng `converted into`)\n\n  2. *trees in the north → car park* (dùng `cleared to make way for`)\n\n  3. *primary school → không đổi* (dùng `remained`)\n\n* **Đáp án:** (1) *The old cinema was converted into a modern gym.* (2) *The trees in the north were cleared to make way for a car park.* (3) *The primary school remained unchanged / remained in its original location.*"
+    },
+    {
+      "id": "g-passive-proc",
+      "num": 5,
+      "title": "Bài 5. Bị động hiện tại đơn cho Task 1 Process",
+      "sub": "Hiện tại đơn bị động (nhân tạo) vs chủ động (tự nhiên)",
+      "formula": "Quy tắc vàng 2 giây phân biệt:",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Quy tắc vàng 2 giây phân biệt:**\n\n  * **Quy trình nhân tạo (sản xuất gạch, tái chế nhựa, làm cà phê, xử lý nước):** Máy móc/con người làm lặp đi lặp lại mỗi ngày → dùng **Hiện tại đơn bị động (`is / are + V3/ed`)**.\n\n  * **Quy trình tự nhiên (vòng đời ếch, chu trình nước, vòng đời cá hồi):** Thiên nhiên tự diễn ra, không có công nhân đứng bấm nút → dùng **Hiện tại đơn chủ động** (`the eggs hatch`, `water evaporates`, `clouds form`).\n\n* **Cặp `Sai → Đúng`:**\n\n  * *Sai:* `The plastic bottles are collect, sort and wash.` → *Đúng:* `The plastic bottles are collected, sorted and washed.` *(Khi liệt kê 3 hành động bị động cùng chủ ngữ, chỉ cần viết `are` 1 lần nhưng cả 3 động từ đều phải ở dạng V3/ed).*\n\n  * *Sai:* `Water is evaporated by the sun.` → *Đúng (tự nhiên):* `Water evaporates under the heat of the sun.`\n\n  * *Sai:* `Next, the clay is putted into a mould.` → *Đúng:* `Next, the clay is put into a mould.` *(`put – put – put` là động từ bất quy tắc).*\n\n* **Bài tập tự luyện:** Chia đúng dạng động từ (phân biệt nhân tạo vs tự nhiên):\n\n  1. First, ripe tea leaves \\_____\\_ (pick) by hand and \\_____\\_ (dry) in the sun.\n\n  2. After several weeks, the frog eggs \\_____\\_ (hatch) into small tadpoles.\n\n  3. Finally, the liquid glass \\_____\\_ (pour) into moulds and \\_____\\_ (cool) to form bottles.\n\n* **Đáp án:** (1) `are picked`, `dried` (nhân tạo → bị động); (2) `hatch` (tự nhiên → chủ động); (3) `is poured`, `cooled` (nhân tạo → bị động)."
+    },
+    {
+      "id": "g-sequencers",
+      "num": 6,
+      "title": "Bài 6. Từ nối quy trình Band 6+",
+      "sub": "Once + has/have been V3, after which, Before being V3",
+      "formula": "Tại sao bài Process của học sinh hay bị dừng ở Band 5.5? Vì các bạn viết một chuỗi câu đơn đều đều như robot: *\"First, A happens. Then, B happens. Next, C happens. After that, D happens.\"* Cách viết này khiến cả CC (mạch",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Tại sao bài Process của học sinh hay bị dừng ở Band 5.5?** Vì các bạn viết một chuỗi câu đơn đều đều như robot: *\"First, A happens. Then, B happens. Next, C happens. After that, D happens.\"* Cách viết này khiến cả **CC** (mạch lạc) lẫn **GRA** (độ đa dạng câu) đều bị chấm thấp.\n\n* **3 công thức gộp 2 bước thành 1 câu phức Band 6.5:**\n\n  1. `Once + S + has/have been V3, S + is/are V3.` *(Một khi đã được \\[bước 1\\], nó được \\[bước 2\\]).*\n\n  2. `S + is/are V3, after which + S + is/are V3.` *(\\[Bước 1\\] được làm, sau đó thì \\[bước 2\\] được làm).*\n\n  3. `Before being V3, S + is/are V3.` hoặc `After being V3, S + is/are V3.` *(Trước/Sau khi được \\[bước 1\\], ... được \\[bước 2\\]).*\n\n* **So sánh nâng cấp trực tiếp:**\n\n  * *Band 5.0:* \"First, the beans are washed. Then, they are dried in the sun. Next, they are roasted at high temperature.\"\n\n  * *Band 6.5:* \"**Once the beans have been washed**, they are dried in the sun, **after which** they are roasted at high temperature.\" *(Chỉ 1 câu nhưng ăn trọn điểm câu phức và mạch lạc!).*\n\n* **Bài tập tự luyện:** Gộp mỗi cặp sau thành 1 câu mượt:\n\n  1. *Bricks are shaped in moulds.* + *They are heated in a kiln.* (dùng `Once`)\n\n  2. *The bottles are crushed into small pieces.* + *They are washed thoroughly.* (dùng `after which`)\n\n  3. *The milk is pasteurised.* + *It is packaged into cartons.* (dùng `Before being`)\n\n* **Đáp án:** (1) *Once the bricks have been shaped in moulds, they are heated in a kiln.* (2) *The bottles are crushed into small pieces, after which they are washed thoroughly.* (3) *Before being packaged into cartons, the milk is pasteurised.*"
+    },
+    {
+      "id": "g-future",
+      "num": 7,
+      "title": "Bài 7. Ngôn ngữ dự báo tương lai",
+      "sub": "4 cụm projected / expected / forecast thay thế will lặp lại",
+      "formula": "Góc nhìn giám khảo: Khi gặp năm tương lai (`2030, 2040, 2050`), học sinh yếu chỉ biết lặp đi lặp lại `will` 8 lần trong 150 từ. Giám khảo muốn thấy bạn biết phân biệt sự thật đã xảy ra với dự đoán tương lai thông qua độn",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Góc nhìn giám khảo:** Khi gặp năm tương lai (`2030, 2040, 2050`), học sinh yếu chỉ biết lặp đi lặp lại `will` 8 lần trong 150 từ. Giám khảo muốn thấy bạn biết **phân biệt sự thật đã xảy ra với dự đoán tương lai** thông qua động từ dự báo.\n\n* **4 khung dự báo an toàn (xoay vòng trong bài Future Chart):**\n\n  1. `S + is/are projected to + V` (được dự kiến sẽ) · *Solar power is projected to reach 60% by 2040.*\n\n  2. `S + is/are expected to + V` (được kỳ vọng sẽ) · *Coal demand is expected to fall sharply.*\n\n  3. `S + is/are forecast to + V` (được dự báo sẽ) · *Urban populations are forecast to grow steadily.*\n\n  4. `Predictions / Forecasts indicate that S + will + V` · *Forecasts indicate that petrol car sales will decline.*\n\n* **Bẫy ngữ pháp:**\n\n  * Không bao giờ viết `will to drop` hoặc `will drops` (sau `will` luôn là động từ nguyên mẫu không `to`).\n\n  * Sau `projected / expected / forecast` bắt buộc có **`to + V nguyên mẫu`** (không viết `is projected reaching`).\n\n  * `forecast` có phân từ 2 chuẩn là `forecast` (hoặc `forecasted`, nhưng `forecast` ngắn và chuẩn học thuật hơn).\n\n* **Bài tập tự luyện:** Sửa lỗi và nâng cấp 2 câu sau:\n\n  1. *In 2035, coal will drops to 10%.*\n\n  2. *By 2040, electric buses are expected increasing to 70%.*\n\n* **Đáp án:** (1) *By 2035, coal is projected to drop to 10%.* (2) *By 2040, electric buses are expected to increase to 70%.*"
+    },
+    {
+      "id": "g3",
+      "num": 8,
+      "title": "Bài 8. Mệnh đề quan hệ & rút gọn",
+      "sub": "Nối câu who/which/, which và rút gọn V-ing / V3",
+      "formula": "Tại sao đây là vũ khí lợi hại nhất cho cả Writing & Speaking? Nó giúp bạn gộp 2 câu rời rạc thành 1 câu mượt, tăng điểm GRA ngay lập tức mà cấu trúc lại cực kỳ quen thuộc.",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Tại sao đây là vũ khí lợi hại nhất cho cả Writing & Speaking?** Nó giúp bạn gộp 2 câu rời rạc thành 1 câu mượt, tăng điểm GRA ngay lập tức mà cấu trúc lại cực kỳ quen thuộc.\n\n* **Công thức lõi:**\n\n  * **Nối câu đầy đủ:** `who` (người), `which` (vật/sự việc hoặc thay cho **cả mệnh đề phía trước** khi đứng sau dấu phẩy `, which + V số ít`), `that` (người/vật trong mệnh đề xác định · không đứng sau dấu phẩy).\n\n  * **Rút gọn chủ động (`V-ing`):** bỏ đại từ + `is/are/was/were`, đổi động từ thành `V-ing` → *policies **targeting** air pollution* (thay cho *policies which target...*).\n\n  * **Rút gọn bị động (`V3/ed`):** bỏ đại từ + `be`, giữ nguyên `V3/ed` → *buildings **constructed** in 2010* (thay cho *buildings which were constructed...*).\n\n* **Câu `, which` ăn điểm cực cao trong Task 2:**\n\n  * *Working from home eliminates daily commuting, **which** saves both time and money.* *(Lưu ý: động từ sau `, which` khi thay cho cả vế trước luôn chia **số ít**: `saves`, `leads to`, `helps`).*\n\n* **Bẫy hay gặp:**\n\n  * *Sai:* `Students who studies online save time.` → *Đúng:* `Students who study online save time.` *(Chủ ngữ thật là `Students` số nhiều).*\n\n  * *Sai:* `The graph shows cars, that are very expensive.` → *Đúng:* `The graph shows cars, which are very expensive.` *(Không dùng `that` sau dấu phẩy).*\n\n* **Bài tập tự luyện:** Gộp hoặc rút gọn:\n\n  1. *Many commuters work from home. They save hours every week.* (dùng `who`)\n\n  2. *The government built a new metro line. This reduced traffic jams.* (dùng `, which`)\n\n  3. *The products which are sold online are often cheaper.* (rút gọn bị động)\n\n* **Đáp án:** (1) *Many commuters who work from home save hours every week.* (2) *The government built a new metro line, which reduced traffic jams.* (3) *The products sold online are often cheaper.*"
+    },
+    {
+      "id": "g2",
+      "num": 9,
+      "title": "Bài 9. Mệnh đề nhượng bộ `While / Although / Whereas / Despite`",
+      "sub": "Although / While / Whereas / Despite kéo GRA lên Band 6+",
+      "formula": "Cảnh báo Hard Cap GRA: Trong thang chấm IELTS, nếu bài viết hầu như chỉ có câu đơn và câu ghép (`and / but / so`), điểm GRA có thể bị giữ chặt ở Band 4–5. Chỉ cần bạn viết đúng 2–3 câu phức nhượng bộ trong mỗi bài Task 1",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Cảnh báo Hard Cap GRA:** Trong thang chấm IELTS, nếu bài viết hầu như chỉ có câu đơn và câu ghép (`and / but / so`), điểm GRA có thể bị giữ chặt ở Band 4–5. Chỉ cần bạn viết đúng **2–3 câu phức nhượng bộ** trong mỗi bài Task 1 & Task 2, bạn đã mở khóa vững chắc ngưỡng Band 6.0+.\n\n* **3 mẫu câu chuẩn không được nhầm:**\n\n  1. `Although / Even though + S1 + V1, S2 + V2.` *(Mặc dù... nhưng...)*\n\n  2. `While / Whereas + S1 + V1, S2 + V2.` *(Trong khi vế 1..., thì vế 2... · cực mạnh cho so sánh Task 1 và mở bài Task 2).*\n\n  3. `Despite / In spite of + Danh từ / Cụm danh từ / V-ing, S + V.` *(Mặc dù...)*\n\n* **Lỗi chết người số 1 của người Việt:**\n\n  * *Sai:* `Although public transport is cheap, but many people still drive.` → **XÓA CHỮ `but` NGAY LẬP TỨC.** Trong tiếng Việt ta nói *\"Mặc dù... nhưng...\"*, nhưng tiếng Anh **chỉ được dùng 1 từ nối** cho 1 cặp mệnh đề.\n\n  * *Sai:* `Despite prices are high, demand stays strong.` → *Đúng:* `Despite high prices, demand stays strong.` *(Sau `Despite` không đi trực tiếp với mệnh đề `S + V`; nếu muốn giữ mệnh đề thì viết `Despite the fact that prices are high,...`).*\n\n* **Bài tập tự luyện:** Sửa lỗi hoặc viết lại:\n\n  1. *Although remote work is flexible, but it can feel isolating.*\n\n  2. Viết lại bằng `Despite`: *Although fuel prices increased, car use stayed high.*\n\n  3. Gộp bằng `Whereas`: *Solar power rose to 60%. Coal fell to 20%.*\n\n* **Đáp án:** (1) Bỏ `but`. (2) *Despite higher fuel prices / Despite the increase in fuel prices, car use stayed high.* (3) *Whereas solar power rose to 60%, coal fell to 20%.*"
+    },
+    {
+      "id": "g-hedging",
+      "num": 10,
+      "title": "Bài 10. Ngôn ngữ giảm nhẹ khẳng định / Hedging",
+      "sub": "Chuyển từ cực đoan (all, always) sang hedging an toàn",
+      "formula": "Tại sao giám khảo ghét câu khẳng định tuyệt đối? Trong tư duy học thuật, hầu như không có vấn đề xã hội nào đúng 100% cho mọi người ở mọi nơi. Viết *\"Everyone hates working overtime\"* hay *\"Smartphones destroy children's",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Tại sao giám khảo ghét câu khẳng định tuyệt đối?** Trong tư duy học thuật, hầu như không có vấn đề xã hội nào đúng 100% cho mọi người ở mọi nơi. Viết *\"Everyone hates working overtime\"* hay *\"Smartphones destroy children's brains\"* bị coi là **overgeneralisation (khái quát hóa cực đoan)** · làm mất điểm Task Response (TR) ngay lập tức.\n\n* **Bảng chuyển đổi từ cực đoan → học thuật an toàn:**\n\n  | Khẳng định cực đoan (Tránh) | Hedging tự nhiên (Nên dùng) | Mức độ chắc chắn | \n  | ----- | ----- | ----- | \n  | `everyone / all people` | `most people / many urban residents / a large proportion of` | Phần đông, có chừng mực | \n  | `always / never` | `often / frequently / tend to / rarely` | Thói quen phổ biến | \n  | `will definitely cause` | `may lead to / can result in / is likely to cause` | Khả năng cao | \n  | `is completely bad / ruins` | `has notable drawbacks / can be harmful to` | Đánh giá khách quan | \n  | `proves that` | `suggests that / indicates that` | Lập luận học thuật | \n\n* **Bài tập tự luyện:** Làm mềm 3 câu cực đoan sau theo chuẩn Band 6.5:\n\n  1. *All young people only care about money.*\n\n  2. *Social media always ruins real-life friendships.*\n\n  3. *Building more roads will definitely solve traffic jams.*\n\n* **Đáp án gợi ý:** (1) *Many young people tend to prioritise financial stability early in their careers.* (2) *Excessive social media use can sometimes weaken face-to-face friendships.* (3) *Building more roads may temporarily ease traffic jams, though it rarely solves congestion in the long run.*"
+    },
+    {
+      "id": "g5",
+      "num": 11,
+      "title": "Bài 11. Danh từ hóa / Nominalization",
+      "sub": "Chuyển động từ sang cụm danh từ học thuật gọn sắc",
+      "formula": "Bản chất: Người mới học thường viết theo văn nói: *\"Because cities grew very fast, traffic got much worse.\"* Khi chuyển động từ/tính từ thành cụm danh từ cô đọng (*\"The rapid growth of cities has worsened traffic congest",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Đừng cố danh từ hóa mọi câu khiến bài đọc nặng nề khó hiểu. Chỉ cần dùng **2–3 cụm danh từ hóa tự nhiên** trong một bài viết 250 từ là đủ nâng tầm văn phong.",
+      "fullMd": "* **Bản chất:** Người mới học thường viết theo văn nói: *\"Because cities grew very fast, traffic got much worse.\"* Khi chuyển động từ/tính từ thành **cụm danh từ cô đọng** (*\"The rapid growth of cities has worsened traffic congestion\"*), câu lập tức gọn hơn, trang trọng hơn và tự động kéo điểm **Lexical Resource (LR)** lẫn **GRA**.\n\n* **Bảng chuyển đổi dùng hàng ngày cho cả Task 1 & Task 2:**\n\n  | Cách nói thường (V/Adj) | Danh từ hóa (Noun phrase) | Ví dụ áp dụng | \n  | ----- | ----- | ----- | \n  | `grow / rise rapidly` | `the rapid growth / rise in` | *The rapid growth in urban populations...* | \n  | `expand` | `the expansion of` | *The expansion of metro networks...* | \n  | `reduce / decline` | `a steady reduction / decline in` | *There was a steady decline in coal use.* | \n  | `pollute` | `air / water pollution` | *Severe air pollution affects public health.* | \n  | `depend heavily on` | `heavy reliance on` | *Heavy reliance on private cars worsens congestion.* | \n  | `invest in` | `government investment in` | *Government investment in training boosts productivity.* | \n\n* **Lưu ý của giáo viên:** Đừng cố danh từ hóa mọi câu khiến bài đọc nặng nề khó hiểu. Chỉ cần dùng **2–3 cụm danh từ hóa tự nhiên** trong một bài viết 250 từ là đủ nâng tầm văn phong.\n\n* **Bài tập tự luyện:** Danh từ hóa phần in nghiêng:\n\n  1. *When companies invest in staff training*, workers perform better.\n\n  2. *Because people rely heavily on cars*, urban air quality is declining.\n\n* **Đáp án:** (1) *Corporate investment in staff training tends to improve worker performance.* (2) *Heavy reliance on private cars is lowering urban air quality.*"
+    },
+    {
+      "id": "g-usedto",
+      "num": 12,
+      "title": "Bài 12. Phân biệt `used to / be used to / would`",
+      "sub": "Phân biệt used to, would và be/get used to + V-ing",
+      "formula": "Ứng dụng vàng: Cực kỳ đắt giá trong Speaking Part 1 (khung `Then → Change → Now`) và Part 2 (kể chuyện kỷ niệm). Dùng đúng 3 cấu trúc này giúp bạn tự nhiên chạm điểm đa dạng ngữ pháp mà không cần gồng.",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Ứng dụng vàng:** Cực kỳ đắt giá trong **Speaking Part 1** (khung `Then → Change → Now`) và **Part 2** (kể chuyện kỷ niệm). Dùng đúng 3 cấu trúc này giúp bạn tự nhiên chạm điểm đa dạng ngữ pháp mà không cần gồng.\n\n* **Bảng phân biệt 3 cấu trúc (nhớ kỹ phần động từ phía sau):**\n\n  | Cấu trúc | Công thức | Dùng khi nào? | Ví dụ chuẩn | \n  | ----- | ----- | ----- | ----- | \n  | `used to` | `used to + V nguyên mẫu` | Thói quen **HOẶC trạng thái** trong quá khứ (nay đã đổi) | *I used to live in a quiet town.* / *I used to hate coffee.* | \n  | `would` | `would + V nguyên mẫu` | **CHỈ hành động lặp lại** quá khứ (KHÔNG dùng với `be, live, have, love, know`) | *Every Sunday, we would visit my grandparents.* | \n  | `be / get used to` | `be/get used to + V-ing / Noun` | Đã quen / đang tập quen với việc gì ở hiện tại | *I am used to waking up at 6 a.m.* | \n\n* **Bẫy kinh điển:**\n\n  * *Sai:* `I am used to wake up early.` → *Đúng:* `I am used to waking up early.` *(Chữ `to` ở đây là giới từ, nên sau nó là `V-ing`!).*\n\n  * *Sai:* `I would live in Da Nang when I was young.` → *Đúng:* `I used to live in Da Nang...` *(`live` là trạng thái → cấm dùng `would`).*\n\n* **Bài tập tự luyện:** Chọn đáp án đúng:\n\n  1. *I (used to / would) have very long hair in high school.*\n\n  2. *After moving to Ho Chi Minh City, I quickly got used to (ride / riding) in heavy traffic.*\n\n  3. *When we were kids, my father (would / is used to) take us to the park every evening.*\n\n* **Đáp án:** (1) `used to` (`have` là trạng thái); (2) `riding` (`get used to + V-ing`); (3) `would` (hành động lặp lại quá khứ)."
+    },
+    {
+      "id": "g-conditionals",
+      "num": 13,
+      "title": "Bài 13. Câu điều kiện loại 1 & 2",
+      "sub": "Câu điều kiện loại 1 & 2 cho giải pháp Task 2 & Part 3",
+      "formula": "Ứng dụng vàng: Khi bạn đưa giải pháp ở Task 2 hoặc trả lời câu hỏi giả định / xu hướng ở Speaking Part 3, câu điều kiện giúp lập luận sắc bén và chứng minh được kết quả dự kiến.",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "If local authorities expand bus lanes, commuters will spend less time in traffic.",
+      "fullMd": "* **Ứng dụng vàng:** Khi bạn đưa **giải pháp ở Task 2** hoặc trả lời **câu hỏi giả định / xu hướng ở Speaking Part 3**, câu điều kiện giúp lập luận sắc bén và chứng minh được kết quả dự kiến.\n\n* **2 công thức bắt buộc chuẩn xác:**\n\n  * **Loại 1 (Có khả năng xảy ra thật):** `If + S + V(hiện tại đơn), S + will / can / may + V.`\n\n    * *Ví dụ:* `If local authorities expand bus lanes, commuters will spend less time in traffic.`\n\n  * **Loại 2 (Giả định lý tưởng / ít có khả năng hiện tại):** `If + S + V2/ed (dùng were cho mọi ngôi trong văn viết), S + would / could / might + V.`\n\n    * *Ví dụ:* `If public transport were free, far more residents would leave their cars at home.`\n\n* **Lỗi sai phổ biến:**\n\n  * *Sai:* `If governments will invest in parks, citizens will be healthier.` → *Đúng:* `If governments invest in parks, citizens will be healthier.` *(Không bao giờ đặt `will` trong mệnh đề `If`).*\n\n  * *Sai:* `If I have more free time, I would learn Japanese.` → *Đúng:* `If I had more free time, I would learn Japanese.` *(Đã dùng `would` ở vế sau thì vế `If` phải lùi về quá khứ đơn `had`).*\n\n* **Bài tập tự luyện:** Chia đúng động từ:\n\n  1. *If schools \\_____\\_ (teach) financial literacy, students \\_____\\_ (manage) money better as adults.* (Loại 1)\n\n  2. *If I \\_____\\_ (have) a chance to live abroad, I \\_____\\_ (choose) a quiet coastal town.* (Loại 2)\n\n* **Đáp án:** (1) `teach` / `will manage` (hoặc `can manage`); (2) `had` / `would choose`."
+    },
+    {
+      "id": "g-articles",
+      "num": 14,
+      "title": "Bài 14. Mạo từ & Số ít / Số nhiều",
+      "sub": "4 quy tắc a/an/the, danh từ không đếm được & đuôi -s",
+      "formula": "Tại sao giáo viên luôn phải nhắc đi nhắc lại bài này? Vì tiếng Việt không có mạo từ và không thêm `-s` vào danh từ. Trong IELTS, đây là lỗi gây mất điểm ở cả 4 kỹ năng: Writing bị trừ GRA liên tục, Speaking bị nghe cụt, ",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Tại sao giáo viên luôn phải nhắc đi nhắc lại bài này?** Vì tiếng Việt không có mạo từ và không thêm `-s` vào danh từ. Trong IELTS, đây là lỗi gây mất điểm ở **cả 4 kỹ năng**: Writing bị trừ GRA liên tục, Speaking bị nghe cụt, còn Listening/Reading Gap Fill thiếu đúng 1 chữ `-s` là **0 điểm câu đó**.\n\n* **4 quy tắc sống còn:**\n\n  1. **Danh từ đếm được số ít không bao giờ được đứng trần một mình:** Không viết *\"Student needs laptop.\"* Phải viết *\"A student needs a laptop.\"* hoặc chuyển cả hai sang số nhiều *\"Students need laptops.\"* (Cách chuyển sang số nhiều thường an toàn hơn khi nói chung chung ở Task 2!).\n\n  2. **Dùng `the` khi đối tượng đã xác định rõ** (đã nhắc ở câu trước, là duy nhất như `the environment / the internet / the government`, hoặc đi kèm cụm xác định như `the percentage of...`, `the growth of...`).\n\n  3. **Danh từ KHÔNG đếm được (tuyệt đối không thêm `a/an` và không thêm `-s`):** `information`, `advice`, `equipment`, `furniture`, `traffic`, `research`, `homework`, `knowledge`, `accommodation`, `transport`, `pollution`.\n\n  4. **Mẹo bắt `-s/-es` trong Listening:** Nếu trước chỗ trống có `many / several / various / a range of / numerous / numbers of` hoặc không có `a/an` trước danh từ đếm được → 90% đáp án là **số nhiều**.\n\n* **Bài tập tự luyện:** Tìm và sửa lỗi trong 4 câu sau:\n\n  1. *Internet provides useful informations for student.*\n\n  2. *The company bought many new equipments last year.*\n\n  3. *Government should improve public transport.*\n\n  4. *There are several reason why people move to big city.*\n\n* **Đáp án:** (1) `The internet provides useful information for students.` (2) `...a lot of new equipment...` (3) `The government / Governments should improve public transport.` (4) `There are several reasons why people move to big cities.`"
+    },
+    {
+      "id": "g-6lens",
+      "num": 15,
+      "title": "Bài 15. `6-lens Idea Activator` & 3 Kỹ thuật Paraphrase",
+      "sub": "6 lăng kính bật ý 30s, 3 kỹ thuật Paraphrase & chu trình 4 bước",
+      "formula": "Giải quyết nỗi sợ \"đọc đề xong đầu trống rỗng\": Đừng ngồi chờ cảm hứng. Hãy quét đề bài qua 6 lăng kính (6-lens) trong đúng 30 giây · 95% đề Writing Task 2 và Speaking Part 3 đều rơi vào 2–3 lăng kính sau:",
+      "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+      "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống.",
+      "example": "Xem bài mẫu và ví dụ phân tích ngay trong nội dung bài giảng.",
+      "fullMd": "* **Giải quyết nỗi sợ \"đọc đề xong đầu trống rỗng\":** Đừng ngồi chờ cảm hứng. Hãy quét đề bài qua **6 lăng kính (6-lens)** trong đúng 30 giây · 95% đề Writing Task 2 và Speaking Part 3 đều rơi vào 2–3 lăng kính sau:\n\n  1. **Money (Tài chính):** chi phí sinh hoạt, gánh nặng ngân sách, tiết kiệm, thu nhập, cơ hội việc làm.\n\n  2. **Health (Sức khỏe):** thể chất, béo phì, căng thẳng tinh thần (stress/burnout), chất lượng giấc ngủ.\n\n  3. **Time & Convenience (Thời gian & Tiện lợi):** tiết kiệm thời gian di chuyển, linh hoạt lịch trình, năng suất làm việc.\n\n  4. **Education & Skills (Giáo dục & Kỹ năng):** kỹ năng thực tế, tư duy phản biện, khả năng thích nghi, cơ hội thăng tiến.\n\n  5. **Society & Relationships (Xã hội & Quan hệ):** gắn kết gia đình, tương tác trực tiếp, bất bình đẳng, người cao tuổi.\n\n  6. **Environment (Môi trường):** khí thải, ùn tắc giao thông, rác thải nhựa, không gian xanh, năng lượng tái tạo.\n\n* **3 kỹ thuật Paraphrase an toàn (không bao giờ chế từ lạ từ từ điển):**\n\n  1. **Đổi từ đồng nghĩa phổ biến:** `important → vital / essential`, `reduce → lower / cut / ease`, `show → illustrate / compare`, `children → youngsters / school-aged children`, `governments → authorities / policymakers`.\n\n  2. **Đổi loại từ (Word form):** `people rely heavily on cars` → `heavy reliance on private vehicles`; `cities grow fast` → `rapid urban growth`.\n\n  3. **Đổi cấu trúc câu (Chủ động ↔ Bị động / Đổi chủ ngữ):** `Governments should fund public buses` → `Public bus services should be funded by the state.`\n\n* **Chu trình học từ vựng chủ động 4 bước (biến từ thụ động thành từ dùng được):**\n\n  * Không chép 1 cột tiếng Anh – 1 cột nghĩa tiếng Việt. Mỗi từ mới phải đi qua đủ: **`Meaning` (nghĩa + ngữ cảnh dùng)** → **`Structure` (collocation / giới từ đi kèm)** → **`Sentence` (tự đặt 1 câu Writing)** → **`Response` (nói ra trong 1 câu Speaking)**.\n\n  * Ôn theo lịch lặp lại ngắt quãng: **Ngày 1 → Ngày 3 → Ngày 7 → Ngày 21** (theo dõi tại **Phụ lục F**)."
+    }
+  ],
+  "skills": [
+    {
+      "id": "writing",
+      "name": "Writing",
+      "color": "navy",
+      "total": 11,
+      "done": 0,
+      "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>",
+      "lessons": [
+        {
+          "id": "w-line",
+          "num": 16,
+          "part": "Task 1",
+          "title": "Bài 16. Task 1 · Dynamic Charts / Biểu đồ có thời gian",
+          "sub": "Ma trận xu hướng 4 cấp độ dốc, to/by, percentage points & bài mẫu",
+          "formula": "Góc nhìn giám khảo (TA & LR): Biểu đồ có từ 2 mốc thời gian trở lên (Line graph, Bar chart nhiều năm, Table nhiều năm, Pie chart 2 mốc năm). Giám khảo không cần bạn chép lại từng chấm trên đồ thị; họ tìm 2 thứ: (1) bạn c",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "The graph shows solar went up from 10% to 60% and coal went down from 70% to 20%.",
+            "6.5": "Overall, solar energy experienced a steady upward trend, whereas coal consumption declined significantly over the 20-year period. Notably, solar power overtook coal by the final year.",
+            "8.0": "Over the two-decade span, solar power surged sixfold to peak at 60%, overtaking coal whose share plummeted from a dominant 70% to a mere 20%."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn giám khảo (TA & LR):** Biểu đồ có từ **2 mốc thời gian trở lên** (Line graph, Bar chart nhiều năm, Table nhiều năm, Pie chart 2 mốc năm). Giám khảo không cần bạn chép lại từng chấm trên đồ thị; họ tìm 2 thứ: **(1) bạn có nhìn ra bức tranh lớn (Overview) không?** và **(2) bạn có mô tả đúng độ dốc, tốc độ và so sánh chéo không?**\n\n* **Phân bổ 20 phút chuẩn:** 2p đọc đơn vị/mốc năm & gom nhóm → 2p Intro → 3p Overview → 11p viết 2 Body → 2p soát thì, đơn vị và lỗi `to / by`.\n\n* **Quy trình Dynamic 4-step:**\n\n  1. **Intro (1 câu):** Paraphrase 3 thành phần: *động từ* (`shows → illustrates / compares`) + *đối tượng* (`the percentage of... → the proportion of...`) + *khung thời gian* (`from 2000 to 2020 → over a 20-year period starting in 2000`).\n\n  2. **Overview (2 câu bắt buộc, TUYỆT ĐỐI KHÔNG ghi số liệu cụ thể):**\n\n     * *Câu 1:* Xu hướng tổng quát (nhóm nào tăng, nhóm nào giảm/ổn định).\n\n     * *Câu 2:* Điểm nổi bật nhất (đường nào luôn cao nhất, hoặc sự đổi ngôi/vượt mặt giữa 2 đường).\n\n  3. **Body 1:** Gom nhóm các đường **tăng** (hoặc luôn ở top cao) → nêu điểm đầu, mốc ngoặt/đỉnh/giao cắt, điểm cuối.\n\n  4. **Body 2:** Gom nhóm các đường **giảm / ổn định** → luôn gài ít nhất 1 câu so sánh chéo với Body 1.\n\n* **MA TRẬN TỪ VỰNG XU HƯỚNG & ĐỘ DỐC (Tích hợp hệ thống Verbs + Adverbs chuẩn xác):**\n\n  **1. Động từ mô tả hướng biến động (Verbs to describe movement):**\n\n  | Hướng | Động từ chuẩn (từ nhẹ → mạnh) | Quá khứ đơn (V2) | Lưu ý sử dụng của giáo viên | \n  | ----- | ----- | ----- | ----- | \n  | **Tăng (↑)** | `go up`, `increase`, `rise`, `grow`, `climb` | `went up`, `increased`, `rose`, `grew`, `climbed` | Dùng linh hoạt với mọi trạng từ mức độ bên dưới. | \n  | **Tăng vọt (↑↑)** | `jump`, `rocket` | `jumped`, `rocketed` | Đã mang sẵn nghĩa **\"tăng dựng đứng/đột ngột\"**. | \n  | **Giảm (↓)** | `go down`, `decrease`, `decline`, `fall`, `drop` | `went down`, `decreased`, `declined`, `fell`, `dropped` | `decline` và `fall` rất tự nhiên, học thuật. | \n  | **Giảm lao dốc (↓↓)** | `plunge`, `plummet` | `plunged`, `plummeted` | Đã mang sẵn nghĩa **\"rơi tự do/giảm cực mạnh\"**. | \n\n  **2. Trạng từ mô tả độ dốc & tốc độ (Adverbs to describe... HOW? · chia 4 cấp độ từ dốc đứng đến thoai thoải):**\n\n  | Cấp độ độ dốc | Trạng từ (Adverb) | Tính từ tương ứng (dùng khi danh từ hóa) | Khi nào dùng? | \n  | ----- | ----- | ----- | ----- | \n  | **Cấp 4: Rất dốc / Rất nhanh** | `sharply`, `steeply`, `rapidly`, `quickly` | `sharp`, `steep`, `rapid`, `quick` | Đường dựng đứng gần 60–80°, tăng/giảm gắt trong thời gian ngắn. | \n  | **Cấp 3: Đáng kể / Rõ rệt** | `considerably`, `significantly`, `substantially` | `considerable`, `significant`, `substantial` | Mức thay đổi lớn, dễ thấy rõ bằng mắt thường (ví dụ 20% → 45%). | \n  | **Cấp 2: Đều đặn / Vừa phải** | `steadily`, `gradually`, `moderately` | `steady`, `gradual`, `moderate` | Tăng/giảm đều theo từng giai đoạn, không giật cục. | \n  | **Cấp 1: Nhẹ / Chậm** | `slightly`, `slowly` | `slight`, `slow` | Đường gần như đi ngang, chỉ nhích vài phần trăm (ví dụ 20% → 23%). | \n\n  **3. Mô tả trạng thái Đi ngang / Ổn định (→):**\n\n  * **Cấu trúc chuẩn:** `stay / remain` + `constant / steady / stable` *(Ví dụ: Coal consumption **remained stable** at around 30% between 2005 and 2010).*\n\n  * **Bẫy ngữ pháp cực hay sai với `maintain`:** Nhiều bảng từ vựng gộp chung `stay / remain / maintain + constant / steady / stable`, nhưng bạn **tuyệt đối KHÔNG được viết** *\"The figure maintained stable.\"* Vì `maintain` là **ngoại động từ (bắt buộc có tân ngữ danh từ phía sau)**!\n\n    * *Sai:* `Sales maintained steady at 20%.`\n\n    * *Đúng:* `Sales maintained a steady level of 20%.` (hoặc đổi sang `remained steady at 20%`).\n\n  **4. Quy tắc kết hợp Vàng (để không bị trừ điểm Lexical Resource):**\n\n  * **KHÔNG BAO GIỜ ghép động từ cực mạnh (`rocket / plunge / plummet`) với trạng từ.** Viết *\"Sales rocketed slightly\"* là mâu thuẫn nghĩa; viết *\"Sales plummeted sharply\"* là thừa nghĩa (vì `plummet` đã là rơi thẳng đứng rồi). Chỉ viết trơn: *\"Sales rocketed to 80%\"* hoặc *\"Coal usage plummeted in 2015\"*.\n\n  * **Hoán đổi 2 cấu trúc câu để bài không nhàm:**\n\n    * *Cấu trúc A (Verb + Adverb):* `Solar energy **rose steadily** from 10% to 30%.`\n\n    * *Cấu trúc B (There was a + Adj + Noun):* `There was a **steady rise** in solar energy from 10% to 30%.`\n\n* **3 bẫy số liệu rất dễ mất điểm TA/LR:**\n\n  * **`to` vs `by`:** `rose **to** 50%` (tăng *lên tới* mốc 50%) ≠ `rose **by** 50%` (tăng *thêm* 50%). Từ 20% lên 50% là `rose to 50%` (hoặc `rose by 30 percentage points`).\n\n  * **`percentage` vs `percentage points`:** Khi trừ trực tiếp 2 con số phần trăm (từ `20%` lên `30%`), hãy viết tăng **10 percentage points** để tuyệt đối chính xác.\n\n  * **Khoảng cách giữa 2 đường:** Dùng `the gap between A and B widened` (giãn rộng) / `narrowed` (thu hẹp).\n\n* **Cảnh báo Hard Cap:** Quên Overview hoặc kể lể từng năm rời rạc (`In 2000... In 2005... In 2010...`) → **TA bị khóa Band 5**.\n\n* **Bài mẫu hoàn chỉnh Band 6.5 (kèm chú thích kỹ thuật):**\n\n  > *(Intro)* The line graph illustrates the proportion of electricity generated from solar power and coal in a European country between 2000 and 2020.\n  > *(Overview)* Overall, solar energy experienced a steady upward trend, whereas coal consumption declined significantly over the 20-year period. Notably, solar power overtook coal as the primary energy source by the final year.\n  > *(Body 1)* In 2000, solar energy accounted for only 10% of total electricity production. However, this figure rose steadily to 30% in 2010 before climbing sharply to peak at 60% in 2020.\n  > *(Body 2)* By contrast, coal began the period at a dominant 70%. Over the next decade, its share fell gradually to 45% in 2010, after which it dropped considerably to just 20% by 2020, finishing well below solar energy.\n\n* **Mini Check:**\n\n  1. Đề bài có 3 đường: A (tăng), B (tăng), C (giảm). Bạn gom nhóm 2 Body như thế nào? *(Đáp án: Body 1 nhóm A & B, Body 2 đường C + so sánh chéo với A & B).*\n\n  2. Sửa 2 câu sai sau: (a) *Oil prices plummeted slightly in 2018.* (b) *Gas consumption maintained constant at 25%.* *(Đáp án: (a) đổi thành `fell/dropped slightly`; (b) đổi thành `remained constant at 25%` hoặc `maintained a constant level of 25%`).*"
+        },
+        {
+          "id": "w-static",
+          "num": 17,
+          "part": "Task 1",
+          "title": "Bài 17. Task 1 · Static Charts / Biểu đồ không có thời gian",
+          "sub": "So sánh lát cắt 1 mốc năm, tuyệt đối cấm động từ xu hướng",
+          "formula": "Góc nhìn giám khảo: Biểu đồ tĩnh chỉ chụp 1 lát cắt thời gian duy nhất (ví dụ: chi tiêu hộ gia đình năm 2022, hoặc không ghi năm). Lỗi mất điểm nặng nhất của học sinh là quen tay bê nguyên từ vựng xu hướng (`increased`, ",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Housing was 40%. Food was 30%. Transport was 20%. Leisure was 10%.",
+            "6.5": "Housing stood out as the largest expense, making up 40% of household budgets. Food ranked second at 30%, 10 percentage points lower than housing.",
+            "8.0": "Household expenditure was heavily concentrated in housing (40%) and food (30%), together accounting for more than double the combined share of transport and leisure."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn giám khảo:** Biểu đồ tĩnh chỉ chụp **1 lát cắt thời gian duy nhất** (ví dụ: chi tiêu hộ gia đình năm 2022, hoặc không ghi năm). Lỗi mất điểm nặng nhất của học sinh là quen tay bê nguyên từ vựng xu hướng (`increased`, `decreased`, `peaked`, `fluctuated`) vào bài tĩnh.\n\n* **Phân bổ 20 phút:** 3p chọn thứ tự từ cao xuống thấp & tìm cặp so sánh gấp đôi/chênh lệch → 4p Intro + Overview → 11p Body 1 (nhóm cao nhất) & Body 2 (nhóm thấp hơn) → 2p rà soát cấm từ xu hướng.\n\n* **Chiến thuật viết Body không bị nhàm:**\n\n  * Không chỉ đọc từng con số (`A is 40%. B is 30%.`). Với mỗi hạng mục, luôn gắn kèm **1 phép so sánh** (cao nhất, đứng thứ hai, gấp đôi/gấp ba, bằng một nửa, thấp hơn X điểm phần trăm).\n\n* **Bài mẫu hoàn chỉnh Band 6.5:**\n\n  > *(Intro)* The bar chart compares household spending across four categories in a Southeast Asian city in 2022.\n  > *(Overview)* Overall, housing and food accounted for the vast majority of total expenditure, whereas transport and leisure represented considerably smaller shares.\n  > *(Body 1)* Housing stood out as the largest expense, making up 40% of household budgets. Food ranked second at 30%, which was 10 percentage points lower than housing but still three times higher than the smallest category.\n  > *(Body 2)* Turning to the remaining items, transport accounted for 20% of monthly spending. Leisure formed the smallest proportion at just 10%, half the figure recorded for transport.\n\n* **Mini Check:** Nếu ở Body 1 bạn viết *\"Housing increased to 40%\"* thì vi phạm lỗi gì? *(Đáp án: Sai hoàn toàn bản chất dữ liệu tĩnh vì không có 2 mốc thời gian → mất cả TA lẫn LR).*"
+        },
+        {
+          "id": "w-maps",
+          "num": 18,
+          "part": "Task 1",
+          "title": "Bài 18. Task 1 · Maps / Bản đồ biến đổi khu vực",
+          "sub": "Chia không gian Bắc-Nam / Tây-Đông, bị động Maps & Overview 2 câu",
+          "formula": "Góc nhìn giám khảo: Giám khảo muốn nhắm mắt nghe bài bạn đọc mà vẫn hình dung ra vị trí các công trình trên bản đồ. Nếu bạn nhảy cóc từ góc trên bên trái xuống góc dưới bên phải rồi lại quay lên giữa, điểm CC (Mạch lạc) ",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "In 2020, the farmland demolished and they built a mall. The river was remained unchanged.",
+            "6.5": "In the north, the old farmland shown in 2000 was completely demolished by 2020 to make way for a large shopping mall, while the river remained unchanged.",
+            "8.0": "Between 2000 and 2020, the northern agricultural zone underwent complete commercial redevelopment, whereas the river retained its original course."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn giám khảo:** Giám khảo muốn nhắm mắt nghe bài bạn đọc mà vẫn **hình dung ra vị trí các công trình** trên bản đồ. Nếu bạn nhảy cóc từ góc trên bên trái xuống góc dưới bên phải rồi lại quay lên giữa, điểm **CC (Mạch lạc)** sẽ tụt thê thảm.\n\n* **Phương pháp chia không gian 2 Body (chọn 1 cách duy nhất cho cả bài):**\n\n  * Cắt ngang **Bắc (Body 1) – Nam (Body 2)**, HOẶC\n\n  * Cắt dọc **Tây (Body 1) – Đông (Body 2)**, HOẶC\n\n  * **Khu trung tâm (Body 1) – Khu ngoại vi/ven rìa (Body 2)**.\n\n* **Từ vựng định vị không gian bắt buộc:** `in the northern/southern/eastern/western part`, `to the north of` (ở phía bắc, tách rời) vs `in the north of` (ở phía bắc, nằm bên trong), `adjacent to / next to`, `opposite`, `along the river`, `in the centre of`.\n\n* **Overview 2 câu chuẩn:** Câu 1 nêu xu hướng biến đổi tổng thể (*more modern / commercialised / densely populated / accessible*). Câu 2 nêu khu vực thay đổi mạnh nhất và 1 yếu tố giữ nguyên.\n\n* **Bài mẫu hoàn chỉnh Band 6.5:**\n\n  > *(Intro)* The two maps illustrate the transformation of the town of Lakeside between 2000 and 2020.\n  > *(Overview)* Overall, the town became far more commercialised and densely populated over the 20-year period. The most striking changes occurred in the northern farmland and the southern residential area, while the river remained unchanged.\n  > *(Body 1 - Bắc)* In the north, the old farmland shown in 2000 was completely demolished by 2020 to make way for a large shopping mall and an adjacent car park. In addition, the small bridge over the river was widened to accommodate heavier traffic.\n  > *(Body 2 - Nam)* Moving south, the housing zone expanded substantially to replace a patch of woodland. A community park was also constructed next to the original primary school, which stayed in its 2000 location.\n\n* **Mini Check:** Sửa câu sai: *\"A new hotel was built in the east of the river, and the river was remained unchanged.\"* *(Đáp án: `to the east of the river` vì khách sạn nằm bên ngoài con sông; `remained unchanged` · bỏ `was`).*"
+        },
+        {
+          "id": "w-process",
+          "num": 19,
+          "part": "Task 1",
+          "title": "Bài 19. Task 1 · Process Diagrams / Quy trình",
+          "sub": "Dàn bài 4 đoạn, bị động hiện tại đơn & từ nối Once / after which",
+          "formula": "Góc nhìn giám khảo: Dạng dễ ăn điểm 6.5+ nhất nếu bạn không bỏ sót bước nào trên sơ đồ và nối câu mượt bằng bị động hiện tại đơn (Bài 5) + từ nối Band 6+ (Bài 6).",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "First bottles are collected. Then they are sorted. Next they are crushed and washed.",
+            "6.5": "Once the bottles have been sorted, they are compressed into large blocks, after which the crushed pieces are thoroughly washed and heated in a furnace.",
+            "8.0": "Following manual sorting and compression, the plastic fragments undergo thorough washing prior to thermal melting into reusable pellets."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn giám khảo:** Dạng dễ ăn điểm 6.5+ nhất nếu bạn không bỏ sót bước nào trên sơ đồ và nối câu mượt bằng **bị động hiện tại đơn (Bài 5) + từ nối Band 6+ (Bài 6)**.\n\n* **Dàn bài 4 đoạn bắt buộc:**\n\n  1. **Intro:** `The diagram illustrates the process by which [sản phẩm] is/are produced / recycled.`\n\n  2. **Overview:** Nêu đủ 4 ý trong 1–2 câu: *(1) tuyến tính (linear) hay vòng lặp (cyclical)*, *(2) nhân tạo hay tự nhiên*, *(3) tổng số bước*, *(4) bắt đầu từ nguyên liệu gì và kết thúc ra thành phẩm gì*.\n\n  3. **Body 1:** Nửa đầu quy trình (từ nguyên liệu thô → giai đoạn sơ chế/trung gian).\n\n  4. **Body 2:** Nửa sau quy trình (từ xử lý chính → đóng gói/thành phẩm).\n\n* **Bài mẫu hoàn chỉnh Band 6.5:**\n\n  > *(Intro)* The diagram illustrates the process by which used plastic bottles are recycled into new products.\n  > *(Overview)* Overall, this is a linear man-made process consisting of seven main stages, beginning with the collection of discarded bottles and ending with the manufacture of finished goods.\n  > *(Body 1)* Initially, empty plastic bottles are placed in recycling bins before being transported to a processing facility by truck. At the plant, the bottles are sorted manually to separate reusable plastics from waste. Once the bottles have been sorted, they are compressed into large blocks and fed into a crushing machine.\n  > *(Body 2)* Subsequently, the crushed pieces are thoroughly washed to remove dirt and labels, after which they are heated in a furnace to form liquid plastic. Finally, this liquid is turned into small pellets, which serve as raw material for producing new containers and clothing.\n\n* **Mini Check:** Nếu đề vẽ **vòng đời cá hồi (life cycle of a salmon)**, bạn sẽ đổi 2 điểm gì so với bài mẫu trên? *(Đáp án: Đổi `linear man-made` → `cyclical natural`, và chuyển toàn bộ động từ từ bị động sang **hiện tại đơn chủ động**).*"
+        },
+        {
+          "id": "w-mixed",
+          "num": 20,
+          "part": "Task 1",
+          "title": "Bài 20. Task 1 · Mixed Charts / Biểu đồ kết hợp",
+          "sub": "Body 1 cho biểu đồ 1, Body 2 cho biểu đồ 2, Overview nhắc cả 2",
+          "formula": "Tâm sự giáo viên: Học sinh rất hay hoảng khi thấy 1 đề có cả Pie chart lẫn Table, hoặc Line graph + Bar chart. Thực ra dạng này cực dễ chia bố cục · bí quyết là đừng cố trộn 2 biểu đồ khác đơn vị vào cùng 1 câu so sánh k",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "The chart shows visitors increased. Accommodation was the highest cost.",
+            "6.5": "Overall, visitor numbers rose substantially over the 10-year period. Meanwhile, accommodation accounted for the largest share of tourist expenditure in 2020.",
+            "8.0": "While total arrivals climbed markedly across the decade, 2020 spending remained disproportionately skewed toward accommodation rather than souvenirs."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Tâm sự giáo viên:** Học sinh rất hay hoảng khi thấy 1 đề có cả Pie chart lẫn Table, hoặc Line graph + Bar chart. Thực ra dạng này **cực dễ chia bố cục** · bí quyết là **đừng cố trộn 2 biểu đồ khác đơn vị vào cùng 1 câu so sánh khập khiễng**.\n\n* **Cấu trúc bất bại:**\n\n  * **Intro:** Giới thiệu lần lượt cả 2 biểu đồ (`The [chart 1] shows..., while the [chart 2] provides information about...`).\n\n  * **Overview (Cảnh báo Hard Cap):** **Bắt buộc nhắc ý chính của CẢ HAI biểu đồ.** Nếu Overview chỉ nói biểu đồ 1 mà quên biểu đồ 2 → **TA bị khóa Band 5**.\n\n  * **Body 1:** Dành trọn vẹn cho Biểu đồ 1 (áp dụng đúng kỹ thuật Dynamic hoặc Static).\n\n  * **Body 2:** Dành trọn vẹn cho Biểu đồ 2 (mở đoạn bằng `Turning to the table / second chart,...`). Nếu 2 biểu đồ có mối liên hệ logic rõ ràng (ví dụ biểu đồ 1 là lý do, biểu đồ 2 là chi phí), chỉ cần thêm 1 câu kết nối nhẹ ở cuối.\n\n* **Ví dụ khung chuẩn Band 6.5 (Line graph về lượng khách + Table về doanh thu):**\n\n  > *(Intro)* The line graph shows the number of international visitors to a national park from 2010 to 2020, while the table provides information about tourist spending across three categories in 2020.\n  > *(Overview)* Overall, visitor numbers rose substantially over the 10-year period. Meanwhile, accommodation accounted for the largest share of tourist expenditure in 2020, whereas souvenirs represented the smallest proportion."
+        },
+        {
+          "id": "w-future",
+          "num": 21,
+          "part": "Task 1",
+          "title": "Bài 21. Task 1 · Future Charts / Biểu đồ dự báo",
+          "sub": "Tách rạch ròi Quá khứ đơn và ngôn ngữ dự báo projected/forecast",
+          "formula": "Bản chất: Giống Dynamic Chart nhưng vắt qua năm tương lai (ví dụ `2000–2040`). Giám khảo kiểm tra sát xem bạn có phân tách rạch ròi sự thật đã qua với dự báo tương lai hay không.",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "In 2040, renewable energy will grow to 65%. Fossil fuel will fall to 15%.",
+            "6.5": "Looking ahead to 2040, renewable energy is projected to continue its rapid growth to 65%. Conversely, fossil fuel usage is forecast to fall sharply to just 15%.",
+            "8.0": "Forecasts indicate a decisive structural shift by 2040, with renewables anticipated to command 65% of supply as fossil fuels contract to 15%."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Bản chất:** Giống Dynamic Chart nhưng vắt qua năm tương lai (ví dụ `2000–2040`). Giám khảo kiểm tra sát xem bạn có **phân tách rạch ròi sự thật đã qua với dự báo tương lai** hay không.\n\n* **Cách chia 2 Body mượt nhất:**\n\n  * **Body 1:** Giai đoạn quá khứ / hiện tại (`2000–2020`) · dùng Quá khứ đơn.\n\n  * **Body 2:** Giai đoạn dự báo (`2020–2040`) · xoay vòng `is projected to`, `is expected to`, `is forecast to`, `is likely to`.\n\n* **So sánh nâng cấp trực tiếp:**\n\n  * *Band 5.0:* \"In 2040, renewable energy will grow to 65%. Fossil fuel will fall to 15%.\" *(Lặp `will`, thiếu so sánh, thiếu tốc độ).*\n\n  * *Band 6.5:* \"Looking ahead to 2040, renewable energy **is projected to** continue its rapid growth, climbing from 30% in 2020 to an expected 65%. **Conversely**, fossil fuel usage **is forecast to** fall sharply, shrinking to just 15% by the end of the period.\""
+        },
+        {
+          "id": "w-opinion",
+          "num": 22,
+          "part": "Task 2",
+          "title": "Bài 22. Task 2 · Opinion Essay / Agree or Disagree",
+          "sub": "Mở bài 3 bước, Body P-E-E + Result, lập trường 100% rõ ràng",
+          "formula": "Góc nhìn giám khảo (TR): Đề hỏi *\"To what extent do you agree or disagree?\"*. Sai lầm chết người của học sinh Band 5.0 là viết lập trường mập mờ (Mở bài nói đồng ý, Body 1 lại khen mặt kia quá đà, Kết bài lại bảo \"cái nà",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "I agree free buses are good because everyone saves money and pollution always stops.",
+            "6.5": "I completely agree with this idea because it can reduce financial pressure on workers and help lower urban air pollution.",
+            "8.0": "Making public transit free represents a pragmatic policy that alleviates commuting costs for lower-income groups while curbing urban emissions."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn giám khảo (TR):** Đề hỏi *\"To what extent do you agree or disagree?\"*. Sai lầm chết người của học sinh Band 5.0 là viết **lập trường mập mờ** (Mở bài nói đồng ý, Body 1 lại khen mặt kia quá đà, Kết bài lại bảo \"cái nào cũng có lý\"). Với mục tiêu Band 6.0–6.5, chọn **100% đồng ý hoặc 100% phản đối** là con đường rõ ràng, chắc điểm và dễ viết nhất.\n\n* **Phân bổ 40 phút thực chiến (tuyệt đối không bỏ bước lập dàn ý):**\n\n  * **5–8 phút:** Phân tích đề + bật ý bằng `6-lens` + viết dàn ý 5–8 dòng (Phụ lục D).\n\n  * **4–5 phút:** Viết Intro (35–45 từ).\n\n  * **20–23 phút:** Viết Body 1 & Body 2 (mỗi đoạn 95–110 từ).\n\n  * **3–4 phút:** Viết Conclusion (30–40 từ).\n\n  * **3–5 phút:** Rà soát lỗi bằng Checklist `0/13`.\n\n* **Cấu trúc chuẩn 4 đoạn (mục tiêu 260–290 từ):**\n\n  * **Intro (2–3 câu):** (1) Paraphrase đề → (2) Chốt lập trường dứt khoát (`I completely agree / disagree`) + nhá trước 2 lý do ngắn.\n\n  * **Body 1 & Body 2 theo khung `P-E-E + Result` (1 đoạn = 1 ý lớn duy nhất):**\n\n    1. **P (Point / Topic Sentence):** Nêu rõ luận điểm của đoạn.\n\n    2. **E (Explanation):** Giải thích *vì sao / cơ chế diễn ra thế nào* (đừng chỉ lặp lại câu chủ đề bằng từ khác!).\n\n    3. **E (Example):** Đưa ví dụ thực tế, phổ quát (không bịa thống kê giả kiểu *\"85% of people...\"*).\n\n    4. **Result:** Chốt hệ quả quay lại trả lời trực tiếp đề bài (`As a result, ... / Consequently, ...`).\n\n  * **Conclusion (1–2 câu):** Paraphrase lại lập trường + tóm 2 lý do. **Cấm đưa ý mới vào kết bài.**\n\n* **Mẹo mạch lạc (CC) nâng từ Band 5.5 lên 6.5:**\n\n  * Dùng **`this + noun`** (`this policy`, `this shift`, `this financial relief`) để nối câu sau với câu trước thay vì nhét `Firstly / Secondly / Moreover / Furthermore` vào đầu mọi câu.\n\n* **Bài mẫu hoàn chỉnh Band 6.5 (Chủ đề: Free public transport):**\n\n  > *(Intro)* It is sometimes argued that governments should make public transport free for all citizens. I completely agree with this idea because it can reduce financial pressure on workers and help lower urban air pollution.\n  > *(Body 1)* The primary reason is that free public transit brings clear financial relief to everyday commuters. In many large cities, ticket prices take up a noticeable share of monthly wages, especially for students and low-income workers. For example, removing bus and metro fares allows these groups to save money for essentials such as food or education. As a result, free transport makes urban life more affordable and fairer.\n  > *(Body 2)* Furthermore, this policy encourages more residents to leave private vehicles at home, which directly benefits the environment. When travelling by bus or train costs nothing, many drivers tend to switch from cars or motorbikes to public options during peak hours. Consequently, traffic congestion eases and harmful vehicle emissions decline, leading to cleaner air across the city.\n  > *(Conclusion)* In conclusion, I firmly believe that funding free public transport is a worthwhile investment, as it eases household budgets while creating greener and less crowded cities."
+        },
+        {
+          "id": "w-discuss",
+          "num": 23,
+          "part": "Task 2",
+          "title": "Bài 23. Task 2 · Discussion Essay",
+          "sub": "Bàn công bằng 2 quan điểm và chốt ý kiến cá nhân xuyên suốt",
+          "formula": "Góc nhìn giám khảo: Đề luôn có 2 mệnh lệnh: *\"Discuss both views and give your own opinion\"*.",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Some people like university. Others like jobs. Both have good points.",
+            "6.5": "While some people believe all school leavers should pursue a university degree, I personally agree with vocational training because practical trades offer faster employment.",
+            "8.0": "Although higher education cultivates theoretical depth, vocational pathways often deliver superior short-term employability and lower debt."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn giám khảo:** Đề luôn có 2 mệnh lệnh: *\"Discuss both views **and** give your own opinion\"*.\n\n  * **Hard Cap TR Band 5:** Quên bàn 1 trong 2 quan điểm, HOẶC chỉ bàn 2 bên mà quên nêu quan điểm cá nhân rõ ràng ở Mở bài và Kết bài.\n\n* **Dàn bài 4 đoạn sắc nét:**\n\n  * **Intro:** Paraphrase 2 quan điểm + **chốt ngay bạn nghiêng về bên nào** (`While some people argue that [View A], I align more closely with those who believe [View B].`).\n\n  * **Body 1 (Phía bạn KHÔNG chọn · viết công bằng, khách quan):** Dùng `On the one hand, proponents of [View A] argue that...` + giải thích vì sao họ nghĩ vậy + ví dụ.\n\n  * **Body 2 (Phía bạn CHỌN · bảo vệ thuyết phục hơn):** Dùng `On the other hand, I firmly believe that [View B] is more reasonable because...` + triển khai sâu theo `P-E-E + Result`.\n\n  * **Conclusion:** Tóm gọn cả 2 vế và khẳng định lại lập trường bản thân.\n\n* **Mở bài mẫu Band 6.5 (Đề: Học đại học vs Học nghề):**\n\n  > *\"While some people believe that all school leavers should pursue a university degree, others argue that vocational training is a better path. Although university education has clear merits, I personally agree with the latter view because practical trades often offer faster employment and lower debt.\"*"
+        },
+        {
+          "id": "w-outweigh",
+          "num": 24,
+          "part": "Task 2",
+          "title": "Bài 24. Task 2 · Advantages Outweigh Disadvantages",
+          "sub": "Nguyên tắc mất cân bằng có chủ đích: Body 1 nhượng bộ, Body 2 áp đảo",
+          "formula": "Bẫy tâm lý học sinh hay mắc: Viết mặt lợi 100 từ, mặt hại cũng 100 từ y hệt nhau → giám khảo không thấy được vì sao bên này outweigh (vượt trội hơn) bên kia!",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Working from home has good points and bad points, so I think advantages are more.",
+            "6.5": "Although working from home can weaken team communication, I believe its advantages substantially outweigh this drawback by saving commuting time and improving flexibility.",
+            "8.0": "Admittedly, remote arrangements can impede spontaneous collaboration; nevertheless, the gains in commuting efficiency and autonomy decisively outweigh this limitation."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Bẫy tâm lý học sinh hay mắc:** Viết mặt lợi 100 từ, mặt hại cũng 100 từ y hệt nhau → giám khảo không thấy được vì sao bên này **outweigh (vượt trội hơn)** bên kia!\n\n* **Nguyên tắc mất cân bằng có chủ đích:**\n\n  * **Body 1 (Mặt yếu hơn · ngắn hơn, \\~75–85 từ):** Nêu 1 hạn chế rõ ràng nhưng dùng ngôn ngữ nhượng bộ/giảm nhẹ (`Admittedly, one notable drawback is that...`).\n\n  * **Body 2 (Mặt mạnh hơn · dài và sâu hơn, \\~110–120 từ):** Nêu 2 lợi ích mạnh mẽ (hoặc 1 lợi ích lớn phân tích sâu + ví dụ thuyết phục) để chứng minh nó áp đảo hoàn toàn mặt yếu ở Body 1.\n\n* **Bài mẫu đoạn Intro + Body 1 (Chủ đề: Working from home):**\n\n  > *(Intro)* Although working from home can weaken team communication, I believe that its advantages substantially outweigh this drawback by saving commuting time and improving daily flexibility.\n  > *(Body 1 - Mặt yếu)* Admittedly, remote work can make spontaneous collaboration more difficult. When colleagues do not share the same physical office, quick problem-solving often turns into slow email threads or scheduled calls, which may slightly delay team projects."
+        },
+        {
+          "id": "w-probsol",
+          "num": 25,
+          "part": "Task 2",
+          "title": "Bài 25. Task 2 · Problem & Solution",
+          "sub": "Khớp 1-1 Vấn đề - Giải pháp theo công thức Actor -> Action -> Result",
+          "formula": "Góc nhìn giám khảo: Lỗi kinh điển của học sinh là viết giải pháp kiểu khẩu hiệu sáo rỗng: *\"The government should take action\"* hoặc *\"People should raise awareness\"* mà không nói ai làm, làm cách nào, ra kết quả gì.",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Traffic is bad. The government should take action and people should raise awareness.",
+            "6.5": "City councils should impose congestion charges on private cars entering downtown areas, which would discourage unnecessary driving during peak hours.",
+            "8.0": "Targeted congestion pricing combined with expanded rapid-transit corridors directly addresses both private vehicle oversupply and inadequate public alternatives."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn giám khảo:** Lỗi kinh điển của học sinh là viết giải pháp kiểu khẩu hiệu sáo rỗng: *\"The government should take action\"* hoặc *\"People should raise awareness\"* mà không nói **ai làm, làm cách nào, ra kết quả gì**.\n\n* **Nguyên tắc 1-1 & Công thức giải pháp 3 vế (`Actor → Action → Expected Result`):**\n\n  * Vấn đề 1 ở Body 1 phải có giải pháp tương ứng trực tiếp ở Body 2; Vấn đề 2 ở Body 1 có giải pháp tương ứng ở Body 2.\n\n  * *Ví dụ thực tế (Chủ đề: Ùn tắc giao thông đô thị):*\n\n    * **Body 1 (2 vấn đề):** (1) Quá nhiều xe cá nhân đổ vào trung tâm giờ cao điểm; (2) Mạng lưới xe buýt/tàu điện còn thiếu và chậm.\n\n    * **Body 2 (2 giải pháp khớp 1-1):**\n\n      1. `City councils` *(Actor)* should impose congestion charges on private cars entering downtown areas *(Action)*, which would discourage unnecessary driving *(Result)*.\n\n      2. `National governments` *(Actor)* ought to invest in faster, more reliable metro and bus lanes *(Action)* so that commuters have a practical alternative *(Result)*."
+        },
+        {
+          "id": "w-twopart",
+          "num": 26,
+          "part": "Task 2",
+          "title": "Bài 26. Task 2 · Two-Part / Direct Question",
+          "sub": "Trả lời cân bằng 2 câu hỏi riêng biệt, tránh lệch TR Band 5",
+          "formula": "Đặc điểm: Đề gồm 2 câu hỏi tách biệt hoàn toàn (ví dụ: *Why are more people living alone today? Is this a positive or negative development?*).",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "People live alone because of jobs. I think it is okay.",
+            "6.5": "More urban residents live alone largely due to career mobility and rising independence. Overall, I view this trend as moderately positive despite higher living costs.",
+            "8.0": "Driven by delayed marriage and urban career mobility, solo living reflects greater personal autonomy, though it introduces affordability and social-isolation pressures."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Đặc điểm:** Đề gồm 2 câu hỏi tách biệt hoàn toàn (ví dụ: *Why are more people living alone today? Is this a positive or negative development?*).\n\n* **Cấu trúc cân bằng tuyệt đối:**\n\n  * **Intro:** Paraphrase hiện tượng + **trả lời sơ bộ đủ CẢ 2 câu hỏi** trong 1–2 câu.\n\n  * **Body 1 (\\~100 từ):** Trả lời trọn vẹn Câu hỏi 1 (2 nguyên nhân rõ ràng).\n\n  * **Body 2 (\\~100 từ):** Trả lời trọn vẹn Câu hỏi 2 (chốt rõ tích cực hay tiêu cực + lý giải).\n\n  * **Conclusion:** Tóm lại 2 câu trả lời.\n\n* **Hard Cap:** Viết lệch nặng (160 từ cho câu 1, 35 từ cho câu 2) → TR bị giữ ở Band 5 vì trả lời thiếu chiều sâu một phần đề bài."
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "name": "Reading",
+      "color": "crimson",
+      "total": 8,
+      "done": 0,
+      "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/></svg>",
+      "lessons": [
+        {
+          "id": "r-gapfill",
+          "num": 27,
+          "part": "Passage 1",
+          "title": "Bài 27. Reading · Note / Table / Summary Completion",
+          "sub": "Khoanh giới hạn từ, đoán loại từ & chép nguyên văn đúng chính tả",
+          "formula": "Góc nhìn người ra đề: Đây là dạng dễ ăn điểm nhất của Reading nếu bạn làm đúng quy trình, vì 90% câu hỏi đi theo đúng thứ tự bài đọc (riêng Summary của một đoạn ngắn đôi khi đảo nhẹ trong phạm vi 1–2 đoạn đó).",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Solar panels need very little maintenance -> chép nhầm từ ngoài bài.",
+            "6.5": "Text: 'minimal upkeep' -> Câu hỏi ONE WORD: 'very little _______' -> đáp án nguyên văn: upkeep.",
+            "8.0": "Recognizing 'minimal' as a lexical parallel to 'very little' confirms the uncountable noun 'upkeep' verbatim without altering morphology."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn người ra đề:** Đây là dạng **dễ ăn điểm nhất** của Reading nếu bạn làm đúng quy trình, vì 90% câu hỏi đi **theo đúng thứ tự bài đọc** (riêng Summary của một đoạn ngắn đôi khi đảo nhẹ trong phạm vi 1–2 đoạn đó).\n\n* **Quy trình 3 bước cầm tay chỉ việc:**\n\n  1. **Khoanh đỏ giới hạn từ** ngay trên đề (`ONE WORD ONLY` khác hoàn toàn `NO MORE THAN TWO WORDS AND/OR A NUMBER`). Viết dư 1 chữ = 0 điểm dù đúng ý!\n\n  2. **Đoán loại từ trước khi đọc bài:** Nhìn từ đứng ngay trước/sau chỗ trống:\n\n     * Sau `a / an / the / adj / sở hữu cách` → cần **Danh từ** (xem số ít hay số nhiều).\n\n     * Sau `to / can / will` → cần **Động từ nguyên mẫu**.\n\n     * Sau `be / become / remain` → cần **Tính từ hoặc V3/ed**.\n\n  3. **Định vị từ khóa cố định** (tên riêng, năm, con số) → đọc kỹ câu chứa paraphrase → **chép nguyên văn đúng chính tả từ bài đọc** (tuyệt đối không tự sửa đuôi `-s/-ed` của từ gốc trong bài!).\n\n* **Bảng Paraphrase tần suất cao:** `increase → surge / climb`, `important → crucial / vital`, `buy → purchase`, `show → reveal / indicate`, `change → shift / alter`, `need → require`, `maintenance → upkeep`.\n\n* **Ví dụ phân tích thực chiến:**\n\n  * *Bài đọc:* \"Solar panels require minimal upkeep once installed on residential roofs, making them attractive to homeowners.\"\n\n  * *Câu hỏi (`ONE WORD ONLY`):* \"Residential solar panels need very little \\______\\_ after installation.\"\n\n  * *Phân tích:* `need` = `require`; `very little` = `minimal` (sau `very little` phải là danh từ không đếm được) → Đáp án: **`upkeep`**."
+        },
+        {
+          "id": "r-shortans",
+          "num": 28,
+          "part": "Passage 1",
+          "title": "Bài 28. Reading · Short Answer Questions",
+          "sub": "Thứ tự xuôi bài đọc, gạch từ để hỏi & cắt mạo từ thừa",
+          "formula": "Đặc điểm: Thứ tự câu hỏi luôn đi xuôi theo bài đọc. Rất giống Gap Fill nhưng hỏi bằng câu hỏi đầy đủ (`Who / What / Where / When / Why / How many`).",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Đề NO MORE THAN TWO WORDS -> viết 'in the 1990s' (3 từ -> sai).",
+            "6.5": "Gạch từ để hỏi 'When', bỏ giới từ/mạo từ thừa -> viết gọn 'late 1990s' hoặc '1990s'.",
+            "8.0": "Hyphenated compounds such as 'long-term' count as single words; trimming non-essential function words prevents word-limit penalties."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Đặc điểm:** Thứ tự câu hỏi **luôn đi xuôi** theo bài đọc. Rất giống Gap Fill nhưng hỏi bằng câu hỏi đầy đủ (`Who / What / Where / When / Why / How many`).\n\n* **Quy trình làm nhanh:**\n\n  1. Khoanh **giới hạn từ** (`NO MORE THAN TWO WORDS AND/OR A NUMBER`).\n\n  2. Gạch chân **từ để hỏi** để biết mắt cần quét loại thông tin nào (`When` → quét năm/thế kỷ; `Who` → quét tên người/nghề nghiệp; `How many` → quét con số).\n\n  3. Gạch bỏ từ thừa (mạo từ, giới từ không cần thiết) để không vượt giới hạn từ.\n\n* **Lỗi mất điểm oan hay gặp:**\n\n  * Đề yêu cầu `NO MORE THAN TWO WORDS AND/OR A NUMBER`. Bài đọc nói *\"in the late 1990s\"*. Học sinh viết `in the 1990s` (3 từ + số → **SAI**). Chỉ cần viết **`1990s`** hoặc **`late 1990s`** (**ĐÚNG**).\n\n  * Lưu ý cách đếm từ: Từ có dấu gạch nối như `long-term`, `part-time` được tính là **1 từ**."
+        },
+        {
+          "id": "r-tfng",
+          "num": 29,
+          "part": "Passage 1 - 3",
+          "title": "Bài 29. Reading · True / False / Not Given · Fact",
+          "sub": "Bằng chứng trước, phân biệt FALSE vs NOT GIVEN & limiting words",
+          "formula": "Tâm sự giáo viên: Đây là dạng khiến học sinh Việt Nam mất điểm nhiều nhất vì 2 thói quen xấu: *(1) tự suy diễn bằng kiến thức ngoài đời*, và *(2) nhầm lẫn giữa `FALSE` và `NOT GIVEN`*.",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "The text says most cities saved money, so saying all cities saved money is wrong.",
+            "6.5": "Although the passage confirms lower fuel costs for most cities, claiming it applies to ALL cities directly contradicts the text (FALSE).",
+            "8.0": "Substituting 'most' with the absolute quantifier 'all' creates a direct factual contradiction rather than an omission, making the statement definitively FALSE."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Tâm sự giáo viên:** Đây là dạng khiến học sinh Việt Nam mất điểm nhiều nhất vì 2 thói quen xấu: *(1) tự suy diễn bằng kiến thức ngoài đời*, và *(2) nhầm lẫn giữa `FALSE` và `NOT GIVEN`*.\n\n* **Nguyên tắc tối thượng · \"Bằng chứng trước, cảm giác sau\":** Bạn phải dùng bút chì **gạch chân được đúng 1–2 câu trong bài đọc** chứng minh đáp án của mình.\n\n* **Bảng phân biệt sống còn `TRUE / FALSE / NOT GIVEN`:**\n\n  | Nhãn | Bản chất | Cách kiểm tra nhanh (Test lật ngược) | \n  | ----- | ----- | ----- | \n  | **TRUE** | Khớp hoàn toàn với ý bài đọc (dù dùng từ paraphrase khác). | Cả câu khẳng định đều được xác nhận trong bài. | \n  | **FALSE** | **Mâu thuẫn trực tiếp** với bài đọc (bài nói A, đề nói ngược lại là không phải A). | Nếu bài đọc đúng thì câu hỏi **chắc chắn sai** (đổi `most → all`, `rise → fall`, `first → second`, phủ định). | \n  | **NOT GIVEN** | Thiếu dữ kiện để kết luận đúng hay sai. | Bài nhắc cùng chủ đề nhưng **không nhắc tới phép so sánh, nguyên nhân, hay chi tiết cụ thể** mà câu hỏi đưa ra. | \n\n* **Ví dụ bẫy thực chiến (đọc kỹ từng chữ):**\n\n  * *Bài đọc:* \"While early electric buses were more expensive to purchase, most cities found that lower fuel costs offset the price within five years.\"\n\n  * *Câu 1:* \"All cities recovered the cost of electric buses within five years.\" → **FALSE** *(Từ giới hạn `All` trái ngược trực tiếp với `most cities`).*\n\n  * *Câu 2:* \"Electric buses are quieter than diesel buses.\" → **NOT GIVEN** *(Ngoài đời đúng là xe điện êm hơn, nhưng bài đọc hoàn toàn không nhắc đến tiếng ồn → cấm suy diễn!).*\n\n  * *Câu 3:* \"Initial purchase prices for electric buses were higher than usual.\" → **TRUE** *(`Initial purchase prices` = `early ... to purchase`, `higher` = `more expensive`).*"
+        },
+        {
+          "id": "r-ynng",
+          "num": 30,
+          "part": "Passage 2 - 3",
+          "title": "Bài 30. Reading · Yes / No / Not Given · View / Claim",
+          "sub": "Phân biệt quan điểm tác giả với chuyên gia trích dẫn & cấm viết T/F",
+          "formula": "Khác biệt cốt lõi với TFNG: YNNG không hỏi dữ kiện khô khan mà hỏi quan điểm, thái độ hoặc nhận định của TÁC GIẢ (`Does the statement agree with the views/claims of the writer?`).",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Dr. Lee says robots replace teachers -> chọn YES (nhầm ý trích dẫn với ý tác giả).",
+            "6.5": "Text: 'Dr. Lee claims..., yet this overlooks...' -> Tác giả phản bác Dr. Lee -> đáp án: NO.",
+            "8.0": "Distinguishing attributed claims ('Dr. Lee claims') from authorial stance markers ('yet this overlooks') is decisive in YNNG items."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Khác biệt cốt lõi với TFNG:** YNNG không hỏi dữ kiện khô khan mà hỏi **quan điểm, thái độ hoặc nhận định của TÁC GIẢ** (`Does the statement agree with the views/claims of the writer?`).\n\n* **Bẫy kinh điển · Nhầm ý tác giả với ý chuyên gia được trích dẫn:**\n\n  * Đọc kỹ động từ thái độ: `argue`, `claim`, `suggest`, `believe`, `insist`, `doubt`, `criticise`, `overlook`, `fail to recognise`.\n\n  * *Ví dụ:* \"Dr. Lee claims robots will replace teachers, **yet this overlooks** the emotional mentorship children require.\"\n\n    * Ý của Dr. Lee: Robot sẽ thay thế giáo viên.\n\n    * Ý của **tác giả**: Phản bác bằng chữ `yet this overlooks`.\n\n    * Câu hỏi: *\"The writer believes robots can fully replace teachers.\"* → Đáp án: **NO**.\n\n* **Cảnh báo mất điểm oan tuyệt đối:** Đề hỏi `YES / NO / NOT GIVEN` mà quen tay viết `TRUE / FALSE` là **mất trắng toàn bộ câu đó**. Luôn kiểm tra dòng lệnh in đậm trước khi ghi đáp án!"
+        },
+        {
+          "id": "r-headings",
+          "num": 31,
+          "part": "Passage 2 - 3",
+          "title": "Bài 31. Reading · Matching Headings",
+          "sub": "Đánh dấu M/E/Ex/C, đọc câu đầu-cuối & né bẫy ví dụ phụ",
+          "formula": "Tại sao nhiều bạn làm dạng này rất chậm và hay sai? Vì các bạn cắm đầu đọc từ câu 1 đến câu cuối từng đoạn dài, rồi thấy tiêu đề nào có chứa 1 từ giống trong đoạn là chọn ngay · dính trọn bẫy \"từ lặp ở ví dụ phụ\".",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "This paragraph mentions Tokyo subway, so pick the heading about Tokyo.",
+            "6.5": "Đánh dấu M (ý chính: nguyên nhân đô thị hóa) vs Ex (ví dụ Tokyo) -> chọn tiêu đề bao quát toàn đoạn.",
+            "8.0": "By isolating main-idea clauses (M) and pivot markers ('However') from illustrative examples (Ex), distractors built on isolated nouns are eliminated."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Tại sao nhiều bạn làm dạng này rất chậm và hay sai?** Vì các bạn cắm đầu đọc từ câu 1 đến câu cuối từng đoạn dài, rồi thấy tiêu đề nào có chứa 1 từ giống trong đoạn là chọn ngay · dính trọn bẫy \"từ lặp ở ví dụ phụ\".\n\n* **Chiến thuật vàng 4 bước:**\n\n  1. **Thứ tự làm bài:** Nên làm Matching Headings **sau cùng** trong Passage (vì sau khi làm Gap Fill / TFNG, bạn đã nắm sơ ý từng đoạn), HOẶC nếu muốn làm trước thì **xử lý đoạn ngắn nhất trước** để gạch bớt tiêu đề dễ.\n\n  2. **Đọc đúng trọng tâm + chấm `M/E/Ex/C`:** Đọc kỹ **câu 1, câu 2 và câu cuối đoạn**. Quét nhanh giữa đoạn xem có từ đảo chiều **`However / But / Yet / In contrast`** không · nếu có, ý chính thường nằm ngay sau chữ đảo chiều đó!\n\n  3. **Tự tóm tắt bằng 3–5 từ tiếng Việt** ra lề nháp *trước khi* nhìn danh sách tiêu đề.\n\n  4. **Khớp tiêu đề bao quát cả đoạn:** Loại ngay các tiêu đề chỉ nhắc tới một chi tiết nhỏ/ví dụ (`Ex`) trong đoạn.\n\n* **Ví dụ bẫy:** Đoạn văn nói về *nguyên nhân đô thị hóa nhanh ở châu Á*, ở giữa có 1 câu ví dụ nhỏ *\"For example, Tokyo's subway carries millions daily.\"* Nếu danh sách có tiêu đề *\"The efficiency of Tokyo's subway\"* → **Bẫy ví dụ phụ, loại ngay!**"
+        },
+        {
+          "id": "r-features",
+          "num": 32,
+          "part": "Passage 2",
+          "title": "Bài 32. Reading · Matching Features",
+          "sub": "Quét 1 lượt khoanh toàn bộ tên A/B/C/D & chú ý dòng NB",
+          "formula": "Bản chất: Nối các phát biểu (câu hỏi) với danh sách tên nhà khoa học / quốc gia / giai đoạn lịch sử (A, B, C, D). Câu hỏi KHÔNG theo thứ tự bài đọc.",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Đọc câu 1 rồi lội tìm cả bài, mất 10 phút cho 4 câu.",
+            "6.5": "Khoanh 1 lượt tất cả vị trí tên A/B/C/D, xử lý tên xuất hiện 1 lần trước và kiểm tra đại từ he/she/they.",
+            "8.0": "Single-pass entity mapping combined with tracking anaphoric pronouns streamlines attribution across non-sequential statements."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Bản chất:** Nối các phát biểu (câu hỏi) với danh sách tên nhà khoa học / quốc gia / giai đoạn lịch sử (A, B, C, D). Câu hỏi **KHÔNG theo thứ tự bài đọc**.\n\n* **Quy trình quét 1 lượt tiết kiệm 5 phút:**\n\n  1. Đừng đọc câu hỏi 1 rồi lội tìm cả bài, rồi đọc câu 2 lại lội tìm từ đầu! Hãy cầm bút **quét 1 lượt toàn bài và khoanh tròn MỌI lần xuất hiện** của tất cả tên A, B, C, D trước.\n\n  2. Đọc lần lượt từng tên (ưu tiên tên nào chỉ xuất hiện **1 lần** trong bài · dễ chốt nhất). Đọc câu chứa tên đó và 1–2 câu ngay sau nó (chú ý đại từ `he / she / they / this researcher`).\n\n  3. So với danh sách câu hỏi xem khớp phát biểu nào thì chốt ngay.\n\n* **Mẹo chữ `NB`:** Nếu đề in dòng *`NB: You may use any letter more than once`*, chắc chắn có ít nhất 1 chữ cái được dùng từ 2 lần trở lên."
+        },
+        {
+          "id": "r-endings",
+          "num": 33,
+          "part": "Passage 3",
+          "title": "Bài 33. Reading · Matching Sentence Endings",
+          "sub": "Loại kép bằng ngữ pháp nối câu + kiểm tra quan hệ nhân quả",
+          "formula": "Đặc điểm dễ chịu: Nửa đầu câu hỏi (stems) luôn đi theo đúng thứ tự bài đọc và thường chỉ nằm gọn trong 2–3 đoạn.",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Thấy từ khóa trùng ở đuôi câu là nối ngay mà không kiểm tra ngữ pháp.",
+            "6.5": "Loại đuôi sai cấu trúc (sau 'to' cần V nguyên mẫu), rồi kiểm tra đúng chiều nhân quả (causes vs is caused by).",
+            "8.0": "Syntactic filtering eliminates grammatically incompatible endings before verifying causal direction against the sequential passage evidence."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Đặc điểm dễ chịu:** Nửa đầu câu hỏi (stems) **luôn đi theo đúng thứ tự bài đọc** và thường chỉ nằm gọn trong 2–3 đoạn.\n\n* **Kỹ thuật loại kép (Ngữ pháp + Nghĩa):**\n\n  1. Đọc nửa đầu câu hỏi và kiểm tra ngay cấu trúc nối tiếp (ví dụ kết thúc bằng `to` → đuôi phải bắt đầu bằng động từ nguyên mẫu; kết thúc bằng `because of` → đuôi phải là cụm danh từ). Bước này giúp loại ngay 50% đuôi sai ngữ pháp.\n\n  2. Tìm đoạn chứa thông tin của nửa đầu trong bài đọc.\n\n  3. Ghép với đuôi phù hợp nhất và **kiểm tra kỹ quan hệ nhân quả / thời gian** (`causes` ≠ `is caused by`)."
+        },
+        {
+          "id": "r-mcq",
+          "num": 34,
+          "part": "Passage 3",
+          "title": "Bài 34. Reading · Multiple Choice & Loại nhiễu",
+          "sub": "Che A/B/C/D tự trả lời trước & gạch 3 kiểu nhiễu kinh điển",
+          "formula": "Góc nhìn giám khảo: Dạng khó ở Passage 3 vì cả 4 đáp án A/B/C/D đều chứa từ khóa nhìn \"quen quen\" như trong bài đọc.",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Chọn đáp án chứa nhiều từ giống bài đọc nhất (dính bẫy word salad).",
+            "6.5": "Đọc thân câu hỏi -> tìm câu bằng chứng -> loại nhiễu cực đoan (only/always), nhiễu trộn từ và nhiễu không nhắc tới.",
+            "8.0": "Formulating an independent mental answer prior to inspecting options neutralizes lexical-overlap traps and extreme-modifier distractors."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn giám khảo:** Dạng khó ở Passage 3 vì cả 4 đáp án A/B/C/D đều chứa từ khóa nhìn \"quen quen\" như trong bài đọc.\n\n* **Quy trình 3 bước chống rối:**\n\n  1. **Che A/B/C/D lại**, chỉ đọc thân câu hỏi để biết đề đang hỏi cái gì.\n\n  2. Định vị đúng đoạn văn, đọc kỹ câu bằng chứng và **tự trả lời ngắn trong đầu** trước.\n\n  3. Mở A/B/C/D ra và **chủ động gạch loại 3 đáp án nhiễu** theo 3 kiểu kinh điển:\n\n     * *Nhiễu cực đoan:* thêm `only, always, completely, never, the sole reason`.\n\n     * *Nhiễu trộn từ (Word salad):* bê nguyên từ vựng trong bài nhưng ghép sai chủ thể hoặc đảo ngược nhân quả.\n\n     * *Nhiễu không nhắc tới / Đúng ngoài đời:* nghe rất hợp lý nhưng không có câu nào trong bài chứng minh."
+        }
+      ]
+    },
+    {
+      "id": "listening",
+      "name": "Listening",
+      "color": "navy",
+      "total": 4,
+      "done": 0,
+      "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 18v-6a9 9 0 0 1 18 0v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z\"/></svg>",
+      "lessons": [
+        {
+          "id": "l-form",
+          "num": 35,
+          "part": "Part 1",
+          "title": "Bài 35. Listening · Part 1: Form Completion & Bẫy tự sửa lời",
+          "sub": "Bẫy tự sửa lời, số 15/50, đánh vần A/E/I, G/J & đơn vị £/$",
+          "formula": "Góc nhìn người ra đề: Part 1 là hội thoại đời thường (đặt phòng, đăng ký câu lạc bộ, báo mất đồ, hỏi khóa học). Đây là mỏ điểm bắt buộc phải ăn 8–10/10 câu để gánh điểm cho Part 3 & 4. Nhưng người ra đề luôn cài bẫy tự s",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Nghe thấy 'Tuesday' là viết ngay rồi bỏ qua vế sửa 'moved it to Thursday instead'.",
+            "6.5": "Bắt tín hiệu 'oh wait / actually / instead' -> gạch Tuesday, chốt Thursday; kiểm tra không viết lặp ký hiệu £.",
+            "8.0": "Anticipating self-correction pivots ('actually', 'instead') and distinguishing stress in '-teen' vs '-ty' secures 8-10/10 in Part 1."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn người ra đề:** Part 1 là hội thoại đời thường (đặt phòng, đăng ký câu lạc bộ, báo mất đồ, hỏi khóa học). Đây là **mỏ điểm bắt buộc phải ăn 8–10/10 câu** để gánh điểm cho Part 3 & 4. Nhưng người ra đề luôn cài **bẫy tự sửa lời (Self-correction distractors)** ngay ở câu đầu tiên để thử sự tỉnh táo của bạn.\n\n* **Bảng tín hiệu bẫy tự sửa lời (cứ nghe các cụm này là cầm sẵn bút xóa đáp án cũ):**\n\n  | Tín hiệu băng đọc | Điều đang xảy ra | \n  | ----- | ----- | \n  | `Oh, sorry, I mean... / Wait, no...` | Người nói vừa đọc nhầm số/ngày và sắp sửa lại | \n  | `Actually / In fact...` | Đổi sang phương án mới chính xác hơn | \n  | `We planned X, but instead...` | Loại X, lấy phương án đứng sau `instead` | \n  | `It used to be X, but now it's Y` | Bẫy quá khứ vs hiện tại · luôn nghe xem đề hỏi mốc nào | \n  | `Wait, let me check my notes...` | Đáp án thật chuẩn bị xuất hiện ngay sau đó | \n\n* **5 nhóm âm/ký tự cực dễ nghe nhầm ở Part 1 (phải luyện phản xạ trước):**\n\n  1. **Số đuôi `-teen` vs `-ty`:** `15 (fif-TEEN)` nhấn âm 2 vs `50 (FIF-ty)` nhấn âm 1; tương tự `13/30`, `14/40`, `16/60`.\n\n  2. **Chữ cái khi đánh vần tên/mã bưu điện:** `A / E / I`, `G / J`, `M / N`, `B / P / V`, `double L` (`LL`), `triple 2` (`222`).\n\n  3. **Số 0:** Có thể đọc là `zero`, `oh`, hoặc `nought`.\n\n  4. **Đơn vị & ký hiệu:** Nếu trên tờ đề đã in sẵn `£ _____` hoặc `_____ %` thì **không viết lặp lại ký hiệu**, chỉ ghi con số.\n\n  5. **Ngày tháng:** Đều chấp nhận `14 July`, `July 14`, `14th July` (cách `14 July` ngắn nhất, ít sai chính tả nhất · nhớ viết đúng `Wednesday`, `February`, `Tuesday`, `Thursday`).\n\n* **Ví dụ phân tích thực chiến:**\n\n  * *Transcript:* \"Our beginners' workshop usually starts on **Tuesday**... oh wait, the main hall is being painted this week, so we've moved it to **Thursday** instead. And the fee is **£45** - no, sorry, that's for non-members; since you're a student, it's just **£30**.\"\n\n  * *Phân tích bẫy:* `Tuesday` (bẫy thói quen cũ) → chốt **`Thursday`**. `£45` (bẫy đối tượng khác) → chốt **`30`** (nếu đề in sẵn `£`)."
+        },
+        {
+          "id": "l-maps",
+          "num": 36,
+          "part": "Part 2",
+          "title": "Bài 36. Listening · Part 2: Maps & Floor Plan",
+          "sub": "Lái đầu bút theo điểm xuất phát, la bàn N/S/E/W & giới từ vị trí",
+          "formula": "Tại sao nhiều bạn bị lạc giữa chừng ở bài Map? Vì không đặt ngón tay/đầu bút chì lên điểm xuất phát (`You are here / Main Entrance`) và di chuyển đầu bút theo lời người nói. Đừng nhìn bằng mắt không · hãy lái đầu bút chì",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Nghe 'just past' lại đánh dấu ở ngay phía trước ngã ba.",
+            "6.5": "Khoanh 'You are here', ghi N/S/E/W, di chuyển đầu bút theo 'at the T-junction', 'directly opposite', 'on your immediate right'.",
+            "8.0": "Tracking orientation dynamically from the starting landmark prevents left/right inversion during rapid spatial transitions."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Tại sao nhiều bạn bị lạc giữa chừng ở bài Map?** Vì không đặt ngón tay/đầu bút chì lên điểm xuất phát (`You are here / Main Entrance`) và di chuyển đầu bút theo lời người nói. Đừng nhìn bằng mắt không · **hãy lái đầu bút chì đi theo đúng đường băng mô tả**!\n\n* **Chuẩn bị trong 30 giây trước khi băng chạy:**\n\n  1. Khoanh to **điểm bắt đầu** (`You are here`, `Reception`, `Main Gate`).\n\n  2. Kiểm tra xem bản đồ có **la bàn N / S / E / W** không (viết nhanh `Bắc – Nam – Đông – Tây` hoặc mũi tên định hướng ra 4 góc).\n\n  3. Đọc lướt tất cả tên công trình đã in sẵn (để làm mốc định vị · landmarks) và nhìn xem các chữ cái A–H nằm ở góc nào.\n\n* **Bảng từ vựng phương hướng & vị trí bắt buộc thuộc:**\n\n  | Cụm từ trong băng | Nghĩa tiếng Việt | Mẹo hình dung nhanh | \n  | ----- | ----- | ----- | \n  | `go straight ahead / head north` | đi thẳng / đi lên hướng Bắc | Hướng lên trên bản đồ (nếu N ở trên) | \n  | `at the T-junction / crossroads / roundabout` | tại ngã ba chữ T / ngã tư / bùng binh | Dừng bút ở đúng nút giao | \n  | `just past / just before` | vừa đi qua khỏi / ngay trước khi tới | Rất hay bị nhầm vị trí trước–sau! | \n  | `directly opposite / facing` | đối diện thẳng qua đường | Nhìn sang bên kia con đường | \n  | `adjacent to / next to / beside` | sát bên cạnh | Chung tường hoặc nằm kế bên | \n  | `on your immediate right / far left` | ngay bên phải / tít góc trái | Xác định rõ hướng mặt người đi đang quay về đâu | \n  | `in the northwest corner` | ở góc trên bên trái (Tây Bắc) | Ghép 2 hướng la bàn |"
+        },
+        {
+          "id": "l-part3",
+          "num": 37,
+          "part": "Part 3",
+          "title": "Bài 37. Listening · Part 3: Thảo luận học thuật",
+          "sub": "Nhận diện thái độ đồng ý, đồng ý giả (Yes, but...) và chốt cuối",
+          "formula": "Bản chất: Hội thoại giữa 2–3 người (thường là 2 sinh viên thảo luận bài nghiên cứu hoặc sinh viên nói chuyện với giảng viên). Khó nhất ở đây là bẫy \"người A đề xuất, người B phản biện, rồi cả 2 mới chốt phương án C\" · mọ",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Nghe Mark đề xuất 'online surveys' là chọn ngay trước khi Lisa phản đối.",
+            "6.5": "Lisa: 'True, but response rates are low; interviews give richer data' -> Mark: 'Fair enough' -> chốt: interviews.",
+            "8.0": "Tracking agreement pivots ('True, but...', 'Fair enough') separates rejected proposals from the final consensus answer."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Bản chất:** Hội thoại giữa 2–3 người (thường là 2 sinh viên thảo luận bài nghiên cứu hoặc sinh viên nói chuyện với giảng viên). Khó nhất ở đây là **bẫy \"người A đề xuất, người B phản biện, rồi cả 2 mới chốt phương án C\"** · mọi lựa chọn A, B, C đều sẽ được nhắc tới trong băng!\n\n* **Bảng nhận diện tín hiệu thái độ (đừng chọn chỉ vì nghe thấy từ khóa):**\n\n  | Nhóm thái độ | Cụm từ thường nghe | Hành động ngay | \n  | ----- | ----- | ----- | \n  | **Đồng ý hoàn toàn** | `Good point`, `Definitely`, `That makes sense`, `Fair enough`, `I'm with you on that` | **Giữ** đáp án này | \n  | **Đồng ý giả / Một phần (BẪY!)** | `Yes, but...`, `I see what you mean, though...`, `That's true, however...`, `Ideally yes, except...` | **Cảnh giác cao độ**, nghe thật kỹ vế sau `but/though` | \n  | **Phản đối / Loại bỏ** | `I wouldn't say that`, `Not really`, `That seems too narrow/costly/time-consuming` | **Gạch loại** ngay đáp án này | \n\n* **Ví dụ phân tích bẫy thực chiến:**\n\n  * *Mark:* \"Should we use **online surveys** to collect data? They're fast.\"\n\n  * *Lisa:* \"True, **but** response rates tend to be really low. **Face-to-face interviews** would give us much richer data.\"\n\n  * *Mark:* \"**Fair enough**, let's go with interviews then.\"\n\n  * *Kết luận:* `online surveys` bị loại sau chữ `but`; đáp án chốt sau `Fair enough` là **`interviews`**."
+        },
+        {
+          "id": "l-lecture",
+          "num": 38,
+          "part": "Part 4",
+          "title": "Bài 38. Listening · Part 4: Bài giảng học thuật & Signposting",
+          "sub": "Bắt từ nối Signposting theo dòng bài giảng & soát đuôi -s/chính tả",
+          "formula": "Tâm sự giáo viên: Part 4 là bài độc thoại học thuật kéo dài \\~5–6 phút không có đoạn nghỉ giữa chừng. Nếu bạn cúi mặt dò từng chữ trên đề sẽ rất dễ mất dấu. Bí quyết sống còn là bắt các từ nối chuyển đoạn (Signposting) đ",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Cúi mặt dò từng chữ trên đề, trượt 1 câu rồi mất dấu cả bài giảng.",
+            "6.5": "Bám chặt signposting ('Moving on to...', 'The second major factor...', 'Consequently...') và soát -s/-es ở 2 phút cuối.",
+            "8.0": "Anchoring attention on structural signposts maintains alignment across uninterrupted academic monologues."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Tâm sự giáo viên:** Part 4 là bài độc thoại học thuật kéo dài \\~5–6 phút **không có đoạn nghỉ giữa chừng**. Nếu bạn cúi mặt dò từng chữ trên đề sẽ rất dễ mất dấu. Bí quyết sống còn là **bắt các từ nối chuyển đoạn (Signposting)** để biết giảng viên đang giảng tới gạch đầu dòng nào trên tờ đề.\n\n* **Bảng Signposting dẫn đường:**\n\n  * *Báo hiệu chuyển sang đề mục / gạch đầu dòng mới:* `Moving on to...`, `Turning now to...`, `The second major factor is...`, `Now let's look at...`\n\n  * *Báo hiệu sắp có ví dụ (hay chứa từ cần điền):* `For instance...`, `A clear case of this is...`, `Take ... as an example.`\n\n  * *Báo hiệu nguyên nhân / kết quả:* `Consequently...`, `As a result...`, `This led to...`, `The main reason was...`\n\n  * *Báo hiệu tương phản (hay chứa bẫy):* `However...`, `On the other hand...`, `Unlike earlier models...`\n\n* **3 kiểm tra vàng trong 2 phút soát đáp án cuối bài:**\n\n  1. **Đuôi `-s/-es`:** Kiểm tra ngữ pháp trước/sau chỗ trống xem cần danh từ số nhiều không.\n\n  2. **Chính tả từ học thuật tần suất cao:** `environment`, `accommodation`, `temperature`, `government`, `research`, `equipment`, `colleague`, `ancient`, `necessary`, `separate`.\n\n  3. **Giới hạn từ:** Có câu nào vô tình viết 2 từ khi đề chỉ cho `ONE WORD ONLY` không?"
+        }
+      ]
+    },
+    {
+      "id": "speaking",
+      "name": "Speaking",
+      "color": "crimson",
+      "total": 4,
+      "done": 0,
+      "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/><line x1=\"8\" y1=\"23\" x2=\"16\" y2=\"23\"/></svg>",
+      "lessons": [
+        {
+          "id": "s-part1",
+          "num": 39,
+          "part": "Part 1",
+          "title": "Bài 39. Speaking · Part 1: Khung `Then -> Change -> Now` & `THINK`",
+          "sub": "Khung Then -> Change -> Now, độ dài 2-4 câu & công thức THINK",
+          "formula": "Góc nhìn giám khảo: Part 1 (4–5 phút) là câu hỏi đời thường quanh 6 cụm chủ đề quen thuộc (Home/Hometown, Work/Study, Friends/Family, Hobbies/Daily Routine, Food/Shopping, Technology). Độ dài đẹp nhất là 2–4 câu (\\~15–20",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Yes, I like coffee. I drink coffee every morning because it is good.",
+            "6.5": "Definitely. I actually used to dislike coffee in university. However, since I started working full-time, these days I drink a cup every morning to stay focused.",
+            "8.0": "I used to find coffee far too bitter, yet once I entered a fast-paced office routine, a morning iced coffee became an indispensable habit."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn giám khảo:** Part 1 (4–5 phút) là câu hỏi đời thường quanh 6 cụm chủ đề quen thuộc (**Home/Hometown, Work/Study, Friends/Family, Hobbies/Daily Routine, Food/Shopping, Technology**). Độ dài đẹp nhất là **2–4 câu (\\~15–20 giây/câu)** · đủ để thể hiện ngữ pháp & từ vựng, nhưng không kể lể dài dòng làm giám khảo phải ngắt lời.\n\n* **3 dạng câu hỏi Part 1 & công thức phản xạ:**\n\n  1. **Dạng WH (`What / Where / Who / When`):** Trả lời thẳng + 1 lý do + 1 chi tiết ngắn.\n\n  2. **Dạng Thói quen / Sở thích (`Do you like...? / Do you often...?`):** Dùng khung **`Then → Change → Now`** (tự động kéo điểm GRA vì kết hợp quá khứ + hiện tại!):\n\n     * **Then (Quá khứ):** `Yes, I do. Actually, I used to...`\n\n     * **Change (Bước ngoặt):** `However, since I started working / moved to the city...`\n\n     * **Now (Hiện tại):** `These days, I tend to / I'm used to...`\n\n  3. **Dạng So sánh / Tùy lúc (`Do you prefer A or B?`):** Dùng **`It depends...`** rồi tách nhanh 2 tình huống (`On weekdays..., whereas on weekends...`).\n\n* **Khung `THINK` xử lý câu hỏi bất ngờ / chưa từng nghĩ tới (ví dụ: *\"Do you like looking at the sky?\"*):**\n\n  * **T (Time to buy · câu giờ tự nhiên 1–2s):** *\"That's an interesting question...\"* / *\"I haven't really thought about that before, but...\"*\n\n  * **H (Honest quick answer):** Nói thẳng cảm nhận thật (*\"Honestly, I don't pay much attention to it on busy days,...\"*).\n\n  * **I (Idea / Reason):** Thêm 1 lý do gần gũi (*\"...mostly because I'm always rushing to work.\"*).\n\n  * **N (Narrow example):** 1 tình huống nhỏ (*\"Though when I go to the beach, I really enjoy watching the sunset.\"*).\n\n  * **K (Keep it concise):** Chốt gọn, mỉm cười, dừng đúng lúc.\n\n* **Đối chiếu Band 5.0 vs Band 6.5 (Q: *Do you enjoy drinking coffee?*):**\n\n  * *Band 5.0 (quá cụt, lặp từ):* \"Yes, I like coffee. I drink coffee every morning because it is good and helps me work.\"\n\n  * *Band 6.5 (`Then → Change → Now`):* \"Definitely. I actually **used to** dislike coffee when I was in university because it tasted too bitter. **However, since** I started working full-time, I switched to Vietnamese iced coffee, and **these days** I drink a cup almost every morning to stay focused.\""
+        },
+        {
+          "id": "s-part2",
+          "num": 40,
+          "part": "Part 2",
+          "title": "Bài 40. Speaking · Part 2: Cue Card với `4-stage Narrative Arc`",
+          "sub": "Chia 60 giây nháp từ khóa & kể 4 chặng Setting-Build-up-Climax-Reflection",
+          "formula": "Góc nhìn giám khảo: Bạn có 1 phút chuẩn bị và nói liên tục 1 phút 45 – 2 phút. Đừng bị ám ảnh phải trả lời đúng thứ tự từng gạch đầu dòng trên thẻ; hãy kể nó thành một câu chuyện có mở – thắt – đỉnh – kết.",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Viết nguyên câu trong 1 phút chuẩn bị rồi đọc vấp, nói 45 giây đã hết ý.",
+            "6.5": "Chia 0-10s / 10-25s / 25-45s / 45-60s chỉ ghi từ khóa, phóng đại cảm xúc ở Climax để nói mượt đủ 2 phút.",
+            "8.0": "Structuring the 2-minute monologue around a four-stage narrative arc sustains fluency, tense control, and vivid descriptive detail."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Góc nhìn giám khảo:** Bạn có **1 phút chuẩn bị** và nói liên tục **1 phút 45 – 2 phút**. Đừng bị ám ảnh phải trả lời đúng thứ tự từng gạch đầu dòng trên thẻ; hãy kể nó thành **một câu chuyện có mở – thắt – đỉnh – kết**.\n\n* **Cách chia 60 giây chuẩn bị (TUYỆT ĐỐI chỉ viết từ khóa, không viết nguyên câu):**\n\n  * **0–10 giây:** Xác định dạng thẻ (**Person / Place / Object / Event / Experience**) + chốt **thì chính** (quá khứ hay hiện tại).\n\n  * **10–25 giây:** Ghi 3–4 từ khóa cho **Setting** (khi nào, ở đâu, với ai) và **Build-up** (bối cảnh dẫn đến chuyện).\n\n  * **25–45 giây:** Ghi 4–5 từ khóa cho **Climax / Highlight** (1 khoảnh khắc đáng nhớ nhất + 2 tính từ miêu tả cảm xúc/hình ảnh).\n\n  * **45–60 giây:** Ghi 2–3 từ khóa cho **Reflection** (bài học / lý do bạn vẫn nhớ tới hôm nay).\n\n* **Nhịp thời gian 4 chặng khi nói (\\~2 phút):**\n\n  1. **Setting (15–20s):** Giới thiệu nhanh đối tượng/bối cảnh.\n\n  2. **Build-up (30–35s):** Kể chuyện gì xảy ra trước đó.\n\n  3. **Climax / Highlight (35–40s):** Phóng đại khoảnh khắc đắt giá nhất (nhìn thấy gì, nghe thấy gì, cảm thấy ra sao).\n\n  4. **Reflection (20–25s):** Cảm nhận hiện tại & tác động lâu dài.\n\n* **Bài nói mẫu Band 6.5 (Đề: *Describe a quiet place you like to visit*):**\n\n  > *(Setting)* I would like to talk about a small riverside park near my apartment that I discovered about a year ago.\n  > *(Build-up)* At the time, I was dealing with quite tight deadlines at work and felt mentally drained every evening. One Friday, instead of going straight home, I walked a few blocks further and stumbled across this quiet stretch of green space lined with tall trees.\n  > *(Climax)* What struck me most was how peaceful it felt compared to the noisy main road just nearby. People were gently jogging or sitting quietly on benches watching the breeze over the water. Walking there for twenty minutes immediately helped me clear my head and slow down my breathing.\n  > *(Reflection)* Looking back, finding that spot became a turning point for my daily routine. Even now, whenever work feels overwhelming, I still drop by there to recharge."
+        },
+        {
+          "id": "s-part3",
+          "num": 41,
+          "part": "Part 3",
+          "title": "Bài 41. Speaking · Part 3: Thảo luận xã hội theo khung `A-R-E` & 6 Công thức",
+          "sub": "Góc nhìn xã hội, khung A-R-E (6-lens) & 6 công thức dạng câu hỏi",
+          "formula": "Điểm mấu chốt để không bị kẹt ở Band 5.5: Part 3 (4–5 phút) là cuộc thảo luận ở tầm xã hội, xu hướng, chính phủ, không phải chỗ kể chuyện *\"My brother likes...\"*. Hãy lùi góc nhìn ra rộng hơn (`most people`, `young profe",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "I like online shopping because my sister buys clothes on her phone every week.",
+            "6.5": "Generally speaking, online shopping has become the default choice largely because of convenience. Busy workers save commuting time and compare prices easily.",
+            "8.0": "From a broader societal perspective, e-commerce has reshaped urban retail by reducing transaction friction, though it poses challenges for traditional shops."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Điểm mấu chốt để không bị kẹt ở Band 5.5:** Part 3 (4–5 phút) là cuộc thảo luận **ở tầm xã hội, xu hướng, chính phủ**, không phải chỗ kể chuyện *\"My brother likes...\"*. Hãy lùi góc nhìn ra rộng hơn (`most people`, `young professionals`, `urban residents`, `local authorities`).\n\n* **Khung xương 3 bước `A-R-E` (độ dài đẹp: 30–45 giây/câu):**\n\n  * **A (Answer):** Nêu nhận định khái quát + hedging (`Generally speaking,...`, `I tend to think that...`).\n\n  * **R (Reason):** Bật ngay 1–2 lý do từ **`6-lens`** (`Money / Health / Time / Education / Society / Environment`).\n\n  * **E (Example):** Minh họa bằng 1 nhóm người hoặc thực tế quen thuộc (`For instance, many office workers in big cities...`).\n\n* **6 công thức trả lời Part 3 theo từng dạng câu hỏi:**\n\n  | Dạng câu hỏi Part 3 | Công thức & Câu mở đầu mẫu | \n  | ----- | ----- | \n  | **1. Opinion** (*Do you think...?*) | Nhận định + Lý do + Ví dụ (`I tend to believe..., largely because...`) | \n  | **2. Comparison** (*How has X changed?*) | Quá khứ vs Hiện tại (`Compared with twenty years ago, people today...`) | \n  | **3. Cause–Effect** (*Why...? / What impact...?*) | Nguyên nhân → Hệ quả (`One key driver is..., which often leads to...`) | \n  | **4. Adv / Disadv** (*What are the pros/cons?*) | Mặt tích cực + Nhượng bộ mặt trái (`On the positive side..., although it can also...`) | \n  | **5. Solutions** (*What can be done?*) | **`Action → Method → Expected Result`** (`Authorities could..., by..., which would help...`) | \n  | **6. Trends / Future** (*Will X change in the future?*) | Xu hướng hiện tại + Dự đoán hedging (`I expect that ... will gradually become...`) | \n\n* **Bài nói mẫu Band 6.5 (Q: *Why do many people prefer online shopping nowadays?*):**\n\n  > *(A)* Generally speaking, online shopping has become the default choice largely because of convenience. *(R)* Busy workers no longer have to battle traffic after work just to pick up household essentials, and they can easily compare prices across stores to save money. *(E)* For instance, many office workers in Ho Chi Minh City now order groceries and books through mobile apps during their lunch break, which frees up their weekends for family time."
+        },
+        {
+          "id": "s-pronun",
+          "num": 42,
+          "part": "Phát âm",
+          "title": "Bài 42. Speaking · Phát âm cốt lõi / Pronunciation",
+          "sub": "4 yếu tố kéo điểm nhanh: Ending sounds, Word stress, Chunking, Intonation",
+          "formula": "Sự thật cần biết: Tiêu chí Pronunciation (25%) không yêu cầu bạn nói giọng Anh-Anh hay Anh-Mỹ hoàn hảo như người bản xứ. Giám khảo chỉ cần nghe rõ, hiểu ngay không tốn sức, và thấy được sự kiểm soát trọng âm – ngữ điệu.",
+          "traps": [
+            {
+              "wrong": "Dùng cấu trúc rời rạc, sai thì hoặc thiếu từ khóa cốt lõi.",
+              "right": "Áp dụng đúng khung câu chuẩn Band 6.5 và kiểm tra lỗi hệ thống."
+            }
+          ],
+          "samples": {
+            "5.0": "Đọc rời từng từ không có âm cuối: 'price' nghe giống 'prize', 'worked' thành 'work'.",
+            "6.5": "Luyện 4 bậc Accuracy -> Chunking -> Natural speed -> Spontaneous use + Shadowing 5 phút mỗi ngày trên YouGlish.",
+            "8.0": "Consistent final consonant articulation, accurate primary word stress, and natural thought-group chunking drive intelligible Band 6.5+ delivery."
+          },
+          "note": "Cuộn xuống bên dưới để đọc toàn bộ bài giảng chi tiết, bảng cấu trúc và bài tập tự luyện.",
+          "fullMd": "* **Sự thật cần biết:** Tiêu chí **Pronunciation (25%)** không yêu cầu bạn nói giọng Anh-Anh hay Anh-Mỹ hoàn hảo như người bản xứ. Giám khảo chỉ cần **nghe rõ, hiểu ngay không tốn sức**, và thấy được sự kiểm soát trọng âm – ngữ điệu.\n\n* **Lộ trình luyện phát âm mượt 4 bậc:** `1. Accuracy (đọc đúng âm từng từ)` → `2. Chunking (ngắt nghỉ theo cụm ý)` → `3. Natural speed (tốc độ vừa phải, đều hơi)` → `4. Spontaneous use (phản xạ tự nhiên khi giao tiếp)`.\n\n* **4 yếu tố kéo điểm Pronunciation từ 5.0 lên 6.5 nhanh nhất cho người Việt:**\n\n  1. **Ending sounds (Âm cuối):** Người Việt hay nuốt mất `/s/, /z/, /t/, /d/, /k/` ở cuối từ, khiến `price` nghe giống `prize`, `worked` nghe giống `work`. Hãy tập bật nhẹ, rõ âm cuối của danh từ số nhiều và động từ quá khứ.\n\n  2. **Word stress (Trọng âm từ):** Đặt sai trọng âm là nguyên nhân hàng đầu khiến người nước ngoài không nhận ra từ bạn nói (`deVELop`, `enVIRonment`, `eCONomy`, `SUBstantial`, `comMUnity`).\n\n  3. **Chunking (Ngắt nhịp theo cụm ý):** Đừng đọc rời từng từ như đánh vần (`I / think / that / public / transport / is / good`). Hãy gom thành từng cụm ngắn (`I think that / public transport / is a practical solution / for big cities`).\n\n  4. **Sentence stress & Intonation (Trọng âm câu & Ngữ điệu):** Nhấn rõ hơn ở từ mang thông tin chính (danh từ, động từ, tính từ), lướt nhẹ từ chức năng (`a, the, to, of, in`), và hạ giọng nhẹ cuối câu trần thuật để nghe tự tin.\n\n* **Bài tập Shadowing 5 phút mỗi ngày:** Chọn 1 từ/cụm bạn hay đọc vấp → tra trên **YouGlish** → nghe 1 câu mẫu 3 lần → đọc đuổi theo tốc độ người nói → tự ghi âm bằng điện thoại rồi nghe lại so sánh âm cuối và trọng âm."
+        }
+      ]
+    }
+  ],
+  "skillChecklists": {
+    "grammar": {
+      "title": "Quick Review & Checklist Trụ cột 0 (Ngữ pháp & Từ vựng)",
+      "items": [],
+      "extraMd": "* **8 chủ đề cốt lõi (học kỹ 6–8 cụm tự nhiên mỗi chủ đề · đủ phủ hầu hết đề IELTS Academic):**\n\n  | Chủ đề | Cụm từ tự nhiên (Band 5.5–6.5) | Lưu ý cách dùng đúng | \n  | ----- | ----- | ----- | \n  | **1. Education** | `academic pressure`, `practical skills`, `tuition fees`, `higher education`, `online learning`, `drop out of school` | `pay tuition fees` (không nói `pay tuition money`) | \n  | **2. Work & Careers** | `work-life balance`, `job satisfaction`, `career prospects`, `remote work`, `tight deadlines`, `entry-level job` | `meet a tight deadline` / `achieve work-life balance` | \n  | **3. Technology** | `digital literacy`, `screen time`, `reliable source`, `face-to-face communication`, `automation`, `data privacy` | `limit screen time` / `pose a risk to data privacy` | \n  | **4. Environment** | `carbon emissions`, `single-use plastic`, `renewable energy`, `traffic congestion`, `waste sorting`, `green spaces` | `cut carbon emissions` / `ease traffic congestion` | \n  | **5. Health & Lifestyle** | `sedentary lifestyle`, `balanced diet`, `mental well-being`, `physical activity`, `sleep deprivation`, `preventive care` | `lead a sedentary lifestyle` / `follow a balanced diet` | \n  | **6. Society & Community** | `income gap`, `social cohesion`, `vulnerable groups`, `elderly population`, `community support`, `equal opportunity` | `narrow the income gap` / `support vulnerable groups` | \n  | **7. Cities & Transport** | `affordable housing`, `public transit`, `urban sprawl`, `commuting time`, `cost of living`, `pedestrian zone` | `cut commuting time` / `high cost of living` | \n  | **8. Media & Leisure** | `cultural heritage`, `local traditions`, `mass media`, `consumer habits`, `recreational facilities`, `leisure time` | `preserve cultural heritage` / `shape consumer habits` | \n\n* **7 nhóm cụm từ theo chức năng giao tiếp:**\n\n  1. **Nêu quan điểm:** `I firmly believe that...`, `I tend to think that...`, `From my perspective,...`\n\n  2. **So sánh / Tương phản:** `compared with`, `whereas`, `by contrast`, `in comparison with`\n\n  3. **Nguyên nhân / Hệ quả:** `stem from`, `result in`, `lead to`, `consequently`, `as a result`\n\n  4. **Đưa ví dụ:** `for instance`, `a clear example is`, `such as`\n\n  5. **Nhượng bộ:** `admittedly`, `while it is true that..., ...`, `despite this drawback,...`\n\n  6. **Đưa giải pháp:** `invest in`, `impose stricter rules on`, `subsidise`, `encourage ... to`\n\n  7. **Dự báo / Giảm nhẹ:** `is likely to`, `may gradually`, `tends to`, `is projected to`\n\n* **Top 7 lỗi Collocation & Word Form học sinh hay mất điểm oan:**\n\n  * `do a mistake` → **`make a mistake`**\n\n  * `give an effect on` → **`have an effect on`**\n\n  * `spend money for` → **`spend money on`**\n\n  * `very much` đứng trước tính từ (`very much important`) → **`very / highly important`**\n\n  * `economic` (thuộc về kinh tế vĩ mô: *economic growth*) ≠ **`economical`** (tiết kiệm chi phí: *an economical car*)\n\n  * `affect` (động từ: *Pollution affects health*) ≠ **`effect`** (danh từ: *Pollution has a negative effect on health*)\n\n  * `raise` (có tân ngữ: *raise prices*) ≠ **`rise`** (không có tân ngữ: *Prices rise*)"
+    },
+    "writing": {
+      "title": "Quy trình 6 lượt, Mã lỗi & Checklist Writing",
+      "items": [],
+      "extraMd": "**Quy trình tự sửa 6 lượt (áp dụng sau mỗi bài viết luyện ở nhà, 5–10 phút):**\n\n1. **Lượt 1 · Task (TA/TR):** Đã trả lời đủ mọi vế đề? Task 1 có Overview không số liệu chưa?\n\n2. **Lượt 2 · Organisation (CC):** Đủ 4 đoạn rõ chưa? Có lặp từ nối đầu câu máy móc không? Đã dùng `this + noun` chưa?\n\n3. **Lượt 3 · Sentence Boundaries (Ranh giới câu):** Soi 3 lỗi phá điểm GRA nặng nhất:\n\n   * *Fragment (câu cụt):* thiếu động từ chính (`Because traffic is bad.`).\n\n   * *Run-on (câu dính):* 2 mệnh đề dính liền không dấu câu (`Cars are expensive many people still buy them.`).\n\n   * *Comma splice (nối bằng dấu phẩy):* dùng dấu phẩy nối 2 câu độc lập (`Cars are expensive, many people still buy them.` → phải thêm `, yet` hoặc đổi thành chấm câu).\n\n4. **Lượt 4 · Verbs & Tenses:** Thì có đồng nhất không? Chủ ngữ số ít/nhiều có khớp động từ không?\n\n5. **Lượt 5 · Nouns & Articles:** Có danh từ đếm được số ít đứng trần không? Có thêm `-s` sai vào `information / advice / equipment` không?\n\n6. **Lượt 6 · Vocabulary & Proofreading:** Xóa viết tắt (`don't → do not`), kiểm tra chính tả, số liệu, đơn vị (`to / by`, `percentage points`).\n\n**Bảng mã lỗi Writing (dùng cho Error Log Phụ lục C):**\n`W-TA` (thiếu ý/Overview) · `W-CC` (mạch lạc/từ nối/thiếu `this + noun`) · `W-T` (sai thì) · `W-SV` (hòa hợp chủ-vị) · `W-AR` (mạo từ/số nhiều) · `W-SB` (fragment/run-on/comma splice) · `W-WF` (sai dạng từ/collocation) · `W-SP` (chính tả) · `W-HD` (khẳng định cực đoan / bịa số liệu)\n\n**Self-Check Checklist trước khi nộp bài (`0/13`):**\n\n* \\[ \\] **Task 1:** Đủ 150 từ trở lên, Intro paraphrase tốt không chép nguyên đề.\n\n* \\[ \\] **Task 1:** Có Overview 2 câu rõ ràng, **không** nhét số liệu vụn.\n\n* \\[ \\] **Task 1:** Đúng thì theo mốc năm; tuyệt đối không dùng từ xu hướng cho Static Chart.\n\n* \\[ \\] **Task 1:** Không ghép `rocket/plunge/plummet` với trạng từ thừa; không viết `maintained stable`.\n\n* \\[ \\] **Task 1:** Phân biệt chuẩn `to` vs `by`, `percentage` vs `percentage points`, có so sánh chéo.\n\n* \\[ \\] **Task 2:** Đủ 250 từ trở lên (mục tiêu 260–290 từ), trả lời đủ **mọi** vế câu hỏi.\n\n* \\[ \\] **Task 2:** Lập trường rõ ràng, nhất quán từ Intro đến Conclusion.\n\n* \\[ \\] **Task 2:** Mỗi Body phát triển theo `P-E-E + Result`, không nhảy ý.\n\n* \\[ \\] **Task 2:** Không bịa số liệu giả, không dùng từ cực đoan (`everyone / always / never`).\n\n* \\[ \\] **Ngữ pháp:** Có dùng câu phức (`Although / While / which / because`) và không có `Although... but...`.\n\n* \\[ \\] **Liên kết:** Dùng `this + noun` rõ ràng, không lạm dụng từ nối đầu mỗi câu.\n\n* \\[ \\] **Độ chính xác:** Đã soát mạo từ `a/an/the`, số ít/nhiều và lỗi fragment/run-on/comma splice.\n\n* \\[ \\] **Hình thức:** Không dùng viết tắt (`don't/can't/it's`), không sai chính tả từ cơ bản."
+    },
+    "reading": {
+      "title": "Công cụ M/E/Ex/C, Mã lỗi & Checklist Reading",
+      "items": [],
+      "extraMd": "**4 nhóm mã lỗi Reading (bắt buộc ghi vào Error Log Phụ lục C sau mỗi bài tập):**\n\n* `R-V` (**Vocabulary**): Không hiểu từ khóa hoặc không nhận ra cặp paraphrase.\n\n* `R-G` (**Grammar**): Dịch sai câu phức dài, nhầm đại từ quy chiếu (`it / they / this`), hoặc hiểu ngược cấu trúc bị động/nhượng bộ.\n\n* `R-L` (**Locating**): Tìm nhầm đoạn văn hoặc đọc lướt quá nhanh bỏ sót câu chứa bằng chứng.\n\n* `R-R` (**Reasoning**): Tìm đúng câu bằng chứng nhưng suy luận nhầm `FALSE` ↔ `NOT GIVEN`, dính bẫy limiting words, hoặc nhầm ý tác giả với ý người được trích dẫn.\n\n**Self-Check Checklist Reading (`0/8`):**\n\n* \\[ \\] Tuân thủ mốc thời gian **15 / 20 / 25 phút** cho 3 Passage và điền thẳng đáp án.\n\n* \\[ \\] Đã khoanh đỏ **giới hạn từ** ở mọi câu Completion & Short Answer.\n\n* \\[ \\] Đã gạch chân **limiting words** (`all / some / only / mainly / initially / may...`) trong câu TFNG/YNNG.\n\n* \\[ \\] Kiểm tra kỹ không viết nhầm `TRUE/FALSE` vào bài `YES/NO` và ngược lại.\n\n* \\[ \\] Phân biệt rõ ý tác giả với ý chuyên gia được trích dẫn trong YNNG.\n\n* \\[ \\] Chép nguyên văn từ bài đọc đúng chính tả và đúng số ít/nhiều.\n\n* \\[ \\] Áp dụng bỏ qua chiến lược (`L / E / C`) khi kẹt quá 90 giây.\n\n* \\[ \\] Đã gắn mã lỗi `R-V / R-G / R-L / R-R` cho 100% câu làm sai."
+    },
+    "listening": {
+      "title": "Routine 30p, Transcript 7 bước & Checklist Listening",
+      "items": [],
+      "extraMd": "* **3 chế độ luyện nghe (luân phiên trong tuần để tai mở thật sự):**\n\n  1. **Intensive (Nghe sâu):** 1 Part ngắn, nghe lại 2–3 lần để bắt nối âm, nuốt âm và đuôi `-s/-ed`.\n\n  2. **Exam mode (Nghe áp lực thi):** Chạy liền 1 mạch không bấm dừng để luyện bản lĩnh `Miss → Move on → Reconnect`.\n\n  3. **Review & Repair (Sửa lỗi):** Mở transcript làm đủ 7 bước, rồi nghe lại không nhìn chữ.\n\n* **Routine 30 phút cho người bận rộn:** 5p đọc trước câu hỏi + nghe làm bài → 5p nghe lại câu bỏ trống → 10p mở transcript chạy 7 bước sửa lỗi → 5p nhại to (shadowing) cụm nghe trượt → 5p ghi Error Log.\n\n* **Quy trình Transcript 7 bước (TUYỆT ĐỐI chỉ mở sau khi đã nghe xong):**\n\n  1. Gạch chân đúng câu chứa đáp án trong transcript.\n\n  2. Khoanh cặp paraphrase giữa câu hỏi và lời băng.\n\n  3. Đánh dấu bẫy tự sửa lời (`actually / instead / but`).\n\n  4. Khoanh từ mình *biết mặt chữ nhưng không nhận ra âm thanh* (đây là điểm yếu lớn nhất của người Việt!).\n\n  5. Gắn 1 mã lỗi trong 7 mã bên dưới.\n\n  6. Bật lại đúng 10–15 giây quanh câu đó **nhắm mắt nghe lại** cho tới khi tai nghe rõ từng âm.\n\n  7. Rút 2–3 cụm hay ghi vào Vocabulary Review Sheet (Phụ lục F).\n\n* **Bảng 7 mã lỗi Listening (ghi vào Error Log Phụ lục C):**\n\n  | Mã | Tên lỗi | Cách sửa dứt điểm | \n  | ----- | ----- | ----- | \n  | `SR` | **Sound recognition** (nghe không ra âm / nối âm / nuốt âm) | Nghe lại 3 lần + nhại theo audio + tra cách đọc | \n  | `VG` | **Vocabulary gap** (không biết từ / không nhận ra paraphrase) | Ghi vào Vocab Sheet theo 4 bước | \n  | `CO` | **Comprehension** (biết từng từ nhưng không kịp ghép thành ý) | Dừng từng câu dài, tóm gọn ý bằng 5 từ tiếng Việt | \n  | `AT` | **Attention / Distractor** (dính bẫy tự sửa lời, mất tập trung) | Luyện bắt tín hiệu `actually / instead / though` | \n  | `DQ` | **Didn't read question well** (vượt word limit, đọc sót yêu cầu) | Kỷ luật khoanh giới hạn từ trong 20–30s đầu | \n  | `SP` | **Spelling** (nghe đúng nhưng viết sai chính tả) | Chép tay từ đúng 3 lần, tách âm tiết để nhớ | \n  | `WF` | **Word form / plural** (thiếu `-s/-es`, sai loại từ) | Luôn kiểm tra ngữ pháp quanh chỗ trống | \n\n* **Self-Check Checklist Listening (`0/8`):**\n\n  * \\[ \\] Tận dụng đủ 20–30 giây trước mỗi phần để khoanh word limit và đoán loại từ.\n\n  * \\[ \\] Buông ngay câu vừa lỡ theo đúng `Miss → Move on → Reconnect`.\n\n  * \\[ \\] Không viết lặp đơn vị (`£, $, %`) đã in sẵn trên đề.\n\n  * \\[ \\] Đã kiểm tra bẫy `15/50`, `A/E/I`, `G/J`, `double letter` ở Part 1.\n\n  * \\[ \\] Dùng đầu bút di chuyển theo điểm xuất phát và la bàn N/S/E/W ở Part 2 Maps.\n\n  * \\[ \\] Không vội chốt phương án đầu tiên nghe thấy ở Part 3; đợi câu chốt thái độ.\n\n  * \\[ \\] Bám sát từ nối signposting để không mất dấu ở Part 4.\n\n  * \\[ \\] Đã gắn mã lỗi `SR/VG/CO/AT/DQ/SP/WF` cho mọi câu sai và nghe lại đoạn audio đó."
+    },
+    "speaking": {
+      "title": "Ưu tiên sửa lỗi & Checklist Speaking (Part 1 · 2 · 3)",
+      "items": [],
+      "extraMd": "**Thứ tự ưu tiên sửa lỗi khi nghe lại file ghi âm của chính mình (đừng cố sửa 10 thứ cùng lúc):**\n\n1. **Ưu tiên 1 (Gây hiểu nhầm / đứt mạch):** Sai thì quá khứ–hiện tại liên tục, nuốt âm cuối làm đổi nghĩa từ, đứng hình im lặng quá 3 giây.\n\n2. **Ưu tiên 2 (Lỗi hệ thống lặp lại):** Quên `a/an/the` hoặc `-s`, dùng sai `used to / would`, trả lời cụt 1 câu ở Part 1.\n\n3. **Ưu tiên 3 (Nâng cấp độ tự nhiên):** Thay `very good / very bad` bằng collocation rõ nghĩa, ngắt chunking tự nhiên hơn.\n\n**Checklist Part 1 (`0/6`):**\n\n* \\[ \\] Trả lời trực tiếp vào câu hỏi, độ dài gọn 2–4 câu (\\~15–20s).\n\n* \\[ \\] Giọng tự nhiên, không mang cảm giác đọc bài học thuộc.\n\n* \\[ \\] Dùng được khung `Then → Change → Now` cho câu hỏi thói quen/sở thích.\n\n* \\[ \\] Biết dùng `THINK` khi gặp câu hỏi bất ngờ.\n\n* \\[ \\] Giữ đúng thì quá khứ khi nhắc chuyện cũ.\n\n* \\[ \\] Bật rõ âm cuối `/s/, /z/, /t/, /d/`.\n\n**Checklist Part 2 (`0/7`):**\n\n* \\[ \\] Trong 60 giây chuẩn bị chỉ ghi **từ khóa**, không viết nguyên câu.\n\n* \\[ \\] Nói liên tục được từ **1 phút 45 giây đến 2 phút**.\n\n* \\[ \\] Đi đủ 4 chặng `Setting → Build-up → Climax → Reflection`.\n\n* \\[ \\] Có ít nhất 2 chi tiết hình ảnh/cảm xúc cụ thể ở đoạn Climax.\n\n* \\[ \\] Nhất quán thì xuyên suốt câu chuyện.\n\n* \\[ \\] Biết dùng 1 trong 4 cách paraphrase cứu nguy khi quên từ.\n\n* \\[ \\] Ngắt nhịp theo cụm ý (chunking), không đọc đều đều từng chữ.\n\n**Checklist Part 3 (`0/6`):**\n\n* \\[ \\] Nói ở góc độ xã hội/xu hướng chung thay vì chỉ kể chuyện cá nhân.\n\n* \\[ \\] Trả lời theo khung `A-R-E` (Answer → Reason → Example).\n\n* \\[ \\] Chọn đúng công thức trong 6 dạng câu hỏi (đặc biệt Solutions: `Action → Method → Result`).\n\n* \\[ \\] Có dùng hedging (`tend to, may, often`) tránh khẳng định tuyệt đối.\n\n* \\[ \\] Có câu phức (`because / although / which / compared with`).\n\n* \\[ \\] Đã ghi âm và tự sửa ít nhất 1 lỗi thuộc Ưu tiên 1 hoặc 2."
+    }
+  }
+}

@@ -3,26 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0F2647">
+  <meta name="theme-color" content="#1E3A5F">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="IELTS Core">
-  <meta name="description" content="Ung dung luyen thi IELTS di dong: tra cuu 3 cap, cham bai chuan Hoi dong thi va on tu FSRS.">
-  <title>IELTS Core: Exam Dashboard Band 6.0+</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2647'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='700' font-size='24'%3E6.0%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="He thong hoc sau 42 hoc phan IELTS Band 6.0+ toi uu cho iPhone 13: tung khung suy luan nhan qua, Tu vung 360, FSRS va cham bai chuan Hoi dong thi.">
+  <title>IELTS Core: Học sâu 42 bài Band 6.0+</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A5F'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='-apple-system,sans-serif' font-weight='700' font-size='24'%3E6.0%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-frame">
     <main id="appMain" class="app-main" tabindex="-1"></main>
 
-    <!-- Fixed 4-Tab Mobile Bottom Navigation -->
+    <!-- Fixed 4-Tab Mobile Bottom Navigation (Apple HIG 44x44pt+) -->
     <nav class="bottom-nav" aria-label="Điều hướng chính">
       <button class="nav-item active" type="button" data-tab="home" aria-current="page">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -30,18 +27,18 @@
         </svg>
         <span>Trang chủ</span>
       </button>
-      <button class="nav-item" type="button" data-tab="practice">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-        </svg>
-        <span>Luyện &amp; Chấm</span>
-      </button>
       <button class="nav-item" type="button" data-tab="knowledge">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
         </svg>
         <span>Kiến thức</span>
         <span id="knowledgeBadge" class="nav-badge hidden" aria-hidden="true">0</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="practice">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+        <span>Luyện &amp; CDI</span>
       </button>
       <button class="nav-item" type="button" data-tab="progress">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -52,7 +49,57 @@
     </nav>
   </div>
 
-  <!-- Vocab 360 Bottom Drawer -->
+  <!-- Zero-Scroll 5-Step Lesson Deck Overlay (Fits 390x844 iPhone 13 Frame) -->
+  <div id="deckOverlay" class="deck-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="deckStepTitle" aria-hidden="true">
+    <div class="deck-shell" id="deckShell"></div>
+  </div>
+
+  <!-- Full-Text Reference Sheet ("Xem toàn bài dạng văn bản" from ielts_curriculum_42.json) -->
+  <div id="fullTextBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="ftTitle" aria-hidden="true">
+    <div class="sheet sheet-tall" id="fullTextSheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div class="sheet-head-main">
+          <p id="ftMeta" class="sheet-meta"></p>
+          <h2 id="ftTitle" class="sheet-title">Toàn bài dạng văn bản</h2>
+        </div>
+        <button id="ftCloseBtn" class="icon-btn" type="button" aria-label="Đóng bản văn bản đầy đủ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="ftBody" class="ft-body"></div>
+    </div>
+  </div>
+
+  <!-- Shared Knowledge Quick-View Bottom Sheet (Non-destructive during Practice/CDI) -->
+  <div id="knowledgeBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="ksTitle" aria-hidden="true">
+    <div class="sheet" id="knowledgeSheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div class="sheet-head-main">
+          <p id="ksPath" class="sheet-meta"></p>
+          <h2 id="ksTitle" class="sheet-title">Thẻ kiến thức</h2>
+        </div>
+        <div class="sheet-head-right">
+          <span id="ksIdTag" class="tag-navy">id</span>
+          <button id="ksCloseBtn" class="icon-btn" type="button" aria-label="Đóng thẻ kiến thức nhanh">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="ksBody" class="ks-body"></div>
+      <div class="sheet-actions-row">
+        <button id="ksCopyBtn" class="btn-secondary" type="button">Sao chép quy tắc</button>
+        <button id="ksOpenFullBtn" class="btn-primary" type="button">Mở bài học 5 bước</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vocab 360 Bottom Drawer (Stacked above Lesson Deck so tapping red words stays in lesson) -->
   <div id="vocabBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetVocabWord" aria-hidden="true">
     <div class="sheet" id="vocabSheet">
       <div class="sheet-handle" aria-hidden="true"></div>
@@ -62,7 +109,7 @@
           <p id="sheetVocabIpa" class="sheet-meta"></p>
         </div>
         <div class="sheet-head-right">
-          <span id="sheetVocabBand" class="tag-navy">Band 6.0</span>
+          <span id="sheetVocabBand" class="tag-navy">Band 6.0+</span>
           <button id="sheetCloseBtn" class="icon-btn" type="button" aria-label="Đóng ngăn kéo từ vựng">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
@@ -83,10 +130,10 @@
       </div>
       <div class="sheet-field">
         <p class="field-label">Ví dụ thực tế</p>
-        <p id="sheetVocabEx" class="field-val reading-serif"></p>
+        <p id="sheetVocabEx" class="field-val"></p>
       </div>
       <div id="sheetVocabCollocRow" class="sheet-field hidden">
-        <p class="field-label">Collocation và từ đồng nghĩa (Live)</p>
+        <p class="field-label">Collocation và từ đồng nghĩa</p>
         <div id="sheetVocabCollocs" class="inline-chip-list"></div>
       </div>
 
@@ -100,32 +147,6 @@
         <button id="sheetSaveBtn" class="btn-primary" type="button">
           <span id="sheetSaveLabel">Lưu vào FSRS</span>
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Shared Knowledge Card Quick-View Bottom Sheet (Non-destructive overlay) -->
-  <div id="knowledgeBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="ksTitle" aria-hidden="true">
-    <div class="sheet" id="knowledgeSheet">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <div class="sheet-head">
-        <div class="sheet-head-main">
-          <p id="ksPath" class="sheet-meta"></p>
-          <h2 id="ksTitle" class="sheet-title">Thẻ kiến thức</h2>
-        </div>
-        <div class="sheet-head-right">
-          <span id="ksIdTag" class="tag-navy">id</span>
-          <button id="ksCloseBtn" class="icon-btn" type="button" aria-label="Đóng thẻ kiến thức nhanh">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      <div id="ksBody" class="ks-body"></div>
-      <div class="sheet-actions-row">
-        <button id="ksCopyBtn" class="btn-secondary" type="button">Sao chép công thức</button>
-        <button id="ksOpenFullBtn" class="btn-primary" type="button">Mở trong Kiến thức</button>
       </div>
     </div>
   </div>
@@ -188,6 +209,7 @@
   <script src="visuals.js"></script>
   <script src="pedagogy.js"></script>
   <script src="curriculum-42.js"></script>
+  <script src="deck-42.js"></script>
   <script src="live-api.js"></script>
   <script src="db.js"></script>
   <script src="rubric-engine.js"></script>
