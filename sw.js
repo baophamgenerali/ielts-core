@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v17-tier3-plainvi';
+const CACHE_NAME = 'ielts-core-v18-clean-audit';
 const ASSETS = [
   './',
   './index.html',

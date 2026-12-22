@@ -1027,6 +1027,17 @@
 
   window.openLessonDeck = openLessonDeck;
 
+  function formatStep1Example(rawText) {
+    const parts = String(rawText || '').split(/\*\*([^*]+)\*\*/g);
+    let out = '';
+    for (let i = 0; i < parts.length; i += 1) {
+      const seg = escHtml(parts[i]);
+      if (i % 2 === 1) out += `<strong style="color:var(--navy);border-bottom:2px solid var(--crimson);">${seg}</strong>`;
+      else out += seg;
+    }
+    return out;
+  }
+
   function renderLessonDeck() {
     if (!ui.deckOpen) return;
     const deck = resolveDeck(ui.deckId);
@@ -1038,12 +1049,12 @@
     let stepBodyHtml = '';
 
     if (step === 1) {
-      // NGUYÊN TẮC 2: Ví dụ trước, quy tắc sau!
+      // NGUYÊN TẮC 2: Ví dụ trước (gạch chân/in đậm 1-2 cụm quan trọng), quy tắc sau!
       stepBodyHtml = `
         ${deck.step1.example ? `
           <div class="deck-step1-example">
             <span class="field-label" style="color:var(--navy);margin-bottom:2px;">VÍ DỤ TIẾNG ANH THẬT</span>
-            <div>${escHtml(deck.step1.example)}</div>
+            <div>${formatStep1Example(deck.step1.example)}</div>
           </div>
         ` : ''}
         <div class="deck-headline-rule">${escHtml(deck.step1.headline)}</div>
@@ -2647,6 +2658,22 @@
   // =========================================================================
   // TAB 3: PHONG LUYEN & CHAM BAI TANG 3 (CAMBRIDGE 8-21, MINDSET 2, COLLINS)
   // =========================================================================
+  const WRITING_PLAIN_TITLES = {
+    'wt1-dynamic': 'Biểu đồ có mốc thời gian (Đường / Cột qua nhiều năm)',
+    'wt1-static': 'Biểu đồ tĩnh (1 năm hoặc 2 năm rời nhau)',
+    'wt1-process': 'Sơ đồ quy trình sản xuất và tự nhiên',
+    'wt1-maps': 'Bản đồ thay đổi không gian khu vực',
+    'wt1-mixed': 'Hai biểu đồ kết hợp',
+    'wt1-future': 'Biểu đồ kết hợp quá khứ và dự báo tương lai',
+    'wt1-table-pie': 'Bảng số liệu và nhiều biểu đồ tròn',
+    'wt2-opinion': 'Bài luận nêu quan điểm (Đồng ý hay Không đồng ý)',
+    'wt2-discussion': 'Bài luận thảo luận hai chiều và nêu ý kiến riêng',
+    'wt2-outweigh': 'Bài luận so sánh ưu điểm và nhược điểm',
+    'wt2-problem-solution': 'Bài luận nguyên nhân và giải pháp',
+    'wt2-two-part': 'Bài luận trả lời hai câu hỏi trực tiếp',
+    'wt2-paragraph-style': 'Viết đoạn văn chuẩn và văn phong trang trọng'
+  };
+
   function renderPracticeWriting() {
     const writingLessons = LESSONS.filter((l) => l.category === 'wt1' || l.category === 'wt2');
     const lesson = LEGACY_BY_ID.get(ui.pWritingLessonId) || writingLessons[0];
@@ -2674,7 +2701,7 @@
       <div class="flat-section" style="padding-top:4px;">
         <label for="writingLessonSelect" class="field-label">Chọn dạng bài Viết (Tầng 3 · Tự làm hoàn chỉnh)</label>
         <select id="writingLessonSelect" class="text-input">
-          ${writingLessons.map((l) => `<option value="${escHtml(l.id)}" ${l.id === lesson.id ? 'selected' : ''}>${l.category === 'wt1' ? 'Viết Phần 1' : 'Viết Phần 2'}: ${escHtml(cleanDash(l.title))}</option>`).join('')}
+          ${writingLessons.map((l) => `<option value="${escHtml(l.id)}" ${l.id === lesson.id ? 'selected' : ''}>${l.category === 'wt1' ? 'Viết Phần 1' : 'Viết Phần 2'}: ${escHtml(WRITING_PLAIN_TITLES[l.id] || cleanDash(l.title))}</option>`).join('')}
         </select>
 
         ${variants ? `

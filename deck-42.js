@@ -33,7 +33,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Chọn đúng thì cho biểu đồ quá khứ, tương lai và tránh thêm -ing vào động từ trạng thái.",
     "step1": {
       "headline": "Để vượt mức mục tiêu phần Ngữ pháp và độ chính xác, bạn cần chia thì khớp đúng mốc thời gian biểu đồ và tách biệt động từ hành động với động từ trạng thái (stative verbs).",
-      "example": "The graph illustrates spread consumption from 1981 to 2007. By 2007, butter had fallen to 50g, while solar power is projected to reach 50% by 2035.",
+      "example": "The graph **illustrates** spread consumption from 1981 to 2007. By 2007, butter **had fallen** to 50g, while solar power **is projected to reach** 50% by 2035.",
       "points": [
         "Mở bài Task 1 luôn dùng Hiện tại đơn (illustrates, compares); mốc đã khép lại dùng Quá khứ đơn (hoặc Quá khứ hoàn thành với By + năm).",
         "Động từ chỉ cảm xúc, suy nghĩ, sở hữu (know, believe, belong, prefer) mô tả trạng thái nên không chia tiếp diễn (-ing)."
@@ -111,8 +111,8 @@ window.IELTS_DECK_42 = (function () {
     "title": "Bài 2. So sánh số liệu cân xứng và phân số",
     "sub": "Gộp hai số liệu bằng tỷ lệ gấp bội, phân số và đại từ thay thế that of.",
     "step1": {
-      "headline": "Đề Task 1 luôn yêu cầu so sánh đối tượng. Dùng phân số và tỷ lệ gấp bội như trong bài mẫu Spreads và Chi tiêu 1968–2018 giúp số liệu có sức nặng hơn.",
-      "example": "In 1981, margarine stood at 90 grams, roughly two-thirds of the amount of butter, while leisure in 2018 was over three times its 1968 figure.",
+      "headline": "Đề Viết Phần 1 luôn yêu cầu so sánh đối tượng. Dùng phân số và tỷ lệ gấp bội như trong bài mẫu Spreads và Chi tiêu 1968–2018 giúp số liệu có sức nặng hơn.",
+      "example": "In 1981, margarine stood at 90 grams, **roughly two-thirds of** the amount of butter, while leisure in 2018 was **over three times** its 1968 figure.",
       "points": [
         "Đặt hai số liệu cạnh nhau bằng tỷ lệ quen thuộc: roughly two-thirds (khoảng hai phần ba), almost twice (gần gấp đôi), more than three times.",
         "Hai vế so sánh phải cùng loại: dùng that of (số ít) hoặc those of (số nhiều) để thay thế danh từ đã nêu trước."
@@ -190,7 +190,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Chỉ ra nguyên nhân dẫn đầu và nhóm nhỏ nhất mà không lặp từ percentage.",
     "step1": {
       "headline": "Trong biểu đồ tròn như bài Thoái hóa đất nông nghiệp (Cam 8), bạn cần chỉ ngay hạng mục lớn nhất và nhỏ nhất với bộ từ tỷ trọng tự nhiên.",
-      "example": "Over-grazing accounted for the largest share of land degradation at 35%, whereas other reasons made up the smallest proportion at 7%.",
+      "example": "Over-grazing **accounted for the largest share** of land degradation at 35%, whereas other reasons **made up the smallest proportion** at 7%.",
       "points": [
         "Hạng mục cao nhất hoặc thấp nhất là duy nhất trong biểu đồ nên luôn có mạo từ the trước so sánh nhất (the largest, the lowest).",
         "Xoay vòng bốn danh từ tỷ trọng chuẩn: share, proportion, figure và percentage đi kèm động từ chủ động account for, make up, represent."
@@ -268,7 +268,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Phân biệt công trình bị xây phá với các động từ luôn chia chủ động.",
     "step1": {
       "headline": "Trong bài Bản đồ (Maps), nhà cửa và đường sá do con người xây dựng hoặc phá bỏ, nên đa số động từ biến đổi phải chia ở dạng bị động.",
-      "example": "Between 2000 and 2020, the old factory was demolished and replaced by a public park, while the main road remained unchanged.",
+      "example": "Between 2000 and 2020, the old factory **was demolished** and replaced by a park, while the main road **remained unchanged**.",
       "points": [
         "Công trình chịu tác động dùng cấu trúc bị động: was/were + phân từ hai (was demolished, were converted into).",
         "Hai động từ remain (giữ nguyên) và disappear (biến mất) tự diễn tả trạng thái nên luôn chia ở dạng chủ động."
@@ -346,7 +346,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Biết khi nào chia bị động sản xuất và khi nào chia chủ động tự nhiên.",
     "step1": {
       "headline": "Quy trình diễn ra lặp đi lặp lại theo quy luật nên luôn dùng Hiện tại đơn. Điểm quyết định độ chính xác là phân biệt ai thực hiện hành động.",
-      "example": "In recycling, glass bottles are sorted by colour, whereas in nature, adult salmon swim upstream to lay eggs.",
+      "example": "In recycling, glass bottles **are sorted** by colour, whereas in nature, adult salmon **swim** upstream to lay eggs.",
       "points": [
         "Quy trình sản xuất (tái chế, làm gạch, pha trà): vật liệu chịu tác động từ máy móc hoặc công nhân nên dùng Hiện tại đơn bị động (is/are + động từ phân từ hai).",
         "Vòng đời tự nhiên (cá hồi, ếch, chu trình nước): sinh vật hoặc nước tự vận động nên dùng Hiện tại đơn chủ động (grows, evaporates)."
@@ -424,7 +424,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Thoát kiểu kể rời rạc First, Then, Next để câu liền mạch hơn.",
     "step1": {
       "headline": "Nếu 8 câu liên tiếp đều mở đầu bằng First, Then, Next, mức độ mạch lạc và liên kết câu và độ đa dạng ngữ pháp sẽ khó vượt mức mục tiêu.",
-      "example": "Once the bottles have been washed, they are crushed into small pieces, after which the glass is melted.",
+      "example": "**Once the bottles have been washed**, they are crushed into small pieces, **after which** the glass is melted.",
       "points": [
         "Cấu trúc Once + chủ ngữ + has/have been + phân từ hai nhấn mạnh bước trước đã hoàn tất xong rồi bước sau mới bắt đầu.",
         "Cụm dấu phẩy + after which nối thẳng hai bước thành một câu ghép gọn gàng mà không mắc lỗi nối phẩy sai ngữ pháp."
@@ -502,7 +502,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Dùng cấu trúc dự báo học thuật thay cho will lặp lại.",
     "step1": {
       "headline": "Con số năm 2040 trên biểu đồ chỉ là ước tính của chuyên gia chứ chưa chắc chắn xảy ra, nên dùng văn phong dự báo khách quan sẽ tự nhiên hơn will.",
-      "example": "Electric car ownership is expected to double by 2040, while petrol sales are forecast to decline gradually.",
+      "example": "Electric car ownership **is expected to double** by 2040, while petrol sales **are forecast to decline** gradually.",
       "points": [
         "Xoay vòng bốn động từ dự báo ở dạng bị động: is projected to, is expected to, is predicted to và is forecast to.",
         "Chú ý chia động từ to be theo chủ ngữ số ít hay số nhiều, và giữ nguyên mẫu động từ theo sau chữ to."
@@ -580,7 +580,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Phân biệt Defining vs Non-defining, dùng đúng whose và where theo ví dụ Online Education.",
     "step1": {
       "headline": "Theo bài học trên lớp, mệnh đề quan hệ giúp bạn nối thông tin nền và hệ quả ngay trong câu mà không bị tách vụn thành nhiều câu ngắn.",
-      "example": "Online courses, which are often cheaper than traditional programs, help students eliminate commuting costs.",
+      "example": "Online courses, **which are often cheaper** than traditional programs, help students **eliminate commuting costs**.",
       "points": [
         "Mệnh đề xác định (không dấu phẩy) làm rõ đối tượng nào và có thể dùng who, which hoặc that (Students who study consistently improve faster).",
         "Mệnh đề bổ sung thông tin phụ (có hai dấu phẩy) chỉ dùng who hoặc which, không thay bằng that; nếu nối hệ quả cả câu thì động từ sau which chia số ít."
@@ -658,7 +658,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Dùng đúng dấu câu cho 3 nhóm từ nối câu và giới từ nối theo ví dụ Nhà ở.",
     "step1": {
       "headline": "trong bài Nhà ở trên lớp, lỗi dấu câu phổ biến nhất là nhầm nhóm nối câu (However) với liên từ phụ thuộc (Although) và giới từ (Despite, Due to).",
-      "example": "Although some people find apartments noisy due to shared walls, the convenience usually outweighs this drawback.",
+      "example": "**Although** some people find apartments noisy **due to shared walls**, the convenience usually outweighs this drawback.",
       "points": [
         "Although và Whereas mở mệnh đề đầy đủ (chủ ngữ và động từ) và chỉ ngăn bằng dấu phẩy ở giữa, không thêm but.",
         "Despite, In spite of và Due to là giới từ nên đi cùng cụm danh từ hoặc V-ing (despite higher maintenance costs), còn However đứng sau dấu chấm hoặc chấm phẩy."
@@ -733,10 +733,10 @@ window.IELTS_DECK_42 = (function () {
     "part": "Ngữ pháp lõi",
     "shortTitle": "VĂN PHONG HỌC THUẬT",
     "title": "Bài 10. Văn phong học thuật và giảm nhẹ Hedging",
-    "sub": "Loại bỏ viết tắt, từ văn nói và thói quen vơ đũa cả nắm trong Writing Task 2.",
+    "sub": "Loại bỏ viết tắt, từ văn nói và thói quen vơ đũa cả nắm trong Viết Phần 2.",
     "step1": {
       "headline": "Theo chuẩn Core 2 Writing, những lỗi nhỏ như viết tắt (don't, it's), dùng từ suồng sã (kids, stuff) hay khẳng định cực đoan (everybody, always) làm giọng bài viết thiếu học thuật.",
-      "example": "Imposing fines tends to encourage many households to sort their waste more consistently.",
+      "example": "Imposing fines **tends to encourage** **many households** to sort their waste more consistently.",
       "points": [
         "Giữ văn phong trang trọng: viết đầy đủ do not / it is, đổi kids thành children, đổi you/our thành people/families/the government và tránh e.g. ... etc.",
         "Thay từ vơ đũa (everybody, always, never) bằng ngôn ngữ giảm nhẹ chừng mực (many people, tend to, can, may)."
@@ -814,7 +814,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Biến mệnh đề dài dòng thành cụm danh từ súc tích cho Writing.",
     "step1": {
       "headline": "Văn nói thường lặp nhiều đại từ và động từ ngắn (because people buy more cars). Chuyển hành động sang cụm danh từ giúp câu viết súc tích hơn.",
-      "example": "The rapid expansion of private car ownership has placed heavy pressure on city roads.",
+      "example": "**The rapid expansion** of private car ownership has placed heavy pressure on city roads.",
       "points": [
         "Đổi cặp động từ + trạng từ (grow rapidly, decline steadily) thành cặp tính từ + danh từ (rapid growth, a steady decline).",
         "Rút gọn mệnh đề nguyên nhân dài dòng sau because bằng cụm danh từ đứng sau due to hoặc because of."
@@ -889,10 +889,10 @@ window.IELTS_DECK_42 = (function () {
     "part": "Ngữ pháp lõi",
     "shortTitle": "USED TO, WOULD & SINCE",
     "title": "Bài 12. Grammar Clinic: used to, be used to, would và since",
-    "sub": "Sửa 4 lỗi thì hay gặp nhất trong Speaking Part 1 khi so sánh quá khứ với hiện tại.",
+    "sub": "Sửa 4 lỗi thì hay gặp nhất trong Nói Phần 1 khi so sánh quá khứ với hiện tại.",
     "step1": {
       "headline": "Theo mục Grammar Clinic của Core 2 Speaking, bốn cấu trúc used to, be used to, would và since + quá khứ đơn rất dễ bị nhầm khi kể chuyện thay đổi thói quen.",
-      "example": "Back in high school, I used to hang out with my friends daily. Since I started working, we have drifted apart a little.",
+      "example": "Back in high school, I **used to hang out** with my friends daily. **Since I started working**, we **have drifted apart** a little.",
       "points": [
         "used to + động từ nguyên mẫu kể thói quen hoặc trạng thái đã dừng trong quá khứ; còn be / get used to + động từ nguyên mẫu-ing diễn tả việc đã quen ở hiện tại.",
         "would chỉ kể hành động lặp lại (would meet up), không dùng cho trạng thái (know, live); còn sau since + quá khứ đơn, vế chính chia Hiện tại hoàn thành."
@@ -929,7 +929,7 @@ window.IELTS_DECK_42 = (function () {
       "why": "Hai kỹ thuật đã dùng: đánh dấu thói quen quá khứ bằng used to hang out và nối bước ngoặt thời gian bằng mẫu since + quá khứ đơn, hiện tại hoàn thành."
     },
     "step5": {
-      "q": "Câu trả lời Speaking Part 1 nào chia đúng hoàn toàn theo Grammar Clinic?",
+      "q": "Câu trả lời Nói Phần 1 nào chia đúng hoàn toàn theo Grammar Clinic?",
       "opts": [
         "When I was ten, I would know every family on my street.",
         "Since I started my new job, I am used to wake up at six.",
@@ -967,10 +967,10 @@ window.IELTS_DECK_42 = (function () {
     "part": "Ngữ pháp lõi",
     "shortTitle": "CÂU ĐIỀU KIỆN",
     "title": "Bài 13. Mở rộng giải pháp bằng câu điều kiện loại 1 và 2",
-    "sub": "Nối giải pháp với kết quả cụ thể để lập luận Task 2 và Speaking Part 3 sắc nét hơn.",
+    "sub": "Nối giải pháp với kết quả cụ thể để lập luận bài luận và Nói Phần 3 sắc nét hơn.",
     "step1": {
       "headline": "Nếu nêu giải pháp rồi dừng lại ngay, đoạn văn sẽ thiếu chiều sâu. Gắn thêm vế kết quả bằng câu điều kiện giúp bạn chứng minh giải pháp thực sự có ích.",
-      "example": "If local councils subsidise electric buses, more commuters will switch away from private cars.",
+      "example": "**If local councils subsidise** electric buses, more commuters **will switch** away from private cars.",
       "points": [
         "Câu điều kiện loại 1 (If + Hiện tại đơn, chủ ngữ + will/may + động từ nguyên mẫu): dùng cho giải pháp thực tế, có khả năng áp dụng cao.",
         "Câu điều kiện loại 2 (If + Quá khứ đơn, chủ ngữ + would/could + động từ nguyên mẫu): dùng cho tình huống giả định ở hiện tại để so sánh hoặc lập luận."
@@ -1007,7 +1007,7 @@ window.IELTS_DECK_42 = (function () {
       "why": "Hai kỹ thuật đã dùng: chuyển hai câu đơn rời thành câu điều kiện loại 2 đồng bộ thì (offered đi với would) để thể hiện kết quả giả định thuyết phục."
     },
     "step5": {
-      "q": "Chọn câu điều kiện viết đúng thì giữa hai vế cho đoạn Giải pháp Task 2:",
+      "q": "Chọn câu điều kiện viết đúng thì giữa hai vế cho đoạn Giải pháp:",
       "opts": [
         "If cities will build more bike lanes, people would cycle more.",
         "If cities build more bike lanes, more residents will cycle to work.",
@@ -1048,7 +1048,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Xử lý hai lỗi ngữ pháp phổ biến nhất khi dịch từ tiếng Việt sang tiếng Anh.",
     "step1": {
       "headline": "Tiếng Việt không cần mạo từ hay đuôi số nhiều, nhưng tiếng Anh yêu cầu danh từ đếm được số ít luôn có từ hạn định đứng trước.",
-      "example": "Recent research shows that excessive homework places unnecessary pressure on students.",
+      "example": "Recent **research shows** that excessive **homework** places unnecessary pressure on **students**.",
       "points": [
         "Khi nói chung về một nhóm người hoặc vật đếm được, cách an toàn nhất là chuyển sang số nhiều (students, cities) và không dùng the.",
         "Nhóm danh từ không đếm được quen thuộc (information, advice, equipment, research, traffic) không thêm -s và không dùng với a/an."
@@ -1125,8 +1125,8 @@ window.IELTS_DECK_42 = (function () {
     "title": "Bài 15. Bật ý bằng 6 lăng kính và 3 cách Paraphrase",
     "sub": "Tìm nhanh hai luận điểm và nhận diện đúng 3 kiểu Paraphrase cốt lõi.",
     "step1": {
-      "headline": "Để không bí ý ở Task 2 và bắt kịp Paraphrase ở Listening/Reading, hãy kết hợp 6 lăng kính đời sống với 3 công thức đổi cách diễn đạt học trên lớp.",
-      "example": "Đề: People should be fined for not recycling. Paraphrase: Authorities should impose financial penalties on residents who fail to sort waste.",
+      "headline": "Để không bí ý ở bài luận Phần 2 và bắt kịp Paraphrase ở Listening/Reading, hãy kết hợp 6 lăng kính đời sống với 3 công thức đổi cách diễn đạt học trên lớp.",
+      "example": "Đề gốc: People should be fined for not recycling. Diễn đạt lại: Authorities should **impose financial penalties** on residents who **fail to sort waste**.",
       "points": [
         "Quét nhanh 6 lăng kính thực tế: Tiền bạc, Sức khỏe, Thời gian, Kỹ năng, Xã hội và Môi trường để chọn 2 lý do dễ giải thích nhất.",
         "Nắm 3 cách Paraphrase cốt lõi: dùng từ đồng nghĩa (stunning), phủ định của từ trái nghĩa (not expensive = cheap) và dùng ví dụ cụ thể (dogs, cats = pets)."
@@ -1198,16 +1198,16 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-line",
     "alias": "writing-t1-dynamic",
     "skill": "writing",
-    "part": "Task 1",
+    "part": "Viết Phần 1",
     "shortTitle": "DYNAMIC CHARTS (SPREADS)",
-    "title": "Bài 16. Task 1: Dynamic Charts (Spreads 1981–2007)",
-    "sub": "Viết Overview không số liệu, chọn cách gom nhóm thân bài và dùng chuẩn to / by.",
+    "title": "Bài 16. Viết Phần 1: Dynamic Charts (Spreads 1981–2007)",
+    "sub": "Viết đoạn Tổng quan không số liệu, chọn cách gom nhóm thân bài và dùng chuẩn to / by.",
     "step1": {
-      "headline": "Để bứt từ mức nền lên 6+ ở biểu đồ thời gian (như bài Spreads 1981–2007 trên lớp), bạn cần một Overview rõ xu hướng chung và gom nhóm thông minh thay vì kể từng năm.",
-      "example": "Overall, while consumption of both butter and margarine declined significantly, low-fat spreads followed the opposite trend, becoming the most consumed type by 2007.",
+      "headline": "Để bứt từ mức nền lên 6+ ở biểu đồ thời gian (như bài Spreads 1981–2007 trên lớp), bạn cần một đoạn Tổng quan rõ xu hướng chung và gom nhóm thông minh thay vì kể từng năm.",
+      "example": "**Overall**, while consumption of both butter and margarine **declined significantly**, low-fat spreads **followed the opposite trend** by 2007.",
       "points": [
-        "Mở bài giữ tên loại biểu đồ (line graph) và tính tổng độ dài giai đoạn (over a 26-year period, from 1981 to 2007); Overview chỉ nêu xu hướng chính, không chèn số lẻ.",
-        "Hai cách gom 2 đoạn thân bài: theo Thời gian (Approach A: khi các đường cùng hướng) hoặc theo Xu hướng (Approach B: nhóm giảm đoạn 1, nhóm tăng đoạn 2)."
+        "Mở bài giữ tên loại biểu đồ (line graph) và tính tổng độ dài giai đoạn (over a 26-year period, from 1981 to 2007); đoạn Tổng quan chỉ nêu xu hướng chính, không chèn số lẻ.",
+        "Hai cách gom 2 đoạn thân bài: theo Thời gian (Cách 1: khi các đường cùng hướng) hoặc theo Xu hướng (Cách 2: nhóm giảm đoạn 1, nhóm tăng đoạn 2)."
       ]
     },
     "step2": {
@@ -1219,8 +1219,8 @@ window.IELTS_DECK_42 = (function () {
           "Butter fell steadily to 50g. Rocketed/plummeted đã chỉ độ dốc mạnh nên không ghép slightly."
         ],
         [
-          "Approach B (Theo xu hướng)",
-          "Body 1: Butter & Margarine giảm · Body 2: Low-fat tăng",
+          "Cách 2 (Theo xu hướng)",
+          "Thân bài 1: Butter & Margarine giảm · Thân bài 2: Low-fat tăng",
           "Cách nhóm mạch lạc nhất khi có đường tăng và đường giảm đối lập."
         ],
         [
@@ -1277,16 +1277,16 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-static",
     "alias": "writing-t1-static",
     "skill": "writing",
-    "part": "Task 1",
+    "part": "Viết Phần 1",
     "shortTitle": "STATIC CHARTS",
-    "title": "Bài 17. Task 1: Static Charts (Thoái hóa đất & Chi tiêu 1968–2018)",
+    "title": "Bài 17. Viết Phần 1: Static Charts (Thoái hóa đất & Chi tiêu 1968–2018)",
     "sub": "So sánh thứ hạng tĩnh, phân biệt 2 chiến lược nhóm thân bài và tránh động từ tăng giảm.",
     "step1": {
       "headline": "Theo quy tắc cốt lõi trên lớp, khi biểu đồ chỉ chụp một thời điểm (như biểu đồ tròn Thoái hóa đất) hoặc hai mốc đứng tách biệt (1968 và 2018), hãy tập trung so sánh thay vì kể xu hướng.",
-      "example": "Overall, over-grazing was the leading cause of degraded farmland at 35%, while other factors made up only 7%.",
+      "example": "**Overall**, over-grazing **was the leading cause** of degraded farmland at 35%, while other factors **made up only** 7%.",
       "points": [
         "Chiến lược 1 (1 mốc như Pie Chart): xếp hạng từ cao nhất đến thấp nhất (Over-grazing 35%, Tree clearance 30%, Over-cultivation 28%, Other 7%).",
-        "Chiến lược 2 (2 ảnh chụp như Chi tiêu 1968 và 2018): Body 1 gom các mục cao hơn ở 2018 (Leisure, Housing), Body 2 gom mục cao hơn ở 1968 (Food, Clothing) và mục giữ nguyên (7%)."
+        "Chiến lược 2 (2 ảnh chụp như Chi tiêu 1968 và 2018): Thân bài 1 gom các mục cao hơn ở 2018 (Leisure, Housing), Thân bài 2 gom mục cao hơn ở 1968 (Food, Clothing) và mục giữ nguyên (7%)."
       ]
     },
     "step2": {
@@ -1356,15 +1356,15 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-maps",
     "alias": "writing-t1-maps",
     "skill": "writing",
-    "part": "Task 1",
+    "part": "Viết Phần 1",
     "shortTitle": "MAPS BẢN ĐỒ",
-    "title": "Bài 18. Task 1: Maps (Chia không gian và giới từ phương hướng)",
+    "title": "Bài 18. Viết Phần 1: Maps (Chia không gian và giới từ phương hướng)",
     "sub": "Quét bản đồ theo trục Bắc Nam và phân biệt chính xác in với to.",
     "step1": {
       "headline": "Để người đọc hình dung rõ bản đồ mà không cần nhìn lại hình, bạn cần chia không gian theo hai nửa gọn gàng và đặt đúng giới từ vị trí.",
-      "example": "Overall, the town became far more modernised, with farmland in the north replaced by housing and new roads.",
+      "example": "Overall, the town became far more modernised, with farmland **in the north** replaced by housing and a car park built **to the east of** the clinic.",
       "points": [
-        "Overview nêu sự biến đổi tổng thể của khu vực (đô thị hóa hơn, thêm tiện ích du lịch hay mở rộng giao thông) trước khi đi vào chi tiết.",
+        "Đoạn Tổng quan nêu sự biến đổi tổng thể của khu vực (đô thị hóa hơn, thêm tiện ích du lịch hay mở rộng giao thông) trước khi đi vào chi tiết.",
         "Chia hai thân bài theo ranh giới tự nhiên (như phía bắc con sông và phía nam con sông) thay vì nhảy cóc qua lại giữa các góc."
       ]
     },
@@ -1435,15 +1435,15 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-process",
     "alias": "writing-t1-process",
     "skill": "writing",
-    "part": "Task 1",
+    "part": "Viết Phần 1",
     "shortTitle": "PROCESS QUY TRÌNH",
-    "title": "Bài 19. Task 1: Process (Tóm tắt quy trình không bỏ sót bước)",
+    "title": "Bài 19. Viết Phần 1: Process (Tóm tắt quy trình không bỏ sót bước)",
     "sub": "Đếm số giai đoạn, nêu điểm đầu cuối và ghép các bước liền mạch.",
     "step1": {
       "headline": "Với dạng Quy trình (Process), giám khảo kiểm tra xem bạn có bao quát đầy đủ mọi bước theo đúng thứ tự và nêu được điểm đầu, điểm cuối hay không.",
-      "example": "Overall, the linear process comprises seven stages, beginning with collecting used glass bottles and ending with distributing new ones.",
+      "example": "Overall, **the linear process comprises seven stages**, **beginning with** collecting used glass bottles and **ending with** distributing new ones.",
       "points": [
-        "Overview luôn trả lời 3 ý ngắn: quy trình thẳng hay khép kín, gồm bao nhiêu giai đoạn, bắt đầu từ nguyên liệu nào và kết thúc ở sản phẩm nào.",
+        "Đoạn Tổng quan luôn trả lời 3 ý ngắn: quy trình thẳng hay khép kín, gồm bao nhiêu giai đoạn, bắt đầu từ nguyên liệu nào và kết thúc ở sản phẩm nào.",
         "Chia hai thân bài tại điểm chuyển pha tự nhiên (ví dụ: đoạn 1 sơ chế nguyên liệu thô, đoạn 2 xử lý nhiệt và đóng gói thành phẩm)."
       ]
     },
@@ -1471,7 +1471,7 @@ window.IELTS_DECK_42 = (function () {
     "step3": {
       "wrong": "In conclusion, recycling plastic is a wonderful process that everyone should support to save our planet.",
       "right": "Overall, the cycle consists of six main stages, starting with household collection and ending with new bottles reaching supermarkets.",
-      "why": "Task 1 chỉ yêu cầu báo cáo khách quan những gì thấy trên sơ đồ, không viết đoạn kết bài mang ý kiến cá nhân như Task 2."
+      "why": "Viết Phần 1 chỉ yêu cầu báo cáo khách quan những gì thấy trên sơ đồ, không viết đoạn kết bài mang ý kiến cá nhân như bài luận Phần 2."
     },
     "step4": {
       "b50": "First, workers sort the bottles. Then machines wash them. Then machines crush them into small pieces.",
@@ -1479,7 +1479,7 @@ window.IELTS_DECK_42 = (function () {
       "why": "Hai kỹ thuật đã dùng: đổi từ ngữ mở đầu lặp First/Then sang cụm At the initial stage và nối hai bước liên tiếp bằng before being + phân từ hai."
     },
     "step5": {
-      "q": "Nội dung nào phù hợp nhất để đưa vào đoạn Overview của bài Task 1 Process?",
+      "q": "Nội dung nào phù hợp nhất để đưa vào đoạn Tổng quan của bài Quy trình?",
       "opts": [
         "Lời khuyên mọi người nên tái chế nhiều hơn để bảo vệ thiên nhiên.",
         "Chi tiết nhiệt độ cụ thể của từng lò nung ở bước 4 và bước 5.",
@@ -1487,8 +1487,8 @@ window.IELTS_DECK_42 = (function () {
       ],
       "ans": 2,
       "errCode": "W-TA",
-      "okWhy": "Chính xác: đoạn Overview cần tóm gọn khung tổng thể gồm số bước, loại quy trình và hai đầu vào ra.",
-      "errWhy": "Overview không đưa ý kiến cá nhân và không đi vào thông số tiểu tiết của từng bước riêng lẻ.",
+      "okWhy": "Chính xác: đoạn Tổng quan cần tóm gọn khung tổng thể gồm số bước, loại quy trình và hai đầu vào ra.",
+      "errWhy": "Đoạn Tổng quan không đưa ý kiến cá nhân và không đi vào thông số tiểu tiết của từng bước riêng lẻ.",
       "errLabel": "Lỗi trả lời đúng yêu cầu đề"
     },
     "step6": {
@@ -1514,15 +1514,15 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-mixed",
     "alias": "writing-t1-mixed",
     "skill": "writing",
-    "part": "Task 1",
+    "part": "Viết Phần 1",
     "shortTitle": "MIXED CHARTS",
-    "title": "Bài 20. Task 1: Mixed Charts (Hai biểu đồ kết hợp)",
-    "sub": "Bao quát cả hai biểu đồ trong Overview và tách hai thân bài rạch ròi.",
+    "title": "Bài 20. Viết Phần 1: Mixed Charts (Hai biểu đồ kết hợp)",
+    "sub": "Bao quát cả hai biểu đồ trong đoạn Tổng quan và tách hai thân bài rạch ròi.",
     "step1": {
-      "headline": "Điểm quan trọng nhất khi gặp hai biểu đồ cùng lúc là Overview phải nhắc tới đặc điểm nổi bật của cả hai hình, không bỏ quên hình nào.",
-      "example": "Overall, total water use rose steadily over the decade, while agriculture remained the largest consuming sector by a wide margin.",
+      "headline": "Điểm quan trọng nhất khi gặp hai biểu đồ cùng lúc là đoạn Tổng quan phải nhắc tới đặc điểm nổi bật của cả hai hình, không bỏ quên hình nào.",
+      "example": "Overall, total water use **rose steadily** over the decade, **while** agriculture **remained the largest** consuming sector.",
       "points": [
-        "Trong Overview, dành một vế cho xu hướng chính của biểu đồ 1 và một vế cho hạng mục nổi bật của biểu đồ 2, nối bằng while hoặc whereas.",
+        "Trong đoạn Tổng quan, dành một vế cho xu hướng chính của biểu đồ 1 và một vế cho hạng mục nổi bật của biểu đồ 2, nối bằng while hoặc whereas.",
         "Cách bố cục dễ viết và mạch lạc nhất: Thân bài 1 mô tả trọn vẹn biểu đồ 1, Thân bài 2 mô tả biểu đồ 2 kèm một câu liên hệ nếu có."
       ]
     },
@@ -1534,7 +1534,7 @@ window.IELTS_DECK_42 = (function () {
           "Dùng một câu phức duy nhất để giới thiệu đủ cả hai biểu đồ."
         ],
         [
-          "Overview cân đối",
+          "Đoạn Tổng quan cân đối",
           "Overall, [ý chính hình 1], whereas [ý chính hình 2].",
           "Đảm bảo cả hai hình đều hiện diện ở đoạn tổng quan."
         ],
@@ -1549,12 +1549,12 @@ window.IELTS_DECK_42 = (function () {
     "step3": {
       "wrong": "Overall, plastic waste increased sharply from 2000 to 2020. (Bỏ quên hoàn toàn biểu đồ tròn đi kèm).",
       "right": "Overall, plastic waste increased sharply from 2000 to 2020, while landfilling remained the primary disposal method.",
-      "why": "Nếu Overview chỉ đề cập biểu đồ đường mà bỏ sót biểu đồ tròn, bài viết chưa hoàn thành đầy đủ yêu cầu tóm tắt toàn bộ dữ liệu."
+      "why": "Nếu đoạn Tổng quan chỉ đề cập biểu đồ đường mà bỏ sót biểu đồ tròn, bài viết chưa hoàn thành đầy đủ yêu cầu tóm tắt toàn bộ dữ liệu."
     },
     "step4": {
       "b50": "The first chart shows tourist numbers. The second table shows money spent. Tourists went up a lot.",
       "b65": "The bar chart **depicts** annual tourist arrivals, **while** the table **compares** average spending per visitor. Overall, visitor numbers **climbed markedly**, whereas accommodation **took the largest share** of expenses.",
-      "why": "Hai kỹ thuật đã dùng: gộp hai câu mở bài thành một câu với while và đặt đủ hai ý chính của cả hai biểu đồ trong cùng một câu Overview."
+      "why": "Hai kỹ thuật đã dùng: gộp hai câu mở bài thành một câu với while và đặt đủ hai ý chính của cả hai biểu đồ trong cùng một câu Tổng quan."
     },
     "step5": {
       "q": "Đề gồm một biểu đồ đường (lượng điện tiêu thụ 2000–2020) và một biểu đồ tròn (cơ cấu nguồn điện năm 2020). Đoạn Overview nào đầy đủ nhất?",
@@ -1566,7 +1566,7 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "W-TA",
       "okWhy": "Chính xác: tóm lược được cả xu hướng tăng của biểu đồ đường lẫn nguồn điện dẫn đầu của biểu đồ tròn mà không liệt kê số chi tiết.",
-      "errWhy": "Overview cần nêu rõ xu hướng/đặc điểm nổi bật của cả hai hình và không chèn số liệu chi tiết hay câu chung chung.",
+      "errWhy": "Đoạn Tổng quan cần nêu rõ xu hướng/đặc điểm nổi bật của cả hai hình và không chèn số liệu chi tiết hay câu chung chung.",
       "errLabel": "Lỗi trả lời đúng yêu cầu đề"
     },
     "step6": {
@@ -1592,13 +1592,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-future",
     "alias": "writing-t1-future",
     "skill": "writing",
-    "part": "Task 1",
+    "part": "Viết Phần 1",
     "shortTitle": "FUTURE PROJECTIONS",
-    "title": "Bài 21. Task 1: Biểu đồ kết hợp Quá khứ và Tương lai",
+    "title": "Bài 21. Viết Phần 1: Biểu đồ kết hợp Quá khứ và Tương lai",
     "sub": "Phân chia rõ ranh giới thời gian giữa dữ liệu thực tế và số liệu dự báo.",
     "step1": {
       "headline": "Biểu đồ trải từ năm 2005 đến 2040 có một ranh giới thời gian ở giữa: phần đã xảy ra dùng Quá khứ đơn, còn phần tương lai chuyển sang ngôn ngữ dự báo.",
-      "example": "Rail patronage rose from 20% in 2005 to 32% in 2020, and this figure is projected to reach 45% by 2040.",
+      "example": "Rail patronage **rose** from 20% in 2005 to 32% in 2020, and this figure **is projected to reach** 45% by 2040.",
       "points": [
         "Trước khi viết, đánh dấu rõ mốc năm hiện tại để không chia nhầm quá khứ sang phần dự báo hoặc ngược lại.",
         "Chia thân bài gọn gàng: đoạn 1 mô tả giai đoạn đã qua, đoạn 2 tập trung vào các thay đổi dự kiến trong tương lai."
@@ -1670,13 +1670,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-opinion",
     "alias": "writing-t2-opinion",
     "skill": "writing",
-    "part": "Task 2",
+    "part": "Viết Phần 2",
     "shortTitle": "OPINION ESSAY",
     "title": "Bài 22. Task 2: Opinion Essay (Phạt tái chế & Mở bài 3 bước)",
     "sub": "Viết Mở bài 3 bước chuẩn Core 2 và triển khai thân bài theo khung Luận điểm, Giải thích, Ví dụ và Hệ quả.",
     "step1": {
       "headline": "Với đề Opinion trên lớp (như phạt tiền hộ gia đình không tái chế rác), bạn cần nêu rõ lập trường từ Mở bài 3 bước và giữ nguyên lập trường đó đến cuối bài.",
-      "example": "Some people think that households should be fined for not recycling waste. I completely agree with this view because fines create immediate motivation and reduce landfill pressure.",
+      "example": "Some people think that households should be fined for not recycling. **I completely agree** because fines **create immediate motivation** and **reduce landfill pressure**.",
       "points": [
         "Mở bài 3 bước chuẩn Core 2: (1) Paraphrase đề bằng \"Some people think that...\", (2) Nêu lập trường rõ (\"I completely agree / strongly disagree\"), (3) Kèm sẵn 2 lý do (\"because... and...\").",
         "Mỗi đoạn thân bài đào sâu đúng 1 luận điểm theo chuỗi 4 mắt xích: Point (ý chính), Explain (giải thích), Example (ví dụ gần gũi) và Result (hệ quả)."
@@ -1749,13 +1749,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-discuss",
     "alias": "writing-t2-discussion",
     "skill": "writing",
-    "part": "Task 2",
+    "part": "Viết Phần 2",
     "shortTitle": "DISCUSSION ESSAY",
     "title": "Bài 23. Task 2: Discuss Both Views & Give Your Opinion",
     "sub": "Tách bạch giọng người khác với quan điểm của chính bạn trong hai thân bài.",
     "step1": {
       "headline": "Đề bài có hai yêu cầu song song: phân tích công bằng cả hai luồng ý kiến và nêu rõ lập trường cá nhân của bạn ở Mở bài, Thân bài 2 và Kết bài.",
-      "example": "While some believe university should focus strictly on career skills, I believe a broader education prepares graduates better for long-term change.",
+      "example": "**While some believe** university should focus strictly on career skills, **I believe** a broader education prepares graduates better.",
       "points": [
         "Thân bài 1 phân tích khách quan phía bạn không nghiêng về, dùng câu mở mang giọng trung lập như On the one hand, proponents argue that...",
         "Thân bài 2 phân tích phía bạn ủng hộ kèm tín hiệu lập trường rõ ràng (On the other hand, I believe that...) để người đọc thấy bạn nghiêng về bên nào."
@@ -1827,13 +1827,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-outweigh",
     "alias": "writing-t2-outweigh",
     "skill": "writing",
-    "part": "Task 2",
+    "part": "Viết Phần 2",
     "shortTitle": "OUTWEIGH ESSAY",
     "title": "Bài 24. Task 2: Do the Advantages Outweigh the Disadvantages?",
     "sub": "Phân bổ độ sâu bất đối xứng để chứng minh bên nào nặng ký hơn (ví dụ Online Education).",
     "step1": {
       "headline": "Từ \"outweigh\" yêu cầu đặt hai mặt lên bàn cân xem bên nào lớn hơn. Với chủ đề Học trực tuyến (bài trên lớp), bạn cần phân tích đủ cả hai mặt nhưng làm rõ một bên vượt trội.",
-      "example": "Although online learning can limit face-to-face interaction, its flexible schedule and cost savings clearly outweigh this drawback.",
+      "example": "**Although** online learning can limit face-to-face interaction, its flexible schedule and cost savings **clearly outweigh** this drawback.",
       "points": [
         "Tránh viết hai đoạn thân bài dài và mạnh ngang nhau rồi đột ngột kết luận một bên lớn hơn, vì lập luận sẽ thiếu sức thuyết phục.",
         "Đặt mặt yếu hơn ở Thân bài 1 (1 hạn chế ngắn kèm Admittedly) và dành Thân bài 2 dài, sâu hơn cho mặt bạn chọn là lớn hơn."
@@ -1906,13 +1906,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-probsol",
     "alias": "writing-t2-problem-solution",
     "skill": "writing",
-    "part": "Task 2",
+    "part": "Viết Phần 2",
     "shortTitle": "PROBLEM & SOLUTION",
     "title": "Bài 25. Task 2: Causes / Problems & Solutions (Khớp 1–1)",
     "sub": "Ghép mỗi nguyên nhân với một giải pháp cụ thể có chủ thể thực hiện.",
     "step1": {
       "headline": "Những câu giải pháp chung chung như \"governments should take action\" rất khó tạo ấn tượng. Giải pháp thuyết phục cần khớp trực tiếp với nguyên nhân đã nêu.",
-      "example": "To tackle skill mismatches, universities should co-design practical internships with local employers.",
+      "example": "**To tackle skill mismatches**, **universities should** co-design practical internships with local employers.",
       "points": [
         "Áp dụng quy tắc khớp 1–1: Thân bài 1 nêu nguyên nhân A và B, thì Thân bài 2 đưa ra giải pháp A’ và B’ xử lý trực tiếp hai nguyên nhân đó.",
         "Mỗi giải pháp cần đủ ba mảnh ghép: Ai làm (chính quyền, trường học hay doanh nghiệp), làm cụ thể việc gì và kết quả mong đợi là gì."
@@ -1984,13 +1984,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "w-twopart",
     "alias": "writing-t2-two-part",
     "skill": "writing",
-    "part": "Task 2",
+    "part": "Viết Phần 2",
     "shortTitle": "TWO-PART QUESTIONS",
     "title": "Bài 26. Task 2: Hai câu hỏi trực tiếp (Two-Part)",
     "sub": "Phân bổ cân đối một đoạn thân bài cho từng dấu chấm hỏi.",
     "step1": {
       "headline": "Đề Two-Part đặt ra hai câu hỏi riêng biệt (ví dụ: Vì sao xu hướng này xảy ra? Đây là tích cực hay tiêu cực?). Bạn cần trả lời đầy đủ cả hai vế ngay từ mở bài.",
-      "example": "This shift is driven mainly by rising living costs, and I consider it a largely positive development for personal finance.",
+      "example": "**This shift is driven mainly by** rising living costs, and **I consider it a largely positive development** for personal finance.",
       "points": [
         "Tách rạch ròi: Thân bài 1 trả lời trọn vẹn câu hỏi thứ nhất, Thân bài 2 trả lời trọn vẹn câu hỏi thứ hai.",
         "Kiểm tra độ dài cân đối giữa hai đoạn (khoảng 95–110 từ mỗi đoạn) để tránh viết lan man vế đầu rồi trả lời qua loa vế sau."
@@ -2062,13 +2062,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "r-gapfill",
     "alias": "reading-p1-gap-fill",
     "skill": "reading",
-    "part": "Passage 1",
+    "part": "Bài đọc 1",
     "shortTitle": "NOTE COMPLETION",
     "title": "Bài 27. Reading: Điền từ Note Completion (City Brands Index)",
     "sub": "Đoán loại từ trước khi đọc và giữ nguyên dạng từ khớp giới hạn chữ (bài trên lớp).",
     "step1": {
-      "headline": "Đa số câu điền từ trong Passage 1 (như bài City Brands Index trên lớp) đi theo đúng thứ tự bài đọc. Bước quyết định tốc độ là đoán loại từ cần điền trước khi quét bài.",
-      "example": "Chỉ số thương hiệu thành phố (ONE WORD OR A NUMBER): \"looks at the way cities are marketed like ________.\" Bài đọc: \"...as if they were products.\" Đáp án: products.",
+      "headline": "Đa số câu điền từ trong Bài đọc 1 (như bài City Brands Index trên lớp) đi theo đúng thứ tự bài đọc. Bước quyết định tốc độ là đoán loại từ cần điền trước khi quét bài.",
+      "example": "Câu ghi chú (một từ): \"cities are marketed like ________.\" Bài đọc: \"...as if they were **products**.\" Đáp án: **products**.",
       "points": [
         "Kiểm tra kỹ giới hạn từ in hoa ở đầu đề (như ONE WORD OR A NUMBER) để biết có được viết số (50) hoặc danh từ số nhiều (categories) hay không.",
         "Nhìn hai chữ ngay trước chỗ trống để đoán loại từ (danh từ, con số hay động từ nguyên mẫu sau to) và chép nguyên dạng từ bài đọc."
@@ -2140,13 +2140,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "r-shortans",
     "alias": "reading-p1-short-answer",
     "skill": "reading",
-    "part": "Passage 1",
+    "part": "Bài đọc 1",
     "shortTitle": "SHORT ANSWER (LESSON 4)",
     "title": "Bài 28. Reading & Listening: Trả lời ngắn và bẫy giới hạn từ",
     "sub": "Gạch chân từ để hỏi, tính đúng giới hạn số + từ và chú ý bẫy chữ or.",
     "step1": {
       "headline": "Ở dạng trả lời ngắn (như bài Library Services và Crime Report trên lớp), lỗi hay gặp nhất là chép thừa giới từ hoặc thiếu một vế khi người nói dùng chữ or.",
-      "example": "Library (NO MORE THAN TWO WORDS AND/OR A NUMBER): \"How long can a recalled book be kept?\" Đáp án hợp lệ: \"7 working days\" (1 số + 2 từ).",
+      "example": "Câu hỏi (không quá hai từ và một số): \"**How long** can a recalled book be kept?\" Đáp án gọn: \"**7 working days**\".",
       "points": [
         "Khoanh tròn từ để hỏi (Who, Where, What, How long) và lưu ý một con số + hai từ vẫn hợp lệ trong giới hạn TWO WORDS AND/OR A NUMBER.",
         "Bẫy chữ or (như bài Crime Report): nhân chứng nói \"blue or green eyes\" thì phải ghi đủ cả hai màu \"blue or green\" mới trọn ý."
@@ -2218,13 +2218,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "r-tfng",
     "alias": "reading-p1-tfng",
     "skill": "reading",
-    "part": "Passage 1",
+    "part": "Bài đọc 1",
     "shortTitle": "TRUE / FALSE / NG",
     "title": "Bài 29. Reading: Phân biệt rõ FALSE với NOT GIVEN",
     "sub": "Kiểm chứng bằng chứng trực tiếp trong văn bản thay vì suy diễn ngoài đời.",
     "step1": {
       "headline": "Sự nhầm lẫn giữa FALSE và NOT GIVEN thường đến từ việc dùng kiến thức ngoài đời để tự đoán thêm. Mọi phán đoán đều chỉ dựa vào đúng câu dẫn chứng trong bài.",
-      "example": "Bài Rice & Global Warming: Bài chỉ nêu giống lúa SUSIBA2 giảm khí mê-tan, không hề nói nông dân châu Á đã trồng đại trà. Câu hỏi về mức độ phổ biến là NOT GIVEN.",
+      "example": "Bài đọc chỉ nêu giống lúa **SUSIBA2 giảm khí mê-tan**, không nhắc nông dân đã trồng đại trà chưa. Nhận định: **NOT GIVEN**.",
       "points": [
         "TRUE: bài đọc chứa ý trùng khớp với câu hỏi, thường được diễn đạt lại bằng từ đồng nghĩa.",
         "FALSE: bài đọc đưa ra thông tin trái ngược trực tiếp (lệch con số, ngược chiều so sánh, hoặc phủ định rõ ràng)."
@@ -2297,13 +2297,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "r-ynng",
     "alias": "reading-p2-ynng",
     "skill": "reading",
-    "part": "Passage 2",
+    "part": "Bài đọc 2",
     "shortTitle": "YES / NO / NG",
     "title": "Bài 30. Reading: Đọc đúng quan điểm tác giả (YES / NO / NG)",
     "sub": "Tách biệt ý kiến của tác giả bài viết với lời trích dẫn của người khác.",
     "step1": {
       "headline": "Dạng YES / NO / NOT GIVEN kiểm tra xem câu hỏi có khớp với quan điểm của chính tác giả bài viết hay không, chứ không chỉ kiểm tra sự kiện thuần túy.",
-      "example": "Passage: \"Some economists claim taxes harm growth, yet evidence suggests this fear is overstated.\" (Quan điểm tác giả nằm ở vế sau chữ yet).",
+      "example": "Bài đọc: \"Some economists claim taxes harm growth, **yet evidence suggests** this fear **is overstated**.\" (Quan điểm tác giả nằm sau chữ yet).",
       "points": [
         "Khi bài đọc mở đầu bằng \"Some critics argue...\" hoặc \"Many investors believe...\", đó là ý kiến người khác được tác giả dẫn lại.",
         "Quan điểm thật của tác giả thường lộ diện qua các từ chuyển ý (however, yet, in reality) và tính từ đánh giá (flawed, promising, overstated)."
@@ -2375,13 +2375,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "r-headings",
     "alias": "reading-p2-headings",
     "skill": "reading",
-    "part": "Passage 2",
+    "part": "Bài đọc 2",
     "shortTitle": "MATCHING HEADINGS",
     "title": "Bài 31. Reading: Matching Headings theo trục ý toàn đoạn",
     "sub": "Tóm ý chính cả đoạn trước khi đối chiếu danh sách tiêu đề để né bẫy tiểu tiết.",
     "step1": {
       "headline": "Tiêu đề đúng (Heading) phải bao trùm mục đích chính của cả đoạn văn, không chỉ nhắc lại một ví dụ nhỏ nằm ở giữa đoạn.",
-      "example": "Đoạn C mở bằng quan điểm cũ của giới sử học, rồi dùng \"However, new scans revealed...\" để dẫn ra phát hiện mới. Tiêu đề đúng phải nói về sự thay đổi nhận thức.",
+      "example": "Đoạn văn mở bằng quan điểm cũ, rồi chuyển ý \"**However, new scans revealed...**\" để nêu phát hiện mới. Tiêu đề đúng phải bao quát **sự thay đổi nhận thức**.",
       "points": [
         "Nên đọc đoạn văn và tự tóm tắt mục đích đoạn trong 5–7 từ tiếng Việt trước, sau đó mới nhìn danh sách tiêu đề để tránh bị dẫn dụ bởi từ trùng lặp.",
         "Đọc kỹ câu đầu, câu cuối và đặc biệt chú ý các từ bẻ lái ở giữa đoạn như However, Yet hoặc In contrast vì ý chính thường nằm ngay phía sau."
@@ -2453,13 +2453,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "r-features",
     "alias": "reading-p2-features",
     "skill": "reading",
-    "part": "Passage 2",
+    "part": "Bài đọc 2",
     "shortTitle": "MATCHING FEATURES",
     "title": "Bài 32. Reading: Nối đặc điểm với tên riêng nhanh bằng kỹ thuật quét",
     "sub": "Khoanh toàn bộ tên riêng trước rồi đọc nối tiếp 1–2 câu xung quanh mỗi lần xuất hiện.",
     "step1": {
       "headline": "Câu hỏi Matching Features không đi theo thứ tự bài đọc, nhưng lại có ưu điểm rất lớn: tên riêng, năm tháng hoặc quốc gia cực kỳ dễ quét mắt.",
-      "example": "Trong bài The Ballpoint Pen (bài trên lớp), khoanh nhanh 3 mốc tên John Loud (1888), Ladislas Biro (1935) và Papermate (1950) giúp bạn nối đặc điểm cực nhanh.",
+      "example": "Trong bài Bút bi, khoanh nhanh 3 tên riêng **John Loud (1888)**, **Ladislas Biro (1935)** và **Papermate (1950)** rồi đọc câu kế tiếp.",
       "points": [
         "Tên một nhà nghiên cứu hoặc công ty có thể xuất hiện ở 2–3 đoạn khác nhau trong bài; cần kiểm tra đủ tất cả các vị trí của tên đó.",
         "Luôn đọc thêm 1–2 câu ngay sau câu có tên riêng, vì bài đọc thường dùng đại từ (He adds, They warn) để nêu phát hiện chính của họ."
@@ -2531,13 +2531,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "r-endings",
     "alias": "reading-p3-endings",
     "skill": "reading",
-    "part": "Passage 3",
+    "part": "Bài đọc 3",
     "shortTitle": "SENTENCE ENDINGS",
     "title": "Bài 33. Reading: Nối vế câu bằng lọc ngữ pháp và nghĩa",
     "sub": "Loại nhanh vế đuôi sai ngữ pháp trước khi kiểm chứng ý trong bài đọc.",
     "step1": {
       "headline": "Ở dạng Matching Sentence Endings, nửa đầu câu hỏi luôn đi theo đúng thứ tự bài đọc. Bạn có thể loại bỏ hơn nửa phương án sai chỉ bằng kiểm tra ngữ pháp nối câu.",
-      "example": "Nửa đầu: \"Higher fuel taxes encouraged factories...\" (Động từ encourage cần to + động từ nguyên mẫu nên loại ngay các đuôi bắt đầu bằng danh từ hoặc -ing).",
+      "example": "Nửa đầu: \"Higher fuel taxes **encouraged factories**...\" (Cấu trúc encourage cần **to + động từ** nên loại ngay các đuôi khác).",
       "points": [
         "Đọc nửa đầu câu hỏi, khoanh tên riêng hoặc từ khóa rồi xác định đúng vị trí câu trong bài đọc trước.",
         "Dùng bộ lọc kép: vế đuôi đúng phải vừa nối mượt về mặt ngữ pháp (chia số ít/nhiều, giới từ, to + động từ nguyên mẫu) vừa khớp chính xác ý bài đọc."
@@ -2609,13 +2609,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "r-mcq",
     "alias": "reading-p3-mcq",
     "skill": "reading",
-    "part": "Passage 3",
+    "part": "Bài đọc 3",
     "shortTitle": "MULTIPLE CHOICE (LESSON 5)",
     "title": "Bài 34. Reading: Trắc nghiệm nhiều lựa chọn và 3 bẫy nhiễu (bài trên lớp)",
     "sub": "Bắt đúng từ đồng nghĩa (downside), chuỗi nguyên nhân ban đầu và loại nhiễu trùng từ.",
     "step1": {
       "headline": "Qua các bài đọc bài học trên lớp (Rice & Global Warming, Air Conditioning 1902, Air Disasters), đáp án đúng trắc nghiệm luôn nằm ở ý paraphrase chứ không nằm ở câu có nhiều từ trùng nhất.",
-      "example": "Bài Rice: \"What is the negative effect of growing rice?\" Bài đọc: \"The downside is that rice paddies release 17% of methane.\" (downside = negative effect).",
+      "example": "Câu hỏi: \"What is the **negative effect** of growing rice?\" Bài đọc: \"**The downside** is that rice paddies release 17% of methane.\"",
       "points": [
         "Đọc đoạn chứa dẫn chứng và tự trả lời bằng ý của bạn trước, sau đó mới so bốn lựa chọn A, B, C, D.",
         "Cảnh giác bẫy chuỗi sự kiện (Sequence Trap ở bài Air Disasters): phân biệt nguyên nhân khởi phát (bulkhead tore open) với hệ quả xảy ra sau đó (hydraulics failed)."
@@ -2687,13 +2687,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "l-form",
     "alias": "listening-p1-distractor",
     "skill": "listening",
-    "part": "Part 1",
-    "shortTitle": "PART 1 BẪY TỰ SỬA",
-    "title": "Bài 35. Listening Part 1: Bẫy tự sửa, thì và số (Collins & Lesson 4)",
+    "part": "Phần 1",
+    "shortTitle": "PHẦN 1 BẪY TỰ SỬA",
+    "title": "Bài 35. Nghe Phần 1: Bẫy tự sửa, thì và số (Collins & Lesson 4)",
     "sub": "Nghe trọn câu chốt sau tín hiệu đính chính, phân biệt -teen/-ty và tầng trệt Anh–Anh.",
     "step1": {
       "headline": "Trong bài nghe trên lớp (Collins Unit 1 và Homestay Interview), người nói thường đưa một ngày, môn thể thao hay phương tiện cũ rồi lập tức đính chính ngay sau đó.",
-      "example": "Audio: \"Is that the 23rd of July? No, that is Saturday, so it must be the 24th.\" (Ngày đúng: 24th July).",
+      "example": "Băng đọc: \"Is that the 23rd of July? **No, that is Saturday**, so it must be **the 24th**.\" (Chốt ngày sau tín hiệu sửa: **24th**).",
       "points": [
         "Bẫy quá khứ & từ chối (Homestay Interview): \"I joined handball, then stopped. Now I play tennis\" và \"The bus is always late, so I take the train.\"",
         "Chú ý ba chi tiết Anh–Anh: số -teen nhấn âm cuối (thir-TEEN) khác -ty nhấn âm đầu (THIR-ty); số 0 đọc là oh; tầng trệt là ground floor."
@@ -2717,7 +2717,7 @@ window.IELTS_DECK_42 = (function () {
           "Kiểm tra chữ double + ký tự và số tầng tính từ ground floor."
         ]
       ],
-      "note": "Trong 30 giây đọc trước đề Part 1, hãy ghi nhanh bên cạnh mỗi chỗ trống loại thông tin cần nghe: ngày tháng, môn thể thao, phương tiện hay tên riêng."
+      "note": "Trong 30 giây đọc trước đề Nghe Phần 1, hãy ghi nhanh bên cạnh mỗi chỗ trống loại thông tin cần nghe: ngày tháng, môn thể thao, phương tiện hay tên riêng."
     },
     "step3": {
       "wrong": "Homestay Interview: \"I used to play handball at school, but I stopped. Now I play tennis every weekend.\" Thí sinh nghe chữ handball đầu tiên nên điền luôn handball.",
@@ -2765,13 +2765,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "l-maps",
     "alias": "listening-p2-maps",
     "skill": "listening",
-    "part": "Part 2",
-    "shortTitle": "PART 2 MAPS & BOOKSHOP",
-    "title": "Bài 36. Listening Part 2: Định hướng bản đồ và vị trí (Bookshop)",
+    "part": "Phần 2",
+    "shortTitle": "PHẦN 2 MAPS & BOOKSHOP",
+    "title": "Bài 36. Nghe Phần 2: Định hướng bản đồ và vị trí (Bookshop)",
     "sub": "Bám điểm xuất phát, phân biệt phía trước/sau và nghe kỹ cụm chỉ hướng.",
     "step1": {
-      "headline": "Trong Listening Part 2 (như bài Bookshop Departments hay sơ đồ khu cắm trại PS Camping trên lớp), người nói thường mô tả vị trí theo lối đi từ cửa vào hoặc khu trung tâm.",
-      "example": "Bookshop: \"Stationery is right at the back so customers walk through the shop, while newspapers are right at the front for quick visits.\"",
+      "headline": "Trong Nghe Phần 2 (như bài Bookshop Departments hay sơ đồ khu cắm trại PS Camping trên lớp), người nói thường mô tả vị trí theo lối đi từ cửa vào hoặc khu trung tâm.",
+      "example": "Hiệu sách: \"Stationery is **right at the back** so customers walk through the shop, while newspapers sit **at the front**.\"",
       "points": [
         "Trước khi băng chạy, tìm ngay cửa chính (Main Entrance / Front) và các mốc đã có tên (central areas, reception) để giữ định hướng.",
         "Nắm chắc cụm vị trí cốt lõi: opposite (đối diện bên kia lối đi), adjacent to (sát cạnh), at the back / front, in the central areas."
@@ -2843,13 +2843,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "l-part3",
     "alias": "listening-p3-partly-agree",
     "skill": "listening",
-    "part": "Part 3",
-    "shortTitle": "PART 3 THẢO LUẬN",
-    "title": "Bài 37. Listening Part 3: Đồng ý một phần và bẫy chi tiết (bài trên lớp)",
+    "part": "Phần 3",
+    "shortTitle": "PHẦN 3 THẢO LUẬN",
+    "title": "Bài 37. Nghe Phần 3: Đồng ý một phần và bẫy chi tiết (bài trên lớp)",
     "sub": "Chờ câu chốt cuối cùng của hai người và cảnh giác bẫy số ngày / từ originally.",
     "step1": {
       "headline": "Qua các bài hội thoại trên lớp (Fashion Event, Art History Group Project, Award Dinner Caterers), người nói luôn tung ra phương án ban đầu rồi mới chỉnh lại khi trao đổi.",
-      "example": "Fashion Event: \"We booked the venue for three days, Wednesday to Friday: Wednesday is setup, so the event itself is on the next two days.\" (Đáp án: 2 days).",
+      "example": "Sự kiện thời trang: \"We booked the venue for three days: **Wednesday is setup**, so **the event itself is on the next two days**.\"",
       "points": [
         "Cẩn thận với kiểu đồng ý một phần (\"That is true, but...\", \"Fair point, though...\") và bẫy từ thời gian như originally (ý định ban đầu, sau đó đổi).",
         "Trong bài Art History và Caterers, nghe rõ ai chốt cuối cùng: Mandy gợi ý hai họa sĩ, còn Beth thêm Botticelli vì phong cách khác biệt (very different)."
@@ -2873,7 +2873,7 @@ window.IELTS_DECK_42 = (function () {
           "Phân biệt ý định ban đầu với quyết định sau khi cả nhóm bàn lại."
         ]
       ],
-      "note": "Trong Part 3, đáp án đúng thường paraphrase lại kết luận chung (ví dụ \"the structure was good\" tương đương \"organized\", \"a checklist\" tương đương \"a list of things to be done\")."
+      "note": "Trong Phần 3, đáp án đúng thường paraphrase lại kết luận chung (ví dụ \"the structure was good\" tương đương \"organized\", \"a checklist\" tương đương \"a list of things to be done\")."
     },
     "step3": {
       "wrong": "Fashion Event: \"We have the hall for three days from Wednesday to Friday. Wednesday is for setting up, and the event itself runs on Thursday and Friday.\" Thí sinh chọn 3 days.",
@@ -2921,13 +2921,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "l-lecture",
     "alias": "listening-p4-signposting",
     "skill": "listening",
-    "part": "Part 4",
-    "shortTitle": "PART 4 BÀI GIẢNG (LESSON 2)",
-    "title": "Bài 38. Listening Part 4: Bài giảng học thuật, Paraphrase và đuôi -s",
+    "part": "Phần 4",
+    "shortTitle": "PHẦN 4 BÀI GIẢNG (LESSON 2)",
+    "title": "Bài 38. Nghe Phần 4: Bài giảng học thuật, Paraphrase và đuôi -s",
     "sub": "Theo kịp 10 câu liên tiếp bằng từ dẫn mục và kiểm tra âm cuối (Medical & Animals).",
     "step1": {
       "headline": "Ở các bài giảng trên lớp (Medical Discoveries, Animals Self-Medication và Social Contact in the UK), diễn giả luôn dùng từ dẫn mục và đổi cách diễn đạt ngay trước đáp án.",
-      "example": "Medical Discoveries: Đề ghi \"detailed pictures\"; diễn giả đọc \"hundreds of beautiful illustrations\" (Henry Gray, 1858).",
+      "example": "Khám phá y học: Đề ghi \"**detailed pictures**\"; bài giảng đọc \"hundreds of **beautiful illustrations**\" (Henry Gray, 1858).",
       "points": [
         "Bám chặt tiêu đề phụ và biển báo chuyển mục (Turning now to..., Moving on to..., Another fascinating case is...) để mắt luôn chạy khớp với tốc độ băng.",
         "Kiểm tra kỹ đuôi số nhiều -s/-es (như \"local customs\" trong bài Social Contact) và mối nối tên riêng với phát hiện (Macaw ăn đất sét, chim chà kiến lấy formic acid)."
@@ -2964,7 +2964,7 @@ window.IELTS_DECK_42 = (function () {
       "why": "Hai kỹ thuật đã dùng: bám biển báo Turning now to để khóa đúng mục nói về loài chim và nối danh từ chính ants với công dụng của formic acid."
     },
     "step5": {
-      "q": "Đề Part 4 (ONE WORD ONLY): \"Newcomers can settle in faster by learning the language and local ________.\" Băng nói: \"Understanding both the language and local customs makes a huge difference.\" Đáp án nào đúng?",
+      "q": "Đề Nghe Phần 4 (ONE WORD ONLY): \"Newcomers can settle in faster by learning the language and local ________.\" Băng nói: \"Understanding both the language and local customs makes a huge difference.\" Đáp án nào đúng?",
       "opts": [
         "customs",
         "custom",
@@ -2999,13 +2999,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "s-part1",
     "alias": "speaking-p1-then-now",
     "skill": "speaking",
-    "part": "Part 1",
-    "shortTitle": "SPEAKING PART 1",
-    "title": "Bài 39. Speaking Part 1: Khung Then–Change–Now và 3 công cụ mở ý",
+    "part": "Phần 1",
+    "shortTitle": "SPEAKING PHẦN 1",
+    "title": "Bài 39. Nói Phần 1: Khung Then–Change–Now và 3 công cụ mở ý",
     "sub": "Trả lời tự nhiên 3–4 câu về Bạn bè, Nhà ở và Sở thích đúng bài mẫu trên lớp.",
     "step1": {
       "headline": "Theo giáo án Core 2 Speaking, cách dễ nhất để thoát câu trả lời cụt 1 dòng là dùng khung Then – Change – Now hoặc 3 công cụ: Kể chuyện ngắn, Hỏi Ai, Cái gì, Khi nào, Ở đâu, Tại sao và Kết hợp.",
-      "example": "Friends: \"Not as much as I would like, to be honest. Back in high school, I used to hang out with friends daily. Since I started working, we meet up once or twice a month.\"",
+      "example": "Bạn bè: \"**Back in high school, I used to** hang out daily. **Since I started working**, we **meet up** once or twice a month.\"",
       "points": [
         "Mở đầu thẳng vào câu hỏi, lùi về quá khứ bằng used to, đánh dấu bước ngoặt bằng Since I started..., rồi chốt thói quen hiện tại bằng these days / tend to.",
         "Ghi nhớ cụm động từ thể thao (bài trên lớp): play + bóng/đối kháng (tennis, chess), do + cá nhân (gymnastics, yoga), go + đuôi -ing (swimming, skiing)."
@@ -3042,7 +3042,7 @@ window.IELTS_DECK_42 = (function () {
       "why": "Hai kỹ thuật đã dùng: nâng động từ prefer thành be inclined towards và thay cụm cơ bản near/nice facilities bằng within walking distance of và modern amenities."
     },
     "step5": {
-      "q": "Câu trả lời Part 1 nào dùng đúng động từ thể thao (play / do / go) và mở rộng tự nhiên theo khung Then–Change–Now?",
+      "q": "Câu trả lời Nói Phần 1 nào dùng đúng động từ thể thao (play / do / go) và mở rộng tự nhiên theo khung Then–Change–Now?",
       "opts": [
         "Yes, I like sports. I play swimming every week.",
         "Actually, I used to play basketball in college, but since starting work, I mostly go jogging in the park because it does wonders for my stress.",
@@ -3077,13 +3077,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "s-part2",
     "alias": "speaking-p2-narrative",
     "skill": "speaking",
-    "part": "Part 2",
-    "shortTitle": "SPEAKING PART 2 (SHOW, DON'T TELL)",
-    "title": "Bài 40. Speaking Part 2: 4 chặng kể chuyện và Show, Don't Tell",
+    "part": "Phần 2",
+    "shortTitle": "SPEAKING PHẦN 2 (SHOW, DON'T TELL)",
+    "title": "Bài 40. Nói Phần 2: 4 chặng kể chuyện và Show, Don't Tell",
     "sub": "Kể khoảnh khắc sống động như bài mẫu Ms Hoa thay vì liệt kê tính từ rời rạc.",
     "step1": {
-      "headline": "Giáo án bài học trên lớp và Core 2 chỉ ra sự khác biệt lớn nhất giữa mức nền và mức mục tiêu ở Part 2: đừng chỉ liệt kê tính từ (\"kind, helpful\"), hãy kể một cảnh thật chứng minh điều đó (Show, Don't Tell).",
-      "example": "Bài mẫu Ms Hoa: Thay vì chỉ nói \"she was patient\", hãy kể \"when I froze during a presentation, she stayed 20 minutes after class to practise with me.\"",
+      "headline": "Giáo án bài học trên lớp và Core 2 chỉ ra sự khác biệt lớn nhất giữa mức nền và mức mục tiêu ở Phần 2: đừng chỉ liệt kê tính từ (\"kind, helpful\"), hãy kể một cảnh thật chứng minh điều đó (Show, Don't Tell).",
+      "example": "Cô giáo Hoa: Thay vì chỉ nói \"she was patient\", hãy kể \"**when I froze during a talk, she stayed 20 minutes after class to practise with me**.\"",
       "points": [
         "Bốn chặng chuẩn trên lớp cho trọn 2 phút: 1. Set the scene (bối cảnh), 2. The story (kể 1 tình huống cụ thể), 3. The feeling (cảm xúc lúc đó), 4. Why it matters (ý nghĩa đến nay).",
         "Trong 60 giây chuẩn bị, chỉ ghi 8–10 từ khóa cho 4 chặng và nâng tính từ quen: kind thành considerate, friendly thành approachable, calm thành level-headed."
@@ -3125,7 +3125,7 @@ window.IELTS_DECK_42 = (function () {
       "opts": [
         "Liệt kê 8 tính từ khen ngợi liên tiếp trong 30 giây đầu.",
         "Kể một khoảnh khắc cụ thể thể hiện sự kiên nhẫn của người đó theo 4 chặng Set the scene, The story, The feeling và Why it matters.",
-        "Đọc lại nguyên văn từng câu hỏi trên tờ Cue Card rồi trả lời mỗi câu một dòng."
+        "Đọc lại nguyên văn từng câu hỏi trên thẻ gợi ý rồi trả lời mỗi câu một dòng."
       ],
       "ans": 1,
       "errCode": "S-V",
@@ -3156,13 +3156,13 @@ window.IELTS_DECK_42 = (function () {
     "id": "s-part3",
     "alias": "speaking-p3-are",
     "skill": "speaking",
-    "part": "Part 3",
-    "shortTitle": "SPEAKING PART 3 (5 DẠNG)",
-    "title": "Bài 41. Speaking Part 3: 5 dạng câu hỏi và 5 từ nối lý do (bài trên lớp)",
+    "part": "Phần 3",
+    "shortTitle": "SPEAKING PHẦN 3 (5 DẠNG)",
+    "title": "Bài 41. Nói Phần 3: 5 dạng câu hỏi và 5 từ nối lý do (bài trên lớp)",
     "sub": "Nhận diện nhanh 5 dạng câu hỏi xã hội và triển khai mượt bằng Trả lời trực tiếp, Lý do và Ví dụ.",
     "step1": {
-      "headline": "Giáo án bài học trên lớp tổng hợp trọn vẹn 5 dạng câu hỏi Speaking Part 3: Đề xuất (Suggestion), Quan điểm (Opinion), So sánh (Comparison), Nguyên nhân (Reason) và Dự đoán (Speculation).",
-      "example": "[Reason] \"Many adults struggle to make time for hobbies, mainly due to long working hours; for instance, office workers often spend evenings catching up on emails.\"",
+      "headline": "Giáo án bài học trên lớp tổng hợp trọn vẹn 5 dạng câu hỏi Nói Phần 3: Đề xuất (Suggestion), Quan điểm (Opinion), So sánh (Comparison), Nguyên nhân (Reason) và Dự đoán (Speculation).",
+      "example": "Trả lời mở rộng: \"Many adults struggle to keep hobbies, **mainly due to** long working hours; **for instance**, staff often answer emails at night.\"",
       "points": [
         "Mở rộng góc nhìn từ cá nhân (I) sang xã hội (young workers, urban families, companies) và đi theo 3 bước Trả lời trực tiếp, Lý do và Ví dụ (Answer, Reason, Example).",
         "Xoay vòng 5 nhóm từ nối lý do chuẩn trên lớp: because/since/as (+ S+V), due to/owing to (+ cụm danh từ), This is because..., The main reason is that..., và as a result of."
@@ -3171,7 +3171,7 @@ window.IELTS_DECK_42 = (function () {
     "step2": {
       "rows": [
         [
-          "5 dạng câu hỏi Part 3",
+          "5 dạng câu hỏi Phần 3",
           "Suggestion · Opinion · Comparison · Reason · Speculation",
           "Xác định ngay dạng câu hỏi trong 2 giây để chọn mẫu mở đầu khớp."
         ],
@@ -3199,7 +3199,7 @@ window.IELTS_DECK_42 = (function () {
       "why": "Hai kỹ thuật đã dùng: tách rõ lý do bằng mainly because kèm từ vựng chính xác (adolescents, tranquil outdoor activities) và đối chiếu hai thế hệ bằng whereas."
     },
     "step5": {
-      "q": "Câu trả lời Part 3 nào dùng đúng từ nối lý do (bài trên lớp) và giữ đúng góc nhìn xã hội Trả lời trực tiếp, Lý do và Ví dụ?",
+      "q": "Câu trả lời Phần 3 nào dùng đúng từ nối lý do (bài trên lớp) và giữ đúng góc nhìn xã hội Trả lời trực tiếp, Lý do và Ví dụ?",
       "opts": [
         "Many urban workers struggle to unwind, mainly due to tight deadlines and long commutes; for instance, a large number of employees still check work messages late at night.",
         "Because of people work too much, my cousin never goes to the gym on Sundays.",
@@ -3208,7 +3208,7 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "S-G",
       "okWhy": "Chính xác: dùng chuẩn due to + cụm danh từ, giữ góc nhìn xã hội (urban workers, employees) và đủ 3 bước Answer–Reason–Example.",
-      "errWhy": "Sau because of phải là cụm danh từ thay vì mệnh đề people work, và câu Part 3 cần mở rộng hơn mức một câu ngắn hay chuyện riêng một người.",
+      "errWhy": "Sau because of phải là cụm danh từ thay vì mệnh đề people work, và câu Phần 3 cần mở rộng hơn mức một câu ngắn hay chuyện riêng một người.",
       "errLabel": "Lỗi ngữ pháp khi nói"
     },
     "step6": {
@@ -3240,7 +3240,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Sửa âm cuối -s/-ed, đặt đúng trọng âm từ và ngắt nhịp theo cụm nghĩa.",
     "step1": {
       "headline": "Giám khảo IELTS không chấm xem giọng bạn giống Anh hay Mỹ. Điều quyết định điểm Pronunciation là độ rõ ràng (intelligibility) để người nghe hiểu ngay không phải đoán.",
-      "example": "Ngắt theo cụm nghĩa có trọng âm: \"From my perspective, / local authorities / should invest more / in public parks.\"",
+      "example": "Ngắt cụm và bật rõ âm cuối: \"**From my perspective**, / **local authorities** / should invest more / in **public parks**.\"",
       "points": [
         "Bật nhẹ và đủ âm cuối (-s, -ed, -t, -k) vì nuốt âm cuối làm người nghe nhầm thì quá khứ với hiện tại hoặc nhầm số ít với số nhiều.",
         "Đặt đúng trọng âm của các từ 2–3 âm tiết quen thuộc và ngắt hơi theo từng cụm ý (chunking) thay vì đọc đều đều từng chữ rời rạc."
