@@ -1,5 +1,6 @@
 /* ==========================================================================
-   IELTS CORE: 42-Module Micro-Learning 5-Step Deck (TESOL & Cognitive Load)
+   IELTS CORE: 42-Module Micro-Learning 5-Step Deck (TESOL & Classroom Sync)
+   Synced with Classroom Handout ("LỚP HỌC NHỎ - IELTS Core 1 & Core 2")
    Authored with english-pedagogy-authoring skill:
    - Backward Design (1 lesson = 1 concrete outcome, Step 5 aligned to Steps 1-4)
    - Concrete-to-Abstract (real English example right in Step 1)
@@ -11,14 +12,16 @@ window.IELTS_DECK_42 = (function () {
   'use strict';
 
   const SVGS = {
-  "tenses3": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ chọn thì theo mốc thời gian\">\n      <line x1=\"16\" y1=\"47\" x2=\"324\" y2=\"47\" stroke=\"#CBD5E1\" stroke-width=\"2\"/>\n      <rect x=\"12\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"61\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">ĐÃ QUA (2000–20)</text>\n      <text x=\"61\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Quá khứ đơn</text>\n      <text x=\"61\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">rose / fell</text>\n      <rect x=\"121\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">MỞ BÀI / KHÔNG NĂM</text>\n      <text x=\"170\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Hiện tại đơn</text>\n      <text x=\"170\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">shows / stands at</text>\n      <rect x=\"230\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"279\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">TƯƠNG LAI (2035)</text>\n      <text x=\"279\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Cấu trúc dự báo</text>\n      <text x=\"279\" y=\"70\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">is projected to</text>\n    </svg>",
+  "tenses3": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ chọn thì theo mốc thời gian\">\n      <line x1=\"16\" y1=\"47\" x2=\"324\" y2=\"47\" stroke=\"#CBD5E1\" stroke-width=\"2\"/>\n      <rect x=\"12\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"61\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">ĐÃ QUA (1981–07)</text>\n      <text x=\"61\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Quá khứ đơn / HT</text>\n      <text x=\"61\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">fell / had fallen</text>\n      <rect x=\"121\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">MỞ BÀI / STATIVE</text>\n      <text x=\"170\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Hiện tại đơn</text>\n      <text x=\"170\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">illustrates / know</text>\n      <rect x=\"230\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"279\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">TƯƠNG LAI (2035)</text>\n      <text x=\"279\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Cấu trúc dự báo</text>\n      <text x=\"279\" y=\"70\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">is projected to</text>\n    </svg>",
+  "spreadsChart": "<svg viewBox=\"0 0 340 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ Spreads 1981 đến 2007 theo bài học trên lớp\">\n      <line x1=\"34\" y1=\"14\" x2=\"34\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <line x1=\"34\" y1=\"90\" x2=\"322\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <text x=\"28\" y=\"20\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">160g</text>\n      <text x=\"28\" y=\"54\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">80g</text>\n      <text x=\"28\" y=\"90\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">0g</text>\n      <text x=\"42\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1981</text>\n      <text x=\"104\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1986</text>\n      <text x=\"196\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1996</text>\n      <text x=\"252\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2001</text>\n      <text x=\"308\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2007</text>\n      <path d=\"M42 26 L104 16 L196 46 L252 58 L308 66\" stroke=\"#1E3A5F\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"104\" cy=\"16\" r=\"3\" fill=\"#1E3A5F\"/>\n      <circle cx=\"308\" cy=\"66\" r=\"3\" fill=\"#1E3A5F\"/>\n      <text x=\"116\" y=\"16\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">Butter 140→160→50g</text>\n      <path d=\"M42 48 L104 46 L196 50 L252 56 L308 72\" stroke=\"#64748B\" stroke-width=\"2\" stroke-dasharray=\"5 3\" stroke-linecap=\"round\"/>\n      <circle cx=\"308\" cy=\"72\" r=\"2.8\" fill=\"#64748B\"/>\n      <text x=\"50\" y=\"43\" fill=\"#64748B\" font-size=\"9.5\">Margarine 90→40g</text>\n      <path d=\"M196 84 L252 56 L308 46\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"196\" cy=\"84\" r=\"3\" fill=\"#C83E37\"/>\n      <circle cx=\"308\" cy=\"46\" r=\"3.5\" fill=\"#C83E37\"/>\n      <text x=\"234\" y=\"38\" fill=\"#C83E37\" font-size=\"9.5\" font-weight=\"700\">Low-fat 10→85g</text>\n    </svg>",
+  "staticLand": "<svg viewBox=\"0 0 340 100\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ tĩnh Thoái hóa đất nông nghiệp Cambridge 8\">\n      <text x=\"12\" y=\"14\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">NGUYÊN NHÂN THOÁI HÓA ĐẤT (1 MỐC · SO SÁNH THỨ HẠNG)</text>\n      <text x=\"12\" y=\"34\" fill=\"#0F172A\" font-size=\"10\" font-weight=\"700\">Over-grazing</text>\n      <rect x=\"116\" y=\"23\" width=\"175\" height=\"14\" rx=\"3\" fill=\"#C83E37\"/>\n      <text x=\"298\" y=\"34\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">35%</text>\n      <text x=\"12\" y=\"54\" fill=\"#0F172A\" font-size=\"10\">Tree clearance</text>\n      <rect x=\"116\" y=\"43\" width=\"150\" height=\"14\" rx=\"3\" fill=\"#1E3A5F\"/>\n      <text x=\"273\" y=\"54\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">30%</text>\n      <text x=\"12\" y=\"74\" fill=\"#0F172A\" font-size=\"10\">Over-cultivation</text>\n      <rect x=\"116\" y=\"63\" width=\"140\" height=\"14\" rx=\"3\" fill=\"#1E3A5F\" opacity=\"0.72\"/>\n      <text x=\"263\" y=\"74\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">28%</text>\n      <text x=\"12\" y=\"94\" fill=\"#64748B\" font-size=\"10\">Other reasons</text>\n      <rect x=\"116\" y=\"83\" width=\"35\" height=\"14\" rx=\"3\" fill=\"#94A3B8\"/>\n      <text x=\"158\" y=\"94\" fill=\"#64748B\" font-size=\"10\" font-weight=\"700\">7%</text>\n    </svg>",
   "slopes4": "<svg viewBox=\"0 0 340 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Minh họa 4 kiểu chuyển động của đường số liệu\">\n      <line x1=\"16\" y1=\"92\" x2=\"324\" y2=\"92\" stroke=\"#E2E8F0\" stroke-width=\"1.5\"/>\n      <path d=\"M24 88 L50 20\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"50\" cy=\"20\" r=\"3.5\" fill=\"#C83E37\"/>\n      <text x=\"44\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">rocketed</text>\n      <path d=\"M100 88 L142 36\" stroke=\"#1E3A5F\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"142\" cy=\"36\" r=\"3.5\" fill=\"#1E3A5F\"/>\n      <text x=\"128\" y=\"28\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">rose sharply</text>\n      <path d=\"M180 86 L200 74 L220 62 L240 50\" stroke=\"#1E3A5F\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 3\"/>\n      <circle cx=\"240\" cy=\"50\" r=\"3.5\" fill=\"#1E3A5F\"/>\n      <text x=\"212\" y=\"42\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">rose steadily</text>\n      <path d=\"M266 74 L322 72\" stroke=\"#64748B\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"322\" cy=\"72\" r=\"3.5\" fill=\"#64748B\"/>\n      <text x=\"294\" y=\"64\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\" font-weight=\"700\">remained steady</text>\n      <text x=\"44\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Tăng đột ngột</text>\n      <text x=\"128\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Mức độ mạnh</text>\n      <text x=\"212\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Nhịp đều đặn</text>\n      <text x=\"294\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Ổn định</text>\n    </svg>",
   "mapsSplit": "<svg viewBox=\"0 0 340 106\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ phân biệt in the north và to the east of\">\n      <rect x=\"14\" y=\"12\" width=\"198\" height=\"82\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <line x1=\"14\" y1=\"53\" x2=\"212\" y2=\"53\" stroke=\"#C83E37\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n      <text x=\"113\" y=\"31\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">NỬA BẮC: in the north of</text>\n      <text x=\"113\" y=\"45\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Nằm bên trong ranh giới khu vực</text>\n      <text x=\"113\" y=\"72\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">NỬA NAM: in the south of</text>\n      <text x=\"113\" y=\"86\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Mô tả gọn từng nửa theo thứ tự</text>\n      <rect x=\"226\" y=\"24\" width=\"100\" height=\"58\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"276\" y=\"48\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">to the east of</text>\n      <text x=\"276\" y=\"64\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Tách rời bên ngoài</text>\n    </svg>",
   "processFlow": "<svg viewBox=\"0 0 340 90\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ ghép bước quy trình bằng Once và after which\">\n      <rect x=\"10\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"58\" y=\"40\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">1. Sơ chế</text>\n      <text x=\"58\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">are sorted</text>\n      <path d=\"M108 45 L120 45\" stroke=\"#C83E37\" stroke-width=\"2\"/>\n      <rect x=\"122\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"40\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">Once + has been V3</text>\n      <text x=\"170\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">after which + is V3</text>\n      <path d=\"M220 45 L232 45\" stroke=\"#C83E37\" stroke-width=\"2\"/>\n      <rect x=\"234\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"282\" y=\"40\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">2. Thành phẩm</text>\n      <text x=\"282\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">is packaged</text>\n    </svg>",
   "peeChain": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn mắt xích triển khai đoạn thân bài P-E-E + Result\">\n      <rect x=\"8\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"45\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">1. Point</text>\n      <text x=\"45\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Luận điểm</text>\n      <rect x=\"92\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"129\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">2. Explain</text>\n      <text x=\"129\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Giải thích</text>\n      <rect x=\"176\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"213\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">3. Example</text>\n      <text x=\"213\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Ví dụ gần</text>\n      <rect x=\"260\" y=\"16\" width=\"72\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"296\" y=\"38\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">4. Result</text>\n      <text x=\"296\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Hệ quả</text>\n    </svg>",
   "outweighBars": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Tỷ lệ độ sâu giữa Thân bài 1 và Thân bài 2 dạng Outweigh\">\n      <rect x=\"14\" y=\"14\" width=\"136\" height=\"24\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.5\"/>\n      <text x=\"22\" y=\"30\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">Thân bài 1: Mặt yếu (~80 từ)</text>\n      <text x=\"160\" y=\"30\" fill=\"#64748B\" font-size=\"10\">Admittedly, 1 hạn chế</text>\n      <rect x=\"14\" y=\"48\" width=\"218\" height=\"26\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.8\"/>\n      <text x=\"22\" y=\"65\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">Thân bài 2: Mặt mạnh (~115 từ)</text>\n      <text x=\"240\" y=\"65\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">Áp đảo rõ</text>\n    </svg>",
   "tfngLogic": "<svg viewBox=\"0 0 340 90\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"So sánh TRUE, FALSE và NOT GIVEN\">\n      <rect x=\"10\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"60\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">TRUE / YES</text>\n      <text x=\"60\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Khớp ý qua cách</text>\n      <text x=\"60\" y=\"66\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">diễn đạt tương đương</text>\n      <rect x=\"120\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">FALSE / NO</text>\n      <text x=\"170\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Có dẫn chứng</text>\n      <text x=\"170\" y=\"66\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">ngược trực tiếp</text>\n      <rect x=\"230\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.5\"/>\n      <text x=\"280\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">NOT GIVEN</text>\n      <text x=\"280\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Bài không đủ dữ kiện</text>\n      <text x=\"280\" y=\"66\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">để bác hay nhận</text>\n    </svg>",
-  "narrativeArc": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn chặng kể chuyện Speaking Part 2\">\n      <path d=\"M24 70 C80 68, 130 52, 196 22 C236 22, 274 48, 316 58\" stroke=\"#C83E37\" stroke-width=\"2.5\" fill=\"none\"/>\n      <circle cx=\"28\" cy=\"70\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"42\" y=\"86\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">1. Bối cảnh (20s)</text>\n      <circle cx=\"112\" cy=\"54\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"120\" y=\"72\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">2. Diễn biến (35s)</text>\n      <circle cx=\"196\" cy=\"22\" r=\"4.5\" fill=\"#C83E37\"/>\n      <text x=\"196\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">3. Cao trào (40s)</text>\n      <circle cx=\"312\" cy=\"57\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"286\" y=\"78\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">4. Cảm nhận (25s)</text>\n    </svg>"
+  "narrativeArc": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn chặng kể chuyện Speaking Part 2 trên lớp\">\n      <path d=\"M24 70 C80 68, 130 52, 196 22 C236 22, 274 48, 316 58\" stroke=\"#C83E37\" stroke-width=\"2.5\" fill=\"none\"/>\n      <circle cx=\"28\" cy=\"70\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"48\" y=\"86\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">1. Set the scene</text>\n      <circle cx=\"116\" cy=\"54\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"122\" y=\"72\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">2. The story</text>\n      <circle cx=\"196\" cy=\"22\" r=\"4.5\" fill=\"#C83E37\"/>\n      <text x=\"196\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">3. The feeling</text>\n      <circle cx=\"312\" cy=\"57\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"284\" y=\"78\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">4. Why it matters</text>\n    </svg>"
 };
 
   const DECKS = [
@@ -28,59 +31,59 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-chart-tenses",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "THÌ TRONG TASK 1",
-    "title": "Bài 1. Chọn đúng thì trong biểu đồ Task 1",
-    "sub": "Chọn đúng thì cho mở bài, số liệu quá khứ và mốc tương lai.",
+    "shortTitle": "THÌ & ĐỘNG TỪ TRẠNG THÁI",
+    "title": "Bài 1. Chọn đúng thì và động từ trạng thái (Core 1)",
+    "sub": "Chọn đúng thì cho biểu đồ quá khứ, tương lai và tránh thêm -ing vào động từ trạng thái.",
     "step1": {
-      "headline": "Để vượt Band 6.0 phần GRA (độ chính xác ngữ pháp), bạn cần chọn thì khớp đúng mốc thời gian của biểu đồ thay vì dùng lẫn lộn.",
-      "example": "The chart illustrates energy use from 2000 to 2035. In 2010, coal fell to 30%, and solar is projected to reach 50% by 2035.",
+      "headline": "Để vượt Band 6.0 phần GRA, bạn cần chia thì khớp đúng mốc thời gian biểu đồ và tách biệt động từ hành động với động từ trạng thái (stative verbs).",
+      "example": "The graph illustrates spread consumption from 1981 to 2007. By 2007, butter had fallen to 50g, while solar power is projected to reach 50% by 2035.",
       "points": [
-        "Câu mở bài luôn dùng Hiện tại đơn (illustrates, compares) vì biểu đồ đang hiển thị ngay trước mắt người đọc.",
-        "Số liệu của năm đã khép lại dùng Quá khứ đơn, còn năm chưa diễn ra dùng cấu trúc dự báo."
+        "Mở bài Task 1 luôn dùng Hiện tại đơn (illustrates, compares); mốc đã khép lại dùng Quá khứ đơn (hoặc Quá khứ hoàn thành với By + năm).",
+        "Động từ chỉ cảm xúc, suy nghĩ, sở hữu (know, believe, belong, prefer) mô tả trạng thái nên không chia tiếp diễn (-ing)."
       ]
     },
     "step2": {
-      "svg": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ chọn thì theo mốc thời gian\">\n      <line x1=\"16\" y1=\"47\" x2=\"324\" y2=\"47\" stroke=\"#CBD5E1\" stroke-width=\"2\"/>\n      <rect x=\"12\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"61\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">ĐÃ QUA (2000–20)</text>\n      <text x=\"61\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Quá khứ đơn</text>\n      <text x=\"61\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">rose / fell</text>\n      <rect x=\"121\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">MỞ BÀI / KHÔNG NĂM</text>\n      <text x=\"170\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Hiện tại đơn</text>\n      <text x=\"170\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">shows / stands at</text>\n      <rect x=\"230\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"279\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">TƯƠNG LAI (2035)</text>\n      <text x=\"279\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Cấu trúc dự báo</text>\n      <text x=\"279\" y=\"70\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">is projected to</text>\n    </svg>",
+      "svg": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ chọn thì theo mốc thời gian\">\n      <line x1=\"16\" y1=\"47\" x2=\"324\" y2=\"47\" stroke=\"#CBD5E1\" stroke-width=\"2\"/>\n      <rect x=\"12\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"61\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">ĐÃ QUA (1981–07)</text>\n      <text x=\"61\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Quá khứ đơn / HT</text>\n      <text x=\"61\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">fell / had fallen</text>\n      <rect x=\"121\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">MỞ BÀI / STATIVE</text>\n      <text x=\"170\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Hiện tại đơn</text>\n      <text x=\"170\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">illustrates / know</text>\n      <rect x=\"230\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"279\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">TƯƠNG LAI (2035)</text>\n      <text x=\"279\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Cấu trúc dự báo</text>\n      <text x=\"279\" y=\"70\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">is projected to</text>\n    </svg>",
       "rows": [
         [
-          "Mở bài / Không năm",
-          "Hiện tại đơn",
-          "The table compares household spending in five cities."
+          "Quá khứ & By + năm",
+          "Quá khứ đơn / had + V3",
+          "In 1981 butter stood at 140g; by 2007 it had fallen to 50g."
         ],
         [
-          "Năm đã qua (2000–2020)",
-          "Quá khứ đơn",
-          "Car sales rose steadily and overtook train travel in 2015."
+          "Động từ trạng thái",
+          "like, know, believe, belong, own",
+          "Online platforms belong to global firms (không viết are belonging)."
         ],
         [
-          "Năm tương lai (2035)",
-          "is projected / expected to",
-          "Solar output is projected to reach 50% by 2035."
+          "Trường hợp đặc biệt: think",
+          "think = quan điểm (đơn) · thinking = đang suy nghĩ",
+          "I think online study is flexible. / I am thinking about taking a course."
         ]
       ],
-      "note": "Hai động từ rise và fall diễn tả sự tự thay đổi của số liệu, nên luôn chia ở dạng chủ động (rose, fell) chứ không thêm was hay were phía trước."
+      "note": "Hai động từ rise và fall diễn tả sự tự thay đổi của số liệu nên luôn chia chủ động (rose, fell), không thêm was hay were phía trước."
     },
     "step3": {
-      "wrong": "The graph showed power use in three cities. In 2012, coal sales were fell sharply.",
-      "right": "The graph shows power use in three cities. In 2012, coal sales fell sharply.",
-      "why": "Câu mở bài cần thì hiện tại đơn (shows). Ở vế sau, động từ fall không dùng dạng bị động nên bỏ trợ động từ were."
+      "wrong": "Currently, online learners are knowing this benefit, and in 1986 butter sales were fell sharply.",
+      "right": "Currently, online learners know this benefit, and after 1986 butter sales fell sharply.",
+      "why": "Know là động từ trạng thái nên chia hiện tại đơn dù có chữ currently; còn fall luôn chia chủ động (fell)."
     },
     "step4": {
-      "b50": "The chart showed solar power from 2005 to 2035. In 2010 it goes up, and in 2035 it will reach 50%.",
-      "b65": "The chart **illustrates** solar output from 2005 to 2035. It **climbed** in 2010 and **is projected to reach** 50% by 2035.",
-      "why": "Hai kỹ thuật đã dùng: đổi showed thành illustrates ở mở bài, đồng thời chuyển will reach sang cấu trúc dự báo khách quan is projected to reach."
+      "b50": "The chart showed spreads from 1981 to 2007. In 2007 butter goes down to 50g. Many students are preferring online study now.",
+      "b65": "The chart **illustrates** spread consumption from 1981 to 2007. By 2007, butter **had fallen** to 50g. Meanwhile, many learners **prefer** online courses today.",
+      "why": "Hai kỹ thuật đã dùng: chia illustrates ở hiện tại đơn kèm had fallen sau mốc By 2007, đồng thời đổi động từ trạng thái are preferring về prefer."
     },
     "step5": {
-      "q": "Biểu đồ ghi giai đoạn 2005–2035. Câu nào chia thì chính xác cho cả mở bài lẫn số liệu tương lai?",
+      "q": "Câu nào chia đúng cả thì theo mốc thời gian lẫn động từ trạng thái?",
       "opts": [
-        "The chart showed electricity use from 2005 to 2035, and wind power rose to 40% in 2035.",
-        "The chart illustrates electricity use from 2005 to 2035, and wind power is projected to reach 40% by 2035.",
-        "The chart illustrates electricity use from 2005 to 2035, and wind power was increased to 40% in 2035."
+        "The graph showed spread sales from 1981 to 2007, and currently many families are preferring low-fat spreads.",
+        "The graph illustrates spread sales from 1981 to 2007, and by 2007 butter had fallen to roughly 50 grams.",
+        "The graph illustrates spread sales from 1981 to 2007, and in 2007 butter was fell to roughly 50 grams."
       ],
       "ans": 1,
       "errCode": "W-T",
-      "okWhy": "Chính xác: mở bài dùng hiện tại đơn illustrates và năm 2035 dùng mẫu dự báo is projected to reach.",
-      "errWhy": "Cần dùng hiện tại đơn cho câu mở bài, tránh dùng bị động với increase/rise và dùng cấu trúc dự báo cho mốc năm tương lai."
+      "okWhy": "Chính xác: mở bài dùng hiện tại đơn illustrates và mốc hoàn tất By 2007 dùng quá khứ hoàn thành had fallen.",
+      "errWhy": "Prefer là động từ trạng thái không chia tiếp diễn, mở bài cần hiện tại đơn và động từ fall không dùng bị động."
     }
   },
   {
@@ -89,58 +92,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-comparison",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "SO SÁNH SỐ LIỆU",
-    "title": "Bài 2. Cấu trúc so sánh số liệu cân xứng",
-    "sub": "Gộp hai con số vào một câu so sánh chuẩn logic tiếng Anh.",
+    "shortTitle": "SO SÁNH & TỶ LỆ",
+    "title": "Bài 2. So sánh số liệu cân xứng và phân số (Core 1–2)",
+    "sub": "Gộp hai số liệu bằng tỷ lệ gấp bội, phân số và đại từ thay thế that of.",
     "step1": {
-      "headline": "Đề Task 1 luôn yêu cầu so sánh các đối tượng. Nếu chỉ kể từng con số rời rạc, điểm TA (hoàn thành yêu cầu đề) thường dừng ở Band 5.",
-      "example": "The spending of Country A was twice as high as that of Country B, at 40% compared with 20%.",
+      "headline": "Đề Task 1 luôn yêu cầu so sánh đối tượng. Dùng phân số và tỷ lệ gấp bội như trong bài mẫu Spreads và Chi tiêu 1968–2018 giúp số liệu có sức nặng hơn.",
+      "example": "In 1981, margarine stood at 90 grams, roughly two-thirds of the amount of butter, while leisure in 2018 was over three times its 1968 figure.",
       "points": [
-        "Luôn đặt ít nhất hai số liệu cạnh nhau trong cùng một câu bằng mối quan hệ hơn kém, gấp bội hoặc trái chiều.",
-        "Khi so sánh, hai vế phải cùng loại: so tỷ lệ với tỷ lệ bằng đại từ thay thế that of (số ít) hoặc those of (số nhiều)."
+        "Đặt hai số liệu cạnh nhau bằng tỷ lệ quen thuộc: roughly two-thirds (khoảng hai phần ba), almost twice (gần gấp đôi), more than three times.",
+        "Hai vế so sánh phải cùng loại: dùng that of (số ít) hoặc those of (số nhiều) để thay thế danh từ đã nêu trước."
       ]
     },
     "step2": {
       "rows": [
         [
-          "So sánh gấp bội",
-          "twice / three times as high as",
-          "Rent in Tokyo was twice as high as that in Osaka."
+          "Phân số & Gấp bội",
+          "two-thirds of · twice / three times as high as",
+          "Housing in 2018 (20%) was twice as high as that in 1968 (10%)."
         ],
         [
           "Đối chiếu nhanh",
           "at X, compared with Y for B",
-          "Online sales stood at 45%, compared with 55% for stores."
+          "Food stood at 33% in 1968, compared with just 18% in 2018."
         ],
         [
-          "Hai chiều trái ngược",
-          "While / Whereas + vế 1, vế 2",
-          "Whereas bus usage rose, train ridership declined."
+          "Giữ nguyên mức",
+          "remained unchanged at X in both years",
+          "Household goods remained unchanged at 7% in both years."
         ]
       ],
-      "note": "Dùng that of thay cho danh từ số ít đứng trước (như the rate) và those of thay cho danh từ số nhiều (như the figures) để tránh lặp từ và sai đối tượng."
+      "note": "Dùng that of thay cho danh từ số ít (the figure, the rate) và those of thay cho danh từ số nhiều (the figures) để câu so sánh cân xứng."
     },
     "step3": {
-      "wrong": "The unemployment rate of young workers was higher than older workers.",
-      "right": "The unemployment rate of young workers was higher than that of older workers.",
-      "why": "Câu sai vô tình đem tỷ lệ thất nghiệp đi so trực tiếp với nhóm người lao động lớn tuổi. Thêm that of giúp hai vế cùng so tỷ lệ với nhau."
+      "wrong": "The spending on leisure in 2018 was more triple than 1968, and food was higher than clothing.",
+      "right": "The proportion spent on leisure in 2018 was over three times higher than that in 1968, whereas food stood at 18%.",
+      "why": "Tiếng Anh không dùng more triple than; hãy dùng three times higher than kèm đại từ that thay cho the proportion."
     },
     "step4": {
-      "b50": "Online shopping was 45%. Store shopping was 55%. Bus travel went up. Train travel went down.",
-      "b65": "Online shopping **accounted for** 45% of purchases, **compared with** 55% for physical stores, **whereas** bus travel rose as train use declined.",
-      "why": "Hai kỹ thuật đã dùng: gộp hai câu số liệu bằng compared with và nối hai xu hướng trái chiều bằng liên từ whereas."
+      "b50": "In 1981 butter was 140g and margarine was 90g. In 2018 housing was 20% and in 1968 it was 10%.",
+      "b65": "In 1981, margarine stood at 90g, **roughly two-thirds of the figure** for butter, **whereas** housing in 2018 **was twice as high as that** in 1968.",
+      "why": "Hai kỹ thuật đã dùng: quy đổi 90g so với 140g thành phân số roughly two-thirds và nối tỷ lệ gấp đôi bằng cấu trúc twice as high as that."
     },
     "step5": {
-      "q": "Câu nào so sánh hai đối tượng đúng ngữ pháp và cân xứng về nghĩa?",
+      "q": "Năm 1968 chi cho nhà ở là 10%, năm 2018 là 20%. Câu nào so sánh đúng ngữ pháp và cân xứng về nghĩa?",
       "opts": [
-        "The average salary in Germany was higher than that in Spain.",
-        "The average salary in Germany was more double than Spain.",
-        "The average salary in Germany was higher than Spain."
+        "The share of income spent on housing in 2018 was twice as high as that in 1968.",
+        "The share of income spent on housing in 2018 was more double than 1968.",
+        "The share of income spent on housing in 2018 was higher than 1968."
       ],
       "ans": 0,
       "errCode": "W-CC",
-      "okWhy": "Chính xác: cụm that in Spain đại diện cho mức lương trung bình tại Tây Ban Nha, giúp hai vế so sánh cùng loại.",
-      "errWhy": "Tiếng Anh không dùng more double than, và thiếu that in sẽ làm câu so sánh mức lương với cả một quốc gia."
+      "okWhy": "Chính xác: dùng mẫu gấp đôi chuẩn twice as high as và đại từ that để so tỷ lệ với tỷ lệ.",
+      "errWhy": "Không dùng more double than, và nếu thiếu that in thì câu đang so tỷ lệ chi tiêu với cả năm 1968."
     }
   },
   {
@@ -150,57 +153,57 @@ window.IELTS_DECK_42 = (function () {
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
     "shortTitle": "SO SÁNH NHẤT & TỶ TRỌNG",
-    "title": "Bài 3. So sánh nhất và từ vựng tỷ trọng",
-    "sub": "Chỉ ra nhóm cao nhất, thấp nhất mà không lặp từ percentage.",
+    "title": "Bài 3. So sánh nhất và từ vựng tỷ trọng biểu đồ tròn",
+    "sub": "Chỉ ra nguyên nhân dẫn đầu và nhóm nhỏ nhất mà không lặp từ percentage.",
     "step1": {
-      "headline": "Đoạn tổng quan và đầu thân bài cần nêu rõ hạng mục dẫn đầu và thấp nhất. Xoay vòng từ vựng tỷ trọng giúp điểm LR (vốn từ) tự nhiên hơn.",
-      "example": "Housing accounted for the largest share of household budgets, whereas leisure made up the smallest proportion.",
+      "headline": "Trong biểu đồ tròn như bài Thoái hóa đất nông nghiệp (Cam 8), bạn cần chỉ ngay hạng mục lớn nhất và nhỏ nhất với bộ từ tỷ trọng tự nhiên.",
+      "example": "Over-grazing accounted for the largest share of land degradation at 35%, whereas other reasons made up the smallest proportion at 7%.",
       "points": [
-        "Vì đối tượng dẫn đầu hoặc thấp nhất là duy nhất trong biểu đồ, bạn luôn cần mạo từ the trước dạng so sánh nhất (the highest, the least).",
-        "Thay đổi linh hoạt giữa bốn danh từ tỷ trọng quen thuộc: proportion, share, figure và rate."
+        "Hạng mục cao nhất hoặc thấp nhất là duy nhất trong biểu đồ nên luôn có mạo từ the trước so sánh nhất (the largest, the lowest).",
+        "Xoay vòng bốn danh từ tỷ trọng chuẩn: share, proportion, figure và percentage đi kèm động từ chủ động account for, make up, represent."
       ]
     },
     "step2": {
       "rows": [
         [
-          "Dẫn đầu / Cao nhất",
-          "the largest share / the highest rate",
-          "Food represented the largest share of spending, at 38%."
+          "Dẫn đầu tuyệt đối",
+          "by far the largest share / the primary cause",
+          "Over-grazing was the primary cause of degraded land, at 35%."
         ],
         [
-          "Thấp nhất",
+          "Nhóm theo sát",
+          "followed closely by / the second largest",
+          "Tree clearance ranked second at 30%, followed closely by over-cultivation at 28%."
+        ],
+        [
+          "Nhóm nhỏ nhất",
           "the smallest proportion / the lowest figure",
-          "Books had the lowest figure across all age groups."
-        ],
-        [
-          "Động từ chiếm tỷ trọng",
-          "account for / make up / represent",
-          "Transport made up nearly a quarter of total costs."
+          "Other factors represented the smallest proportion, at only 7%."
         ]
       ],
-      "note": "Ba động từ account for, make up và represent đều mang nghĩa chiếm bao nhiêu phần trăm, nên dùng trực tiếp với con số mà không cần thêm bị động."
+      "note": "Account for, make up và represent mang nghĩa chiếm bao nhiêu phần trăm nên luôn chia chủ động, không thêm was hay is phía trước."
     },
     "step3": {
-      "wrong": "Education was accounted for highest percentage of the budget, at 40%.",
-      "right": "Education accounted for the highest proportion of the budget, at 40%.",
-      "why": "Account for là cụm động từ chủ động nên bỏ trợ động từ was, đồng thời thêm mạo từ the trước so sánh nhất highest."
+      "wrong": "Over-grazing was accounted for highest percentage of land loss, at 35%.",
+      "right": "Over-grazing accounted for the highest proportion of land loss, at 35%.",
+      "why": "Bỏ was trước accounted for để giữ dạng chủ động, đồng thời thêm mạo từ the trước so sánh nhất highest."
     },
     "step4": {
-      "b50": "Food had the biggest percentage of spending at 35%. Clothes had the smallest percentage at 8%.",
-      "b65": "Food **accounted for the largest share** of spending at 35%, while clothing **represented the smallest proportion** at just 8%.",
-      "why": "Hai kỹ thuật đã dùng: thay had the biggest percentage bằng accounted for the largest share và nối hai cực trị bằng while."
+      "b50": "Over-grazing had the biggest percentage at 35%. Other reasons had the smallest percentage at 7%.",
+      "b65": "Over-grazing **accounted for the largest share** at 35%, while other causes **represented the smallest proportion** at just 7%.",
+      "why": "Hai kỹ thuật đã dùng: thay had the biggest percentage bằng accounted for the largest share và nối hai cực trị trong một câu bằng while."
     },
     "step5": {
-      "q": "Chọn câu mô tả đúng hạng mục chiếm tỷ lệ thấp nhất trong biểu đồ tròn:",
+      "q": "Chọn câu mô tả chính xác hạng mục nhỏ nhất (7%) trong biểu đồ tròn Thoái hóa đất:",
       "opts": [
-        "Transport was made up the lowest share of expenses, at 7%.",
-        "Transport accounted for lowest figure of expenses, at 7%.",
-        "Transport accounted for the smallest proportion of expenses, at 7%."
+        "Other reasons was made up the lowest share of land loss, at 7%.",
+        "Other reasons accounted for lowest proportion of land loss, at 7%.",
+        "Other reasons accounted for the smallest proportion of land loss, at 7%."
       ],
       "ans": 2,
       "errCode": "W-AR",
-      "okWhy": "Chính xác: dùng động từ chủ động accounted for kèm đầy đủ mạo từ the trước so sánh nhất smallest.",
-      "errWhy": "Cần giữ động từ account for hoặc make up ở dạng chủ động và luôn đặt mạo từ the trước tính từ so sánh nhất."
+      "okWhy": "Chính xác: dùng động từ chủ động accounted for cùng đầy đủ mạo từ the trước so sánh nhất smallest.",
+      "errWhy": "Cần giữ account for hoặc make up ở dạng chủ động và luôn đặt mạo từ the trước so sánh nhất."
     }
   },
   {
@@ -211,7 +214,7 @@ window.IELTS_DECK_42 = (function () {
     "part": "Ngữ pháp lõi",
     "shortTitle": "BỊ ĐỘNG TRONG MAPS",
     "title": "Bài 4. Câu bị động cho biểu đồ Bản đồ",
-    "sub": "Phân biệt công trình bị xây phá với các từ luôn chia chủ động.",
+    "sub": "Phân biệt công trình bị xây phá với các động từ luôn chia chủ động.",
     "step1": {
       "headline": "Trong bài Bản đồ (Maps), nhà cửa và đường sá do con người xây dựng hoặc phá bỏ, nên đa số động từ biến đổi phải chia ở dạng bị động.",
       "example": "Between 2000 and 2020, the old factory was demolished and replaced by a public park, while the main road remained unchanged.",
@@ -449,58 +452,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-relative-clauses",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "MỆNH ĐỀ QUAN HỆ",
-    "title": "Bài 8. Mở rộng câu bằng mệnh đề quan hệ",
-    "sub": "Nối thêm giải thích hoặc hệ quả ngay trong câu mà không sai dấu phẩy.",
+    "shortTitle": "MỆNH ĐỀ QUAN HỆ (CORE 1)",
+    "title": "Bài 8. Mệnh đề quan hệ xác định và không xác định",
+    "sub": "Phân biệt Defining vs Non-defining, dùng đúng whose và where theo ví dụ Online Education.",
     "step1": {
-      "headline": "Mệnh đề quan hệ giúp bạn bổ sung giải thích hoặc hệ quả ngay sau ý chính, tạo câu phức tự nhiên cho cả Writing và Speaking.",
-      "example": "Many commuters drive alone, which leads to severe congestion during peak hours.",
+      "headline": "Theo bài học Lesson 5, mệnh đề quan hệ giúp bạn nối thông tin nền và hệ quả ngay trong câu mà không bị tách vụn thành nhiều câu ngắn.",
+      "example": "Online courses, which are often cheaper than traditional programs, help students eliminate commuting costs.",
       "points": [
-        "Khi đã đặt dấu phẩy để bổ sung thông tin phụ, bạn luôn dùng which (cho vật/cả vế câu) hoặc who (cho người), không dùng that.",
-        "Khi cụm dấu phẩy + which thay thế cho toàn bộ sự việc ở vế trước, động từ phía sau luôn chia số ít (leads, causes, creates)."
+        "Mệnh đề xác định (không dấu phẩy) làm rõ đối tượng nào và có thể dùng who, which hoặc that (Students who study consistently improve faster).",
+        "Mệnh đề bổ sung thông tin phụ (có hai dấu phẩy) chỉ dùng who hoặc which, không thay bằng that; nếu nối hệ quả cả câu thì động từ sau which chia số ít."
       ]
     },
     "step2": {
       "rows": [
         [
-          "Nối hệ quả cả câu",
-          "Vế chính, which + V số ít",
-          "Tuition fees rose sharply, which discourages low-income students."
+          "Xác định (không phẩy)",
+          "who / which / that",
+          "Students who study consistently tend to improve faster."
         ],
         [
-          "Giải thích cho người",
-          "danh từ chỉ người + who + V",
-          "Workers who commute long distances often report higher stress."
+          "Bổ sung (có 2 dấu phẩy)",
+          "which / who (không dùng that)",
+          "Online courses, which are globally accessible, offer a flexible learning schedule."
         ],
         [
-          "Nói về địa điểm",
-          "địa điểm + where + S + V",
-          "Cities where public transit is reliable tend to have cleaner air."
+          "Sở hữu & Địa điểm",
+          "whose + danh từ · where + S + V",
+          "A learner whose motivation is high succeeds. / Universities where students access global resources."
         ]
       ],
-      "note": "Hãy kiểm tra nhanh: sau where luôn phải có đầy đủ chủ ngữ và động từ (where people live), còn nếu thiếu chủ ngữ thì dùng which."
+      "note": "Kiểm tra nhanh chữ where: phía sau phải có đủ chủ ngữ và động từ (where students access...), còn nếu thiếu chủ ngữ thì dùng which."
     },
     "step3": {
-      "wrong": "Public transport is often delayed, that make commuters prefer private cars.",
-      "right": "Public transport is often delayed, which makes commuters prefer private cars.",
-      "why": "Sau dấu phẩy phải dùng which thay cho that, và vì which đại diện cho cả tình trạng chậm trễ ở vế trước nên động từ make cần chia số ít makes."
+      "wrong": "Online courses, that are very cost-effective, saves commuting costs for working adults.",
+      "right": "Online courses, which are very cost-effective, save commuting costs for working adults.",
+      "why": "Sau dấu phẩy của mệnh đề không xác định phải dùng which thay cho that, và chủ ngữ chính online courses số nhiều nên động từ chia save."
     },
     "step4": {
-      "b50": "People sit at desks for eight hours a day. This causes back pain and low energy.",
-      "b65": "Many office workers sit at desks for eight hours a day, **which often leads to** back pain and fatigue.",
-      "why": "Hai kỹ thuật đã dùng: gộp hai câu rời bằng cụm dấu phẩy + which leads to và thay cụm lặp this causes thành mệnh đề hệ quả liền mạch."
+      "b50": "Online courses are often cheaper than traditional schools. They help students save travel money.",
+      "b65": "Online courses, **which are a cost-effective alternative** to conventional schooling, help learners **eliminate commuting costs**.",
+      "why": "Hai kỹ thuật đã dùng: gộp hai câu bằng mệnh đề bổ sung nằm giữa hai dấu phẩy (which are...) và nâng cụm từ vựng sang cost-effective alternative."
     },
     "step5": {
-      "q": "Chọn câu nối hệ quả đúng hoàn toàn về đại từ quan hệ và cách chia động từ:",
+      "q": "Chọn câu viết đúng cả quy tắc dấu phẩy, đại từ quan hệ và hòa hợp chủ vị:",
       "opts": [
-        "Housing prices have risen rapidly, that force young families to rent longer.",
-        "Housing prices have risen rapidly, which forces young families to rent longer.",
-        "Housing prices have risen rapidly, which force young families to rent longer."
+        "Online courses, that offer flexible schedules, appeals to busy workers.",
+        "Online courses, which offer flexible schedules, appeal to busy workers.",
+        "Online courses, which offer flexible schedules, appeals to busy workers."
       ],
       "ans": 1,
       "errCode": "W-SV",
-      "okWhy": "Chính xác: sau dấu phẩy dùng which, và vì which thay cho cả hiện tượng giá nhà tăng nên động từ chia số ít forces.",
-      "errWhy": "Không dùng that sau dấu phẩy, và khi which chỉ cả mệnh đề trước thì động từ phía sau chia ở ngôi thứ ba số ít."
+      "okWhy": "Chính xác: dùng which trong cặp dấu phẩy và chia động từ appeal khớp với chủ ngữ số nhiều Online courses.",
+      "errWhy": "Không dùng that sau dấu phẩy, và khi chủ ngữ chính là Online courses (số nhiều) thì động từ chính phải là appeal."
     }
   },
   {
@@ -509,58 +512,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-concession",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "NHƯỢNG BỘ ALTHOUGH & DESPITE",
-    "title": "Bài 9. Viết câu nhượng bộ không thừa chữ but",
-    "sub": "Dùng đúng cấu trúc sau Although và Despite để nối hai vế đối lập.",
+    "shortTitle": "TỪ NỐI & NHƯỢNG BỘ (CORE 1)",
+    "title": "Bài 9. Ba nhóm từ nối và nhượng bộ Although / Despite",
+    "sub": "Dùng đúng dấu câu cho 3 nhóm từ nối (SC, C, S) và giới từ nối theo ví dụ Nhà ở.",
     "step1": {
-      "headline": "Câu nhượng bộ giúp bạn thừa nhận một hạn chế nhỏ trước khi bảo vệ quan điểm chính, tạo chiều sâu lập luận cho bài luận Band 6.5+.",
-      "example": "Although remote work saves commuting time, it can weaken teamwork among new staff.",
+      "headline": "Ở Lesson 3, lỗi dấu câu phổ biến nhất là nhầm nhóm nối câu (However) với liên từ phụ thuộc (Although) và giới từ (Despite, Due to).",
+      "example": "Although some people find apartments noisy due to shared walls, the convenience usually outweighs this drawback.",
       "points": [
-        "Although và While mở đầu một mệnh đề đầy đủ (có chủ ngữ và động từ), và chỉ cần dấu phẩy ở giữa chứ không thêm but.",
-        "Despite và In spite of là giới từ nên chỉ đi với cụm danh từ hoặc V-ing; nếu muốn viết cả mệnh đề thì thêm the fact that."
+        "Although và Whereas mở mệnh đề đầy đủ (S + V) và chỉ ngăn bằng dấu phẩy ở giữa, không thêm but.",
+        "Despite, In spite of và Due to là giới từ nên đi cùng cụm danh từ hoặc V-ing (despite higher maintenance costs), còn However đứng sau dấu chấm hoặc chấm phẩy."
       ]
     },
     "step2": {
       "rows": [
         [
-          "Mệnh đề đầy đủ",
-          "Although / While + S + V, S + V",
-          "Although online courses are affordable, they require discipline."
+          "Liên từ phụ thuộc (S)",
+          "Although / Whereas / Because + S + V",
+          "Although houses offer privacy, they require costly renovations."
         ],
         [
-          "Cụm danh từ / V-ing",
-          "Despite + cụm danh từ / V-ing, S + V",
-          "Despite the high initial cost, solar panels save money long term."
+          "Giới từ (+ Cụm danh từ)",
+          "Despite / In spite of / Due to + NP",
+          "Despite the higher cost of living, many prefer city apartments."
         ],
         [
-          "Mở rộng sau Despite",
-          "Despite the fact that + S + V, S + V",
-          "Despite the fact that cars are convenient, they pollute cities."
+          "Trạng từ nối (SC)",
+          "; however, / ; therefore, / . In addition,",
+          "Apartments have shared walls; however, they provide modern amenities."
         ]
       ],
-      "note": "Thói quen dịch từng chữ tiếng Việt \"Mặc dù... nhưng...\" dễ làm ta viết thừa chữ but ở vế sau. Trong tiếng Anh, một cặp đối lập chỉ cần một từ nối."
+      "note": "Thói quen dịch từng chữ tiếng Việt dễ khiến ta viết thừa chữ but sau Although hoặc đặt dấu phẩy ngay trước however để nối hai câu hoàn chỉnh."
     },
     "step3": {
-      "wrong": "Although public buses are cheap, but many residents still drive. Despite it rains heavily, cyclists commute daily.",
-      "right": "Although public buses are cheap, many residents still drive. Despite heavy rain, cyclists commute daily.",
-      "why": "Bỏ chữ but sau Although để tránh thừa từ nối, đồng thời rút mệnh đề it rains heavily thành cụm danh từ heavy rain sau giới từ Despite."
+      "wrong": "Although apartments have shared walls, but they offer low maintenance. Despite living costs are high, young workers choose flats.",
+      "right": "Although apartments have shared walls, they offer low maintenance. Despite high living costs, young workers choose flats.",
+      "why": "Bỏ chữ but sau Although, và rút mệnh đề living costs are high thành cụm danh từ high living costs sau giới từ Despite."
     },
     "step4": {
-      "b50": "Electric cars are expensive at first. However, they cost less to run over five years.",
-      "b65": "**Despite their high upfront cost**, electric vehicles **remain more economical** to run over five years.",
-      "why": "Hai kỹ thuật đã dùng: nén câu đầu thành cụm danh từ đứng sau Despite và gộp hai câu đơn thành một câu phức cân đối."
+      "b50": "Apartments have smaller spaces. However, they are close to work and have good facilities.",
+      "b65": "**Despite their limited space**, modern apartments **provide useful amenities** and allow residents to live close to their workplace.",
+      "why": "Hai kỹ thuật đã dùng: nén câu đầu thành cụm danh từ sau giới từ Despite và nâng từ vựng good facilities thành useful amenities."
     },
     "step5": {
-      "q": "Câu nào áp dụng đúng quy tắc nhượng bộ giữa hai vế đối lập?",
+      "q": "Câu nào áp dụng chính xác quy tắc từ nối và giới từ cho chủ đề Nhà ở (Lesson 3)?",
       "opts": [
-        "Despite the city built new metro lines, traffic remains heavy.",
-        "Although the city built new metro lines, but traffic remains heavy.",
-        "Despite the expansion of metro lines, traffic remains heavy."
+        "Despite apartments have shared walls, they offer convenient facilities.",
+        "Although apartments have shared walls, but they offer convenient facilities.",
+        "Despite shared walls and noise, modern apartments offer convenient amenities."
       ],
       "ans": 2,
       "errCode": "W-SB",
-      "okWhy": "Chính xác: sau giới từ Despite là cụm danh từ the expansion of metro lines, không thừa chữ but.",
-      "errWhy": "Although không đi kèm but ở vế sau, còn sau Despite phải là cụm danh từ hoặc V-ing chứ không đặt trực tiếp mệnh đề có động từ chia thì."
+      "okWhy": "Chính xác: sau giới từ Despite là cụm danh từ (shared walls and noise) và vế chính liền mạch không thừa từ nối.",
+      "errWhy": "Although không đi kèm but, và sau giới từ Despite phải dùng cụm danh từ hoặc V-ing thay vì mệnh đề đầy đủ."
     }
   },
   {
@@ -569,58 +572,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-modal-hedging",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "GIẢM NHẸ HEDGING",
-    "title": "Bài 10. Lập luận khách quan bằng ngôn ngữ giảm nhẹ",
-    "sub": "Thay từ khẳng định tuyệt đối bằng diễn đạt học thuật chừng mực.",
+    "shortTitle": "VĂN PHONG HỌC THUẬT (CORE 2)",
+    "title": "Bài 10. Văn phong học thuật và giảm nhẹ Hedging",
+    "sub": "Loại bỏ viết tắt, từ văn nói và thói quen vơ đũa cả nắm trong Writing Task 2.",
     "step1": {
-      "headline": "Trong các vấn đề xã hội, hiếm có điều gì đúng với 100% mọi người. Giảm độ khẳng định vừa phải giúp bài viết nghe thuyết phục và chín chắn hơn.",
-      "example": "Excessive screen time tends to disrupt sleep patterns among teenagers, which may lower their daytime focus.",
+      "headline": "Theo chuẩn Core 2 Writing, những lỗi nhỏ như viết tắt (don't, it's), dùng từ suồng sã (kids, stuff) hay khẳng định cực đoan (everybody, always) làm giọng bài viết thiếu học thuật.",
+      "example": "Imposing fines tends to encourage many households to sort their waste more consistently.",
       "points": [
-        "Hạn chế các từ vơ đũa như always, never, everyone hoặc proves 100% vì rất dễ bị phản bác bằng một ngoại lệ nhỏ.",
-        "Dùng động từ tình thái (may, might, can) và các cụm tần suất chừng mực (tend to, is likely to, many people)."
+        "Giữ văn phong trang trọng: viết đầy đủ do not / it is, đổi kids thành children, đổi you/our thành people/families/the government và tránh e.g. ... etc.",
+        "Thay từ vơ đũa (everybody, always, never) bằng ngôn ngữ giảm nhẹ chừng mực (many people, tend to, can, may)."
       ]
     },
     "step2": {
       "rows": [
         [
-          "Thay thế chủ ngữ",
-          "everyone / all people: many residents / a large number of",
-          "Many urban residents prefer flexible hours."
+          "Tránh viết tắt & suồng sã",
+          "don't, cuz, stuff, kids, get rid of, !",
+          "Đổi sang: do not, because, issues, children, eliminate."
         ],
         [
-          "Thay thế tần suất",
-          "always / never: often / tend to / rarely",
-          "Long commutes tend to reduce family time."
+          "Đổi đại từ trang trọng",
+          "you / our: people / residents / families",
+          "Families tend to recycle more when bins are nearby."
         ],
         [
-          "Thay thế kết quả",
-          "will definitely: is likely to / may contribute to",
-          "Higher fuel taxes may encourage transit use."
+          "Giảm nhẹ khách quan",
+          "everybody / always: many people / tend to / may",
+          "Financial penalties may motivate residents to follow rules."
         ]
       ],
-      "note": "Ngôn ngữ giảm nhẹ không làm lập luận yếu đi; ngược lại, nó cho thấy bạn hiểu vấn đề xã hội có nhiều sắc thái."
+      "note": "Không ghép e.g. với etc. trong cùng một cụm liệt kê; hãy dùng such as A and B để câu gọn gàng và đúng chuẩn học thuật."
     },
     "step3": {
-      "wrong": "Social media always destroys real friendships and makes every teenager depressed.",
-      "right": "Excessive use of social media can weaken face-to-face friendships and may contribute to anxiety among some teenagers.",
-      "why": "Câu gốc khẳng định cực đoan với always và every teenager. Thay bằng can, may contribute to và some teenagers giúp lập luận chặt chẽ hơn."
+      "wrong": "Everybody always throws away stuff cuz recycling isn't easy for you, e.g. glass, plastic, etc.!",
+      "right": "Many residents fail to recycle household waste such as glass and plastic because sorting rules can be inconvenient.",
+      "why": "Loại bỏ sạch viết tắt (isn't, cuz), từ văn nói (stuff, you), dấu chấm than, cụm e.g...etc. và đổi everybody always sang many residents."
     },
     "step4": {
-      "b50": "Working from home always makes people lazy and ruins company culture.",
-      "b65": "Full-time remote work **can sometimes reduce** team cohesion and **is likely to weaken** informal mentoring for junior staff.",
-      "why": "Hai kỹ thuật đã dùng: thay always bằng can sometimes và chuyển khẳng định tuyệt đối ruins thành dự đoán có chừng mực is likely to weaken."
+      "b50": "If you don't fine people, nobody will ever recycle their stuff properly.",
+      "b65": "Without clear financial penalties, **many households may fail** to **sort their waste** consistently.",
+      "why": "Hai kỹ thuật đã dùng: đổi ngôi you và viết tắt don't sang cụm học thuật Without clear financial penalties, đồng thời thay nobody will ever bằng many households may fail."
     },
     "step5": {
-      "q": "Câu nào thể hiện giọng văn học thuật khách quan, tránh khái quát hóa quá mức cho Writing Task 2?",
+      "q": "Câu nào tuân thủ đúng văn phong học thuật Core 2 và tránh khái quát hóa quá mức?",
       "opts": [
-        "Online learning tends to benefit self-motivated students, though it may challenge younger learners.",
-        "Online learning is always better than classrooms and solves every education problem.",
-        "Nobody can learn effectively online because all students lose focus immediately."
+        "Financial fines tend to encourage many residents to recycle household waste more carefully.",
+        "Fines always force everybody to get rid of trash stuff, e.g. bottles, cans, etc.!",
+        "You shouldn't ignore recycling cuz kids need a clean planet for sure."
       ],
       "ans": 0,
       "errCode": "W-HD",
-      "okWhy": "Chính xác: dùng tends to và may để đưa ra nhận định khách quan, có giới hạn đối tượng rõ ràng.",
-      "errWhy": "Các từ tuyệt đối như always, every, nobody và all khiến lập luận dễ bị bắt bẻ trong văn phong học thuật."
+      "okWhy": "Chính xác: dùng ngôn ngữ giảm nhẹ (tend to, many residents) và giữ văn phong trang trọng, không viết tắt hay dùng từ suồng sã.",
+      "errWhy": "Các từ always, everybody, stuff, cuz, shouldn't, kids và cụm e.g...etc. đều không phù hợp với bài luận học thuật IELTS."
     }
   },
   {
@@ -645,12 +648,12 @@ window.IELTS_DECK_42 = (function () {
         [
           "Động từ + Trạng từ",
           "Tính từ + Danh từ",
-          "prices rose sharply: a sharp rise in prices"
+          "prices rose sharply đổi thành a sharp rise in prices"
         ],
         [
           "Mệnh đề nguyên nhân",
           "Due to + Cụm danh từ",
-          "Because cities grew fast: Due to rapid urban growth"
+          "Because cities grew fast đổi thành Due to rapid urban growth"
         ],
         [
           "V-ing làm chủ ngữ",
@@ -689,58 +692,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-used-to-would",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "USED TO & BE USED TO",
-    "title": "Bài 12. Phân biệt used to, be used to và would",
-    "sub": "Kể thói quen quá khứ và hiện tại trong Speaking Part 1 mà không nhầm dạng.",
+    "shortTitle": "USED TO, WOULD & SINCE (CORE 2)",
+    "title": "Bài 12. Grammar Clinic: used to, be used to, would và since",
+    "sub": "Sửa 4 lỗi thì hay gặp nhất trong Speaking Part 1 khi so sánh quá khứ với hiện tại.",
     "step1": {
-      "headline": "Ba cấu trúc used to, be used to và would nhìn gần giống nhau nhưng khác hẳn về thời điểm và động từ đi sau, rất hay xuất hiện trong Speaking Part 1.",
-      "example": "I used to live in a quiet town, so it took me a while to get used to commuting in heavy traffic.",
+      "headline": "Theo mục Grammar Clinic của Core 2 Speaking, bốn cấu trúc used to, be used to, would và since + quá khứ đơn rất dễ bị nhầm khi kể chuyện thay đổi thói quen.",
+      "example": "Back in high school, I used to hang out with my friends daily. Since I started working, we have drifted apart a little.",
       "points": [
-        "used to + V nguyên mẫu: thói quen hoặc trạng thái từng có trong quá khứ nhưng nay đã chấm dứt.",
-        "be / get used to + V-ing / danh từ: đã quen hoặc đang tập quen với một việc ở hiện tại (chữ to ở đây là giới từ)."
+        "used to + V0 kể thói quen hoặc trạng thái đã dừng trong quá khứ; còn be / get used to + V-ing diễn tả việc đã quen ở hiện tại.",
+        "would chỉ kể hành động lặp lại (would meet up), không dùng cho trạng thái (know, live); còn sau since + quá khứ đơn, vế chính chia Hiện tại hoàn thành."
       ]
     },
     "step2": {
       "rows": [
         [
           "Quá khứ đã chấm dứt",
-          "used to + V nguyên mẫu",
-          "I used to play football every weekend at university."
+          "used to + V0 (hành động & trạng thái)",
+          "I used to know all my neighbours when I was a kid."
         ],
         [
-          "Đã quen ở hiện tại",
-          "be / get used to + V-ing",
-          "Now I am used to working under tight deadlines."
+          "Đã quen hiện tại",
+          "be / get used to + V-ing / danh từ",
+          "Now I am used to working long office hours."
         ],
         [
-          "Hành động lặp quá khứ",
-          "would + V (chỉ hành động)",
-          "Every summer, my family would visit our grandparents."
+          "Mốc thay đổi (since)",
+          "Since + Quá khứ đơn, Hiện tại hoàn thành",
+          "Since I moved to the city, I have made new friends."
         ]
       ],
-      "note": "Would chỉ kể hành động lặp lại trong quá khứ (would visit, would walk), không dùng cho trạng thái tĩnh như live, own hay like (những từ này phải dùng used to)."
+      "note": "Dùng used to cho quá khứ đã qua (không dùng cho thói quen hiện tại; thói quen hiện tại dùng usually hoặc tend to)."
     },
     "step3": {
-      "wrong": "I would live near the beach when I was a child, and now I am used to wake up early.",
-      "right": "I used to live near the beach when I was a child, and now I am used to waking up early.",
-      "why": "Live là động từ chỉ trạng thái nên phải dùng used to thay cho would; còn sau am used to cần động từ thêm đuôi -ing (waking)."
+      "wrong": "I would know all my neighbours back then, and since I moved here, I made a lot of new friends.",
+      "right": "I used to know all my neighbours back then, and since I moved here, I have made a lot of new friends.",
+      "why": "Know là động từ trạng thái nên dùng used to thay vì would; còn vế chính đi sau since + quá khứ đơn cần chia hiện tại hoàn thành (have made)."
     },
     "step4": {
-      "b50": "Before I stayed up late every night. Now I wake up at 6 a.m. and I feel normal with it.",
-      "b65": "I **used to stay up** quite late, but now I **am used to waking up** at 6 a.m. for work.",
-      "why": "Hai kỹ thuật đã dùng: tách rõ thói quen cũ bằng used to + V và cảm giác đã quen ở hiện tại bằng am used to + V-ing."
+      "b50": "In high school I hang out with friends every day. After I started work, we are very busy now.",
+      "b65": "Back in high school, I **used to hang out** with friends daily, but **since I started working**, we **have all become** much busier.",
+      "why": "Hai kỹ thuật đã dùng: đánh dấu thói quen quá khứ bằng used to hang out và nối bước ngoặt thời gian bằng mẫu since + quá khứ đơn, hiện tại hoàn thành."
     },
     "step5": {
-      "q": "Câu trả lời Speaking Part 1 nào dùng đúng cấu trúc và dạng động từ?",
+      "q": "Câu trả lời Speaking Part 1 nào chia đúng hoàn toàn theo Grammar Clinic?",
       "opts": [
-        "I am used to drive through busy streets every morning.",
-        "When I was ten, I would own a small bicycle.",
-        "I used to dislike coffee, but now I am used to drinking a cup every morning."
+        "When I was ten, I would know every family on my street.",
+        "Since I started my new job, I am used to wake up at six.",
+        "I used to live in a small town, and since I moved to the city, I have got used to busy traffic."
       ],
       "ans": 2,
       "errCode": "S-G",
-      "okWhy": "Chính xác: dùng used to với trạng thái dislike trong quá khứ và am used to + V-ing cho thói quen đã quen ở hiện tại.",
-      "errWhy": "Sau am used to phải là V-ing (driving), và động từ trạng thái own không dùng với would."
+      "okWhy": "Chính xác: dùng used to cho trạng thái live, ghép since + moved với have got used to và danh từ busy traffic.",
+      "errWhy": "Động từ trạng thái know không đi với would, và sau am used to phải là V-ing (waking)."
     }
   },
   {
@@ -869,58 +872,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "vocab-6lens-paraphrase",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "6 LĂNG KÍNH & PARAPHRASE",
-    "title": "Bài 15. Bật ý bằng 6 lăng kính và 3 cách Paraphrase an toàn",
-    "sub": "Tìm nhanh hai luận điểm thực tế và diễn đạt lại đề không bị gượng.",
+    "shortTitle": "6 LĂNG KÍNH & 3 PARAPHRASE",
+    "title": "Bài 15. Bật ý bằng 6 lăng kính và 3 cách Paraphrase (Core 1–2)",
+    "sub": "Tìm nhanh hai luận điểm và nhận diện đúng 3 kiểu Paraphrase cốt lõi.",
     "step1": {
-      "headline": "Bí ý tưởng thường xảy ra khi bạn nghĩ quá trừu tượng. Mọi chủ đề xã hội trong IELTS đều chạm vào những khía cạnh đời sống rất cụ thể.",
-      "example": "Prompt: Governments should fund railways over roads. Paraphrase: State funding should prioritise rail networks rather than road expansion.",
+      "headline": "Để không bí ý ở Task 2 và bắt kịp Paraphrase ở Listening/Reading, hãy kết hợp 6 lăng kính đời sống với 3 công thức đổi cách diễn đạt học trên lớp.",
+      "example": "Đề: People should be fined for not recycling. Paraphrase: Authorities should impose financial penalties on residents who fail to sort waste.",
       "points": [
-        "Quét nhanh 6 lăng kính thực tế: Tiền bạc, Sức khỏe, Thời gian, Kỹ năng, Xã hội và Môi trường để chọn 2 ý dễ giải thích nhất.",
-        "Paraphrase tự nhiên bằng cách đổi loại từ hoặc đổi câu chủ động sang bị động, thay vì thay từng chữ bằng từ hiếm trong từ điển."
+        "Quét nhanh 6 lăng kính thực tế: Tiền bạc, Sức khỏe, Thời gian, Kỹ năng, Xã hội và Môi trường để chọn 2 lý do dễ giải thích nhất.",
+        "Nắm 3 cách Paraphrase cốt lõi: dùng từ đồng nghĩa (stunning), phủ định của từ trái nghĩa (not expensive = cheap) và dùng ví dụ cụ thể (dogs, cats = pets)."
       ]
     },
     "step2": {
       "rows": [
         [
-          "1. Từ đồng nghĩa quen",
-          "reduce: cut / ease; children: youngsters",
+          "1. Từ đồng nghĩa",
+          "beautiful / stunning · negative effect / downside",
           "Giữ đúng sắc thái ngữ cảnh tự nhiên."
         ],
         [
-          "2. Đổi loại từ",
-          "cities grow fast: rapid urban growth",
-          "Vừa đổi cách diễn đạt vừa nâng ngữ pháp."
+          "2. Phủ định từ trái nghĩa",
+          "cheap / not expensive · different / not the same",
+          "Rất hay gặp trong Listening MCQ và Reading."
         ],
         [
-          "3. Đổi chủ động / bị động",
-          "States fund buses: Public buses are state-funded",
-          "Giúp câu mở bài linh hoạt mà không sai nghĩa."
+          "3. Ví dụ thay từ chung",
+          "animals / dogs, cats · children's menu / kid's food",
+          "Nghe ví dụ cụ thể để nối về danh từ bao quát."
         ]
       ],
       "note": "Chỉ thay từ đồng nghĩa khi bạn chắc chắn từ đó đi cùng ngữ cảnh thật; ghép từng chữ dịch sát nghĩa từ tiếng Việt rất dễ tạo cụm từ lạ tai."
     },
     "step3": {
-      "wrong": "Authorities should donate currency to construct public pathways instead of highways.",
-      "right": "Local authorities should allocate funding to expand public rail networks rather than highways.",
-      "why": "Donate là quyên góp từ thiện còn currency là tiền tệ ngoại hối, nên không hợp ngữ cảnh ngân sách nhà nước. Cụm tự nhiên là allocate funding."
+      "wrong": "Authorities should donate currency to build tall apartment towers for youngsters.",
+      "right": "Local authorities should allocate funding to construct high-rise apartment blocks for urban residents.",
+      "why": "Donate là quyên góp từ thiện còn currency là ngoại tệ; cụm tự nhiên trong ngữ cảnh chính sách đô thị là allocate funding và high-rise apartment blocks."
     },
     "step4": {
-      "b50": "Some people think working from home is good because people save money and time.",
-      "b65": "Many argue that **remote work** brings clear **financial and time-saving benefits**, especially by cutting daily commutes.",
-      "why": "Hai kỹ thuật đã dùng: đổi mệnh đề working from home thành danh từ remote work và chuyển save money and time thành cụm tính từ financial and time-saving benefits."
+      "b50": "Some people think tall buildings in big cities are good because they save land and cost less.",
+      "b65": "Many argue that **high-rise apartment blocks** offer **cost-effective housing** and help **preserve limited urban land**.",
+      "why": "Hai kỹ thuật đã dùng: đổi tall buildings sang cụm học thuật high-rise apartment blocks và gọn hóa cost less thành tính từ cost-effective housing."
     },
     "step5": {
-      "q": "Cách diễn đạt lại câu \"Companies should reduce plastic packaging.\" nào vừa sát nghĩa vừa tự nhiên nhất?",
+      "q": "Trong bài nghe, đáp án là \"cheap\" nhưng người nói lại diễn đạt là \"not expensive at all\". Đây là cách Paraphrase nào?",
       "opts": [
-        "Businesses ought to cut down on plastic packaging.",
-        "Corporations should donate fewer plastic containers.",
-        "Firms must shrink synthetic wrapping currency."
+        "Dùng nghĩa phủ định của từ trái nghĩa.",
+        "Dùng danh sách ví dụ cụ thể thay cho từ chung.",
+        "Đổi câu chủ động sang câu bị động."
       ],
       "ans": 0,
       "errCode": "W-TA",
-      "okWhy": "Chính xác: businesses và cut down on giữ trọn ý gốc với sắc thái tự nhiên trong tiếng Anh.",
-      "errWhy": "Thay từ rời rạc bằng các từ lệch ngữ cảnh như donate hay currency sẽ làm sai lệch hoàn toàn ý nghĩa câu đề."
+      "okWhy": "Chính xác: cheap tương đương not expensive là cách Paraphrase bằng phủ định của từ trái nghĩa, xuất hiện rất thường xuyên trong IELTS.",
+      "errWhy": "Not expensive đảo nghĩa của từ trái nghĩa (expensive), không phải liệt kê ví dụ hay đổi thể bị động."
     }
   },
   {
@@ -929,59 +932,59 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t1-dynamic",
     "skill": "writing",
     "part": "Task 1",
-    "shortTitle": "DYNAMIC CHARTS",
-    "title": "Bài 16. Task 1: Dynamic Charts (Có thời gian)",
-    "sub": "Viết Overview không số liệu, chọn đúng trạng từ thay đổi và giới từ to / by.",
+    "shortTitle": "DYNAMIC CHARTS (SPREADS)",
+    "title": "Bài 16. Task 1: Dynamic Charts (Spreads 1981–2007)",
+    "sub": "Viết Overview không số liệu, chọn cách gom nhóm thân bài và dùng chuẩn to / by.",
     "step1": {
-      "headline": "Để vượt Band 6.0 phần TA (hoàn thành yêu cầu đề), bài biểu đồ theo thời gian cần một đoạn Overview nêu bức tranh chung và so sánh chéo thay vì liệt kê từng năm.",
-      "example": "Overall, solar output climbed steadily over the period and overtook coal as the leading source by 2020.",
+      "headline": "Để bứt từ Band 5 lên 6+ ở biểu đồ thời gian (như bài Spreads 1981–2007 trên lớp), bạn cần một Overview rõ xu hướng chung và gom nhóm thông minh thay vì kể từng năm.",
+      "example": "Overall, while consumption of both butter and margarine declined significantly, low-fat spreads followed the opposite trend, becoming the most consumed type by 2007.",
       "points": [
-        "Đoạn Overview gồm 2 câu không chèn số liệu chi tiết: câu đầu nêu xu hướng chung (tăng hay giảm), câu sau nêu đối tượng dẫn đầu hoặc điểm đổi ngôi.",
-        "Hai đoạn thân bài nên gom nhóm theo xu hướng (nhóm tăng chung một đoạn, nhóm giảm hoặc đi ngang chung một đoạn) để dễ so sánh."
+        "Mở bài giữ tên loại biểu đồ (line graph) và tính tổng độ dài giai đoạn (over a 26-year period, from 1981 to 2007); Overview chỉ nêu xu hướng chính, không chèn số lẻ.",
+        "Hai cách gom 2 đoạn thân bài: theo Thời gian (Approach A: khi các đường cùng hướng) hoặc theo Xu hướng (Approach B: nhóm giảm đoạn 1, nhóm tăng đoạn 2)."
       ]
     },
     "step2": {
-      "svg": "<svg viewBox=\"0 0 340 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Minh họa 4 kiểu chuyển động của đường số liệu\">\n      <line x1=\"16\" y1=\"92\" x2=\"324\" y2=\"92\" stroke=\"#E2E8F0\" stroke-width=\"1.5\"/>\n      <path d=\"M24 88 L50 20\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"50\" cy=\"20\" r=\"3.5\" fill=\"#C83E37\"/>\n      <text x=\"44\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">rocketed</text>\n      <path d=\"M100 88 L142 36\" stroke=\"#1E3A5F\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"142\" cy=\"36\" r=\"3.5\" fill=\"#1E3A5F\"/>\n      <text x=\"128\" y=\"28\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">rose sharply</text>\n      <path d=\"M180 86 L200 74 L220 62 L240 50\" stroke=\"#1E3A5F\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 3\"/>\n      <circle cx=\"240\" cy=\"50\" r=\"3.5\" fill=\"#1E3A5F\"/>\n      <text x=\"212\" y=\"42\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">rose steadily</text>\n      <path d=\"M266 74 L322 72\" stroke=\"#64748B\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"322\" cy=\"72\" r=\"3.5\" fill=\"#64748B\"/>\n      <text x=\"294\" y=\"64\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\" font-weight=\"700\">remained steady</text>\n      <text x=\"44\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Tăng đột ngột</text>\n      <text x=\"128\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Mức độ mạnh</text>\n      <text x=\"212\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Nhịp đều đặn</text>\n      <text x=\"294\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Ổn định</text>\n    </svg>",
+      "svg": "<svg viewBox=\"0 0 340 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ Spreads 1981 đến 2007 theo bài học trên lớp\">\n      <line x1=\"34\" y1=\"14\" x2=\"34\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <line x1=\"34\" y1=\"90\" x2=\"322\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <text x=\"28\" y=\"20\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">160g</text>\n      <text x=\"28\" y=\"54\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">80g</text>\n      <text x=\"28\" y=\"90\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">0g</text>\n      <text x=\"42\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1981</text>\n      <text x=\"104\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1986</text>\n      <text x=\"196\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1996</text>\n      <text x=\"252\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2001</text>\n      <text x=\"308\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2007</text>\n      <path d=\"M42 26 L104 16 L196 46 L252 58 L308 66\" stroke=\"#1E3A5F\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"104\" cy=\"16\" r=\"3\" fill=\"#1E3A5F\"/>\n      <circle cx=\"308\" cy=\"66\" r=\"3\" fill=\"#1E3A5F\"/>\n      <text x=\"116\" y=\"16\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">Butter 140→160→50g</text>\n      <path d=\"M42 48 L104 46 L196 50 L252 56 L308 72\" stroke=\"#64748B\" stroke-width=\"2\" stroke-dasharray=\"5 3\" stroke-linecap=\"round\"/>\n      <circle cx=\"308\" cy=\"72\" r=\"2.8\" fill=\"#64748B\"/>\n      <text x=\"50\" y=\"43\" fill=\"#64748B\" font-size=\"9.5\">Margarine 90→40g</text>\n      <path d=\"M196 84 L252 56 L308 46\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"196\" cy=\"84\" r=\"3\" fill=\"#C83E37\"/>\n      <circle cx=\"308\" cy=\"46\" r=\"3.5\" fill=\"#C83E37\"/>\n      <text x=\"234\" y=\"38\" fill=\"#C83E37\" font-size=\"9.5\" font-weight=\"700\">Low-fat 10→85g</text>\n    </svg>",
       "rows": [
         [
-          "Mức độ thay đổi",
-          "sharply (mạnh), significantly (đáng kể), slightly (nhẹ)",
-          "Rose sharply; dropped slightly. Rocketed và plummeted đã mang nghĩa tăng giảm đột ngột nên không cần thêm trạng từ."
+          "Mức độ vs Nhịp độ",
+          "sharply / slightly (mức độ) · steadily (nhịp đều)",
+          "Butter fell steadily to 50g. Rocketed/plummeted đã chỉ độ dốc mạnh nên không ghép slightly."
         ],
         [
-          "Nhịp độ theo thời gian",
-          "steadily (đều đặn), gradually (từ từ)",
-          "Khác trục với độ dốc: steadily chỉ tốc độ ổn định qua từng giai đoạn."
+          "Approach B (Theo xu hướng)",
+          "Body 1: Butter & Margarine giảm · Body 2: Low-fat tăng",
+          "Cách nhóm mạch lạc nhất khi có đường tăng và đường giảm đối lập."
         ],
         [
-          "Giới từ con số (to / by)",
-          "rose to 50% (chạm mốc 50%) · rose by 30 percentage points (tăng thêm 30 điểm %)",
-          "Từ 20% lên 50%: chạm mốc 50% (to 50%), chênh lệch thực tế là 30 điểm phần trăm."
+          "Giới từ to vs by",
+          "rose to 85g (mốc cuối) · rose by 30 percentage points",
+          "Từ 20% lên 50%: chạm mốc 50% (to), chênh lệch là 30 điểm phần trăm (by)."
         ]
       ],
-      "note": "Tách rõ ba trục: mức độ mạnh nhẹ (sharply, slightly), nhịp độ đều hay từ từ (steadily, gradually) và giới từ mốc so với khoảng chênh lệch (to so với by)."
+      "note": "Phân biệt nhanh remain và maintain: remain đi thẳng với tính từ (remained steady), còn maintain cần danh từ phía sau (maintained a steady level)."
     },
     "step3": {
-      "wrong": "Coal usage plummeted slightly in 2015, while gas maintained steady at 20%.",
-      "right": "Coal usage dropped slightly in 2015, while gas remained steady at 20% (hoặc maintained a steady level of 20%).",
-      "why": "Plummet đã mang nghĩa giảm sâu đột ngột nên ghép với slightly sẽ tự mâu thuẫn. Còn sau maintain cần một danh từ (a steady level), trong khi remain đi thẳng với tính từ steady."
+      "wrong": "Between 1986 and 2007, butter plummeted slightly to 50g, while bus use maintained steady at 500,000.",
+      "right": "Between 1986 and 2007, butter fell steadily to 50g, while bus use remained steady at 500,000.",
+      "why": "Plummet mang nghĩa rơi thẳng đứng nên mâu thuẫn với slightly; còn sau maintain phải có danh từ, muốn đi thẳng với tính từ steady hãy dùng remain."
     },
     "step4": {
-      "b50": "In 2000, solar was 10%. In 2010, it was 30%. In 2020, it went up to 60% and was bigger than coal.",
-      "b65": "Solar output **rose steadily from 10% in 2000 to 30% in 2010**, **before climbing sharply to 60% in 2020** and overtaking coal.",
-      "why": "Hai kỹ thuật đã dùng: gộp hai mốc năm đầu bằng mẫu from A to B và nối giai đoạn sau bằng cụm before + V-ing để tránh liệt kê ba câu rời rạc."
+      "b50": "Low-fat spreads started in 1996 at 10g. In 2001 it was bigger than margarine. In 2007 it went up to 85g.",
+      "b65": "Low-fat spreads, which only appeared in 1996, **rose rapidly**, **overtaking** margarine around 2001 and **reaching over 85 grams** by 2007.",
+      "why": "Hai kỹ thuật đã dùng: gộp mốc xuất hiện bằng mệnh đề quan hệ không xác định (which only appeared) và nối hai cột mốc sau bằng cụm V-ing (overtaking, reaching)."
     },
     "step5": {
-      "q": "Thị phần xe điện tăng từ mức 20% năm 2015 lên mức 50% năm 2025. Câu nào dùng đúng giới từ và đơn vị?",
+      "q": "Thị phần xe đạp ở London tăng từ mức 20% lên mức 50%. Câu nào dùng đúng giới từ và đơn vị?",
       "opts": [
-        "Electric car share rose by 50% between 2015 and 2025.",
-        "Electric car share rose to 50%, an increase of 30 percentage points.",
-        "Electric car share plummeted slightly to 50% in 2025."
+        "Bicycle share rose by 50% between 1990 and 2020.",
+        "Bicycle share rose to 50%, an increase of 30 percentage points.",
+        "Bicycle share plummeted slightly to 50% in 2020."
       ],
       "ans": 1,
       "errCode": "W-TA",
       "okWhy": "Chính xác: chạm mốc cuối dùng to 50%, và khoảng tăng từ 20% lên 50% là 30 điểm phần trăm (30 percentage points).",
-      "errWhy": "Chữ by đi với mức chênh lệch chứ không đi với mốc cuối 50%, và plummet mang nghĩa giảm sâu nên không dùng cho xu hướng tăng."
+      "errWhy": "Chữ by đi với khoảng chênh lệch chứ không đi với mốc cuối 50%, và plummet mang nghĩa giảm sâu nên không dùng cho xu hướng tăng."
     }
   },
   {
@@ -990,58 +993,59 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t1-static",
     "skill": "writing",
     "part": "Task 1",
-    "shortTitle": "STATIC CHARTS",
-    "title": "Bài 17. Task 1: Static Charts (Một mốc thời gian)",
-    "sub": "Dùng ngôn ngữ so sánh và phân hạng khi biểu đồ không có trục thời gian.",
+    "shortTitle": "STATIC CHARTS (CORE 2)",
+    "title": "Bài 17. Task 1: Static Charts (Thoái hóa đất & Chi tiêu 1968–2018)",
+    "sub": "So sánh thứ hạng tĩnh, phân biệt 2 chiến lược nhóm thân bài và tránh động từ tăng giảm.",
     "step1": {
-      "headline": "Khi biểu đồ chỉ chụp dữ liệu trong một năm duy nhất (hoặc không có năm), bạn không có cơ sở để nói số liệu tăng hay giảm mà cần tập trung so sánh thứ hạng.",
-      "example": "In 2022, housing was by far the largest expense in Japan, at 35%, compared with just 12% for entertainment.",
+      "headline": "Theo quy tắc cốt lõi trên lớp, khi biểu đồ chỉ chụp một thời điểm (như biểu đồ tròn Thoái hóa đất) hoặc hai mốc đứng tách biệt (1968 và 2018), hãy tập trung so sánh thay vì kể xu hướng.",
+      "example": "Overall, over-grazing was the leading cause of degraded farmland at 35%, while other factors made up only 7%.",
       "points": [
-        "Thay toàn bộ động từ xu hướng (increase, drop, climb) bằng ngôn ngữ so sánh hơn, so sánh nhất và tỷ lệ gấp bội.",
-        "Gom hai đoạn thân bài theo nhóm hạng mục cao nhất (đoạn 1) và nhóm trung bình, thấp nhất (đoạn 2) để người đọc dễ theo dõi."
+        "Chiến lược 1 (1 mốc như Pie Chart): xếp hạng từ cao nhất đến thấp nhất (Over-grazing 35%, Tree clearance 30%, Over-cultivation 28%, Other 7%).",
+        "Chiến lược 2 (2 ảnh chụp như Chi tiêu 1968 và 2018): Body 1 gom các mục cao hơn ở 2018 (Leisure, Housing), Body 2 gom mục cao hơn ở 1968 (Food, Clothing) và mục giữ nguyên (7%)."
       ]
     },
     "step2": {
+      "svg": "<svg viewBox=\"0 0 340 100\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ tĩnh Thoái hóa đất nông nghiệp Cambridge 8\">\n      <text x=\"12\" y=\"14\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">NGUYÊN NHÂN THOÁI HÓA ĐẤT (1 MỐC · SO SÁNH THỨ HẠNG)</text>\n      <text x=\"12\" y=\"34\" fill=\"#0F172A\" font-size=\"10\" font-weight=\"700\">Over-grazing</text>\n      <rect x=\"116\" y=\"23\" width=\"175\" height=\"14\" rx=\"3\" fill=\"#C83E37\"/>\n      <text x=\"298\" y=\"34\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">35%</text>\n      <text x=\"12\" y=\"54\" fill=\"#0F172A\" font-size=\"10\">Tree clearance</text>\n      <rect x=\"116\" y=\"43\" width=\"150\" height=\"14\" rx=\"3\" fill=\"#1E3A5F\"/>\n      <text x=\"273\" y=\"54\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">30%</text>\n      <text x=\"12\" y=\"74\" fill=\"#0F172A\" font-size=\"10\">Over-cultivation</text>\n      <rect x=\"116\" y=\"63\" width=\"140\" height=\"14\" rx=\"3\" fill=\"#1E3A5F\" opacity=\"0.72\"/>\n      <text x=\"263\" y=\"74\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">28%</text>\n      <text x=\"12\" y=\"94\" fill=\"#64748B\" font-size=\"10\">Other reasons</text>\n      <rect x=\"116\" y=\"83\" width=\"35\" height=\"14\" rx=\"3\" fill=\"#94A3B8\"/>\n      <text x=\"158\" y=\"94\" fill=\"#64748B\" font-size=\"10\" font-weight=\"700\">7%</text>\n    </svg>",
       "rows": [
         [
-          "So sánh tỷ lệ",
-          "twice / three times as much as · nearly double",
-          "Country A spent nearly twice as much on health as Country B."
+          "So sánh tỷ lệ gấp bội",
+          "more than three times · twice the figure for",
+          "Leisure in 2018 (25%) was over three times its 1968 share (8%)."
         ],
         [
-          "Nêu tỷ trọng",
-          "accounted for · made up · stood at",
-          "Food accounted for 28% of spending in Italy."
+          "Nêu tỷ trọng chuẩn",
+          "accounted for · made up · represented",
+          "Food accounted for 33% of weekly income in 1968."
         ],
         [
-          "Phân hạng rõ ràng",
-          "ranked first · followed by · the lowest share",
-          "Rent ranked first at 40%, followed by transport at 22%."
+          "Phân hạng & Giữ nguyên",
+          "ranked first · followed by · remained the same at",
+          "Household goods remained the same in both years, at 7%."
         ]
       ],
-      "note": "Trước khi đặt bút viết Task 1, hãy nhìn trục ngang hoặc tiêu đề xem có bao nhiêu mốc năm: một năm duy nhất dùng mẫu so sánh tĩnh, từ hai năm trở lên mới dùng động từ xu hướng."
+      "note": "Dùng ngôn ngữ so sánh tĩnh (accounted for, stood at, twice as high as) thay cho rose/fell giúp tránh lỗi suy diễn đường diễn biến giữa hai mốc rời."
     },
     "step3": {
-      "wrong": "In 2020, spending on food increased to 32%, while spending on books dropped to 6%.",
-      "right": "In 2020, spending on food stood at 32%, which was more than five times higher than the figure for books, at 6%.",
-      "why": "Biểu đồ chỉ có duy nhất năm 2020 nên không hề có số liệu năm trước để biết tăng hay giảm. Dùng stood at và so sánh gấp 5 lần phản ánh đúng bản chất dữ liệu."
+      "wrong": "In 1968, spending on food increased sharply to 33%, while spending on fuel dropped steadily to 6%.",
+      "right": "In 1968, food accounted for the largest share of weekly income at 33%, whereas fuel stood at just 6%.",
+      "why": "Tại một mốc năm duy nhất (1968), không có số liệu năm trước đó để kết luận tăng hay giảm; cần dùng accounted for và stood at để so sánh."
     },
     "step4": {
-      "b50": "In 2022, Country A spent 40% on food and 10% on leisure. Country B spent 20% on food.",
-      "b65": "In 2022, food **accounted for 40%** of spending in Country A, **twice the figure** for Country B, whereas leisure **made up only 10%**.",
-      "why": "Hai kỹ thuật đã dùng: đổi cấu trúc lặp spent X% bằng accounted for và chèn cụm đồng vị twice the figure để so sánh ngay trong cùng một câu."
+      "b50": "In 1968 food was 33% and leisure was 8%. In 2018 food was 18% and leisure was 25%.",
+      "b65": "In 1968, food **accounted for a third** of weekly spending, **compared with** just 18% in 2018, **whereas** leisure **was over three times higher** in 2018 at 25%.",
+      "why": "Hai kỹ thuật đã dùng: đổi 33% thành phân số a third kết hợp compared with, rồi đối chiếu hạng mục Leisure bằng tỷ lệ over three times higher."
     },
     "step5": {
-      "q": "Đề cho bảng chi tiêu của 4 quốc gia trong riêng năm 2021. Câu nào phù hợp với dạng biểu đồ tĩnh này?",
+      "q": "Đề cho biểu đồ tròn về 4 nguyên nhân thoái hóa đất nông nghiệp toàn cầu trong một mốc duy nhất. Câu nào phù hợp với dạng biểu đồ tĩnh này?",
       "opts": [
-        "France spent the highest proportion on healthcare, at 26%, followed closely by Germany at 24%.",
-        "France experienced a sharp rise in healthcare spending to 26% in 2021.",
-        "Healthcare spending in Italy fell dramatically to 14% in 2021."
+        "Over-grazing accounted for the highest share at 35%, followed closely by tree clearance at 30%.",
+        "Over-grazing experienced a sharp rise to 35%, while tree clearance rose gradually to 30%.",
+        "Other reasons fell dramatically to 7% over the period."
       ],
       "ans": 0,
       "errCode": "W-TA",
       "okWhy": "Chính xác: dùng cấu trúc so sánh nhất và thứ hạng followed closely by mà không tự suy diễn xu hướng tăng giảm.",
-      "errWhy": "Khi biểu đồ chỉ có một mốc năm 2021, các cụm như sharp rise hay fell dramatically là thiếu cơ sở dữ liệu."
+      "errWhy": "Khi biểu đồ chỉ chụp một thời điểm duy nhất, các động từ diễn biến như sharp rise hay fell dramatically là thiếu cơ sở dữ liệu."
     }
   },
   {
@@ -1292,59 +1296,59 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t2-opinion",
     "skill": "writing",
     "part": "Task 2",
-    "shortTitle": "OPINION ESSAY",
-    "title": "Bài 22. Task 2: Opinion (Giữ lập trường nhất quán)",
-    "sub": "Nêu rõ quan điểm từ mở bài và phát triển mỗi thân bài theo chuỗi P-E-E.",
+    "shortTitle": "OPINION ESSAY (CORE 2)",
+    "title": "Bài 22. Task 2: Opinion Essay (Phạt tái chế & Mở bài 3 bước)",
+    "sub": "Viết Mở bài 3 bước chuẩn Core 2 và triển khai thân bài theo khung P-E-E + Result.",
     "step1": {
-      "headline": "Với đề \"To what extent do you agree or disagree?\", điểm TR (trả lời đúng trọng tâm đề) phụ thuộc lớn vào việc bạn giữ nguyên một lập trường rõ ràng từ đầu đến cuối.",
-      "example": "I largely agree with this view because public transit lowers commuting costs and eases urban air pollution.",
+      "headline": "Với đề Opinion trên lớp (như phạt tiền hộ gia đình không tái chế rác), bạn cần nêu rõ lập trường từ Mở bài 3 bước và giữ nguyên lập trường đó đến cuối bài.",
+      "example": "Some people think that households should be fined for not recycling waste. I completely agree with this view because fines create immediate motivation and reduce landfill pressure.",
       "points": [
-        "Mở bài 2 câu gọn: câu 1 diễn đạt lại đề bài, câu 2 nêu thẳng lập trường kèm hai lý do chính cho hai đoạn thân bài.",
-        "Mỗi đoạn thân bài chỉ đào sâu 1 luận điểm duy nhất theo 4 mắt xích: Luận điểm (Point), Giải thích (Explain), Ví dụ (Example) và Hệ quả (Result)."
+        "Mở bài 3 bước chuẩn Core 2: (1) Paraphrase đề bằng \"Some people think that...\", (2) Nêu lập trường rõ (\"I completely agree / strongly disagree\"), (3) Kèm sẵn 2 lý do (\"because... and...\").",
+        "Mỗi đoạn thân bài đào sâu đúng 1 luận điểm theo chuỗi 4 mắt xích: Point (ý chính), Explain (giải thích), Example (ví dụ gần gũi) và Result (hệ quả)."
       ]
     },
     "step2": {
       "svg": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn mắt xích triển khai đoạn thân bài P-E-E + Result\">\n      <rect x=\"8\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"45\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">1. Point</text>\n      <text x=\"45\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Luận điểm</text>\n      <rect x=\"92\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"129\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">2. Explain</text>\n      <text x=\"129\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Giải thích</text>\n      <rect x=\"176\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"213\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">3. Example</text>\n      <text x=\"213\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Ví dụ gần</text>\n      <rect x=\"260\" y=\"16\" width=\"72\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"296\" y=\"38\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">4. Result</text>\n      <text x=\"296\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Hệ quả</text>\n    </svg>",
       "rows": [
         [
-          "1. Point (Câu chủ đề)",
-          "Firstly, investing in buses lowers daily costs for commuters.",
-          "Nêu thẳng 1 ý chính của đoạn."
+          "1. Point (Ý chính)",
+          "Firstly, financial penalties motivate families to sort waste.",
+          "Bám đúng lý do 1 đã báo ở mở bài."
         ],
         [
           "2. Explain (Giải thích)",
-          "This is because monthly passes cost far less than fuel and parking.",
-          "Làm rõ cơ chế vì sao ý đó đúng."
+          "This is because people pay closer attention when money is involved.",
+          "Làm rõ cơ chế tác động trực tiếp."
         ],
         [
           "3. Example + Result",
-          "For instance, office workers in metro cities save hours each week. As a result, family budgets become less strained.",
-          "Chứng minh bằng ví dụ gần gũi rồi chốt hệ quả."
+          "For instance, cities with bin fines see cleaner recycling. As a result, less rubbish enters landfills.",
+          "Đưa ví dụ thực tế rồi chốt hệ quả."
         ]
       ],
-      "note": "Thà giải thích sâu và thuyết phục cho một lý do trong 100 từ còn hơn liệt kê ba bốn lý do ngắn cụt lủn mà không có ví dụ."
+      "note": "Giữ nguyên một lập trường xuyên suốt: nếu Mở bài viết I completely agree thì Kết bài tóm lại đúng lập trường đồng ý hoàn toàn, không đổi sang partly agree."
     },
     "step3": {
-      "wrong": "Mở bài: \"I completely agree that exams should be banned.\" Kết bài: \"In conclusion, exams have both good and bad sides, so I partly agree.\"",
-      "right": "Mở bài: \"I firmly agree that continuous assessment is fairer than final exams.\" Kết bài: \"In conclusion, I strongly believe ongoing coursework evaluates students more accurately.\"",
-      "why": "Đổi lập trường từ đồng ý hoàn toàn ở mở bài sang đồng ý một phần ở kết bài làm người đọc không biết quan điểm thật của bạn là gì."
+      "wrong": "Mở bài: \"I completely agree that residents should be fined.\" Kết bài: \"In conclusion, fines have good and bad sides, so I partly agree.\"",
+      "right": "Mở bài: \"I completely agree that fines encourage recycling.\" Kết bài: \"In conclusion, I strongly believe financial penalties are an effective way to promote waste sorting.\"",
+      "why": "Đổi lập trường từ đồng ý hoàn toàn ở Mở bài sang đồng ý một phần ở Kết bài làm bài luận tự mâu thuẫn về quan điểm (TR)."
     },
     "step4": {
-      "b50": "Public transport is good because it is cheap and helps the environment and reduces traffic.",
-      "b65": "Expanding public transit **alleviates financial pressure** on workers. **This is because** a monthly rail pass costs far less than fuel and parking, **allowing** households to save more for essentials.",
-      "why": "Hai kỹ thuật đã dùng: tách riêng một luận điểm về tài chính thay vì gom ba ý vào một câu, rồi nối giải thích bằng This is because và mệnh đề kết quả allowing."
+      "b50": "Fining people for not recycling is good because nobody likes losing money and the city gets cleaner.",
+      "b65": "**Imposing financial penalties** encourages households to sort rubbish properly. **This is because** a direct fine creates a clear **financial incentive**, **resulting in** lower landfill waste.",
+      "why": "Hai kỹ thuật đã dùng: tách riêng một luận điểm về động lực tài chính thay vì gom hai ý vào một câu, rồi nối cơ chế bằng This is because và cụm kết quả resulting in."
     },
     "step5": {
-      "q": "Vì sao mỗi đoạn thân bài Task 2 nên tập trung đào sâu một luận điểm chính thay vì liệt kê bốn lý do khác nhau?",
+      "q": "Theo khung Core 2, Mở bài chuẩn 3 bước của dạng Opinion Essay cần bao gồm những thành phần nào?",
       "opts": [
-        "Vì liệt kê nhiều ý không đủ chỗ để giải thích cơ chế và đưa ví dụ, khiến lập luận bị nông.",
-        "Vì bài thi IELTS chỉ cho phép viết tối đa hai câu cho mỗi đoạn thân bài.",
-        "Vì đưa nhiều ý sẽ làm số từ vượt quá giới hạn tối đa của bài luận."
+        "Diễn đạt lại đề bài, nêu rõ lập trường đồng ý hay không đồng ý, và giới thiệu ngắn hai lý do chính.",
+        "Kể một câu chuyện cá nhân dài, liệt kê ba ví dụ và để dành quan điểm tới đoạn Kết bài.",
+        "Viết câu hỏi tu từ, giữ thái độ trung lập không chọn bên nào và chép lại nguyên văn đề."
       ],
       "ans": 0,
       "errCode": "W-TA",
-      "okWhy": "Chính xác: đào sâu một ý theo chuỗi P-E-E + Result giúp lập luận chặt chẽ và thuyết phục hơn hẳn kiểu liệt kê.",
-      "errWhy": "Task 2 không có giới hạn số từ tối đa; điều giám khảo đánh giá cao là mức độ phát triển sâu sắc của từng luận điểm."
+      "okWhy": "Chính xác: Mở bài 3 bước giúp giám khảo nắm ngay lập trường và lộ trình hai đoạn thân bài ngay từ đầu.",
+      "errWhy": "Không để dành quan điểm tới Kết bài hay chép nguyên đề; cần paraphrase, chọn lập trường rõ và báo trước hai lý do."
     }
   },
   {
@@ -1415,13 +1419,13 @@ window.IELTS_DECK_42 = (function () {
     "part": "Task 2",
     "shortTitle": "OUTWEIGH ESSAY",
     "title": "Bài 24. Task 2: Do the Advantages Outweigh the Disadvantages?",
-    "sub": "Phân bổ độ sâu bất đối xứng để chứng minh bên nào nặng ký hơn.",
+    "sub": "Phân bổ độ sâu bất đối xứng để chứng minh bên nào nặng ký hơn (ví dụ Online Education).",
     "step1": {
-      "headline": "Từ \"outweigh\" có nghĩa là đặt hai mặt lên bàn cân xem bên nào lớn hơn. Do đó, bài viết cần phân tích cả mặt lợi lẫn mặt hại nhưng làm rõ một bên áp đảo hơn.",
-      "example": "Although remote work can cause mild isolation, its gains in time and cost savings clearly outweigh this drawback.",
+      "headline": "Từ \"outweigh\" yêu cầu đặt hai mặt lên bàn cân xem bên nào lớn hơn. Với chủ đề Học trực tuyến (Lesson 5), bạn cần phân tích đủ cả hai mặt nhưng làm rõ một bên vượt trội.",
+      "example": "Although online learning can limit face-to-face interaction, its flexible schedule and cost savings clearly outweigh this drawback.",
       "points": [
         "Tránh viết hai đoạn thân bài dài và mạnh ngang nhau rồi đột ngột kết luận một bên lớn hơn, vì lập luận sẽ thiếu sức thuyết phục.",
-        "Đặt mặt yếu hơn ở Thân bài 1 (1 ý ngắn gọn kèm giọng nhượng bộ Admittedly) và dành Thân bài 2 dài, sâu hơn cho mặt bạn chọn là lớn hơn."
+        "Đặt mặt yếu hơn ở Thân bài 1 (1 hạn chế ngắn kèm Admittedly) và dành Thân bài 2 dài, sâu hơn cho mặt bạn chọn là lớn hơn."
       ]
     },
     "step2": {
@@ -1434,29 +1438,29 @@ window.IELTS_DECK_42 = (function () {
         ],
         [
           "Thân bài 1 (Mặt nhẹ hơn)",
-          "Admittedly, one notable drawback is that...",
-          "Nêu 1 hạn chế thực tế rồi thu hẹp phạm vi bằng câu giảm nhẹ."
+          "Admittedly, online study may cause eye strain or social isolation.",
+          "Thừa nhận 1 hạn chế thực tế rồi thu hẹp phạm vi."
         ],
         [
           "Thân bài 2 (Mặt nặng hơn)",
-          "Nevertheless, these concerns are outweighed by two major benefits.",
+          "Nevertheless, these drawbacks are outweighed by global access and cost savings.",
           "Dành hai luận điểm chắc chắn để nghiêng hẳn cán cân."
         ]
       ],
-      "note": "Sử dụng tín hiệu nhượng bộ ở đầu Thân bài 1 (Admittedly) và tín hiệu chuyển trọng tâm ở đầu Thân bài 2 (Nevertheless, these drawbacks are outweighed by...) giúp mạch cân bằng rõ ràng."
+      "note": "Sử dụng cặp tín hiệu Admittedly ở đầu Thân bài 1 và Nevertheless, these drawbacks are outweighed by... ở đầu Thân bài 2 giúp cán cân so sánh rất rõ ràng."
     },
     "step3": {
-      "wrong": "Thân bài 1 viết 3 tác hại cực nặng trong 140 từ. Thân bài 2 viết 1 lợi ích ngắn trong 70 từ. Kết bài: \"Advantages outweigh disadvantages.\"",
-      "right": "Thân bài 1 thừa nhận 1 hạn chế ngắn gọn (~80 từ). Thân bài 2 phân tích sâu 2 lợi ích dài hạn (~115 từ) rồi chốt lại lợi ích vượt trội hơn.",
+      "wrong": "Thân bài 1 viết 3 tác hại cực nặng của học online trong 140 từ. Thân bài 2 viết 1 lợi ích ngắn trong 70 từ. Kết bài: \"Advantages outweigh disadvantages.\"",
+      "right": "Thân bài 1 thừa nhận ngắn gọn 1 hạn chế (~80 từ). Thân bài 2 phân tích sâu 2 lợi ích dài hạn (~115 từ) rồi chốt lại lợi ích vượt trội hơn.",
       "why": "Sức nặng nội dung của hai đoạn thân bài phải khớp với câu trả lời ở mở bài và kết bài; nếu phần tác hại viết dài gấp đôi lợi ích thì kết luận sẽ thiếu thuyết phục."
     },
     "step4": {
-      "b50": "Online shopping has some bad points like delivery wait. It also has good points like cheap prices.",
-      "b65": "**Admittedly**, online shopping involves waiting for delivery; **nevertheless**, this minor inconvenience is **outweighed by** lower prices and wider product choice.",
-      "why": "Hai kỹ thuật đã dùng: gắn từ nhượng bộ Admittedly cho mặt yếu và dùng động từ is outweighed by để chốt thẳng cán cân so sánh."
+      "b50": "Online classes have some bad points like fewer friends. They also have good points like studying at home cheaply.",
+      "b65": "**Admittedly**, online study lacks face-to-face interaction; **nevertheless**, this drawback is **outweighed by** a flexible learning schedule and eliminated commuting costs.",
+      "why": "Hai kỹ thuật đã dùng: gắn từ nhượng bộ Admittedly cho mặt yếu và dùng động từ is outweighed by để chốt thẳng cán cân kèm cụm từ chuẩn Lesson 5."
     },
     "step5": {
-      "q": "Nếu bạn chọn quan điểm \"Lợi ích vượt trội hơn tác hại\", bố cục thân bài nào thuyết phục nhất?",
+      "q": "Nếu bạn chọn quan điểm \"Lợi ích của học trực tuyến vượt trội hơn tác hại\", bố cục thân bài nào thuyết phục nhất?",
       "opts": [
         "Chỉ viết hai đoạn nói về lợi ích và bỏ qua hoàn toàn phần tác hại.",
         "Viết Thân bài 1 phân tích kỹ ba tác hại lớn, còn Thân bài 2 nêu ngắn một lợi ích.",
@@ -1594,15 +1598,15 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p1-gap-fill",
     "skill": "reading",
     "part": "Passage 1",
-    "shortTitle": "GAP FILL ĐIỀN TỪ",
-    "title": "Bài 27. Reading: Điền từ (Note / Table / Summary)",
-    "sub": "Đoán loại từ trước khi đọc và giữ nguyên dạng từ khớp giới hạn chữ.",
+    "shortTitle": "NOTE COMPLETION (CBI)",
+    "title": "Bài 27. Reading: Điền từ Note Completion (City Brands Index)",
+    "sub": "Đoán loại từ trước khi đọc và giữ nguyên dạng từ khớp giới hạn chữ (Lesson 3).",
     "step1": {
-      "headline": "Đa số câu điền từ trong Passage 1 đi theo đúng thứ tự bài đọc. Bước quyết định tốc độ và độ chính xác là đoán loại từ cần điền trước khi tìm trong văn bản.",
-      "example": "Question: \"Pandas rely on a ________ diet.\" (Cần tính từ đứng trước danh từ diet: tìm từ tương ứng như \"bamboo-based\" hoặc \"vegetarian\").",
+      "headline": "Đa số câu điền từ trong Passage 1 (như bài City Brands Index trên lớp) đi theo đúng thứ tự bài đọc. Bước quyết định tốc độ là đoán loại từ cần điền trước khi quét bài.",
+      "example": "CBI (ONE WORD OR A NUMBER): \"looks at the way cities are marketed like ________.\" Bài đọc: \"...as if they were products.\" Đáp án: products.",
       "points": [
-        "Kiểm tra kỹ giới hạn từ in hoa ở đầu đề (như ONE WORD ONLY hoặc NO MORE THAN TWO WORDS) trước khi chép đáp án.",
-        "Nhìn hai chữ ngay trước và sau chỗ trống để đoán loại từ (danh từ số ít hay số nhiều, tính từ hay động từ) và chép nguyên dạng từ bài đọc."
+        "Kiểm tra kỹ giới hạn từ in hoa ở đầu đề (như ONE WORD OR A NUMBER) để biết có được viết số (50) hoặc danh từ số nhiều (categories) hay không.",
+        "Nhìn hai chữ ngay trước chỗ trống để đoán loại từ (danh từ, con số hay động từ nguyên mẫu sau to) và chép nguyên dạng từ bài đọc."
       ]
     },
     "step2": {
@@ -1610,42 +1614,42 @@ window.IELTS_DECK_42 = (function () {
         [
           "Trước chỗ trống là a / an",
           "Cần danh từ đếm được số ít",
-          "\"a sudden ________\" đòi hỏi danh từ không có đuôi -s."
+          "\"produced every ________\" cần danh từ số ít: year."
         ],
         [
-          "Trước chỗ trống là many / several",
+          "Trước chỗ trống là số / six",
           "Cần danh từ số nhiều (-s / -es)",
-          "\"several local ________\" nhắc bạn kiểm tra đuôi số nhiều."
+          "\"divided into six ________\" gợi ý số nhiều: categories."
         ],
         [
-          "Có chữ and / or ngay cạnh",
-          "Song song cùng loại từ",
-          "\"cheap and ________\" gợi ý chỗ trống là một tính từ."
+          "Trước chỗ trống là to",
+          "Cần động từ nguyên mẫu",
+          "\"places people want to ________\" khớp động từ: live."
         ]
       ],
-      "note": "Không tự ý đổi loại từ trong bài đọc (như đổi động từ sang danh từ); hãy tìm chính xác từ đã khớp sẵn ngữ pháp với câu hỏi."
+      "note": "Không tự ý đổi loại từ hoặc cắt đuôi -s của từ gốc trong bài đọc; hãy chọn đúng từ đã khớp sẵn ngữ pháp của câu ghi chú."
     },
     "step3": {
-      "wrong": "Đề giới hạn ONE WORD ONLY. Bài đọc ghi \"a severe drought\". Thí sinh chép \"severe drought\" hoặc đổi thành \"droughts\".",
-      "right": "Chép duy nhất từ \"drought\" để vừa khớp giới hạn một từ vừa khớp mạo từ \"a\" có sẵn trong câu hỏi.",
-      "why": "Viết thừa một từ vượt giới hạn hoặc tự thêm đuôi số nhiều làm lệch ngữ pháp câu hỏi sẽ không được tính điểm."
+      "wrong": "Đề CBI giới hạn ONE WORD OR A NUMBER. Bài đọc ghi \"six different categories\". Thí sinh chép \"different categories\" hoặc cắt thành \"category\".",
+      "right": "Chép duy nhất từ \"categories\" để vừa khớp giới hạn một từ vừa khớp con số \"six\" đứng ngay phía trước.",
+      "why": "Viết thừa một từ vượt giới hạn hoặc tự cắt đuôi -s làm sai ngữ pháp sau chữ six đều không được tính điểm."
     },
     "step4": {
-      "b50": "Đọc câu hỏi rồi quét từng chữ giống hệt trong bài đọc, dễ bỏ lỡ câu chứa đáp án khi từ khóa đã được đổi cách diễn đạt.",
-      "b65": "Question: \"Early ships **lacked accurate** ________.\" Passage: \"Seventeenth-century vessels **had no reliable** **navigation tools**.\"",
-      "why": "Hai kỹ thuật đã dùng: đoán trước cần cụm danh từ sau accurate, sau đó bắt cặp đồng nghĩa (lacked accurate tương ứng had no reliable) để khoanh thẳng đáp án."
+      "b50": "Đọc câu hỏi rồi quét từng chữ giống hệt trong bài đọc, dễ bỏ lỡ khi bài đổi cách diễn đạt.",
+      "b65": "CBI Note: \"useful for local ________.\" Passage: \"The index is **especially valuable** to **city governments**.\" (ONE WORD): **governments**.",
+      "why": "Hai kỹ thuật đã dùng: đoán trước cần danh từ chỉ nhóm người sau local, sau đó nối cặp đồng nghĩa useful với valuable để khoanh thẳng từ governments."
     },
     "step5": {
-      "q": "Giới hạn đề bài là ONE WORD ONLY. Câu hỏi: \"The desert birds depend on ________ to survive winter.\" Bài đọc: \"These birds rely heavily on stored seeds during cold months.\" Bạn điền từ nào?",
+      "q": "Giới hạn: ONE WORD OR A NUMBER. Câu hỏi bài Happy Planet Index: \"Costa Rica scored high in the ________ survey.\" Bài đọc: \"The survey conducted in 2008 ranked Costa Rica first among 143 nations.\" Bạn điền gì?",
       "opts": [
-        "stored seeds",
-        "seeds",
-        "seed"
+        "in 2008",
+        "2008",
+        "143 nations"
       ],
       "ans": 1,
       "errCode": "R-V",
-      "okWhy": "Chính xác: \"seeds\" giữ nguyên dạng từ bài đọc, khớp ngữ pháp sau depend on và đúng giới hạn một từ.",
-      "errWhy": "Stored seeds có hai từ nên vượt giới hạn ONE WORD ONLY, còn tự cắt đuôi -s thành seed sẽ không đúng nguyên dạng trong văn bản."
+      "okWhy": "Chính xác: \"2008\" nằm gọn trong giới hạn một con số và khớp vị trí bổ nghĩa trước chữ survey.",
+      "errWhy": "In 2008 có thêm giới từ thừa làm sai ngữ pháp sau mạo từ the, còn 143 nations chỉ số lượng quốc gia chứ không phải tên đợt khảo sát."
     }
   },
   {
@@ -1654,58 +1658,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p1-short-answer",
     "skill": "reading",
     "part": "Passage 1",
-    "shortTitle": "SHORT ANSWER",
-    "title": "Bài 28. Reading: Trả lời ngắn đúng trọng tâm từ để hỏi",
-    "sub": "Gạch chân từ để hỏi (What, Who, How many) và bỏ sạch từ thừa.",
+    "shortTitle": "SHORT ANSWER (LESSON 4)",
+    "title": "Bài 28. Reading & Listening: Trả lời ngắn và bẫy giới hạn từ",
+    "sub": "Gạch chân từ để hỏi, tính đúng giới hạn số + từ và chú ý bẫy chữ or.",
     "step1": {
-      "headline": "Ở dạng trả lời ngắn, lỗi đáng tiếc nhất là tìm đúng câu chứa thông tin nhưng chép thừa giới từ hoặc trả lời lệch loại thông tin từ để hỏi yêu cầu.",
-      "example": "Question: \"What caused the bridge to collapse?\" Passage: \"Heavy flooding weakened the pillars.\": Đáp án gọn: \"heavy flooding\".",
+      "headline": "Ở dạng trả lời ngắn (như bài Library Services và Crime Report trên lớp), lỗi hay gặp nhất là chép thừa giới từ hoặc thiếu một vế khi người nói dùng chữ or.",
+      "example": "Library (NO MORE THAN TWO WORDS AND/OR A NUMBER): \"How long can a recalled book be kept?\" Đáp án hợp lệ: \"7 working days\" (1 số + 2 từ).",
       "points": [
-        "Khoanh tròn từ để hỏi đầu câu (Who cần người, Where cần nơi chốn, When cần thời gian, How many cần con số) trước khi dò bài.",
-        "Lược bỏ mạo từ hoặc giới từ thừa (như by, in, of) để giữ đúng giới hạn NO MORE THAN TWO/THREE WORDS."
+        "Khoanh tròn từ để hỏi (Who, Where, What, How long) và lưu ý một con số + hai từ vẫn hợp lệ trong giới hạn TWO WORDS AND/OR A NUMBER.",
+        "Bẫy chữ or (như bài Crime Report): nhân chứng nói \"blue or green eyes\" thì phải ghi đủ cả hai màu \"blue or green\" mới trọn ý."
       ]
     },
     "step2": {
       "rows": [
         [
-          "Who / Which group",
-          "Chép tên người hoặc nhóm đối tượng",
-          "local farmers / Roman engineers"
+          "Số + Từ vẫn hợp lệ",
+          "7 working days · 0800 666 000",
+          "Con số không bị tính vào giới hạn số từ nếu đề ghi AND/OR A NUMBER."
         ],
         [
-          "What + danh từ",
-          "Chép đúng vật, nguyên nhân hoặc công cụ",
-          "volcanic ash / wooden frames"
+          "Bỏ mạo từ / giới từ thừa",
+          "opposite the museum (3 từ)",
+          "Cắt gọn chữ thừa để giữ đúng hạn mức 2 hoặc 3 từ."
         ],
         [
-          "Where / When",
-          "Bỏ giới từ in / on nếu đề chỉ hỏi tên nơi hoặc năm",
-          "northern Spain / 1894"
+          "Bẫy liệt kê & chữ or",
+          "music groups · blue or green",
+          "Không chép lại mục đề đã in sẵn (như theatre) và giữ đủ cả hai màu sau or."
         ]
       ],
-      "note": "Từ nối bằng dấu gạch ngang (như low-cost hoặc long-term) được tính là một từ duy nhất trong bài thi IELTS Reading."
+      "note": "Từ ghép có dấu gạch ngang (như low-cost, well-known) được tính là một từ duy nhất trong bài thi IELTS."
     },
     "step3": {
-      "wrong": "Giới hạn: NO MORE THAN TWO WORDS. Câu hỏi: \"What damaged the wooden bridge?\" Thí sinh chép: \"by winter storms\".",
-      "right": "Chép gọn: \"winter storms\".",
-      "why": "Câu hỏi đã hỏi trực tiếp tác nhân (What), nên thêm giới từ by vừa thừa nghĩa vừa làm đáp án lên 3 từ, vượt giới hạn cho phép."
+      "wrong": "Giới hạn: NO MORE THAN THREE WORDS. Câu hỏi Crime Report: \"What colour were the suspect's eyes?\" Nhân chứng: \"blue or green\". Thí sinh chỉ ghi \"blue\".",
+      "right": "Ghi đầy đủ: \"blue or green\".",
+      "why": "Nhân chứng không chắc mắt màu xanh dương hay xanh lá nên câu trả lời chỉ ghi một màu bị thiếu thông tin quan trọng."
     },
     "step4": {
-      "b50": "Đọc câu dài trong bài rồi chép cả cụm bốn năm chữ cho chắc chắn, dẫn tới vượt giới hạn từ.",
-      "b65": "Passage: \"The library was eventually **funded by** a group of **retired merchants**.\" Question: \"Who financed the library?\": **retired merchants**.",
-      "why": "Hai kỹ thuật đã dùng: nối từ đồng nghĩa financed với funded by để định vị nhanh, rồi chỉ giữ cụm danh từ chỉ người (retired merchants) khớp chữ Who."
+      "b50": "Đọc câu dài rồi chép nguyên cụm bốn năm chữ cho yên tâm, dẫn tới vượt giới hạn từ.",
+      "b65": "Library Services: \"A fine is charged for **overdue books**.\" Crime Report: \"It happened **opposite the museum**, where **loud music** was playing.\"",
+      "why": "Hai kỹ thuật đã dùng: tách đúng cụm danh từ cốt lõi (overdue books, loud music) và cắt sạch động từ thừa để nằm gọn trong giới hạn ba từ."
     },
     "step5": {
-      "q": "Giới hạn: NO MORE THAN TWO WORDS. Câu hỏi: \"Where were the ancient coins first discovered?\" Bài đọc: \"The silver coins were initially uncovered inside an abandoned cave.\" Đáp án nào hợp lệ nhất?",
+      "q": "Giới hạn: NO MORE THAN TWO WORDS AND/OR A NUMBER. Câu hỏi: \"How long do borrowers have to return a recalled book?\" Băng đọc: \"You must bring it back within 7 working days.\" Đáp án nào hợp lệ nhất?",
       "opts": [
-        "inside an abandoned cave",
-        "abandoned cave",
-        "silver coins"
+        "within 7 working days",
+        "7 working days",
+        "a week of working days"
       ],
       "ans": 1,
       "errCode": "DQ",
-      "okWhy": "Chính xác: \"abandoned cave\" trả lời đúng từ để hỏi Where và nằm gọn trong giới hạn hai từ.",
-      "errWhy": "Inside an abandoned cave có 4 từ nên vượt giới hạn, còn silver coins trả lời cho What chứ không phải Where."
+      "okWhy": "Chính xác: \"7 working days\" gồm 1 con số và 2 từ, vừa đủ nghĩa vừa khớp hoàn toàn giới hạn đề.",
+      "errWhy": "Within 7 working days có 3 từ + 1 số (vượt giới hạn 2 từ), còn a week of working days dài 5 từ và tự đổi từ gốc."
     }
   },
   {
@@ -1719,7 +1723,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Kiểm chứng bằng chứng trực tiếp trong văn bản thay vì suy diễn ngoài đời.",
     "step1": {
       "headline": "Sự nhầm lẫn giữa FALSE và NOT GIVEN thường đến từ việc dùng kiến thức ngoài đời để tự đoán thêm. Mọi phán đoán đều chỉ dựa vào đúng câu dẫn chứng trong bài.",
-      "example": "Passage: \"Vertical farms mainly grow leafy greens.\" Statement: \"Vertical farms produce staple grains like wheat.\": NOT GIVEN (bài chỉ nói chủ yếu trồng rau, không phủ định hay khẳng định việc trồng lúa mì).",
+      "example": "Bài Rice & Global Warming: Bài chỉ nêu giống lúa SUSIBA2 giảm khí mê-tan, không hề nói nông dân châu Á đã trồng đại trà. Câu hỏi về mức độ phổ biến là NOT GIVEN.",
       "points": [
         "TRUE: bài đọc chứa ý trùng khớp với câu hỏi, thường được diễn đạt lại bằng từ đồng nghĩa.",
         "FALSE: bài đọc đưa ra thông tin trái ngược trực tiếp (lệch con số, ngược chiều so sánh, hoặc phủ định rõ ràng)."
@@ -1753,7 +1757,7 @@ window.IELTS_DECK_42 = (function () {
     },
     "step4": {
       "b50": "Thấy câu hỏi có các chữ \"vertical farms\" và \"herbs\" giống bài đọc nên chọn ngay TRUE mà bỏ qua chữ \"only\".",
-      "b65": "Passage: \"Vertical farms **currently grow** herbs **rather than** wheat.\" Statement: \"Vertical farms are **unable to** grow wheat in the future.\": **NOT GIVEN**.",
+      "b65": "Passage: \"Vertical farms **currently grow** herbs **rather than** wheat.\" Statement: \"Vertical farms are **unable to** grow wheat in the future.\" Đáp án: **NOT GIVEN**.",
       "why": "Hai kỹ thuật đã dùng: tách riêng hai vế thông tin (hiện tại đang trồng gì so với khả năng tương lai) và kiểm tra xem bài có bác bỏ khả năng tương lai hay không."
     },
     "step5": {
@@ -1813,7 +1817,7 @@ window.IELTS_DECK_42 = (function () {
     },
     "step4": {
       "b50": "Đọc thấy nửa đầu câu có cụm \"will solve food shortages\" trùng câu hỏi nên chọn ngay YES.",
-      "b65": "Passage: \"Tech firms promise AI will replace teachers, **a prediction that ignores** the emotional support children need.\": Quan điểm tác giả: **NO**.",
+      "b65": "Passage: \"Tech firms promise AI will replace teachers, **a prediction that ignores** the emotional support children need.\" Quan điểm tác giả: **NO**.",
       "why": "Hai kỹ thuật đã dùng: tách chủ thể Tech firms khỏi tác giả và bám vào cụm đánh giá a prediction that ignores để nhận ra tác giả phản đối dự đoán đó."
     },
     "step5": {
@@ -1840,7 +1844,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Tóm ý chính cả đoạn trước khi đối chiếu danh sách tiêu đề để né bẫy tiểu tiết.",
     "step1": {
       "headline": "Tiêu đề đúng (Heading) phải bao trùm mục đích chính của cả đoạn văn, không chỉ nhắc lại một ví dụ nhỏ nằm ở giữa đoạn.",
-      "example": "Đoạn C mở bằng quan điểm cũ của giới sử học, rồi dùng \"However, new scans revealed...\" để dẫn ra phát hiện mới: Tiêu đề phải nói về sự thay đổi nhận thức.",
+      "example": "Đoạn C mở bằng quan điểm cũ của giới sử học, rồi dùng \"However, new scans revealed...\" để dẫn ra phát hiện mới. Tiêu đề đúng phải nói về sự thay đổi nhận thức.",
       "points": [
         "Nên đọc đoạn văn và tự tóm tắt mục đích đoạn trong 5–7 từ tiếng Việt trước, sau đó mới nhìn danh sách tiêu đề để tránh bị dẫn dụ bởi từ trùng lặp.",
         "Đọc kỹ câu đầu, câu cuối và đặc biệt chú ý các từ bẻ lái ở giữa đoạn như However, Yet hoặc In contrast vì ý chính thường nằm ngay phía sau."
@@ -1873,7 +1877,7 @@ window.IELTS_DECK_42 = (function () {
     },
     "step4": {
       "b50": "Đọc câu đầu đoạn thấy nói về \"ancient maps\" nên chọn ngay tiêu đề \"Why ancient maps were accurate\".",
-      "b65": "Đoạn C: \"For decades, scholars praised ancient maps. **However, satellite imaging recently exposed** major coastal errors...\": Ý chính: **Evidence challenging earlier beliefs about ancient maps**.",
+      "b65": "Đoạn C: \"For decades, scholars praised ancient maps. **However, satellite imaging recently exposed** major coastal errors...\" Ý chính: **Evidence challenging earlier beliefs about ancient maps**.",
       "why": "Hai kỹ thuật đã dùng: không dừng lại ở câu mở bài khi thấy chữ However ở câu 2, và tóm gọn chức năng cả đoạn thành việc bác bỏ nhận định cũ."
     },
     "step5": {
@@ -1900,10 +1904,10 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Khoanh toàn bộ tên riêng trước rồi đọc nối tiếp 1–2 câu xung quanh mỗi lần xuất hiện.",
     "step1": {
       "headline": "Câu hỏi Matching Features không đi theo thứ tự bài đọc, nhưng lại có ưu điểm rất lớn: tên riêng, năm tháng hoặc quốc gia cực kỳ dễ quét mắt.",
-      "example": "Đề cho danh sách 4 nhà khoa học (A–D). Quét và gạch chân toàn bộ vị trí xuất hiện của cả 4 tên trước giúp bạn đọc khu trú từng đoạn thay vì lật đi lật lại.",
+      "example": "Trong bài The Ballpoint Pen (Lesson 5), khoanh nhanh 3 mốc tên John Loud (1888), Ladislas Biro (1935) và Papermate (1950) giúp bạn nối đặc điểm cực nhanh.",
       "points": [
-        "Tên một nhà nghiên cứu có thể xuất hiện ở 2–3 đoạn khác nhau trong bài; cần kiểm tra đủ tất cả các vị trí của tên đó.",
-        "Luôn đọc thêm 1–2 câu ngay sau câu có tên riêng, vì bài đọc thường dùng đại từ (She adds, They warn) để nêu kết luận chính của họ."
+        "Tên một nhà nghiên cứu hoặc công ty có thể xuất hiện ở 2–3 đoạn khác nhau trong bài; cần kiểm tra đủ tất cả các vị trí của tên đó.",
+        "Luôn đọc thêm 1–2 câu ngay sau câu có tên riêng, vì bài đọc thường dùng đại từ (He adds, They warn) để nêu phát hiện chính của họ."
       ]
     },
     "step2": {
@@ -1933,7 +1937,7 @@ window.IELTS_DECK_42 = (function () {
     },
     "step4": {
       "b50": "Đọc từng câu hỏi một rồi quay lại dò từ đầu bài đến cuối bài 6 lần liên tiếp, tốn nhiều thời gian.",
-      "b65": "Passage: \"**Dr Patel** heads the coastal survey. **He warns that** rising salinity could cut rice yields by 20%.\": Khớp nhanh câu hỏi: \"a prediction about **reduced crop output**\".",
+      "b65": "Passage: \"**Dr Patel** heads the coastal survey. **He warns that** rising salinity could cut rice yields by 20%.\" Khớp câu hỏi: \"a prediction about **reduced crop output**\".",
       "why": "Hai kỹ thuật đã dùng: đọc nối câu chứa đại từ He warns that sau tên Dr Patel và nối từ đồng nghĩa rice yields với crop output."
     },
     "step5": {
@@ -1960,7 +1964,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Loại nhanh vế đuôi sai ngữ pháp trước khi kiểm chứng ý trong bài đọc.",
     "step1": {
       "headline": "Ở dạng Matching Sentence Endings, nửa đầu câu hỏi luôn đi theo đúng thứ tự bài đọc. Bạn có thể loại bỏ hơn nửa phương án sai chỉ bằng kiểm tra ngữ pháp nối câu.",
-      "example": "Nửa đầu: \"Higher fuel taxes encouraged factories...\" (Động từ encourage cần to + V: loại ngay các đuôi bắt đầu bằng danh từ hoặc -ing).",
+      "example": "Nửa đầu: \"Higher fuel taxes encouraged factories...\" (Động từ encourage cần to + V nên loại ngay các đuôi bắt đầu bằng danh từ hoặc -ing).",
       "points": [
         "Đọc nửa đầu câu hỏi, khoanh tên riêng hoặc từ khóa rồi xác định đúng vị trí câu trong bài đọc trước.",
         "Dùng bộ lọc kép: vế đuôi đúng phải vừa nối mượt về mặt ngữ pháp (chia số ít/nhiều, giới từ, to V) vừa khớp chính xác ý bài đọc."
@@ -1993,7 +1997,7 @@ window.IELTS_DECK_42 = (function () {
     },
     "step4": {
       "b50": "Thử ghép lần lượt cả 7 đuôi A–G vào từng câu hỏi rồi đọc đi đọc lại cả đoạn văn, dễ rối mắt.",
-      "b65": "Passage: \"Stricter **carbon levies** prompted carmakers **to invest in battery plants**.\" Stem: \"New emissions fees pushed manufacturers...\": Đuôi khớp cả ngữ pháp lẫn nghĩa: \"**to expand electric battery production**\".",
+      "b65": "Passage: \"Stricter **carbon levies** prompted carmakers **to invest in battery plants**.\" Stem: \"New emissions fees pushed manufacturers...\" Đuôi khớp: \"**to expand electric battery production**\".",
       "why": "Hai kỹ thuật đã dùng: lọc nhanh động từ pushed + O + to V để chọn nhóm đuôi bắt đầu bằng to, sau đó khớp nghĩa invest in battery plants với expand production."
     },
     "step5": {
@@ -2015,58 +2019,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p3-mcq",
     "skill": "reading",
     "part": "Passage 3",
-    "shortTitle": "MULTIPLE CHOICE",
-    "title": "Bài 34. Reading: Trắc nghiệm Passage 3 và cách loại phương án nhiễu",
-    "sub": "Đọc hiểu đoạn dẫn chứng trước, rồi loại trừ 3 bẫy nhiễu phổ biến.",
+    "shortTitle": "MULTIPLE CHOICE (LESSON 5)",
+    "title": "Bài 34. Reading: Trắc nghiệm MCQ và 3 bẫy nhiễu (Lesson 5)",
+    "sub": "Bắt đúng từ đồng nghĩa (downside), chuỗi nguyên nhân ban đầu và loại nhiễu trùng từ.",
     "step1": {
-      "headline": "Ở trắc nghiệm Passage 3, cả bốn lựa chọn A, B, C, D thường đều chứa vài từ có mặt trong bài đọc. Cách an toàn nhất là tự trả lời bằng ý của bạn trước khi nhìn đáp án.",
-      "example": "Passage: \"Although early turbines were noisy, they proved wind could power remote islands.\" (Ý chính: khẳng định tính khả thi bất chấp hạn chế ban đầu).",
+      "headline": "Qua các bài đọc Lesson 5 (Rice & Global Warming, Air Conditioning 1902, Air Disasters), đáp án đúng MCQ luôn nằm ở ý paraphrase chứ không nằm ở câu có nhiều từ trùng nhất.",
+      "example": "Bài Rice: \"What is the negative effect of growing rice?\" Bài đọc: \"The downside is that rice paddies release 17% of methane.\" (downside = negative effect).",
       "points": [
-        "Câu hỏi trắc nghiệm đi theo thứ tự bài đọc. Hãy định vị đúng đoạn chứa ý câu hỏi và nắm ý chính trước khi soi 4 phương án.",
-        "Nhận diện 3 dạng phương án nhiễu hay gặp: phóng đại bằng từ cực đoan (only, all, completely), ghép sai hai vế có thật, hoặc chỉ đúng một nửa."
+        "Đọc đoạn chứa dẫn chứng và tự trả lời bằng ý của bạn trước, sau đó mới so bốn lựa chọn A, B, C, D.",
+        "Cảnh giác bẫy chuỗi sự kiện (Sequence Trap ở bài Air Disasters): phân biệt nguyên nhân khởi phát (bulkhead tore open) với hệ quả xảy ra sau đó (hydraulics failed)."
       ]
     },
     "step2": {
       "rows": [
         [
-          "Nhiễu cực đoan",
-          "only, always, completely, entirely",
-          "Bài nói \"some\" hoặc \"partially\" nhưng đáp án nhiễu đổi thành \"all\"."
+          "Paraphrase ý chính",
+          "negative effect = downside · printing plant = factory",
+          "Willis Carrier phát minh điều hòa năm 1902 để giải quyết độ ẩm nhà in (factory)."
         ],
         [
-          "Nhiễu nửa đúng nửa sai",
-          "Vế đầu khớp bài, vế sau bịa thêm",
-          "Cần đọc hết đến dấu chấm của từng phương án trước khi chọn."
+          "Bẫy chuỗi sự kiện",
+          "Initial cause (nguyên nhân gốc) vs Later effect",
+          "Kiểm tra câu hỏi hỏi điểm khởi đầu hay hệ quả phía sau."
         ],
         [
-          "Đáp án đúng chuẩn",
-          "Diễn đạt lại trọn ý bằng từ đồng nghĩa",
-          "Thường ít dùng lại nguyên xi từ khóa bắt mắt của bài đọc."
+          "Nhiễu cực đoan / nửa đúng",
+          "only, always, completely · vế sau bịa thêm",
+          "Đọc hết đến dấu chấm của từng đáp án trước khi chốt."
         ]
       ],
-      "note": "Phương án nào nhặt y nguyên 3–4 từ khóa đặc biệt trong bài đọc lại thường là mồi nhử; hãy ưu tiên kiểm tra phương án diễn đạt lại bằng ngôn ngữ khác."
+      "note": "Phương án nhặt nguyên xi 3–4 từ bắt mắt từ bài đọc thường ghép sai mối quan hệ; hãy ưu tiên kiểm tra phương án đổi cách diễn đạt trọn ý."
     },
     "step3": {
-      "wrong": "Bài đọc: \"Early steam engines were inefficient, yet they laid the groundwork for modern rail.\" Thí sinh thấy chữ \"inefficient\" ở câu A \"completely failed to influence transport\" nên chọn A.",
-      "right": "Chọn phương án diễn đạt lại trọn ý: \"despite early flaws, they helped shape later transport systems\".",
-      "why": "Câu A chỉ bám vào nửa đầu (inefficient) rồi bẻ cong vế sau bằng từ cực đoan completely failed, ngược hẳn với vế sau chữ yet."
+      "wrong": "Bài Air Conditioning: \"Willis Carrier built the first air conditioner in 1902 to control humidity in a Brooklyn printing plant.\" Thí sinh chọn \"to cool people's homes in summer\".",
+      "right": "Chọn \"to solve a technical problem in a factory\" (printing plant được paraphrase thành factory).",
+      "why": "Máy điều hòa đầu tiên được làm cho nhà máy in ấn kiểm soát độ ẩm giấy, không phải để làm mát nhà ở."
     },
     "step4": {
       "b50": "Đọc câu hỏi rồi quét ngay 4 đáp án A, B, C, D xem đáp án nào có nhiều từ trùng bài đọc nhất để chọn.",
-      "b65": "Passage: \"The policy **reduced peak traffic**, **though** bus delays **persisted**.\": Loại phương án \"solved all transit problems\", chọn \"**achieved partial improvements in city travel**\".",
-      "why": "Hai kỹ thuật đã dùng: chú ý từ chuyển ý though cho thấy kết quả chỉ đạt một phần, từ đó loại đáp án cực đoan all và chọn bản tóm lược partial improvements."
+      "b65": "Bài Rice: \"The **downside** is that flooded rice paddies produce **17% of global methane**.\" Câu hỏi: \"**negative effect** of rice cultivation\" khớp **releasing a major greenhouse gas**.",
+      "why": "Hai kỹ thuật đã dùng: nối trực tiếp cặp từ đồng nghĩa downside với negative effect và quy chiếu methane thành greenhouse gas."
     },
     "step5": {
-      "q": "Bài đọc: \"While the first tidal dams were costly to maintain, they demonstrated that ocean currents could generate reliable electricity.\" Phương án nào phản ánh chính xác nhất ý tác giả?",
+      "q": "Bài đọc (Lesson 5): \"In 1902, Willis Carrier designed the first electrical air-conditioning unit to stop paper from expanding due to humidity at a Brooklyn printing plant.\" Mục đích ban đầu của phát minh này là gì?",
       "opts": [
-        "Early tidal dams completely eliminated the need for other power plants.",
-        "Early tidal dams failed to produce steady electricity because of maintenance costs.",
-        "Despite high upkeep expenses, early tidal dams showed ocean energy was dependable."
+        "To make residential apartments cooler during hot summers.",
+        "To reduce electricity costs for printing companies.",
+        "To solve a humidity problem inside a factory."
       ],
       "ans": 2,
       "errCode": "R-V",
-      "okWhy": "Chính xác: diễn đạt lại trọn vẹn cả hai vế nhượng bộ (costly to maintain tương ứng high upkeep expenses; reliable tương ứng dependable).",
-      "errWhy": "Phương án đầu phóng đại bằng từ cực đoan completely, còn phương án hai đảo ngược hoàn toàn kết quả của vế chính."
+      "okWhy": "Chính xác: printing plant được diễn đạt lại thành factory, khớp trực tiếp với lý do kiểm soát độ ẩm giấy in.",
+      "errWhy": "Bài đọc không nói về làm mát căn hộ hay giảm tiền điện; mục đích ban đầu là xử lý độ ẩm trong nhà máy in."
     }
   },
   {
@@ -2075,58 +2079,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "listening-p1-distractor",
     "skill": "listening",
     "part": "Part 1",
-    "shortTitle": "PART 1 BẪY TỰ SỬA",
-    "title": "Bài 35. Listening Part 1: Bắt thông tin cuối sau bẫy tự sửa",
-    "sub": "Nghe trọn vẹn câu chốt và chú ý tín hiệu đính chính của người nói.",
+    "shortTitle": "PART 1 BẪY TỰ SỬA (CORE 1)",
+    "title": "Bài 35. Listening Part 1: Bẫy tự sửa, thì và số (Collins & Lesson 4)",
+    "sub": "Nghe trọn câu chốt sau tín hiệu đính chính, phân biệt -teen/-ty và tầng trệt Anh–Anh.",
     "step1": {
-      "headline": "Listening Part 1 là phần dễ ghi điểm ổn định nhất, nhưng người nói thường cố tình đưa ra một con số hay ngày giờ ban đầu rồi lập tức tự sửa lại.",
-      "example": "Audio: \"Let us book for 14 July. Oh, sorry, my flight lands late that evening, so make it 16 July instead.\": Đáp án: 16 July.",
+      "headline": "Trong bài nghe trên lớp (Collins Unit 1 và Homestay Interview), người nói thường đưa một ngày, môn thể thao hay phương tiện cũ rồi lập tức đính chính ngay sau đó.",
+      "example": "Audio: \"Is that the 23rd of July? No, that is Saturday, so it must be the 24th.\" (Ngày đúng: 24th July).",
       "points": [
-        "Khi vừa nghe thấy con số hoặc tên đầu tiên, ghi nháp nhẹ và tiếp tục nghe hết câu đề phòng người nói đổi ý.",
-        "Cảnh giác ngay khi tai nghe thấy các tín hiệu bẻ lái quen thuộc: oh sorry, actually, wait a second, though, instead."
+        "Bẫy quá khứ & từ chối (Homestay Interview): \"I joined handball, then stopped. Now I play tennis\" và \"The bus is always late, so I take the train.\"",
+        "Chú ý ba chi tiết Anh–Anh: số -teen nhấn âm cuối (thir-TEEN) khác -ty nhấn âm đầu (THIR-ty); số 0 đọc là oh; tầng trệt là ground floor."
       ]
     },
     "step2": {
       "rows": [
         [
           "Tín hiệu tự sửa",
-          "Oh sorry / Actually / Wait / Instead",
-          "Thông tin đúng nằm ngay phía sau các từ đính chính này."
+          "No, wait / Actually / Stopped / Now I...",
+          "Thông tin hiện hành nằm ngay sau tín hiệu đính chính."
         ],
         [
-          "Cặp số dễ nghe nhầm",
-          "13 vs 30 · 14 vs 40 · 15 vs 50",
-          "Số -teen nhấn âm cuối kéo dài; số -ty nhấn mạnh âm đầu."
+          "Cặp số -teen vs -ty",
+          "13 (thir-TEEN) vs 30 (THIR-ty)",
+          "Số -teen kéo dài âm cuối; số -ty nhấn mạnh và gọn ở âm đầu."
         ],
         [
-          "Đánh vần tên & mã",
-          "double L · capital B · oh (số 0)",
-          "Luôn kiểm tra kỹ chữ cái dễ lẫn như A/E/I và G/J."
+          "Đánh vần & Tầng Anh–Anh",
+          "G-E-O-double F-R-E-Y · 0 = oh · ground floor",
+          "Kiểm tra chữ double + ký tự và số tầng tính từ ground floor."
         ]
       ],
-      "note": "Trong 30 giây đọc trước đề Part 1, hãy ghi nhanh bên cạnh mỗi chỗ trống xem bạn sắp nghe số điện thoại, ngày tháng, giá tiền hay tên riêng."
+      "note": "Trong 30 giây đọc trước đề Part 1, hãy ghi nhanh bên cạnh mỗi chỗ trống loại thông tin cần nghe: ngày tháng, môn thể thao, phương tiện hay tên riêng."
     },
     "step3": {
-      "wrong": "Audio: \"The membership fee used to be £45, though from this month it has gone up to £52.\" Thí sinh viết vội £45 rồi chuyển mắt sang câu sau.",
-      "right": "Ghi £52 vì cụm used to be chỉ mức giá cũ, còn từ though dẫn vào mức phí hiện hành.",
-      "why": "Bỏ dở vế sau câu thoại khiến bạn ghi đúng con số cũ đã hết hiệu lực."
+      "wrong": "Homestay Interview: \"I used to play handball at school, but I stopped. Now I play tennis every weekend.\" Thí sinh nghe chữ handball đầu tiên nên điền luôn handball.",
+      "right": "Ghi \"tennis\" vì handball chỉ là thói quen cũ đã dừng (stopped), còn hiện tại là Now I play tennis.",
+      "why": "Dừng tập trung ngay khi nghe thấy môn thể thao đầu tiên làm bạn bỏ lỡ động từ phủ định stopped ở vế kế tiếp."
     },
     "step4": {
-      "b50": "Nghe thấy số đầu tiên là chốt đáp án ngay và ngừng tập trung vào phần còn lại của lượt thoại.",
-      "b65": "Audio: \"We first reserved **Room 14**, **actually** the projector there is broken, so we **moved to Room 40**.\": Bắt tín hiệu **actually** để chốt **Room 40**.",
-      "why": "Hai kỹ thuật đã dùng: chờ qua từ khóa đính chính actually và nghe rõ trọng âm đầu của forty để không nhầm với fourteen."
+      "b50": "Nghe thấy phương tiện hoặc ngày đầu tiên là chốt ngay đáp án, bỏ qua phần lý do từ chối phía sau.",
+      "b65": "Homestay Interview: \"I tried taking **the bus**, **but it is always late**, so I usually **catch the train** instead.\" Chốt đáp án: **train**.",
+      "why": "Hai kỹ thuật đã dùng: chờ qua từ bẻ lái but kèm lý do từ chối (always late) và chốt đúng danh từ nằm sau cụm so ... instead."
     },
     "step5": {
-      "q": "Audio: \"Our workshop was originally set for Tuesday the 12th, but the hall is being painted, so we have shifted it to Thursday the 14th.\" Bạn điền ngày nào cho buổi hội thảo?",
+      "q": "Audio (Collins Unit 1): \"Let us book the flight for Saturday the 23rd of July. Oh wait, the conference starts on Monday, so flying on Sunday the 24th is much better.\" Bạn điền ngày nào?",
       "opts": [
-        "14th",
-        "12th",
-        "Tuesday"
+        "24th July",
+        "23rd July",
+        "Saturday"
       ],
       "ans": 0,
       "errCode": "AT",
-      "okWhy": "Chính xác: cụm originally set chỉ lịch cũ, còn phần sau chữ so chốt lịch chính thức là ngày 14.",
-      "errWhy": "Ngày 12 và thứ Ba là lịch ban đầu đã bị dời vì phòng đang sơn sửa."
+      "okWhy": "Chính xác: ngày 23 và thứ Bảy là dự tính ban đầu; sau tín hiệu Oh wait, người nói chốt ngày 24 tháng 7.",
+      "errWhy": "Cần nghe hết câu qua tín hiệu đính chính Oh wait để lấy ngày cuối cùng được thống nhất."
     }
   },
   {
@@ -2135,15 +2139,15 @@ window.IELTS_DECK_42 = (function () {
     "alias": "listening-p2-maps",
     "skill": "listening",
     "part": "Part 2",
-    "shortTitle": "PART 2 MAPS",
-    "title": "Bài 36. Listening Part 2: Định hướng bản đồ không lạc vị trí",
-    "sub": "Bám chặt điểm xuất phát và di chuyển ngón tay theo hướng đi của người nói.",
+    "shortTitle": "PART 2 MAPS & BOOKSHOP",
+    "title": "Bài 36. Listening Part 2: Định hướng bản đồ và vị trí (Bookshop)",
+    "sub": "Bám điểm xuất phát, phân biệt phía trước/sau và nghe kỹ cụm chỉ hướng.",
     "step1": {
-      "headline": "Trong Listening Part 2 dạng Bản đồ, chỉ cần lơ đãng một khúc rẽ là bạn dễ lạc mất 2–3 câu liền kề. Chìa khóa là giữ vững điểm xuất phát và hướng mặt nhìn.",
-      "example": "Audio: \"From the main gate, walk straight past the pond; the café is on your left, directly opposite the fountain.\"",
+      "headline": "Trong Listening Part 2 (như bài Bookshop Departments hay sơ đồ khu cắm trại PS Camping trên lớp), người nói thường mô tả vị trí theo lối đi từ cửa vào hoặc khu trung tâm.",
+      "example": "Bookshop: \"Stationery is right at the back so customers walk through the shop, while newspapers are right at the front for quick visits.\"",
       "points": [
-        "Trước khi băng chạy, tìm ngay mũi tên \"You are here\" hoặc cổng chính (Main Entrance) và xem sẵn vị trí các điểm mốc đã có tên.",
-        "Nắm chắc các cụm vị trí cốt lõi hay xuất hiện: opposite (đối diện bên kia đường), adjacent to (nằm sát cạnh), bend/corner (khúc cua)."
+        "Trước khi băng chạy, tìm ngay cửa chính (Main Entrance / Front) và các mốc đã có tên (central areas, reception) để giữ định hướng.",
+        "Nắm chắc cụm vị trí cốt lõi: opposite (đối diện bên kia lối đi), adjacent to (sát cạnh), at the back / front, in the central areas."
       ]
     },
     "step2": {
@@ -2151,20 +2155,20 @@ window.IELTS_DECK_42 = (function () {
         [
           "Đi thẳng & Rẽ",
           "go straight ahead · take the first turning on the left",
-          "Dùng đầu bút hoặc ngón tay di chuyển theo đúng lộ trình."
+          "Dùng đầu bút di chuyển theo đúng lộ trình người nói."
         ],
         [
           "Đối diện & Sát cạnh",
-          "directly opposite · right next to / adjacent to",
-          "Opposite luôn có con đường hoặc khoảng sân ngăn ở giữa."
+          "directly opposite · adjacent to · in the central areas",
+          "Washing machines ở bài PS Camping nằm tại the central areas."
         ],
         [
-          "Vị trí góc & cuối đường",
-          "in the far corner · just before the bridge",
-          "Nghe kỹ chữ before hay after để không dừng nhầm phía cầu."
+          "Trước / Sau / Góc",
+          "at the front · right at the back · just before the bridge",
+          "Nghe kỹ lý do vị trí để không chọn nhầm hai khu đầu cuối."
         ]
       ],
-      "note": "Mỗi câu hỏi mới trên bản đồ thường bắt đầu lại từ cổng chính hoặc từ điểm mốc lớn vừa nhắc tới, nên nếu lỡ một câu hãy lập tức bám theo mốc lớn tiếp theo."
+      "note": "Mỗi câu hỏi mới trên bản đồ thường bắt đầu lại từ cổng chính hoặc điểm mốc lớn vừa nhắc, nên nếu lỡ một câu hãy lập tức bám theo mốc lớn kế tiếp."
     },
     "step3": {
       "wrong": "Audio: \"Walk past the ticket desk, and the gift shop is on the far side of the hall, opposite the exits.\" Thí sinh chọn ô ngay cạnh quầy vé.",
@@ -2195,58 +2199,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "listening-p3-partly-agree",
     "skill": "listening",
     "part": "Part 3",
-    "shortTitle": "PART 3 THẢO LUẬN",
-    "title": "Bài 37. Listening Part 3: Nhận diện bẫy đồng ý một phần",
-    "sub": "Chờ đến câu chốt cuối cùng của cả hai sinh viên trước khi chọn đáp án.",
+    "shortTitle": "PART 3 THẢO LUẬN (CORE 1)",
+    "title": "Bài 37. Listening Part 3: Đồng ý một phần và bẫy chi tiết (Lesson 2 & 6)",
+    "sub": "Chờ câu chốt cuối cùng của hai người và cảnh giác bẫy số ngày / từ originally.",
     "step1": {
-      "headline": "Ở Listening Part 3, hai sinh viên luôn trao đổi qua lại. Khi một người nói \"Yes, that is true, but...\", ý họ thật sự muốn chốt nằm ở vế sau chữ but.",
-      "example": "Tom: \"Online surveys are quick.\" Anna: \"True, they save time, but the replies are often too brief. Let us run short interviews instead.\"",
+      "headline": "Qua các bài hội thoại trên lớp (Fashion Event, Art History Group Project, Award Dinner Caterers), người nói luôn tung ra phương án ban đầu rồi mới chỉnh lại khi trao đổi.",
+      "example": "Fashion Event: \"We booked the venue for three days, Wednesday to Friday: Wednesday is setup, so the event itself is on the next two days.\" (Đáp án: 2 days).",
       "points": [
-        "Cẩn thận với kiểu đồng ý lịch sự mở đầu (\"I see what you mean, though...\", \"Fair point, however...\") vì người nói sắp đưa ra phương án khác.",
-        "Luôn phân biệt rõ đề đang hỏi ý kiến chung của cả hai (What do BOTH agree on?) hay chỉ hỏi riêng một người (What does Anna suggest?)."
+        "Cẩn thận với kiểu đồng ý một phần (\"That is true, but...\", \"Fair point, though...\") và bẫy từ thời gian như originally (ý định ban đầu, sau đó đổi).",
+        "Trong bài Art History và Caterers, nghe rõ ai chốt cuối cùng: Mandy gợi ý hai họa sĩ, còn Beth thêm Botticelli vì phong cách khác biệt (very different)."
       ]
     },
     "step2": {
       "rows": [
         [
-          "Đồng ý một phần (chưa chốt)",
+          "Đồng ý một phần",
           "That is true, but... · Fair point, though...",
-          "Người nói sắp nêu lý do phản đối hoặc đề xuất hướng khác."
+          "Vế sau chữ but mới là lý do bác bỏ hoặc đề xuất chính."
         ],
         [
-          "Chốt đồng thuận thật",
-          "Good point, let us do that · I could not agree more",
-          "Đây mới là quyết định cuối cùng cả hai cùng đồng ý."
+          "Bẫy tổng vs phần thật",
+          "Venue 3 days = 1 day setup + 2 days event",
+          "Tách ngày chuẩn bị khỏi số ngày diễn ra sự kiện thật."
         ],
         [
-          "Thay đổi ý kiến giữa chừng",
-          "Actually, you have convinced me · Maybe we should drop X",
-          "Theo dõi xem người đề xuất ban đầu có đổi ý theo người kia không."
+          "Bẫy từ originally",
+          "Mandy originally suggested a single painter",
+          "Phân biệt ý định ban đầu với quyết định sau khi cả nhóm bàn lại."
         ]
       ],
-      "note": "Trong Part 3, đáp án đúng thường là cách diễn đạt lại ngắn gọn kết luận chung chứ ít khi lặp lại nguyên câu thoại của một người."
+      "note": "Trong Part 3, đáp án đúng thường paraphrase lại kết luận chung (ví dụ \"the structure was good\" tương đương \"organized\", \"a checklist\" tương đương \"a list of things to be done\")."
     },
     "step3": {
-      "wrong": "Mark đề xuất in thêm biểu đồ màu. Lisa đáp: \"Colour charts look nice, yet printing costs too much for our budget.\" Thí sinh nghe thấy \"look nice\" nên chọn phương án dùng biểu đồ màu.",
-      "right": "Loại phương án biểu đồ màu vì vế sau chữ yet nêu lý do vượt ngân sách.",
-      "why": "Câu khen ngắn ở đầu lượt thoại chỉ là phép lịch sự trước khi bác bỏ đề xuất đó."
+      "wrong": "Fashion Event: \"We have the hall for three days from Wednesday to Friday. Wednesday is for setting up, and the event itself runs on Thursday and Friday.\" Thí sinh chọn 3 days.",
+      "right": "Chọn 2 days vì câu hỏi hỏi thời lượng của chính sự kiện (the event itself), không tính ngày dựng sân khấu.",
+      "why": "Nghe thấy con số 3 days đầu tiên mà bỏ qua phần tách ngày dựng sân khấu là bẫy rất phổ biến ở Listening MCQ."
     },
     "step4": {
-      "b50": "Nghe một bạn sinh viên đề xuất phương án A là khoanh ngay A, bỏ lỡ lượt phản hồi của bạn còn lại.",
-      "b65": "Leo: \"We could include five case studies.\" Mia: \"**That might be too long**, what if we focus on **two detailed ones**?\" Leo: \"**Right, two is much more manageable.**\"",
-      "why": "Hai kỹ thuật đã dùng: chờ đủ lượt đáp lại thứ hai của Leo (Right, two is much more manageable) để xác nhận điểm đồng thuận cuối cùng."
+      "b50": "Nghe một sinh viên khen ý tưởng đầu tiên là chọn ngay phương án đó, bỏ lỡ lượt chốt sau cùng.",
+      "b65": "Caterers: \"Silver Service is **the cheapest**, **but** Master Caterer is **more reliable** even with a 50% **advance**, so let us **go with Master Caterer**.\"",
+      "why": "Hai kỹ thuật đã dùng: đối chiếu từ bẻ lái but sau thông tin giá rẻ và chờ đúng cụm chốt quyết định go with Master Caterer."
     },
     "step5": {
-      "q": "Đoạn thoại: Ben nói: \"Adding background music will make our presentation lively.\" Sara đáp: \"I see your point, though it might distract the examiner. Clear slides would help more.\" Ben nói: \"Fair enough, let us skip the music.\" Hai sinh viên thống nhất làm gì?",
+      "q": "Đoạn thoại (Fashion Event): Harry nói: \"We hired the hall for three days, from Wednesday to Friday.\" Christine thêm: \"Yes, Wednesday is just for setting up the stage; the fashion show itself lasts the next two days.\" Sự kiện thời trang diễn ra trong mấy ngày?",
       "opts": [
-        "Thêm nhạc nền nhẹ suốt bài thuyết trình.",
-        "Chỉ mở nhạc nền ở phần giới thiệu mở đầu.",
-        "Bỏ nhạc nền và tập trung làm slide rõ ràng hơn."
+        "3 ngày.",
+        "1 ngày.",
+        "2 ngày."
       ],
       "ans": 2,
       "errCode": "AT",
-      "okWhy": "Chính xác: Ben chấp nhận lý do của Sara và chốt bằng câu let us skip the music.",
-      "errWhy": "I see your point là câu đồng ý lịch sự mở đầu, không phải quyết định cuối cùng của hai bạn."
+      "okWhy": "Chính xác: thứ Tư chỉ để dựng sân khấu (setting up), còn bản thân sự kiện diễn ra trong hai ngày tiếp theo.",
+      "errWhy": "3 ngày là tổng thời gian thuê hội trường bao gồm cả ngày chuẩn bị, không phải số ngày diễn ra sự kiện."
     }
   },
   {
@@ -2255,58 +2259,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "listening-p4-signposting",
     "skill": "listening",
     "part": "Part 4",
-    "shortTitle": "PART 4 BÀI GIẢNG",
-    "title": "Bài 38. Listening Part 4: Bắt biển báo chuyển mục và âm cuối",
-    "sub": "Dùng từ dẫn mạch bài giảng để theo kịp 10 câu liên tiếp và kiểm tra đuôi -s/-ed.",
+    "shortTitle": "PART 4 BÀI GIẢNG (LESSON 2)",
+    "title": "Bài 38. Listening Part 4: Bài giảng học thuật, Paraphrase và đuôi -s",
+    "sub": "Theo kịp 10 câu liên tiếp bằng từ dẫn mục và kiểm tra âm cuối (Medical & Animals).",
     "step1": {
-      "headline": "Part 4 là bài giảng học thuật chạy liền 10 câu không nghỉ giữa chừng. Bạn giữ nhịp tốt nhất bằng cách bám vào tiêu đề phụ trong tờ đề và các cụm từ chuyển mục.",
-      "example": "Lecturer: \"Turning now to economic impacts, local fisheries suffered severe losses due to warmer waters.\" (Cụm Turning now to báo hiệu chuyển thẳng sang mục tiếp theo).",
+      "headline": "Ở các bài giảng trên lớp (Medical Discoveries, Animals Self-Medication và Social Contact in the UK), diễn giả luôn dùng từ dẫn mục và đổi cách diễn đạt ngay trước đáp án.",
+      "example": "Medical Discoveries: Đề ghi \"detailed pictures\"; diễn giả đọc \"hundreds of beautiful illustrations\" (Henry Gray, 1858).",
       "points": [
-        "Trong thời gian đọc đề, gạch chân các tiêu đề phụ (Background, Challenges, Solutions) và đoán loại từ cho từng chỗ trống.",
-        "Sau khi nghe xong, dành 15 giây kiểm tra chính tả và đặc biệt là đuôi số nhiều -s hoặc đuôi quá khứ -ed cho khớp ngữ pháp câu ghi chú."
+        "Bám chặt tiêu đề phụ và biển báo chuyển mục (Turning now to..., Moving on to..., Another fascinating case is...) để mắt luôn chạy khớp với tốc độ băng.",
+        "Kiểm tra kỹ đuôi số nhiều -s/-es (như \"local customs\" trong bài Social Contact) và mối nối tên riêng với phát hiện (Macaw ăn đất sét, chim chà kiến lấy formic acid)."
       ]
     },
     "step2": {
       "rows": [
         [
           "Biển báo chuyển mục",
-          "Moving on to... · Turning now to... · Another key factor is...",
-          "Báo hiệu mắt bạn cần dịch ngay xuống đầu mục tiếp theo."
+          "Moving on to... · Turning now to... · Now let us look at...",
+          "Báo hiệu mắt dịch ngay sang gạch đầu dòng kế tiếp."
         ],
         [
-          "Biển báo ví dụ / giải thích",
-          "A clear instance of this is... · In other words...",
-          "Đáp án điền từ thường xuất hiện ngay sát phía sau."
+          "Paraphrase học thuật",
+          "detailed pictures = illustrations · neutralise poisons = clay",
+          "Nghe ý chung thay vì chờ đúng từng chữ in trên đề."
         ],
         [
-          "Kiểm tra hình thái từ",
-          "many / severe / various + danh từ số nhiều",
-          "Nghe rõ âm gió /s/ hoặc dựa vào ngữ pháp câu để không sót -s."
+          "Kiểm tra âm cuối -s",
+          "learn about local customs · faced severe shortages",
+          "Không có a/an trước danh từ đếm được thì kiểm tra ngay đuôi -s."
         ]
       ],
-      "note": "Trong bài giảng, diễn giả luôn diễn đạt lại các từ quanh chỗ trống (ví dụ đề ghi \"collapsed due to\" thì băng có thể nói \"declined as a result of\"), nên hãy lắng nghe ý chung thay vì chờ từng từ giống hệt."
+      "note": "Trong bài Animals Self-Medication, dấu hiệu nhận biết động vật tự chữa bệnh là chúng chỉ ăn loại cây/đất đó vào những thời điểm nhất định (at certain times), không ăn hằng ngày."
     },
     "step3": {
-      "wrong": "Đề ghi: \"Farmers faced regular ________ during dry seasons.\" Băng đọc nhanh \"regular shortages\", thí sinh chỉ viết \"shortage\".",
-      "right": "Viết đầy đủ dạng số nhiều \"shortages\".",
-      "why": "Trước chỗ trống không có mạo từ a/an mà shortage là danh từ đếm được, nên dạng số nhiều shortages mới đúng cả âm nghe lẫn ngữ pháp."
+      "wrong": "Bài Social Contact in the UK: \"International students should learn about the language and local ________.\" Băng đọc \"local customs\", thí sinh chỉ ghi \"custom\".",
+      "right": "Viết đầy đủ dạng số nhiều \"customs\".",
+      "why": "Custom (phong tục tập quán) là danh từ đếm được và trước đó không có mạo từ a/an nên dạng số nhiều customs mới đúng cả âm nghe lẫn ngữ pháp."
     },
     "step4": {
-      "b50": "Nghe từng chữ rời rạc nên khi bị lỡ câu 34 thì hoảng và bỏ lỡ luôn các câu 35, 36.",
-      "b65": "Audio: \"**Moving on to conservation measures**, rangers installed **solar fences** to protect **endangered turtles**.\": Nghe biển báo **Moving on to** để khóa đúng mục **Conservation**.",
-      "why": "Hai kỹ thuật đã dùng: bám vào tín hiệu chuyển mục Moving on to để định vị lại ngay lập tức và dự đoán cụm danh từ sau động từ installed."
+      "b50": "Nghe từng chữ rời rạc nên khi thấy từ trên đề bị đổi sang từ đồng nghĩa thì bỏ lỡ đáp án.",
+      "b65": "Lecture: \"**Turning now to** self-medication in birds, over 200 species rub **ants** on their feathers because **formic acid** kills tiny parasites.\"",
+      "why": "Hai kỹ thuật đã dùng: bám biển báo Turning now to để khóa đúng mục nói về loài chim và nối danh từ chính ants với công dụng của formic acid."
     },
     "step5": {
-      "q": "Đề Part 4 (ONE WORD ONLY): \"The coastal town suffered repeated ________ after the dam was built.\" Băng nói: \"Following the dam construction, the town experienced several floods.\" Đáp án nào đúng chính tả và ngữ pháp?",
+      "q": "Đề Part 4 (ONE WORD ONLY): \"Newcomers can settle in faster by learning the language and local ________.\" Băng nói: \"Understanding both the language and local customs makes a huge difference.\" Đáp án nào đúng?",
       "opts": [
-        "floods",
-        "flood",
-        "several floods"
+        "customs",
+        "custom",
+        "local customs"
       ],
       "ans": 0,
       "errCode": "WF",
-      "okWhy": "Chính xác: \"floods\" giữ đúng dạng số nhiều khớp ngữ pháp (không có mạo từ a) và đúng giới hạn một từ.",
-      "errWhy": "Several floods vượt giới hạn ONE WORD ONLY, còn bỏ đuôi -s thành flood sẽ sai ngữ pháp sau tính từ repeated."
+      "okWhy": "Chính xác: \"customs\" giữ đúng dạng số nhiều theo băng nghe và khớp giới hạn ONE WORD ONLY.",
+      "errWhy": "Local customs có hai từ vượt giới hạn, còn bỏ đuôi -s thành custom sẽ thiếu âm cuối và sai ngữ pháp."
     }
   },
   {
@@ -2315,58 +2319,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "speaking-p1-then-now",
     "skill": "speaking",
     "part": "Part 1",
-    "shortTitle": "SPEAKING PART 1",
-    "title": "Bài 39. Speaking Part 1: Mở rộng câu 2–3 ý bằng khung Thời gian",
-    "sub": "Trả lời tự nhiên trong 15–20 giây bằng cách nối hiện tại với quá khứ hoặc lý do.",
+    "shortTitle": "SPEAKING PART 1 (CORE 2)",
+    "title": "Bài 39. Speaking Part 1: Khung Then–Change–Now và 3 công cụ mở ý",
+    "sub": "Trả lời tự nhiên 3–4 câu về Bạn bè, Nhà ở và Sở thích đúng bài mẫu trên lớp.",
     "step1": {
-      "headline": "Câu trả lời Part 1 chỉ vỏn vẹn một câu ngắn (\"Yes, I like coffee\") chưa cho giám khảo đủ dữ liệu ngôn ngữ. Bạn chỉ cần thêm 1–2 câu mở rộng thật tự nhiên.",
-      "example": "Yes, I am quite into coffee now. I used to avoid it at university, but since starting office work, a morning cup really helps me stay sharp.",
+      "headline": "Theo giáo án Core 2 Speaking, cách dễ nhất để thoát câu trả lời cụt 1 dòng là dùng khung Then – Change – Now hoặc 3 công cụ: Kể chuyện ngắn, Hỏi WH và Kết hợp.",
+      "example": "Friends: \"Not as much as I would like, to be honest. Back in high school, I used to hang out with friends daily. Since I started working, we meet up once or twice a month.\"",
       "points": [
-        "Khung dễ áp dụng nhất cho người đi làm là so sánh Trước kia và Hiện tại (used to + V cho quá khứ, chuyển sang hiện tại bằng but nowadays...).",
-        "Với câu hỏi lạ mà bạn không hứng thú, hãy trả lời thẳng thắn rồi đưa lý do ngắn gọn thay vì cố bịa câu chuyện phức tạp."
+        "Mở đầu thẳng vào câu hỏi, lùi về quá khứ bằng used to, đánh dấu bước ngoặt bằng Since I started..., rồi chốt thói quen hiện tại bằng these days / tend to.",
+        "Ghi nhớ cụm động từ thể thao (Lesson 6): play + bóng/đối kháng (tennis, chess), do + cá nhân (gymnastics, yoga), go + đuôi -ing (swimming, skiing)."
       ]
     },
     "step2": {
       "rows": [
         [
-          "1. Trả lời thẳng",
-          "Yes, quite a lot / Not really, to be honest.",
-          "Đi thẳng vào câu hỏi trong 3 giây đầu."
+          "1. Trả lời + Then",
+          "Not as much as I would like. Back in high school, I used to...",
+          "Đưa thẳng câu trả lời và thì quá khứ vào câu đầu."
         ],
         [
-          "2. So sánh quá khứ",
-          "I used to..., though back then...",
-          "Tự động đưa thêm thì quá khứ và cấu trúc used to."
+          "2. Bước ngoặt (Change)",
+          "But since I started working, we have all become much busier...",
+          "Tự động nâng điểm ngữ pháp bằng Hiện tại hoàn thành."
         ],
         [
-          "3. Chốt hiện tại / lý do",
-          "Nowadays, I tend to... because...",
-          "Giữ độ dài vừa vặn 2–3 câu, khoảng 15–20 giây."
+          "3. Hiện tại (Now) + Sở thích",
+          "So these days we meet up... / Outdoor walks do wonders for me.",
+          "Dùng cụm B2 tự nhiên: do wonders for, be inclined towards."
         ]
       ],
-      "note": "Part 1 là cuộc trò chuyện khởi động tự nhiên; tránh học thuộc đoạn mở đầu quá trang trọng hay kể lan man dài tới một phút."
+      "note": "Ba công cụ mở rộng Part 1 trên lớp: (1) Narrative kể nhanh Then–Change–Now, (2) WH trả lời Who/Where/When/Why, hoặc (3) Mix kết hợp cả hai trong 20–30 giây."
     },
     "step3": {
-      "wrong": "Giám khảo: \"Do you enjoy cooking?\" Thí sinh đáp cụt: \"Yes, I like cooking because it is good.\" rồi im lặng.",
-      "right": "Đáp 3 câu gọn: \"Yes, I really enjoy it these days. I used to order takeout almost every night, but cooking simple meals now saves money and helps me unwind after work.\"",
-      "why": "Mở rộng thêm quá khứ và lợi ích thực tế giúp câu trả lời tự nhiên, đủ độ dài và thể hiện được đa dạng thì động từ."
+      "wrong": "Giám khảo: \"Do you like sports?\" Thí sinh đáp: \"Yes, I play swimming and I do football because it is good.\"",
+      "right": "Đáp chuẩn động từ & khung thời gian: \"Quite a lot, actually. I used to play football every weekend at university, though these days I go swimming to unwind after a hectic workday.\"",
+      "why": "Swimming đi với go (go swimming) còn football đi với play (play football), đồng thời mở rộng bằng khung Then–Change–Now tự nhiên hơn."
     },
     "step4": {
-      "b50": "Do you like reading? Yes, I like reading books. I read every week. Books are interesting.",
-      "b65": "Actually, I have become much more into reading lately. I **used to** spend my evenings scrolling on my phone, **whereas now** I read for twenty minutes before bed to unwind.",
-      "why": "Hai kỹ thuật đã dùng: đổi cấu trúc lặp I like sang have become into và mở rộng câu bằng cặp đối chiếu thời gian used to với whereas now."
+      "b50": "Do you prefer a house or an apartment? I prefer a flat because it is near my work and has nice facilities.",
+      "b65": "To be honest, I **am more inclined towards** residing in a flat, mainly because it sits **within walking distance of** my office and offers **modern amenities**.",
+      "why": "Hai kỹ thuật đã dùng: nâng động từ prefer thành be inclined towards và thay cụm B1 near/nice facilities bằng within walking distance of và modern amenities."
     },
     "step5": {
-      "q": "Giám khảo hỏi Part 1 về chủ đề bạn ít quan tâm: \"Do you like watching space documentaries?\" Phản xạ nào tự nhiên và hiệu quả nhất?",
+      "q": "Câu trả lời Part 1 nào dùng đúng động từ thể thao (play / do / go) và mở rộng tự nhiên theo khung Then–Change–Now?",
       "opts": [
-        "Im lặng vài giây rồi nói ngắn gọn: \"No, I do not like space.\"",
-        "Trả lời thẳng: \"Not really, to be honest. I used to read about planets as a kid, but nowadays I prefer practical shows about travel or food.\"",
-        "Học thuộc một đoạn diễn văn dài hai phút về lịch sử ngành vũ trụ."
+        "Yes, I like sports. I play swimming every week.",
+        "Actually, I used to play basketball in college, but since starting work, I mostly go jogging in the park because it does wonders for my stress.",
+        "I do football and go gymnastics every morning for two minutes."
       ],
       "ans": 1,
       "errCode": "S-F",
-      "okWhy": "Chính xác: trả lời trung thực, nối mượt quá khứ với sở thích hiện tại trong đúng 2–3 câu gọn gàng.",
-      "errWhy": "Trả lời cụt 1 câu thiếu dữ liệu chấm điểm, còn đọc thuộc đoạn văn dài sẽ thiếu tự nhiên và sai nhịp Part 1."
+      "okWhy": "Chính xác: dùng chuẩn play basketball, go jogging, kết hợp mượt Then–Change–Now và cụm B2 does wonders for.",
+      "errWhy": "Swimming/jogging đi với go, football/basketball đi với play và gymnastics đi với do."
     }
   },
   {
@@ -2375,59 +2379,59 @@ window.IELTS_DECK_42 = (function () {
     "alias": "speaking-p2-narrative",
     "skill": "speaking",
     "part": "Part 2",
-    "shortTitle": "SPEAKING PART 2",
-    "title": "Bài 40. Speaking Part 2: Kể chuyện liền mạch 2 phút theo 4 chặng",
-    "sub": "Dùng 60 giây ghi từ khóa cho 4 chặng câu chuyện để nói trôi chảy không bí ý.",
+    "shortTitle": "SPEAKING PART 2 (SHOW, DON'T TELL)",
+    "title": "Bài 40. Speaking Part 2: 4 chặng kể chuyện và Show, Don't Tell",
+    "sub": "Kể khoảnh khắc sống động như bài mẫu Ms Hoa thay vì liệt kê tính từ rời rạc.",
     "step1": {
-      "headline": "Nhiều người bị hết ý ở giây thứ 45 vì trả lời từng gạch đầu dòng trên thẻ đề như bản khai lý lịch. Chuyển sang kể một câu chuyện 4 chặng giúp bạn nói trọn 2 phút dễ dàng.",
-      "example": "Chặng 1 (Bối cảnh): \"This happened two years ago during a busy quarter at work...\": Chặng 2 (Diễn biến): Chặng 3 (Cao trào): Chặng 4 (Cảm nhận).",
+      "headline": "Giáo án Lesson 8 và Core 2 chỉ ra sự khác biệt lớn nhất giữa Band 5 và Band 6.5 ở Part 2: đừng chỉ liệt kê tính từ (\"kind, helpful\"), hãy kể một cảnh thật chứng minh điều đó (Show, Don't Tell).",
+      "example": "Bài mẫu Ms Hoa: Thay vì chỉ nói \"she was patient\", hãy kể \"when I froze during a presentation, she stayed 20 minutes after class to practise with me.\"",
       "points": [
-        "Trong 1 phút chuẩn bị, chỉ viết 8–10 từ khóa ngắn cho 4 chặng thay vì cố viết câu hoàn chỉnh.",
-        "Nếu chợt quên một từ tiếng Anh giữa chừng, dùng ngay cách giải thích vòng (paraphrasing) thay vì đứng im cố lục trí nhớ."
+        "Bốn chặng chuẩn trên lớp cho trọn 2 phút: 1. Set the scene (bối cảnh), 2. The story (kể 1 tình huống cụ thể), 3. The feeling (cảm xúc lúc đó), 4. Why it matters (ý nghĩa đến nay).",
+        "Trong 60 giây chuẩn bị, chỉ ghi 8–10 từ khóa cho 4 chặng và nâng tính từ quen: kind thành considerate, friendly thành approachable, calm thành level-headed."
       ]
     },
     "step2": {
-      "svg": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn chặng kể chuyện Speaking Part 2\">\n      <path d=\"M24 70 C80 68, 130 52, 196 22 C236 22, 274 48, 316 58\" stroke=\"#C83E37\" stroke-width=\"2.5\" fill=\"none\"/>\n      <circle cx=\"28\" cy=\"70\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"42\" y=\"86\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">1. Bối cảnh (20s)</text>\n      <circle cx=\"112\" cy=\"54\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"120\" y=\"72\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">2. Diễn biến (35s)</text>\n      <circle cx=\"196\" cy=\"22\" r=\"4.5\" fill=\"#C83E37\"/>\n      <text x=\"196\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">3. Cao trào (40s)</text>\n      <circle cx=\"312\" cy=\"57\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"286\" y=\"78\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">4. Cảm nhận (25s)</text>\n    </svg>",
+      "svg": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn chặng kể chuyện Speaking Part 2 trên lớp\">\n      <path d=\"M24 70 C80 68, 130 52, 196 22 C236 22, 274 48, 316 58\" stroke=\"#C83E37\" stroke-width=\"2.5\" fill=\"none\"/>\n      <circle cx=\"28\" cy=\"70\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"48\" y=\"86\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">1. Set the scene</text>\n      <circle cx=\"116\" cy=\"54\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"122\" y=\"72\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">2. The story</text>\n      <circle cx=\"196\" cy=\"22\" r=\"4.5\" fill=\"#C83E37\"/>\n      <text x=\"196\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">3. The feeling</text>\n      <circle cx=\"312\" cy=\"57\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"284\" y=\"78\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">4. Why it matters</text>\n    </svg>",
       "rows": [
         [
-          "1. Bối cảnh (20 giây)",
-          "Khi nào, ở đâu, với ai",
-          "Đặt câu mở đầu bằng quá khứ đơn rõ ràng."
+          "1. Set the scene (20s)",
+          "Ai / Ở đâu / Khi nào",
+          "I would like to talk about Ms Hoa, my university lecturer two years ago."
         ],
         [
-          "2. Diễn biến (35 giây)",
-          "Chuyện gì dẫn tới sự việc chính",
-          "Kể 2 chi tiết nhỏ bằng quá khứ tiếp diễn (was working, were preparing)."
+          "2. The story (50s)",
+          "Show, Don't Tell bằng 1 cảnh thật",
+          "Once I froze mid-speech, and she stayed 20 minutes after class to coach me."
         ],
         [
-          "3. Cao trào & 4. Bài học (65 giây)",
-          "Khoảnh khắc đáng nhớ và cảm nhận hiện tại",
-          "Nêu cảm xúc cụ thể và bài học bạn rút ra đến bây giờ."
+          "3. Feeling & 4. Why it matters (50s)",
+          "Cảm xúc & Ảnh hưởng dài lâu",
+          "I felt relieved and grateful; her approachable style still shapes how I speak today."
         ]
       ],
-      "note": "Ba gạch đầu dòng trên thẻ đề chỉ là gợi ý hỗ trợ chứ không bắt buộc phải trả lời theo đúng thứ tự; chỉ cần bạn bám đúng chủ đề chính của thẻ."
+      "note": "Nếu chợt quên một từ tiếng Anh giữa bài nói, mô tả vòng công dụng của vật đó bằng từ đơn giản ngay lập tức thay vì im lặng đứng hình."
     },
     "step3": {
-      "wrong": "Quên từ \"electric kettle\" (ấm đun siêu tốc) giữa bài nói nên dừng hẳn 6 giây để cố nhớ từ chính xác.",
-      "right": "Diễn đạt vòng tự nhiên ngay lập tức: \"a small kitchen device that boils water in a couple of minutes\" rồi nói tiếp mạch chuyện.",
-      "why": "Khả năng diễn đạt vòng khi quên từ giúp giữ độ trôi chảy (Fluency) ổn định, tốt hơn nhiều so với việc đứng hình im lặng."
+      "wrong": "Bài mẫu A (liệt kê tính từ): \"Ms Hoa is very kind, friendly, nice, helpful and calm. She is a good teacher and I really like her.\" (Hết ý ở giây thứ 40).",
+      "right": "Bài mẫu B (Show, Don't Tell): \"She is remarkably approachable and considerate. I still remember freezing during a class talk, and she stayed 20 minutes afterward to help me rebuild my confidence.\"",
+      "why": "Một cảnh chuyện cụ thể vừa chứng minh tính cách thật hơn vừa giúp bạn kéo dài bài nói tự nhiên trọn 2 phút."
     },
     "step4": {
-      "b50": "I want to talk about a trip to Da Lat. I went with my friends. It was cold. We ate hotpot. I felt happy.",
-      "b65": "I would like to describe a weekend trip to Da Lat that I took two years ago. **While we were hiking** up a misty hill, it suddenly poured, **which turned out to be** the most memorable part of the trip.",
-      "why": "Hai kỹ thuật đã dùng: nối bối cảnh bằng quá khứ tiếp diễn (While we were hiking) và tạo điểm nhấn câu chuyện bằng mệnh đề quan hệ which turned out to be."
+      "b50": "I want to live in a big, quiet apartment near the city with a nice view. It is simple and relaxing.",
+      "b65": "Ideally, I would love to **reside in a spacious, minimalist flat** with **breathtaking views**, situated in a **tranquil area** where I can **recharge my batteries** after work.",
+      "why": "Hai kỹ thuật đã dùng: thay loạt tính từ B1 (big, quiet, nice, simple) bằng bộ từ B2 bài Nhà ở (spacious, tranquil, minimalist, breathtaking) và thêm cụm thành ngữ recharge my batteries."
     },
     "step5": {
-      "q": "Khi đang nói Part 2 ở phút thứ nhất, bạn bất ngờ quên từ tiếng Anh của một đồ vật quen thuộc. Cách xử lý nào giữ điểm trôi chảy tốt nhất?",
+      "q": "Theo nguyên tắc \"Show, Don't Tell\" (bài mẫu cô giáo Ms Hoa), cách nào giúp bạn nói trọn 2 phút và tạo ấn tượng tốt hơn?",
       "opts": [
-        "Dừng nói khoảng 5 giây để cố nhớ ra bằng được từ chính xác.",
-        "Mô tả nhanh công dụng của đồ vật đó bằng từ đơn giản rồi tiếp tục kể câu chuyện.",
-        "Xin lỗi giám khảo và xin đổi sang chủ đề thẻ khác."
+        "Liệt kê 8 tính từ khen ngợi liên tiếp trong 30 giây đầu.",
+        "Kể một khoảnh khắc cụ thể thể hiện sự kiên nhẫn của người đó theo 4 chặng Set the scene, The story, The feeling và Why it matters.",
+        "Đọc lại nguyên văn từng câu hỏi trên tờ Cue Card rồi trả lời mỗi câu một dòng."
       ],
       "ans": 1,
       "errCode": "S-V",
-      "okWhy": "Chính xác: dùng từ đơn giản mô tả công dụng (paraphrasing) là kỹ năng giao tiếp thực tế được đánh giá cao.",
-      "errWhy": "Im lặng kéo dài làm ngắt mạch trôi chảy, còn trong phòng thi Part 2 không được đổi thẻ chủ đề."
+      "okWhy": "Chính xác: kể một tình huống cụ thể theo 4 chặng vừa thể hiện rõ tính cách vừa giúp bạn giữ mạch nói tự nhiên trọn 2 phút.",
+      "errWhy": "Liệt kê tính từ rời rạc hoặc trả lời từng dòng ngắn rất dễ làm bạn hết ý trước mốc 1 phút."
     }
   },
   {
@@ -2436,58 +2440,58 @@ window.IELTS_DECK_42 = (function () {
     "alias": "speaking-p3-are",
     "skill": "speaking",
     "part": "Part 3",
-    "shortTitle": "SPEAKING PART 3",
-    "title": "Bài 41. Speaking Part 3: Mở rộng ý xã hội theo khung A–R–E",
-    "sub": "Chuyển góc nhìn từ cá nhân sang xã hội và dùng câu đệm tự nhiên khi cần nghĩ.",
+    "shortTitle": "SPEAKING PART 3 (5 DẠNG)",
+    "title": "Bài 41. Speaking Part 3: 5 dạng câu hỏi và 5 từ nối lý do (Lesson 8)",
+    "sub": "Nhận diện nhanh 5 dạng câu hỏi xã hội và triển khai mượt bằng A–R–E.",
     "step1": {
-      "headline": "Khác với Part 1 hỏi về bản thân, Part 3 hỏi về xu hướng chung của xã hội. Bạn cần mở rộng chủ ngữ sang people, families, companies và triển khai theo khung 3 bước A–R–E.",
-      "example": "Answer: \"I think remote work is becoming more common.\" Reason: \"Mainly because it cuts commuting stress.\" Example: \"For instance, many tech firms now let staff work from home twice a week.\"",
+      "headline": "Giáo án Lesson 8 tổng hợp trọn vẹn 5 dạng câu hỏi Speaking Part 3: Đề xuất (Suggestion), Quan điểm (Opinion), So sánh (Comparison), Nguyên nhân (Reason) và Dự đoán (Speculation).",
+      "example": "[Reason] \"Many adults struggle to make time for hobbies, mainly due to long working hours; for instance, office workers often spend evenings catching up on emails.\"",
       "points": [
-        "A – R – E: Answer (trả lời thẳng câu hỏi), Reason (nêu lý do vì sao), Example (đưa một ví dụ thực tế của xã hội hoặc nhóm người).",
-        "Khi gặp câu hỏi trừu tượng cần thêm 2–3 giây suy nghĩ, dùng một câu đệm tự nhiên (\"That is an interesting question; I would say...\") thay vì ậm ừ kéo dài."
+        "Mở rộng góc nhìn từ cá nhân (I) sang xã hội (young workers, urban families, companies) và đi theo 3 bước A–R–E (Answer, Reason, Example).",
+        "Xoay vòng 5 nhóm từ nối lý do chuẩn trên lớp: because/since/as (+ S+V), due to/owing to (+ cụm danh từ), This is because..., The main reason is that..., và as a result of."
       ]
     },
     "step2": {
       "rows": [
         [
-          "A: Trả lời thẳng",
-          "I would say that... / Generally speaking,...",
-          "Dùng chủ ngữ rộng như young workers, urban families."
+          "5 dạng câu hỏi Part 3",
+          "Suggestion · Opinion · Comparison · Reason · Speculation",
+          "Xác định ngay dạng câu hỏi trong 2 giây để chọn mẫu mở đầu khớp."
         ],
         [
-          "R: Giải thích lý do",
-          "This is mainly because... / A key factor is...",
-          "Mượn 1 trong 6 lăng kính (tiền bạc, thời gian, sức khỏe...)."
+          "5 từ nối lý do (Lesson 8)",
+          "because / since · due to / owing to · The main reason is that",
+          "Đổi linh hoạt giữa mệnh đề (because) và cụm danh từ (due to)."
         ],
         [
-          "E: Ví dụ xã hội",
-          "For instance, in many cities today...",
-          "Đưa ví dụ tổng quát, tránh chỉ kể chuyện riêng cá nhân."
+          "Khung A – R – E",
+          "Answer (xã hội) · Reason (lăng kính) · Example (thực tế)",
+          "Thêm 1 ví dụ nhóm người cụ thể (For instance, busy parents...)."
         ]
       ],
-      "note": "Chỉ dùng câu đệm 1–2 lần cho những câu thật sự khó để giữ nhịp nói tự nhiên; lặp lại một câu đệm ở mọi câu hỏi sẽ gây cảm giác máy móc."
+      "note": "Với dạng Suggestion (What can companies do?) dùng should / could; với dạng Speculation (How will it change?) dùng is likely to / may."
     },
     "step3": {
-      "wrong": "Giám khảo: \"How have family meals changed in your country?\" Thí sinh chỉ kể chuyện riêng: \"In my house, my mom cooks soup at 7 p.m. and I eat with my sister.\"",
-      "right": "Mở rộng sang góc nhìn xã hội: \"Compared with the past, many urban families eat together less often because parents work longer hours; for instance, young professionals often rely on delivery apps on weekdays.\"",
-      "why": "Part 3 đánh giá khả năng bàn luận khái quát về xã hội, nên cần chuyển từ chủ ngữ I / my family sang many urban families hoặc young professionals."
+      "wrong": "Giám khảo hỏi Reason: \"Why do people have less leisure time?\" Thí sinh đáp: \"Due to they work very late every day, and in my house my brother is always tired.\"",
+      "right": "Sửa ngữ pháp và góc nhìn: \"The main reason is that office culture has become more demanding; due to longer working hours, many young professionals barely have energy for hobbies on weekdays.\"",
+      "why": "Sau due to phải là cụm danh từ (longer working hours) chứ không đi với mệnh đề they work, đồng thời cần mở rộng sang góc nhìn xã hội thay vì chỉ kể riêng anh trai."
     },
     "step4": {
-      "b50": "Yes, technology changes education a lot because students use laptops and the internet to study.",
-      "b65": "I would say technology has reshaped learning quite noticeably, **mainly because** students can access lessons anytime. **For instance**, working adults now complete evening courses online without commuting to campus.",
-      "why": "Hai kỹ thuật đã dùng: tách rõ vế giải thích bằng mainly because và gắn ví dụ thực tế về nhóm người đi làm sau cụm For instance."
+      "b50": "Old people and young people have different hobbies because young people like phones and old people like parks.",
+      "b65": "Leisure habits differ noticeably between generations, **mainly because** adolescents tend to enjoy digital entertainment, **whereas** older adults are more inclined towards **tranquil outdoor activities** such as morning walks.",
+      "why": "Hai kỹ thuật đã dùng: tách rõ lý do bằng mainly because kèm từ vựng chính xác (adolescents, tranquil outdoor activities) và đối chiếu hai thế hệ bằng whereas."
     },
     "step5": {
-      "q": "Giám khảo hỏi Part 3: \"How has shopping behaviour changed compared with twenty years ago?\" Câu trả lời nào đi đúng bản chất Part 3?",
+      "q": "Câu trả lời Part 3 nào dùng đúng từ nối lý do (Lesson 8) và giữ đúng góc nhìn xã hội A–R–E?",
       "opts": [
-        "Compared with twenty years ago, consumers rely far more on online platforms, mainly because they can compare prices quickly; for instance, many busy families now order groceries on their phones.",
-        "Last Sunday I bought a pair of blue running shoes at a mall near my apartment.",
-        "Yes, shopping has changed very much in the last twenty years."
+        "Many urban workers struggle to unwind, mainly due to tight deadlines and long commutes; for instance, a large number of employees still check work messages late at night.",
+        "Because of people work too much, my cousin never goes to the gym on Sundays.",
+        "Yes, free time is very different nowadays."
       ],
       "ans": 0,
       "errCode": "S-G",
-      "okWhy": "Chính xác: dùng góc nhìn xã hội (consumers, busy families) và triển khai đủ 3 bước Trả lời, Lý do và Ví dụ.",
-      "errWhy": "Câu kể chuyện đi mua giày cuối tuần mang tính cá nhân (giống Part 1), còn câu cuối quá ngắn chưa có giải thích hay ví dụ."
+      "okWhy": "Chính xác: dùng chuẩn due to + cụm danh từ, giữ góc nhìn xã hội (urban workers, employees) và đủ 3 bước Answer–Reason–Example.",
+      "errWhy": "Sau because of phải là cụm danh từ thay vì mệnh đề people work, và câu Part 3 cần mở rộng hơn mức một câu ngắn hay chuyện riêng một người."
     }
   },
   {
@@ -2552,99 +2556,362 @@ window.IELTS_DECK_42 = (function () {
   }
 ];
 
-  // Vocabulary Bank: 8 Core Topics & 7 Communicative Functions (Interactive)
+  // Vocabulary Bank: 8 Core Topics & 7 Communicative Functions (Classroom Synced)
   const VOCAB_BANK_8 = [
-    {
-      id: 'vb-edu', topic: '1. Education (Giáo dục)',
-      items: [
-        { en: 'academic pressure', vi: 'áp lực học tập, thi cử', note: 'ease / cope with academic pressure' },
-        { en: 'practical skills', vi: 'kỹ năng thực hành thực tế', note: 'equip students with practical skills' },
-        { en: 'tuition fees', vi: 'học phí', note: 'pay / waive tuition fees (không nói tuition money)' },
-        { en: 'higher education', vi: 'giáo dục bậc đại học', note: 'pursue higher education' },
-        { en: 'drop out of school', vi: 'bỏ học giữa chừng', note: 'low-income students may drop out of school' }
-      ]
-    },
-    {
-      id: 'vb-work', topic: '2. Work & Careers (Công việc)',
-      items: [
-        { en: 'work-life balance', vi: 'cân bằng công việc và cuộc sống', note: 'maintain a healthy work-life balance' },
-        { en: 'job satisfaction', vi: 'sự hài lòng trong công việc', note: 'boost employee job satisfaction' },
-        { en: 'career prospects', vi: 'triển vọng nghề nghiệp lâu dài', note: 'unlock better career prospects' },
-        { en: 'tight deadlines', vi: 'hạn chót công việc gấp gáp', note: 'work under tight deadlines' },
-        { en: 'remote work', vi: 'làm việc từ xa', note: 'shift toward flexible remote work' }
-      ]
-    },
-    {
-      id: 'vb-tech', topic: '3. Technology (Công nghệ)',
-      items: [
-        { en: 'digital literacy', vi: 'kỹ năng sử dụng công nghệ số', note: 'improve digital literacy among seniors' },
-        { en: 'screen time', vi: 'thời gian nhìn màn hình', note: 'excessive screen time harms sleep' },
-        { en: 'face-to-face communication', vi: 'giao tiếp gặp mặt trực tiếp', note: 'weaken face-to-face communication' },
-        { en: 'data privacy', vi: 'quyền riêng tư dữ liệu cá nhân', note: 'pose a threat to data privacy' },
-        { en: 'automation', vi: 'tự động hóa bằng máy móc/AI', note: 'workplace automation replaces manual tasks' }
-      ]
-    },
-    {
-      id: 'vb-env', topic: '4. Environment (Môi trường)',
-      items: [
-        { en: 'carbon emissions', vi: 'lượng khí thải carbon', note: 'cut / curb harmful carbon emissions' },
-        { en: 'single-use plastic', vi: 'nhựa dùng một lần', note: 'impose a tax on single-use plastic' },
-        { en: 'renewable energy', vi: 'năng lượng tái tạo (gió, mặt trời)', note: 'transition to renewable energy' },
-        { en: 'traffic congestion', vi: 'ùn tắc giao thông', note: 'ease peak-hour traffic congestion' },
-        { en: 'green spaces', vi: 'không gian cây xanh đô thị', note: 'expand public green spaces' }
-      ]
-    },
-    {
-      id: 'vb-health', topic: '5. Health & Lifestyle (Sức khỏe)',
-      items: [
-        { en: 'sedentary lifestyle', vi: 'lối sống ít vận động, ngồi nhiều', note: 'lead an increasingly sedentary lifestyle' },
-        { en: 'balanced diet', vi: 'chế độ ăn uống cân bằng dinh dưỡng', note: 'maintain a balanced diet' },
-        { en: 'mental well-being', vi: 'sức khỏe tinh thần', note: 'chronic stress harms mental well-being' },
-        { en: 'sleep deprivation', vi: 'tình trạng thiếu ngủ kéo dài', note: 'suffer from sleep deprivation' },
-        { en: 'preventive care', vi: 'y tế dự phòng (phòng bệnh hơn chữa)', note: 'invest in preventive healthcare' }
-      ]
-    },
-    {
-      id: 'vb-soc', topic: '6. Society & Community (Xã hội)',
-      items: [
-        { en: 'income gap', vi: 'khoảng cách thu nhập giàu nghèo', note: 'narrow the widening income gap' },
-        { en: 'social cohesion', vi: 'sự gắn kết cộng đồng', note: 'strengthen local social cohesion' },
-        { en: 'vulnerable groups', vi: 'các nhóm yếu thế trong xã hội', note: 'protect vulnerable groups' },
-        { en: 'ageing population', vi: 'dân số già hóa', note: 'support a rapidly ageing population' },
-        { en: 'equal opportunity', vi: 'cơ hội bình đẳng', note: 'ensure equal opportunity in education' }
-      ]
-    },
-    {
-      id: 'vb-city', topic: '7. Cities & Transport (Đô thị)',
-      items: [
-        { en: 'affordable housing', vi: 'nhà ở vừa túi tiền người lao động', note: 'shortage of affordable housing' },
-        { en: 'public transit', vi: 'giao thông công cộng (xe buýt, tàu điện)', note: 'subsidise reliable public transit' },
-        { en: 'commuting time', vi: 'thời gian đi làm hàng ngày', note: 'cut daily commuting time' },
-        { en: 'cost of living', vi: 'chi phí sinh hoạt đắt đỏ', note: 'cope with the rising cost of living' },
-        { en: 'urban sprawl', vi: 'đô thị lan rộng tự phát', note: 'uncontrolled urban sprawl' }
-      ]
-    },
-    {
-      id: 'vb-media', topic: '8. Culture & Media (Văn hóa & Truyền thông)',
-      items: [
-        { en: 'cultural heritage', vi: 'di sản văn hóa truyền thống', note: 'preserve local cultural heritage' },
-        { en: 'consumer habits', vi: 'thói quen tiêu dùng mua sắm', note: 'advertising shapes consumer habits' },
-        { en: 'reliable source', vi: 'nguồn thông tin đáng tin cậy', note: 'verify news from a reliable source' },
-        { en: 'recreational facilities', vi: 'khu vui chơi, thể thao công cộng', note: 'upgrade local recreational facilities' },
-        { en: 'leisure time', vi: 'thời gian rảnh rỗi nghỉ ngơi', note: 'spend quality leisure time with family' }
-      ]
-    }
-  ];
+  {
+    "id": "vb-edu",
+    "topic": "1. Online Education & Study (Lesson 5)",
+    "items": [
+      {
+        "en": "flexible learning schedule",
+        "vi": "lịch học linh hoạt (học trực tuyến)",
+        "note": "offer a flexible learning schedule"
+      },
+      {
+        "en": "eliminate commuting costs",
+        "vi": "loại bỏ chi phí đi lại",
+        "note": "online courses eliminate commuting costs"
+      },
+      {
+        "en": "cost-effective alternative",
+        "vi": "lựa chọn tiết kiệm chi phí",
+        "note": "a cost-effective alternative to conventional schooling"
+      },
+      {
+        "en": "lack of face-to-face interaction",
+        "vi": "thiếu tương tác trực tiếp",
+        "note": "may inhibit social skills over time"
+      },
+      {
+        "en": "suffer from eye strain",
+        "vi": "bị mỏi mắt do nhìn màn hình",
+        "note": "extended screen time leads to eye strain"
+      },
+      {
+        "en": "require high self-discipline",
+        "vi": "đòi hỏi tính tự giác cao",
+        "note": "learners must maintain academic focus"
+      },
+      {
+        "en": "technical barriers",
+        "vi": "rào cản kỹ thuật (mạng yếu, thiết bị)",
+        "note": "technical barriers adversely affect study"
+      }
+    ]
+  },
+  {
+    "id": "vb-city",
+    "topic": "2. Accommodation & Housing (Lesson 3 & 4)",
+    "items": [
+      {
+        "en": "detached / semi-detached house",
+        "vi": "nhà riêng biệt / nhà song lập",
+        "note": "offers privacy but higher maintenance costs"
+      },
+      {
+        "en": "high-rise apartment block",
+        "vi": "chung cư cao tầng (Cam 21)",
+        "note": "provides modern amenities and security"
+      },
+      {
+        "en": "spacious / minimalist",
+        "vi": "rộng rãi / tối giản (B1: big / simple)",
+        "note": "a spacious flat with a minimalist design"
+      },
+      {
+        "en": "tranquil residential area",
+        "vi": "khu dân cư yên tĩnh (B1: quiet)",
+        "note": "situated on the outskirts of the city"
+      },
+      {
+        "en": "within walking distance of",
+        "vi": "trong tầm đi bộ tới (B1: near)",
+        "note": "in the vicinity of public parks and shops"
+      },
+      {
+        "en": "modern amenities",
+        "vi": "tiện nghi hiện đại (B1: facilities)",
+        "note": "communal garden, gym, en-suite bathroom"
+      },
+      {
+        "en": "be inclined towards",
+        "vi": "có xu hướng thích hơn (B1: prefer)",
+        "note": "I am more inclined towards residing in a flat"
+      }
+    ]
+  },
+  {
+    "id": "vb-health",
+    "topic": "3. Hobbies, Sports & Leisure (Lesson 6 & 8)",
+    "items": [
+      {
+        "en": "do wonders for",
+        "vi": "có tác dụng tuyệt vời cho (sức khỏe)",
+        "note": "outdoor walks do wonders for my mood"
+      },
+      {
+        "en": "unwind / recharge my batteries",
+        "vi": "thư giãn, nạp lại năng lượng",
+        "note": "after a hectic workday at the office"
+      },
+      {
+        "en": "play / do / go + sport",
+        "vi": "chia động từ chuẩn cho thể thao",
+        "note": "play tennis · do gymnastics · go swimming"
+      },
+      {
+        "en": "workaholic / caught up in",
+        "vi": "người nghiện việc / bị cuốn vào",
+        "note": "so caught up in work that I barely rest"
+      },
+      {
+        "en": "strengthen family ties",
+        "vi": "gắn kết tình cảm gia đình",
+        "note": "weekend picnics strengthen family ties"
+      },
+      {
+        "en": "people from all walks of life",
+        "vi": "người từ mọi tầng lớp xã hội",
+        "note": "you meet people from all walks of life in parks"
+      },
+      {
+        "en": "make the most of",
+        "vi": "tận dụng tối đa (thời gian rảnh)",
+        "note": "make the most of every spare evening"
+      }
+    ]
+  },
+  {
+    "id": "vb-soc",
+    "topic": "4. Friends, Neighbours & Personality (Core 2)",
+    "items": [
+      {
+        "en": "keep in touch / drift apart",
+        "vi": "giữ liên lạc / dần xa cách",
+        "note": "since starting work, we have drifted apart"
+      },
+      {
+        "en": "hang out / meet up",
+        "vi": "đi chơi cùng / hẹn gặp nhau",
+        "note": "meet up once or twice a month for dinner"
+      },
+      {
+        "en": "considerate / approachable",
+        "vi": "chu đáo / dễ gần (B1: kind / friendly)",
+        "note": "an approachable lecturer who listens patiently"
+      },
+      {
+        "en": "down-to-earth / level-headed",
+        "vi": "giản dị, chân thật / điềm tĩnh",
+        "note": "stays level-headed under pressure"
+      },
+      {
+        "en": "get on well with",
+        "vi": "hòa thuận, hợp tính với ai",
+        "note": "get on well with my next-door neighbour"
+      },
+      {
+        "en": "a small circle of friends",
+        "vi": "nhóm bạn thân ít người nhưng gắn bó",
+        "note": "prefer a small circle of reliable friends"
+      }
+    ]
+  },
+  {
+    "id": "vb-env",
+    "topic": "5. Environment & Recycling Fines (Core 2)",
+    "items": [
+      {
+        "en": "impose financial penalties",
+        "vi": "áp dụng mức phạt tài chính",
+        "note": "impose fines for failing to sort household waste"
+      },
+      {
+        "en": "create a financial incentive",
+        "vi": "tạo động lực tài chính trực tiếp",
+        "note": "encourages households to recycle consistently"
+      },
+      {
+        "en": "over-grazing / over-cultivation",
+        "vi": "chăn thả quá mức / canh tác quá mức",
+        "note": "primary causes of degraded agricultural land"
+      },
+      {
+        "en": "tree clearance",
+        "vi": "chặt phá cây rừng",
+        "note": "accounted for 30% of land degradation"
+      },
+      {
+        "en": "carbon emissions",
+        "vi": "lượng khí thải carbon",
+        "note": "cut harmful emissions from private vehicles"
+      },
+      {
+        "en": "green spaces",
+        "vi": "không gian cây xanh đô thị",
+        "note": "expand public green spaces in dense cities"
+      }
+    ]
+  },
+  {
+    "id": "vb-work",
+    "topic": "6. Work, Careers & Commuting (Core 1–2)",
+    "items": [
+      {
+        "en": "work-life balance",
+        "vi": "cân bằng công việc và cuộc sống",
+        "note": "keep a healthy work-life balance"
+      },
+      {
+        "en": "hectic / taxing schedule",
+        "vi": "lịch trình bận rộn, căng thẳng",
+        "note": "after a hectic day at work"
+      },
+      {
+        "en": "tight deadlines",
+        "vi": "hạn chót công việc gấp gáp",
+        "note": "work under tight deadlines"
+      },
+      {
+        "en": "job satisfaction",
+        "vi": "sự hài lòng trong công việc",
+        "note": "boost employee job satisfaction"
+      },
+      {
+        "en": "remote work",
+        "vi": "làm việc từ xa",
+        "note": "shift toward flexible remote work"
+      }
+    ]
+  },
+  {
+    "id": "vb-tech",
+    "topic": "7. Technology & Listening Campus (Lesson 2–6)",
+    "items": [
+      {
+        "en": "digital literacy",
+        "vi": "kỹ năng sử dụng công nghệ số",
+        "note": "improve digital literacy among older adults"
+      },
+      {
+        "en": "in advance / balance",
+        "vi": "trả trước (đặt cọc) / số tiền còn lại",
+        "note": "pay 50% in advance and the balance later"
+      },
+      {
+        "en": "overdue / recalled book",
+        "vi": "sách quá hạn / sách bị gọi trả gấp",
+        "note": "return a recalled book within 7 working days"
+      },
+      {
+        "en": "theft / robbery / burglary",
+        "vi": "trộm chung / cướp có vũ lực / đột nhập nhà",
+        "note": "phân biệt 3 từ Crime trong Listening Lesson 4"
+      },
+      {
+        "en": "downside / drawback",
+        "vi": "mặt trái, tác động tiêu cực",
+        "note": "paraphrase của negative effect trong Reading"
+      }
+    ]
+  },
+  {
+    "id": "vb-media",
+    "topic": "8. Culture, Media & Consumer Habits",
+    "items": [
+      {
+        "en": "cultural heritage",
+        "vi": "di sản văn hóa truyền thống",
+        "note": "preserve local cultural heritage"
+      },
+      {
+        "en": "consumer habits",
+        "vi": "thói quen tiêu dùng mua sắm",
+        "note": "advertising shapes consumer habits"
+      },
+      {
+        "en": "reliable source",
+        "vi": "nguồn thông tin đáng tin cậy",
+        "note": "verify news from a reliable source"
+      },
+      {
+        "en": "recreational facilities",
+        "vi": "khu vui chơi, thể thao công cộng",
+        "note": "upgrade local recreational facilities"
+      },
+      {
+        "en": "local customs",
+        "vi": "phong tục tập quán địa phương",
+        "note": "luôn giữ đuôi -s khi nói chung (Listening Lesson 4)"
+      }
+    ]
+  }
+];
 
   const FUNCTION_PHRASES_7 = [
-    { group: '1. Nêu quan điểm', phrases: ['I firmly believe that...', 'I tend to think that...', 'From my perspective,...'] },
-    { group: '2. So sánh & Đối lập', phrases: ['compared with', 'whereas', 'by contrast', 'while it is true that...'] },
-    { group: '3. Nguyên nhân & Hệ quả', phrases: ['stems from', 'leads to', 'results in', 'consequently'] },
-    { group: '4. Đưa ví dụ thực tế', phrases: ['for instance,', 'a clear example is...', 'especially among...'] },
-    { group: '5. Nhượng bộ mặt yếu', phrases: ['Admittedly,', 'Despite this drawback,', 'Although... has merits,'] },
-    { group: '6. Đưa giải pháp cụ thể', phrases: ['ought to invest in', 'impose stricter rules on', 'subsidise', 'encourage residents to'] },
-    { group: '7. Giảm nhẹ & Dự báo', phrases: ['is likely to', 'tends to', 'may gradually', 'is projected to'] }
-  ];
+  {
+    "group": "1. Mở bài 3 bước Opinion (Core 2)",
+    "phrases": [
+      "Some people think that...",
+      "I completely agree / strongly disagree because...",
+      "This is because..."
+    ]
+  },
+  {
+    "group": "2. So sánh & Tỷ lệ Task 1",
+    "phrases": [
+      "accounted for",
+      "roughly two-thirds of",
+      "more than three times",
+      "compared with",
+      "whereas"
+    ]
+  },
+  {
+    "group": "3. 5 Từ nối lý do Speaking Part 3 (Lesson 8)",
+    "phrases": [
+      "because / since / as (+ S+V)",
+      "due to / owing to (+ NP)",
+      "The main reason is that...",
+      "as a result of (+ NP)"
+    ]
+  },
+  {
+    "group": "4. Đưa ví dụ & Kết quả (P-E-E + Result)",
+    "phrases": [
+      "For instance,",
+      "For example,",
+      "As a result,",
+      "Consequently,"
+    ]
+  },
+  {
+    "group": "5. 3 Nhóm nối câu & Nhượng bộ (Lesson 3)",
+    "phrases": [
+      "Although (+ S+V),",
+      "Despite (+ NP),",
+      "; however,",
+      "Admittedly,"
+    ]
+  },
+  {
+    "group": "6. Khung thời gian Part 1 (Core 2)",
+    "phrases": [
+      "Back in high school, I used to...",
+      "Since I started working, I have...",
+      "These days, I tend to..."
+    ]
+  },
+  {
+    "group": "7. Giảm nhẹ & Dự báo học thuật",
+    "phrases": [
+      "tends to",
+      "many residents",
+      "is likely to",
+      "is projected / forecast to"
+    ]
+  }
+];
 
   const byId = {};
   const byNum = {};

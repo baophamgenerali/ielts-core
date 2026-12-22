@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v15-tesol42';
+const CACHE_NAME = 'ielts-core-v16-classroom';
 const ASSETS = [
   './',
   './index.html',

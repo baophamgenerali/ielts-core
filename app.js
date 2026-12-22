@@ -201,6 +201,7 @@
   };
 
   const OFFICIAL_PRACTICE_LINKS = [
+    { badge: 'Bài nghe trên lớp', title: 'Video Listening: Vietnam Coffee Exports (YouTube Short)', url: 'https://www.youtube.com/shorts/Qijq59T27dM' },
     { badge: 'British Council', title: 'Academic Listening (Audio + Transcript + Key)', url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening' },
     { badge: 'British Council', title: 'Academic Reading & Mock Tests', url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic' },
     { badge: 'British Council', title: 'IELTS Familiarisation Test (Thi máy thật)', url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test' },
@@ -2698,13 +2699,31 @@
   function renderPracticeMicroTest() {
     const sets = DICTATION_SETS || [];
     const currDic = sets[ui.dicIdx % (sets.length || 1)];
+    const readTests = MICRO_TESTS.reading || [];
+    const listTests = MICRO_TESTS.listening || [];
     return `
       <div class="flat-section" style="padding-top:4px;">
-        <h2 class="section-title">Thi thử CDI 10 phút (Reading TFNG &amp; Listening)</h2>
-        <p class="helper-text">Đồng hồ bấm giờ, bôi đậm câu dẫn chứng, nộp bài tự nhảy tới bằng chứng và ghi Sổ Lỗi.</p>
-        <div class="btn-row">
-          <button type="button" class="btn-crimson" data-start-mt="reading">Thi Reading CDI 10p</button>
-          <button type="button" class="btn-primary" data-start-mt="listening">Thi Listening CDI 10p</button>
+        <h2 class="section-title">Thi thử CDI 10 phút (Đồng bộ bài lớp học)</h2>
+        <p class="helper-text">Đồng hồ bấm giờ, đánh dấu dẫn chứng, nộp bài tự soi bằng chứng và lưu Sổ Lỗi.</p>
+        <div class="clean-list" style="margin-top:8px;">
+          ${readTests.map((mt, idx) => `
+            <div class="clean-list-item">
+              <div class="clean-list-main">
+                <div class="item-title">${escHtml(mt.title)}</div>
+                <p class="helper-text">Reading · ${(mt.questions || []).length} câu · 10 phút</p>
+              </div>
+              <button type="button" class="btn-sm crimson" data-start-mt="reading" data-mt-idx="${idx}">Làm bài</button>
+            </div>
+          `).join('')}
+          ${listTests.map((mt, idx) => `
+            <div class="clean-list-item">
+              <div class="clean-list-main">
+                <div class="item-title">${escHtml(mt.title)}</div>
+                <p class="helper-text">Listening Audio · ${(mt.questions || []).length} câu · 10 phút</p>
+              </div>
+              <button type="button" class="btn-sm navy" data-start-mt="listening" data-mt-idx="${idx}">Nghe thi</button>
+            </div>
+          `).join('')}
         </div>
       </div>
 
@@ -3179,14 +3198,16 @@
 
   function stopMtTimer() { if (ui.mtTimerId) { clearInterval(ui.mtTimerId); ui.mtTimerId = null; } }
 
-  function startMicroTest(skill) {
+  function startMicroTest(skill, idx) {
     const pool = MICRO_TESTS[skill] || MICRO_TESTS.reading || [];
     if (!pool.length) return;
+    const pickIdx = Math.max(0, Math.min(pool.length - 1, Number(idx) || 0));
     stopSpeech();
     stopMtTimer();
-    ui.mtActive = pool[0];
+    ui.mtIdx = pickIdx;
+    ui.mtActive = pool[pickIdx];
     ui.mtPane = 'passage';
-    ui.mtSec = pool[0].durationSec || 600;
+    ui.mtSec = pool[pickIdx].durationSec || 600;
     ui.mtAnswers = {};
     ui.mtSubmitted = false;
     ui.mtFocusEvIdx = null;
@@ -3864,7 +3885,7 @@
 
     // CDI Micro-Test, Dictation & WaveSurfer
     const mtBtn = t.closest('[data-start-mt]');
-    if (mtBtn) { startMicroTest(mtBtn.getAttribute('data-start-mt')); return; }
+    if (mtBtn) { startMicroTest(mtBtn.getAttribute('data-start-mt'), mtBtn.getAttribute('data-mt-idx')); return; }
     if (t.closest('#closeMtBtn')) { stopSpeech(); stopMtTimer(); ui.mtActive = null; render(); return; }
     const mtPaneBtn = t.closest('[data-mt-pane]');
     if (mtPaneBtn) { ui.mtPane = mtPaneBtn.getAttribute('data-mt-pane'); render(); return; }
@@ -3874,7 +3895,7 @@
     const mtAns = t.closest('[data-mt-ans]');
     if (mtAns && !ui.mtSubmitted) { ui.mtAnswers[mtAns.getAttribute('data-mt-ans')] = mtAns.getAttribute('data-mt-val'); render(); return; }
     if (t.closest('#submitMtBtn')) { submitMicroTest(); return; }
-    if (t.closest('#restartMtBtn') && ui.mtActive) { startMicroTest(ui.mtActive.skill); return; }
+    if (t.closest('#restartMtBtn') && ui.mtActive) { startMicroTest(ui.mtActive.skill, ui.mtIdx || 0); return; }
     const mtEv = t.closest('[data-mt-ev]');
     if (mtEv) {
       const idx = Number(mtEv.getAttribute('data-mt-ev'));
