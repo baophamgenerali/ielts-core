@@ -44,8 +44,8 @@
         },
         {
           id: 'task2',
-          name: 'Task 2 (Luận học thuật 5 dạng)',
-          desc: '5 bài từ Bài 22 đến Bài 26: giữ lập trường xuyên suốt và triển khai đoạn theo P-E-E.',
+          name: 'Viết Phần 2 (Nghị luận 5 dạng)',
+          desc: '5 bài từ Bài 22 đến Bài 26: giữ lập trường xuyên suốt và viết đoạn theo Luận điểm, Giải thích, Ví dụ.',
           deckIds: ['w-opinion', 'w-discuss', 'w-outweigh', 'w-probsol', 'w-twopart']
         }
       ]
@@ -55,24 +55,24 @@
       name: 'Reading',
       color: 'crimson',
       tag: '8 bài',
-      desc: 'Định vị bằng chứng, phân biệt FALSE với NOT GIVEN và tháo 4 bẫy nhiễu.',
+      desc: 'Định vị bằng chứng, phân biệt Sai với Không có thông tin và loại phương án nhiễu.',
       parts: [
         {
           id: 'p1',
-          name: 'Passage 1 (Nhóm đi theo thứ tự)',
-          desc: 'Bài 27 đến Bài 29: Gap Fill đoán loại từ, Short Answer và TRUE / FALSE / NOT GIVEN.',
+          name: 'Bài đọc 1 (Nhóm đi theo thứ tự)',
+          desc: 'Bài 27 đến Bài 29: Điền từ vào ghi chú, Trả lời ngắn và Đúng / Sai / Không có thông tin.',
           deckIds: ['r-gapfill', 'r-shortans', 'r-tfng']
         },
         {
           id: 'p2',
-          name: 'Passage 2 (Quan điểm & Phân đoạn)',
-          desc: 'Bài 30 đến Bài 32: YES / NO / NOT GIVEN, Matching Headings và Matching Features.',
+          name: 'Bài đọc 2 (Quan điểm & Phân đoạn)',
+          desc: 'Bài 30 đến Bài 32: Đồng ý / Không đồng ý, Chọn tiêu đề đoạn và Nối thông tin tên riêng.',
           deckIds: ['r-ynng', 'r-headings', 'r-features']
         },
         {
           id: 'p3',
-          name: 'Passage 3 (Lập luận sâu & Bẫy nhiễu)',
-          desc: 'Bài 33 và Bài 34: Matching Sentence Endings lọc ngữ pháp và MCQ 4 bẫy kinh điển.',
+          name: 'Bài đọc 3 (Lập luận sâu & Bẫy nhiễu)',
+          desc: 'Bài 33 và Bài 34: Nối vế câu lọc ngữ pháp và Trắc nghiệm nhiều lựa chọn.',
           deckIds: ['r-endings', 'r-mcq']
         }
       ]
@@ -86,14 +86,14 @@
       parts: [
         {
           id: 'l12',
-          name: 'Part 1 & Part 2 (Đời sống & Bản đồ)',
+          name: 'Phần 1 & Phần 2 (Đời sống & Bản đồ)',
           desc: 'Bài 35 và Bài 36: điền biểu mẫu né bẫy tự sửa và giữ điểm xuất phát trên bản đồ.',
           deckIds: ['l-form', 'l-maps']
         },
         {
           id: 'l34',
-          name: 'Part 3 & Part 4 (Thảo luận & Bài giảng)',
-          desc: 'Bài 37 và Bài 38: bẫy đồng ý một phần ("That\'s true, but...") và biển báo Part 4.',
+          name: 'Phần 3 & Phần 4 (Thảo luận & Bài giảng)',
+          desc: 'Bài 37 và Bài 38: bẫy đồng ý một phần và biển báo chuyển mục bài giảng.',
           deckIds: ['l-part3', 'l-lecture']
         }
       ]
@@ -107,14 +107,14 @@
       parts: [
         {
           id: 'sp1',
-          name: 'Part 1 & Phát âm cốt lõi',
-          desc: 'Bài 39 và Bài 42: khung Then - Change - Now và sửa âm cuối -s/-ed, trọng âm, ngắt cụm.',
+          name: 'Phần 1 & Phát âm cốt lõi',
+          desc: 'Bài 39 và Bài 42: khung Trước đây – Thay đổi – Hiện tại và sửa âm cuối, trọng âm, ngắt cụm.',
           deckIds: ['s-part1', 's-pronun']
         },
         {
           id: 'sp23',
-          name: 'Part 2 & Part 3 (Kể chuyện & Tranh luận)',
-          desc: 'Bài 40 và Bài 41: đường cong kể chuyện 2 phút và lập luận xã hội theo A-R-E.',
+          name: 'Phần 2 & Phần 3 (Kể chuyện & Thảo luận)',
+          desc: 'Bài 40 và Bài 41: kể chuyện 4 chặng và mở rộng ý Trả lời, Lý do, Ví dụ.',
           deckIds: ['s-part2', 's-part3']
         }
       ]
@@ -260,6 +260,7 @@
           skillChecks: p.skillChecks && typeof p.skillChecks === 'object' ? p.skillChecks : {},
           studyLogs: Array.isArray(p.studyLogs) ? p.studyLogs : [],
           mistakeStatus: normStatus,
+          mistakeSchedule: p.mistakeSchedule && typeof p.mistakeSchedule === 'object' ? p.mistakeSchedule : {},
           planning: p.planning && typeof p.planning === 'object' ? p.planning : {},
           assessment: p.assessment && typeof p.assessment === 'object' ? p.assessment : {}
         };
@@ -280,6 +281,7 @@
       skillChecks: {},
       studyLogs: [],
       mistakeStatus: {},
+      mistakeSchedule: {},
       planning: {},
       assessment: {}
     };
@@ -311,12 +313,14 @@
   const ui = {
     tab: 'home',              // home | knowledge | practice | progress
     homeQuery: '',
-    // Active Zero-Scroll 5-Step Lesson Deck
+    // Active Zero-Scroll 6-Step Lesson Deck (Bước 1-4 Bản chất + Bước 5 Tầng 1 + Bước 6 Tầng 2)
     deckOpen: false,
     deckId: null,
-    deckStep: 1,              // 1..5
-    deckQuizPick: null,       // null | 0 | 1 | 2
+    deckStep: 1,              // 1..6
+    deckQuizPick: null,       // null | 0 | 1 | 2 (Tầng 1)
     deckAutoLoggedStep: false,
+    deckTier2Pick: null,      // null | 0 | 1 | 2 (Tầng 2)
+    deckTier2Logged: false,
     // Tab 2: Knowledge (4 subtabs)
     kSubTab: 'skills',        // skills | grammar | vocab | appendix
     kSkill: null,             // null | writing | reading | listening | speaking
@@ -325,15 +329,18 @@
     // Appendix 60s Planning Prep Timer
     prep60Sec: 60,
     prep60Id: null,
-    // Tab 3: Practice & CDI
+    // Tab 3: Practice & Grading (Tầng 3)
     pSubTab: 'writing',       // writing | speaking | microtest | scanner
     pWritingLessonId: 'wt1-dynamic',
+    pWritingVariantIdx: 0,
+    pSelfChecks: {},
     rubricLoading: false,
     rubricResult: null,
     ltLoading: false,
     ltResult: null,
     // Speaking Voice Lab
     speakLabPart: 'part1',
+    speakPart2Idx: 0,
     speakTranscript: '',
     speakInterim: '',
     speakDurationSec: 30,
@@ -425,6 +432,7 @@
   const sheetVocabBand = document.getElementById('sheetVocabBand');
   const sheetVocabTags = document.getElementById('sheetVocabTags');
   const sheetVocabVi = document.getElementById('sheetVocabVi');
+  const sheetVocabPos = document.getElementById('sheetVocabPos');
   const sheetVocabSimple = document.getElementById('sheetVocabSimple');
   const sheetVocabEx = document.getElementById('sheetVocabEx');
   const sheetVocabCollocRow = document.getElementById('sheetVocabCollocRow');
@@ -716,6 +724,22 @@
 
   let lastFocusedEl = null;
 
+  function formatPosVietnamese(rawPos) {
+    const k = String(rawPos || '').trim().toLowerCase();
+    const map = {
+      v: 'Động từ', verb: 'Động từ',
+      n: 'Danh từ', noun: 'Danh từ',
+      adj: 'Tính từ', adjective: 'Tính từ',
+      adv: 'Trạng từ', adverb: 'Trạng từ',
+      conj: 'Liên từ nối mệnh đề', conjunction: 'Liên từ nối mệnh đề',
+      prep: 'Giới từ', preposition: 'Giới từ',
+      'v.p': 'Cụm động từ', 'n.p': 'Cụm danh từ', 'adj.p': 'Cụm tính từ',
+      'n/v': 'Danh từ / Động từ', phr: 'Cụm từ cố định',
+      idiom: 'Thành ngữ tự nhiên', colloc: 'Cụm từ ghép tự nhiên'
+    };
+    return map[k] || (rawPos ? String(rawPos) : 'Từ / Cụm từ học thuật');
+  }
+
   function openVocabSheet(vocabObj) {
     lastFocusedEl = document.activeElement;
     ui.activeVocab = vocabObj;
@@ -724,15 +748,21 @@
     const isAcl = Boolean(vocabObj.isACL || (LIVE_API && LIVE_API.isACLCollocation(word)));
 
     sheetVocabWord.textContent = word;
-    sheetVocabIpa.textContent = [vocabObj.ipa, vocabObj.pos ? `(${vocabObj.pos})` : ''].filter(Boolean).join(' ');
-    sheetVocabBand.textContent = vocabObj.cefr ? `${vocabObj.cefr} · Band ${vocabObj.band || '6.0+'}` : `Band ${vocabObj.band || '6.0+'}`;
+    sheetVocabBand.textContent = `Mục tiêu ${vocabObj.band || '6.0+'}`;
     sheetVocabTags.innerHTML = [
-      isAwl ? '<span class="tag-navy">AWL 570</span>' : '',
-      isAcl ? '<span class="tag-crimson">ACL Collocation</span>' : ''
+      isAwl ? '<span class="tag-navy">Từ học thuật cốt lõi</span>' : '',
+      isAcl ? '<span class="tag-crimson">Cụm từ ghép tự nhiên</span>' : ''
     ].join('');
 
-    sheetVocabVi.textContent = cleanDash(vocabObj.vi || '');
-    sheetVocabSimple.textContent = cleanDash(vocabObj.simple45 || 'Từ học thuật chuyên dụng');
+    // Trình tự 3 bước bắt buộc: (1) Nghĩa tiếng Việt -> (2) Phát âm & Phiên âm -> (3) Từ loại & Cấu trúc câu
+    sheetVocabVi.textContent = cleanDash(vocabObj.vi || 'Đang cập nhật nghĩa trong ngữ cảnh...');
+    sheetVocabIpa.textContent = vocabObj.ipa ? `Phiên âm: ${vocabObj.ipa}` : 'Bấm nút bên cạnh để nghe cách phát âm chuẩn Anh';
+    if (sheetVocabPos) {
+      sheetVocabPos.textContent = `Từ loại: ${formatPosVietnamese(vocabObj.pos)}`;
+    }
+    sheetVocabSimple.textContent = vocabObj.simple45
+      ? `Thay cho cách nói đơn giản: ${cleanDash(vocabObj.simple45)}`
+      : 'Dùng trực tiếp trong câu học thuật';
     sheetVocabEx.textContent = cleanDash(vocabObj.ex || '');
 
     if (LIVE_API) {
@@ -752,7 +782,7 @@
       sheetVocabCollocs.innerHTML = '';
     }
 
-    sheetSaveLabel.textContent = isTermSaved(word) ? 'Đã lưu trong FSRS' : 'Lưu vào FSRS';
+    sheetSaveLabel.textContent = isTermSaved(word) ? 'Đã lưu trong Sổ ôn lịch (1–3–7 ngày)' : 'Lưu vào Sổ ôn lịch (1–3–7 ngày)';
     vocabBackdrop.classList.add('open');
     vocabBackdrop.setAttribute('aria-hidden', 'false');
     sheetCloseBtn.focus();
@@ -788,7 +818,7 @@
         band: '6.0+',
         cefr: cefrHint || '',
         ipa: 'Chế độ offline',
-        vi: 'Chưa có mạng để tải nghĩa trực tuyến. Bạn vẫn nghe phát âm Web Speech và lưu vào FSRS bình thường.',
+        vi: 'Chưa có mạng để tải nghĩa trực tuyến. Bạn vẫn nghe phát âm và lưu vào Sổ ôn lịch 1–3–7 ngày bình thường.',
         simple45: 'Đoán theo ngữ cảnh câu',
         ex: `Academic term: "${word}".`
       });
@@ -838,8 +868,8 @@
     const word = ui.activeVocab.base || ui.activeVocab.w;
     if (isTermSaved(word)) {
       removeVocabEntry(word).then((removed) => {
-        sheetSaveLabel.textContent = 'Lưu vào FSRS';
-        if (removed) showToast(`Đã xóa "${removed.base}" khỏi FSRS`, () => saveVocabEntry(removed));
+        sheetSaveLabel.textContent = 'Lưu vào Sổ ôn lịch (1–3–7 ngày)';
+        if (removed) showToast(`Đã xóa "${removed.base}" khỏi Sổ ôn lịch`, () => saveVocabEntry(removed));
       });
     } else {
       saveVocabEntry({
@@ -852,8 +882,8 @@
         ex: ui.activeVocab.ex || '',
         audio: ui.activeVocab.audio || ''
       }).then(() => {
-        sheetSaveLabel.textContent = 'Đã lưu trong FSRS';
-        showToast(`Đã lưu "${word}" vào hàng đợi FSRS`);
+        sheetSaveLabel.textContent = 'Đã lưu trong Sổ ôn lịch (1–3–7 ngày)';
+        showToast(`Đã lưu "${word}" vào lịch ôn 1 – 3 – 7 ngày`);
       });
     }
   });
@@ -956,15 +986,16 @@
   fullTextBackdrop.addEventListener('click', (e) => { if (e.target === fullTextBackdrop) closeFullTextSheet(); });
 
   // =========================================================================
-  // 6. ZERO-SCROLL 5-STEP TAP-NEXT LESSON DECK (iPhone 13 390x844 Frame)
+  // 6. ZERO-SCROLL 6-STEP LESSON DECK (Ví dụ trước Quy tắc sau + Tầng 1 & Tầng 2)
   // =========================================================================
   const STEP_META = [
     null,
-    { name: 'Mục tiêu & Ví dụ mẫu', nextLabel: 'Tiếp: Quy tắc & Minh họa' },
-    { name: 'Quy tắc & Minh họa', nextLabel: 'Tiếp: Đối chiếu lỗi hay gặp' },
-    { name: 'Đối chiếu lỗi hay gặp', nextLabel: 'Tiếp: Nâng câu Band 6.5' },
-    { name: 'Nâng câu từ Band 5.0 lên 6.5', nextLabel: 'Tiếp: Kiểm tra nhanh' },
-    { name: 'Kiểm tra nhanh 1 câu', nextLabel: '' }
+    { name: 'Ví dụ trước, quy tắc sau', nextLabel: 'Tiếp: Minh họa & Cấu trúc' },
+    { name: 'Minh họa & Khung cấu trúc', nextLabel: 'Tiếp: Soi lỗi hay nhầm' },
+    { name: 'Soi lỗi hay nhầm', nextLabel: 'Tiếp: Nâng câu đạt mục tiêu' },
+    { name: 'Nâng câu từ cơ bản lên mục tiêu', nextLabel: 'Tiếp: Tầng 1 Nhận diện' },
+    { name: 'Tầng 1 · Nhận diện câu đúng / sai', nextLabel: 'Tiếp: Tầng 2 Điền khung' },
+    { name: 'Tầng 2 · Điền từ vào khung mẫu', nextLabel: '' }
   ];
 
   function openLessonDeck(idOrNum, startStep) {
@@ -976,9 +1007,11 @@
     stopSpeech();
     ui.deckOpen = true;
     ui.deckId = deck.id;
-    ui.deckStep = Math.min(5, Math.max(1, Number(startStep) || 1));
+    ui.deckStep = Math.min(6, Math.max(1, Number(startStep) || 1));
     ui.deckQuizPick = null;
     ui.deckAutoLoggedStep = false;
+    ui.deckTier2Pick = null;
+    ui.deckTier2Logged = false;
     deckOverlay.classList.remove('hidden');
     deckOverlay.setAttribute('aria-hidden', 'false');
     renderLessonDeck();
@@ -1005,14 +1038,15 @@
     let stepBodyHtml = '';
 
     if (step === 1) {
+      // NGUYÊN TẮC 2: Ví dụ trước, quy tắc sau!
       stepBodyHtml = `
-        <div class="deck-headline-rule">${escHtml(deck.step1.headline)}</div>
         ${deck.step1.example ? `
           <div class="deck-step1-example">
-            <span class="field-label" style="color:var(--navy);margin-bottom:2px;">VÍ DỤ MẪU</span>
+            <span class="field-label" style="color:var(--navy);margin-bottom:2px;">VÍ DỤ TIẾNG ANH THẬT</span>
             <div>${escHtml(deck.step1.example)}</div>
           </div>
         ` : ''}
+        <div class="deck-headline-rule">${escHtml(deck.step1.headline)}</div>
         <ul class="deck-points">
           ${(deck.step1.points || []).map((pt, i) => `
             <li class="deck-point-row">
@@ -1048,7 +1082,7 @@
           <div>${escHtml(s3.wrong || '')}</div>
         </div>
         <div class="deck-contrast-card is-right">
-          <span class="deck-contrast-tag">CÁCH VIẾT CHUẨN (BAND 6.5+)</span>
+          <span class="deck-contrast-tag">CÁCH VIẾT CHUẨN</span>
           <div>${escHtml(s3.right || '')}</div>
         </div>
         <div class="deck-causal-note">
@@ -1059,25 +1093,26 @@
       const s4 = deck.step4 || {};
       stepBodyHtml = `
         <div class="deck-b50-block">
-          <div class="field-label">CÂU NỀN BAND 4.5 - 5.0</div>
+          <div class="field-label">CÂU CƠ BẢN</div>
           <div>${escHtml(s4.b50 || '')}</div>
         </div>
         <div class="deck-b65-block">
-          <div class="field-label" style="color:var(--navy);">BẢN NÂNG CẤP BAND 6.5+</div>
+          <div class="field-label" style="color:var(--navy);">CÂU ĐÃ NÂNG CẤP</div>
           <div>${highlightStep4Upgrade(s4.b65 || '')}</div>
         </div>
         <div class="deck-audio-row">
-          <span class="helper-text">Chạm từ gạch chân đỏ để mở Từ vựng 360° tại chỗ.</span>
+          <span class="helper-text">Chạm từ gạch đỏ để học 3 bước (Nghĩa, Phát âm, Cách dùng).</span>
           <div style="display:flex;gap:6px;flex-shrink:0;">
             <button type="button" class="btn-sm soft" id="deckSpeak10Btn">Nghe 1.0x</button>
             <button type="button" class="btn-sm outline" id="deckSpeak085Btn">0.85x</button>
           </div>
         </div>
         <div class="deck-causal-note">
-          <strong>Cách biến đổi:</strong> ${escHtml(s4.why || '')}
+          <strong>Bắc cầu nâng cấp:</strong> ${escHtml(s4.why || '')}
         </div>
       `;
-    } else {
+    } else if (step === 5) {
+      // TẦNG 1: NHẬN DIỆN (Không gợi ý trong ngoặc, phản hồi chẩn đoán 1 dòng)
       const s5 = deck.step5 || {};
       const picked = ui.deckQuizPick;
       const letters = ['A', 'B', 'C', 'D'];
@@ -1107,19 +1142,63 @@
         ` : ''}
         ${isWrong ? `
           <div class="deck-feedback err">
-            <strong>Gợi ý sửa:</strong> ${escHtml(s5.errWhy || '')}
+            <strong>Cách sửa:</strong> ${escHtml(s5.errWhy || '')}
             <div style="margin-top:4px;font-weight:700;color:var(--crimson);">
-              Đã tự lưu lỗi [${escHtml(s5.errCode || 'W-TA')}] vào Sổ Lỗi (Chưa sửa) để bạn ôn lại sau. Hãy chọn lại đáp án đúng để hoàn thành bài.
+              Đã lưu vào Sổ Lỗi (${escHtml(s5.errLabel || 'Lỗi cần ôn lại')}) để nhắc ôn sau 1 ngày, 3 ngày và 7 ngày.
+            </div>
+          </div>
+        ` : ''}
+      `;
+    } else {
+      // TẦNG 2: KIỂM SOÁT — ĐIỀN TỪ VÀO KHUNG MẪU + CẦU NỐI SANG TẦNG 3
+      const s6 = deck.step6 || {};
+      const picked6 = ui.deckTier2Pick;
+      const isRight6 = picked6 !== null && picked6 === s6.ans;
+      const isWrong6 = picked6 !== null && picked6 !== s6.ans;
+      const chosenWord = picked6 !== null && s6.choices ? s6.choices[picked6] : '______';
+      const filledTemplate = escHtml(s6.template || '').replace(
+        '______',
+        `<span class="deck-fill-slot ${isRight6 ? 'filled-ok' : ''}">${escHtml(chosenWord)}</span>`
+      );
+      stepBodyHtml = `
+        <div class="deck-quiz-q">${escHtml(s6.prompt || '')}</div>
+        <div class="deck-fill-box">${filledTemplate}</div>
+        <div class="deck-opts">
+          ${(s6.choices || []).map((ch, idx) => {
+            let cls = 'deck-opt-btn';
+            if (picked6 !== null) {
+              if (idx === s6.ans && isRight6) cls += ' is-correct';
+              else if (idx === picked6 && isWrong6) cls += ' is-wrong';
+            }
+            return `
+              <button type="button" class="${cls}" data-deck6-opt="${idx}">
+                <span class="deck-opt-letter">${idx + 1}.</span>
+                <span>${escHtml(ch)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${isRight6 ? `
+          <div class="deck-feedback ok">
+            <strong>Chính xác:</strong> ${escHtml(s6.okWhy || '')}
+            ${s6.practice ? `<button type="button" class="deck-tier3-btn" data-go-tier3="${escHtml(s6.practice.tab)}" data-tier3-id="${escHtml(s6.practice.id)}">${escHtml(s6.practice.label)}</button>` : ''}
+          </div>
+        ` : ''}
+        ${isWrong6 ? `
+          <div class="deck-feedback err">
+            <strong>Cách sửa:</strong> ${escHtml(s6.errWhy || '')}
+            <div style="margin-top:4px;font-weight:700;color:var(--crimson);">
+              Đã lưu câu này vào Sổ Lỗi để nhắc ôn sau 1 ngày, 3 ngày và 7 ngày. Hãy chọn lại từ đúng.
             </div>
           </div>
         ` : ''}
       `;
     }
 
-    const canFinish = step === 5 && (ui.deckQuizPick === deck.step5.ans || done);
-    const nextBtnText = step < 5
+    const canFinish = step === 6 && (ui.deckTier2Pick === (deck.step6 && deck.step6.ans) || done);
+    const nextBtnText = step < 6
       ? meta.nextLabel
-      : (canFinish ? `Hoàn thành Bài ${deck.num}` : 'Chọn đáp án đúng ở trên để chốt bài');
+      : (canFinish ? `Hoàn thành Bài ${deck.num}` : 'Chọn từ điền vào khung ở trên');
 
     deckShell.innerHTML = `
       <header class="deck-top">
@@ -1133,15 +1212,15 @@
             Xem toàn bài dạng văn bản
           </button>
         </div>
-        <div class="deck-meta-line">BÀI ${deck.num} · ${escHtml(deck.shortTitle)} · BƯỚC ${step}/5</div>
+        <div class="deck-meta-line">BÀI ${deck.num} · ${escHtml(deck.shortTitle)} · BƯỚC ${step}/6</div>
         <div class="deck-seg-bar" aria-hidden="true">
-          ${[1, 2, 3, 4, 5].map((n) => `<span class="deck-seg ${n < step ? 'done' : n === step ? 'active' : ''}"></span>`).join('')}
+          ${[1, 2, 3, 4, 5, 6].map((n) => `<span class="deck-seg ${n < step ? 'done' : n === step ? 'active' : ''}"></span>`).join('')}
         </div>
       </header>
 
       <div class="deck-body" id="deckStepViewport">
         <div class="deck-step-head">
-          <div class="deck-step-kicker">BƯỚC ${step}/5 · ${escHtml(meta.name.toUpperCase())}</div>
+          <div class="deck-step-kicker">BƯỚC ${step}/6 · ${escHtml(meta.name.toUpperCase())}</div>
           <h2 id="deckStepTitle" class="deck-step-title">${escHtml(deck.title)}</h2>
           ${step === 1 ? `<p class="deck-step-sub">${escHtml(deck.sub)}</p>` : ''}
         </div>
@@ -1150,7 +1229,7 @@
 
       <footer class="deck-bottom">
         ${step > 1 ? `<button type="button" class="deck-prev-btn" id="deckPrevBtn">Quay lại</button>` : ''}
-        <button type="button" class="deck-next-btn ${step === 5 && canFinish ? 'finish' : ''}" id="deckNextBtn">
+        <button type="button" class="deck-next-btn ${step === 6 && canFinish ? 'finish' : ''}" id="deckNextBtn">
           ${escHtml(nextBtnText)}
         </button>
       </footer>
@@ -1197,24 +1276,22 @@
       return;
     }
 
-    // Step 5 Self-Reasoning Quiz Choice
+    // Step 5 (Tầng 1: Nhận diện)
     const optBtn = t.closest('[data-deck-opt]');
     if (optBtn) {
       const idx = Number(optBtn.getAttribute('data-deck-opt'));
       ui.deckQuizPick = idx;
       if (idx === deck.step5.ans) {
-        setDeckDone(deck, true);
         renderLessonDeck();
       } else {
-        // Wrong answer -> Auto-log into Error Log (Sổ Lỗi) with exact official error code
         if (!ui.deckAutoLoggedStep) {
           ui.deckAutoLoggedStep = true;
           const s5 = deck.step5;
           const errSkill = deck.skill === 'grammar' ? 'writing' : deck.skill;
           pushManualMistake({
-            code: s5.errCode || 'W-TA',
+            code: s5.errLabel || 'Lỗi cần ôn lại',
             skill: errSkill,
-            category: `${s5.errCode}: Bài ${deck.num} (${deck.shortTitle})`,
+            category: `${s5.errLabel || 'Lỗi cần ôn lại'} · Bài ${deck.num}`,
             lessonId: deck.id,
             original: s5.opts[idx] || '',
             fix: s5.opts[s5.ans] || '',
@@ -1226,25 +1303,70 @@
       return;
     }
 
+    // Step 6 (Tầng 2: Điền từ vào khung mẫu)
+    const opt6Btn = t.closest('[data-deck6-opt]');
+    if (opt6Btn && deck.step6) {
+      const idx = Number(opt6Btn.getAttribute('data-deck6-opt'));
+      ui.deckTier2Pick = idx;
+      if (idx === deck.step6.ans) {
+        setDeckDone(deck, true);
+        renderLessonDeck();
+      } else {
+        if (!ui.deckTier2Logged) {
+          ui.deckTier2Logged = true;
+          const errSkill = deck.skill === 'grammar' ? 'writing' : deck.skill;
+          pushManualMistake({
+            code: (deck.step5 && deck.step5.errLabel) || 'Lỗi điền khung mẫu',
+            skill: errSkill,
+            category: `Điền khung mẫu · Bài ${deck.num}`,
+            lessonId: deck.id,
+            original: `${deck.step6.template} (chọn: ${deck.step6.choices[idx]})`,
+            fix: deck.step6.choices[deck.step6.ans],
+            rule: deck.step6.errWhy || ''
+          }, true);
+        }
+        renderLessonDeck();
+      }
+      return;
+    }
+
+    // Direct bridge from Step 6 (Tầng 2) to Tab Luyện & Chấm (Tầng 3)
+    const goTier3 = t.closest('[data-go-tier3]');
+    if (goTier3) {
+      const targetSub = goTier3.getAttribute('data-go-tier3') || 'writing';
+      const targetId = goTier3.getAttribute('data-tier3-id') || '';
+      setDeckDone(deck, true);
+      closeLessonDeck();
+      ui.pSubTab = targetSub;
+      if (targetSub === 'writing' && targetId) {
+        ui.pWritingLessonId = targetId;
+        ui.pWritingVariantIdx = 0;
+        ui.rubricResult = null;
+      } else if (targetSub === 'speaking' && targetId) {
+        ui.speakLabPart = targetId;
+      }
+      switchTab('practice', true);
+      return;
+    }
+
     if (t.closest('#deckNextBtn')) {
       stopSpeech();
-      if (ui.deckStep < 5) {
+      if (ui.deckStep < 6) {
         ui.deckStep += 1;
         renderLessonDeck();
         return;
       }
-      // Step 5 completion
-      if (ui.deckQuizPick === deck.step5.ans || isDeckDone(deck)) {
+      if (ui.deckTier2Pick === (deck.step6 && deck.step6.ans) || isDeckDone(deck)) {
         setDeckDone(deck, true);
         const nextDeck = DECK42.byNum[deck.num + 1] || null;
         closeLessonDeck();
         if (nextDeck) {
           showToast(`Đã hoàn thành Bài ${deck.num}/${DECK42.DECKS.length}`, null);
         } else {
-          showToast('Chúc mừng bạn đã hoàn thành Bài 42/42');
+          showToast('Chúc mừng bạn đã hoàn thành trọn bộ 42 bài');
         }
       } else {
-        showToast('Hãy chọn 1 đáp án suy luận ở trên để khóa kiến thức');
+        showToast('Hãy chọn từ điền vào khung mẫu ở trên để chốt bài');
       }
     }
   });
@@ -1393,6 +1515,24 @@
     saveStore();
   }
 
+  const REVIEW_DAY_STAGES = [1, 3, 7];
+
+  function getMistakeSchedule(m) {
+    const key = String(m.id || m.original || '');
+    const sch = (store.mistakeSchedule && store.mistakeSchedule[key]) || null;
+    if (sch) return sch;
+    return { stage: 0, nextAt: (m.lastSeen || Date.now()) + 86400000 };
+  }
+
+  function formatMistakeScheduleLabel(m) {
+    const st = getMistakeStatus(m);
+    if (st === 'Đã vá') return 'Đã vững (hoàn tất 1–3–7 ngày)';
+    const sch = getMistakeSchedule(m);
+    const days = REVIEW_DAY_STAGES[Math.min(sch.stage || 0, 2)];
+    const isDue = sch.nextAt <= Date.now();
+    return isDue ? `Đến hạn ôn · Mốc ${days} ngày` : `Nhắc ôn sau ${days} ngày`;
+  }
+
   async function pushManualMistake(entry, silentToast) {
     if (!entry) return;
     const dk = resolveDeck(entry.lessonId);
@@ -1400,7 +1540,7 @@
       id: Date.now() + Math.floor(Math.random() * 1000),
       code: entry.code || inferErrorCode(entry),
       skill: entry.skill || 'writing',
-      category: entry.category || 'Lỗi hệ thống',
+      category: entry.category || 'Lỗi cần ôn lại',
       lessonId: dk ? dk.id : (entry.lessonId || 'g-articles'),
       original: String(entry.original || '').slice(0, 140),
       fix: String(entry.fix || '').slice(0, 140),
@@ -1409,26 +1549,32 @@
       lastSeen: Date.now()
     };
 
+    const setInitialSchedule = (k) => {
+      store.mistakeStatus[k] = 'Chưa sửa';
+      if (!store.mistakeSchedule) store.mistakeSchedule = {};
+      store.mistakeSchedule[k] = { stage: 0, nextAt: Date.now() + 86400000 };
+    };
+
     if (DB && DB.isAvailable) {
       const saved = await DB.logMistake(normalized);
       await refreshDbState(false);
       const key = String((saved && saved.id) || normalized.id);
-      store.mistakeStatus[key] = 'Chưa sửa';
+      setInitialSchedule(key);
       saveStore();
     } else {
       const existing = ui.mistakes.find((m) => m.original === normalized.original && m.category === normalized.category);
       if (existing) {
         existing.count = (existing.count || 1) + 1;
         existing.lastSeen = Date.now();
-        store.mistakeStatus[String(existing.id || existing.original)] = 'Chưa sửa';
+        setInitialSchedule(String(existing.id || existing.original));
       } else {
         ui.mistakes.unshift(normalized);
-        store.mistakeStatus[String(normalized.id)] = 'Chưa sửa';
+        setInitialSchedule(String(normalized.id));
       }
       syncLocalFsrsAndMistakes();
     }
     if (!silentToast) {
-      showToast(`Đã lưu [${normalized.code}] vào Sổ Lỗi (Chưa sửa)`);
+      showToast('Đã lưu vào Sổ Lỗi (nhắc ôn sau 1 ngày, 3 ngày và 7 ngày)');
     }
   }
 
@@ -1665,6 +1811,7 @@
     const dueCount = ui.dueCards.length;
     const unfixedErrors = (ui.mistakes || []).filter((m) => getMistakeStatus(m) !== 'Đã vá').length;
     const totalDone42 = (DECK42.DECKS || []).filter(isDeckDone).length;
+    const nextDeck = (DECK42.DECKS || []).find((d) => !isDeckDone(d)) || (DECK42.DECKS || [])[0];
     const gramProg = getGrammar15Progress();
     const cd = getCountdownParts();
     const q = ui.homeQuery.trim();
@@ -1684,7 +1831,7 @@
           <button type="button" class="mode-crimson-btn" id="toggleExamModuleBtn" aria-label="Chuyển đổi IELTS Academic và General">
             IELTS ${escHtml(store.examModule)}
           </button>
-          <button type="button" class="icon-btn" id="homeBellBtn" aria-label="Mở thẻ FSRS đến hạn">
+          <button type="button" class="icon-btn" id="homeBellBtn" aria-label="Mở sổ từ đến hạn ôn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
             </svg>
@@ -1693,9 +1840,9 @@
         </div>
       </header>
 
-      <section class="hero-block" aria-label="Tìm kiếm 360 độ">
-        <h1 class="page-title">Học sâu <span class="text-crimson">IELTS</span> bằng suy luận</h1>
-        <p class="helper-text">Tra từ 360° hoặc nhảy thẳng vào bất kỳ bài nào trong 42 học phần.</p>
+      <section class="hero-block" aria-label="Tìm kiếm bài học và từ vựng">
+        <h1 class="page-title">Học chắc <span class="text-crimson">IELTS</span> 4 kỹ năng</h1>
+        <p class="helper-text">Ví dụ trước, quy tắc sau, luyện 3 tầng và nhắc ôn Sổ Lỗi theo lịch 1–3–7 ngày.</p>
         <form id="homeSearchForm" class="search-form" role="search">
           <label for="homeSearchInput" class="sr-only">Tra từ tiếng Anh hoặc tìm trong 42 bài học</label>
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1709,8 +1856,8 @@
             ${looksEnglish ? `
               <button type="button" class="search-result-row live-row" data-lookup-word="${escHtml(q)}">
                 <div class="clean-list-main">
-                  <div class="item-title">Tra từ điển 360°: "${escHtml(q)}"</div>
-                  <div class="helper-text">IPA, phát âm bản xứ, Collocation và lưu thẻ ôn FSRS</div>
+                  <div class="item-title">Tra từ vựng 3 bước: "${escHtml(q)}"</div>
+                  <div class="helper-text">Nghĩa ngữ cảnh, phát âm chuẩn, từ loại và lưu ôn lịch 1–3–7 ngày</div>
                 </div>
                 <span class="tag-crimson">Tra từ</span>
               </button>
@@ -1721,12 +1868,12 @@
                   <div class="item-title">${escHtml(h.title)}</div>
                   <div class="helper-text">${escHtml(h.sub)}</div>
                 </div>
-                <span class="tag-navy">5 bước</span>
+                <span class="tag-navy">6 bước</span>
               </button>
             `).join('')}
             ${!looksEnglish && !searchHits.length ? `
               <div class="search-result-row">
-                <div class="helper-text">Không tìm thấy bài khớp "${escHtml(q)}". Thử gõ Maps, Process, Outweigh, Bài 16 hoặc từ tiếng Anh bất kỳ.</div>
+                <div class="helper-text">Không tìm thấy bài khớp "${escHtml(q)}". Thử gõ Maps, Process, Bài 16 hoặc từ tiếng Anh bất kỳ.</div>
               </div>
             ` : ''}
           </div>
@@ -1767,20 +1914,58 @@
         </div>
         <div class="kpi-strip-item">
           <span class="kpi-strip-val ${dueCount > 0 ? 'crimson' : ''}">${dueCount}</span>
-          <span class="helper-text">FSRS đến hạn</span>
+          <span class="helper-text">Từ đến hạn ôn</span>
         </div>
         <div class="kpi-strip-item">
           <span class="kpi-strip-val ${unfixedErrors > 0 ? 'crimson' : ''}">${unfixedErrors}</span>
-          <span class="helper-text">Lỗi chưa vá</span>
+          <span class="helper-text">Lỗi lịch 1–3–7</span>
         </div>
       </section>
+
+      <!-- Quy trình học 3 bước trên điện thoại (5 - 10 phút) -->
+      <div class="section-head">
+        <div class="section-head-row">
+          <h2 class="section-title">Quy trình học 3 bước (5–10 phút)</h2>
+          <span class="helper-text">Rõ mạch, không rối</span>
+        </div>
+        <p class="helper-text">Mỗi khi có 5–10 phút rảnh, đi gọn đúng 3 bước dưới đây.</p>
+      </div>
+
+      <div class="clean-list" style="margin-bottom:14px;">
+        <button type="button" class="clean-list-item" id="homeFlowStep1Btn" data-open-deck="${escHtml(nextDeck ? nextDeck.id : 'g-tenses')}">
+          <span class="flow3-num">1</span>
+          <div class="clean-list-main">
+            <div class="item-title">Xem nhanh bản chất (2 phút)</div>
+            <p class="helper-text">Tiếp theo: ${escHtml(nextDeck ? nextDeck.title : 'Bài 1')}</p>
+          </div>
+          <span class="tag-navy">Mở bài</span>
+        </button>
+
+        <button type="button" class="clean-list-item" id="homeGoGradeBtn">
+          <span class="flow3-num crimson">2</span>
+          <div class="clean-list-main">
+            <div class="item-title">Luyện tập 3 tầng (3–5 phút)</div>
+            <p class="helper-text">Nhận diện câu đúng/sai · Điền khung · Tự làm đề Cambridge &amp; Mindset</p>
+          </div>
+          <span class="tag-crimson">Luyện ngay</span>
+        </button>
+
+        <button type="button" class="clean-list-item" id="homeGoErrorLogBtn">
+          <span class="flow3-num">3</span>
+          <div class="clean-list-main">
+            <div class="item-title">Ôn Sổ Lỗi &amp; Từ vựng (2 phút)</div>
+            <p class="helper-text">Nhắc lịch 1 ngày – 3 ngày – 7 ngày (${unfixedErrors} lỗi · ${dueCount} từ đến hạn)</p>
+          </div>
+          <span class="tag-navy">Xem sổ</span>
+        </button>
+      </div>
 
       <div class="section-head">
         <div class="section-head-row">
           <h2 class="section-title">Bốn kỹ năng (27 học phần)</h2>
-          <span class="helper-text">5 khung / bài</span>
+          <span class="helper-text">6 khung / bài</span>
         </div>
-        <p class="helper-text">Chạm vào từng kỹ năng để chọn đúng phần thi và mở bài học không cần cuộn dài.</p>
+        <p class="helper-text">Chạm từng kỹ năng để mở bài học vừa khít màn hình, không cần cuộn dài.</p>
       </div>
 
       <section class="skills-2x2" aria-label="Bốn kỹ năng IELTS">
@@ -1805,33 +1990,17 @@
       </section>
 
       <div class="section-head">
-        <h2 class="section-title">Nền tảng &amp; Phòng thi CDI</h2>
-        <p class="helper-text">Truy cập trực tiếp Ngữ pháp lõi 15 bài, Chấm Hard Cap và Sổ Lỗi.</p>
+        <h2 class="section-title">Ngữ pháp nền &amp; Công cụ bổ trợ</h2>
+        <p class="helper-text">15 bài Ngữ pháp lõi theo ví dụ thật và bộ Phụ lục A–G.</p>
       </div>
 
       <div class="clean-list">
         <button type="button" class="clean-list-item" id="homeGoGrammar15Btn">
           <div class="clean-list-main">
-            <div class="item-title">Trụ cột 0: Ngữ pháp lõi &amp; Paraphrase (Bài 1 - 15)</div>
-            <p class="helper-text">Đã hoàn thành ${gramProg.done}/${gramProg.total} bài theo luồng suy luận 5 bước</p>
+            <div class="item-title">Ngữ pháp lõi &amp; Diễn đạt lại (Bài 1 – 15)</div>
+            <p class="helper-text">Đã hoàn thành ${gramProg.done}/${gramProg.total} bài theo luồng 6 bước</p>
           </div>
           <span class="tag-navy">${gramProg.pct}%</span>
-        </button>
-
-        <button type="button" class="clean-list-item" id="homeGoGradeBtn">
-          <div class="clean-list-main">
-            <div class="item-title">Phòng Luyện &amp; Thi thử CDI bấm giờ</div>
-            <p class="helper-text">Chấm Hard Cap Writing, Reading TFNG, Listening Dictation</p>
-          </div>
-          <span class="tag-crimson">Mở phòng</span>
-        </button>
-
-        <button type="button" class="clean-list-item" id="homeGoErrorLogBtn">
-          <div class="clean-list-main">
-            <div class="item-title">Sổ Lỗi Cá Nhân &amp; Phụ lục A-G</div>
-            <p class="helper-text">${unfixedErrors} lỗ hổng cần vá · Lộ trình 90 ngày &amp; Nháp 60s</p>
-          </div>
-          <span class="tag-navy">Xem sổ</span>
         </button>
       </div>
     `;
@@ -1872,7 +2041,7 @@
       return `
         <div class="section-head">
           <h2 class="section-title">Chọn Kỹ năng (27 học phần chuyên sâu)</h2>
-          <p class="helper-text">Mỗi bài gói gọn trong 5 bước thực hành vừa khít màn hình, có ví dụ thật và câu kiểm tra nhanh.</p>
+          <p class="helper-text">Mỗi bài gói gọn trong 6 bước vừa khít màn hình: Ví dụ thật, Quy tắc, Soi lỗi, Nâng câu, Nhận diện và Điền khung.</p>
         </div>
         <div class="skills-2x2">
           ${SKILL_TREE_42.map((sk) => {
@@ -1943,7 +2112,7 @@
       </nav>
       <div class="section-head">
         <h2 class="section-title">${escHtml(partObj.name)}</h2>
-        <p class="helper-text">Chạm vào bài học để mở luồng 5 bước suy luận vừa gọn 1 màn hình.</p>
+        <p class="helper-text">Chạm vào bài học để mở luồng 6 bước vừa gọn 1 màn hình.</p>
       </div>
       <div class="clean-list">
         ${decks.map((d) => {
@@ -1967,10 +2136,10 @@
     return `
       <div class="section-head">
         <div class="section-head-row">
-          <h2 class="section-title">Ngữ pháp lõi &amp; Paraphrase (15 bài)</h2>
+          <h2 class="section-title">Ngữ pháp lõi &amp; Diễn đạt lại (15 bài)</h2>
           <span class="helper-text">${gram.done}/${gram.total} xong</span>
         </div>
-        <p class="helper-text">Giải thích rõ bản chất bằng ví dụ thật, chạy cùng luồng 5 bước gọn gàng.</p>
+        <p class="helper-text">Ví dụ tiếng Anh thật trước, rút quy tắc ngắn sau, đi kèm 2 tầng luyện tập ngay trong bài.</p>
       </div>
       <div class="clean-list">
         ${gram.list.map((d) => {
@@ -2137,7 +2306,7 @@
                 <button type="button" class="btn-sm soft" data-quick-speak="${escHtml(word)}">Nghe phát âm</button>
                 <button type="button" class="btn-sm outline" data-lookup-word="${escHtml(word)}">Thẻ 360°</button>
               </div>
-              <p class="helper-text" style="margin-top:10px;">Chọn mức nhớ để thuật toán FSRS xếp lịch ôn:</p>
+              <p class="helper-text" style="margin-top:10px;">Chọn mức nhớ để hệ thống xếp lịch ôn lại:</p>
               <div class="fsrs-rate-4">
                 <button type="button" class="rate-btn again" data-fsrs-rate="1"><strong>Quên</strong><span class="helper-text">${escHtml(prev[1])}</span></button>
                 <button type="button" class="rate-btn" data-fsrs-rate="2"><strong>Khó</strong><span class="helper-text">${escHtml(prev[2])}</span></button>
@@ -2154,45 +2323,45 @@
       <div class="flat-section" style="padding-top:0;">
         <div class="section-head">
           <div class="section-head-row">
-            <h2 class="section-title">Ôn tập FSRS (${dueCount} đến hạn)</h2>
-            <button type="button" class="btn-sm soft" id="exportAnkiCsvBtn">Xuất Anki CSV</button>
+            <h2 class="section-title">Ôn từ nhắc lịch (${dueCount} đến hạn)</h2>
+            <button type="button" class="btn-sm soft" id="exportAnkiCsvBtn">Xuất thẻ Anki</button>
           </div>
-          <p class="helper-text">${cards.length} từ đã lưu. Ôn lặp lại ngắt quãng trong ngữ cảnh câu thay vì học vẹt danh sách.</p>
+          <p class="helper-text">${cards.length} từ đã lưu. Tự động nhắc ôn theo ngữ cảnh câu để nhớ lâu không cần học vẹt.</p>
         </div>
 
         <div class="fsrs-grid-4">
           <button type="button" class="fsrs-mode-card" data-start-review="cloze">
-            <div class="item-title">1. Context Cloze</div>
-            <p class="helper-text">Điền khuyết trong câu</p>
+            <div class="item-title">1. Điền từ trong câu</div>
+            <p class="helper-text">Điền khuyết theo ngữ cảnh</p>
           </button>
           <button type="button" class="fsrs-mode-card" data-start-review="upgrade">
-            <div class="item-title">2. Band Upgrade</div>
-            <p class="helper-text">Nâng cụm 4.5 lên 6.5</p>
+            <div class="item-title">2. Nâng cấp từ vựng</div>
+            <p class="helper-text">Đổi từ cơ bản sang học thuật</p>
           </button>
           <button type="button" class="fsrs-mode-card" data-start-review="sprint">
-            <div class="item-title">3. Paraphrase Sprint</div>
-            <p class="helper-text">Nối 6 cặp đồng nghĩa</p>
+            <div class="item-title">3. Ghép từ đồng nghĩa</div>
+            <p class="helper-text">Nối nhanh 6 cặp diễn đạt</p>
           </button>
           <button type="button" class="fsrs-mode-card" data-start-review="shadow">
-            <div class="item-title">4. Audio Shadowing</div>
-            <p class="helper-text">Nghe 0.85x đọc đuổi</p>
+            <div class="item-title">4. Nghe và đọc đuổi</div>
+            <p class="helper-text">Luyện phát âm chậm 0.85x</p>
           </button>
         </div>
 
         <form id="vocabLiveForm" class="search-form">
-          <label for="vocabSearchInput" class="sr-only">Tra từ điển 360 độ</label>
+          <label for="vocabSearchInput" class="sr-only">Tra từ vựng 3 bước</label>
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
-          <input id="vocabSearchInput" class="search-input" type="search" value="${escHtml(ui.vocabQuery)}" placeholder="Nhập từ bất kỳ (VD: plummet, ubiquitous)...">
+          <input id="vocabSearchInput" class="search-input" type="search" value="${escHtml(ui.vocabQuery)}" placeholder="Nhập từ bất kỳ (ví dụ: unwind, spacious, crucial)...">
         </form>
       </div>
 
       <!-- Appendix F: Vocabulary Bank 8 Core Topics & 7 Functions -->
       <div class="flat-section">
         <div class="section-head">
-          <h3 class="section-title">Phụ lục F: Vocab Bank 8 Chủ đề &amp; 7 Chức năng</h3>
-          <p class="helper-text">Cụm từ tự nhiên Band 6.5+ dễ dùng nhất cho người đi làm. Chạm để mở thẻ 360° hoặc nghe đọc.</p>
+          <h3 class="section-title">Ngân hàng Từ vựng 8 Chủ đề &amp; 7 Nhóm câu nối</h3>
+          <p class="helper-text">Cụm từ tự nhiên bám sát tài liệu lớp học. Chạm vào từ để mở Thẻ từ 3 bước hoặc nghe đọc.</p>
         </div>
         <label for="vbTopicSelect" class="field-label">Chọn 1 trong 8 chủ đề cốt lõi</label>
         <select id="vbTopicSelect" class="text-input" style="margin-bottom:10px;">
@@ -2215,7 +2384,7 @@
         <div class="accordion-stack" style="margin-top:12px;">
           <details class="deep-md-details">
             <summary class="deep-md-summary">
-              <span>7 nhóm cụm từ chức năng ăn điểm Liên kết (CC)</span>
+              <span>7 nhóm cụm từ chức năng nối mạch ý</span>
               <span class="helper-text">Mở 7 nhóm</span>
             </summary>
             <div class="deep-md-inner">
@@ -2236,13 +2405,13 @@
 
       <div class="flat-section">
         <div class="section-head">
-          <h3 class="section-title">Sổ từ FSRS của bạn (${cards.length})</h3>
-          <p class="helper-text">Chạm vào từ để mở thẻ Từ vựng 360°.</p>
+          <h3 class="section-title">Sổ từ ôn lịch của bạn (${cards.length})</h3>
+          <p class="helper-text">Chạm vào từ để mở Thẻ từ 3 bước (Nghĩa, Phát âm, Cấu trúc câu).</p>
         </div>
         ${!cards.length ? `
           <div class="empty-box">
             <div class="item-title">Chưa có từ nào được lưu</div>
-            <p class="helper-text">Chạm từ gạch chân đỏ ở Bước 4 mỗi bài học để lưu từ vào lịch ôn FSRS.</p>
+            <p class="helper-text">Chạm từ gạch chân đỏ ở Bước 4 mỗi bài học để lưu từ vào lịch ôn 1–3–7 ngày.</p>
           </div>
         ` : `
           <div class="clean-list">
@@ -2306,7 +2475,7 @@
               <input id="plT1Meta" type="text" class="text-input" data-plan-field="t1Meta" value="${escHtml(pl.t1Meta || '')}" placeholder="VD: Dynamic 2000-2020 -> Quá khứ đơn, đơn vị %">
               <label class="field-label" for="plT1Ov">Task 1: Overview 2 câu (xu hướng + cực đại, không số)</label>
               <textarea id="plT1Ov" class="text-area" style="min-height:64px;" data-plan-field="t1Ov" placeholder="1. Xu hướng chung... 2. Đối tượng dẫn đầu...">${escHtml(pl.t1Ov || '')}</textarea>
-              <label class="field-label" for="plT2Stance">Task 2: Lập trường &amp; 2 chuỗi nhân quả P-E-E</label>
+              <label class="field-label" for="plT2Stance">Viết Phần 2: Lập trường &amp; 2 đoạn theo Luận điểm, Giải thích, Ví dụ</label>
               <textarea id="plT2Stance" class="text-area" style="min-height:76px;" data-plan-field="t2Stance" placeholder="Lập trường... Body 1 (Lăng kính 1)... Body 2 (Lăng kính 2)...">${escHtml(pl.t2Stance || '')}</textarea>
             </div>
           </div>
@@ -2322,7 +2491,7 @@
             <div class="plan-form-grid" style="margin-top:0;">
               <label class="field-label" for="plSp2">Part 2: 10 từ khóa cho 4 chặng kể chuyện (2 phút)</label>
               <textarea id="plSp2" class="text-area" style="min-height:68px;" data-plan-field="sp2" placeholder="1. Bối cảnh -> 2. Diễn biến -> 3. Cao trào -> 4. Bài học...">${escHtml(pl.sp2 || '')}</textarea>
-              <label class="field-label" for="plSp3">Part 3: Khung lập luận A-R-E</label>
+              <label class="field-label" for="plSp3">Nói Phần 3: Khung Trả lời trực tiếp, Lý do và Ví dụ</label>
               <textarea id="plSp3" class="text-area" style="min-height:64px;" data-plan-field="sp3" placeholder="Trả lời thẳng -> Giải thích lý do -> Ví dụ xã hội...">${escHtml(pl.sp3 || '')}</textarea>
             </div>
           </div>
@@ -2468,7 +2637,7 @@
       <div class="top-subtabs cols-4" role="tablist" aria-label="Phân mục kho kiến thức">
         <button type="button" role="tab" aria-selected="${ui.kSubTab === 'skills'}" class="subtab-btn ${ui.kSubTab === 'skills' ? 'active' : ''}" data-k-subtab="skills">4 Kỹ năng</button>
         <button type="button" role="tab" aria-selected="${ui.kSubTab === 'grammar'}" class="subtab-btn ${ui.kSubTab === 'grammar' ? 'active' : ''}" data-k-subtab="grammar">Ngữ pháp</button>
-        <button type="button" role="tab" aria-selected="${ui.kSubTab === 'vocab'}" class="subtab-btn ${ui.kSubTab === 'vocab' ? 'active' : ''}" data-k-subtab="vocab">Từ &amp; FSRS</button>
+        <button type="button" role="tab" aria-selected="${ui.kSubTab === 'vocab'}" class="subtab-btn ${ui.kSubTab === 'vocab' ? 'active' : ''}" data-k-subtab="vocab">Từ &amp; Ôn lịch</button>
         <button type="button" role="tab" aria-selected="${ui.kSubTab === 'appendix'}" class="subtab-btn ${ui.kSubTab === 'appendix' ? 'active' : ''}" data-k-subtab="appendix">Phụ lục A-G</button>
       </div>
       ${body}
@@ -2476,12 +2645,19 @@
   }
 
   // =========================================================================
-  // TAB 3: PHONG LUYEN & THI THU CDI (HARD CAPS, READING TFNG, DICTATION, LAB)
+  // TAB 3: PHONG LUYEN & CHAM BAI TANG 3 (CAMBRIDGE 8-21, MINDSET 2, COLLINS)
   // =========================================================================
   function renderPracticeWriting() {
     const writingLessons = LESSONS.filter((l) => l.category === 'wt1' || l.category === 'wt2');
     const lesson = LEGACY_BY_ID.get(ui.pWritingLessonId) || writingLessons[0];
     const wp = WRITING_PROMPTS[lesson.id];
+    const variants = (wp && Array.isArray(wp.variants) && wp.variants.length) ? wp.variants : null;
+    const varIdx = variants ? Math.min(variants.length - 1, Math.max(0, ui.pWritingVariantIdx || 0)) : 0;
+    const activeVariant = variants ? variants[varIdx] : null;
+    const activePrompt = activeVariant ? activeVariant.prompt : (wp ? wp.prompt : '');
+    const activeSvgKey = (activeVariant && activeVariant.svgKey) || (wp && wp.svgKey) || '';
+    const activeSvg = activeSvgKey && DECK42.SVGS && DECK42.SVGS[activeSvgKey] ? DECK42.SVGS[activeSvgKey] : '';
+    const selfChecks = (wp && Array.isArray(wp.selfCheck)) ? wp.selfCheck : [];
     const linkedIds = (wp && Array.isArray(wp.linkedKnowledgeIds) && wp.linkedKnowledgeIds.length)
       ? wp.linkedKnowledgeIds
       : [lesson.id, lesson.category === 'wt1' ? 'g4' : 'g2'];
@@ -2496,52 +2672,72 @@
     return `
       ${renderLinkedKnowledgeStrip(linkedIds)}
       <div class="flat-section" style="padding-top:4px;">
-        <label for="writingLessonSelect" class="field-label">Chọn dạng bài Writing</label>
+        <label for="writingLessonSelect" class="field-label">Chọn dạng bài Viết (Tầng 3 · Tự làm hoàn chỉnh)</label>
         <select id="writingLessonSelect" class="text-input">
-          ${writingLessons.map((l) => `<option value="${escHtml(l.id)}" ${l.id === lesson.id ? 'selected' : ''}>${escHtml(l.category.toUpperCase())}: ${escHtml(cleanDash(l.title))}</option>`).join('')}
+          ${writingLessons.map((l) => `<option value="${escHtml(l.id)}" ${l.id === lesson.id ? 'selected' : ''}>${l.category === 'wt1' ? 'Viết Phần 1' : 'Viết Phần 2'}: ${escHtml(cleanDash(l.title))}</option>`).join('')}
         </select>
 
-        ${wp ? `<div class="prompt-strip"><strong>Đề bài:</strong> ${escHtml(wp.prompt)}</div>` : ''}
+        ${variants ? `
+          <label for="writingVariantSelect" class="field-label" style="margin-top:8px;">Chọn đề mẫu chuẩn (Cambridge / Mindset)</label>
+          <select id="writingVariantSelect" class="text-input">
+            ${variants.map((v, i) => `<option value="${i}" ${i === varIdx ? 'selected' : ''}>${escHtml(v.label)}</option>`).join('')}
+          </select>
+        ` : ''}
+
+        ${activeSvg ? `<div class="deck-svg-frame" style="margin-top:10px;">${activeSvg}</div>` : ''}
+        ${activePrompt ? `<div class="prompt-strip"><strong>Đề bài:</strong> ${escHtml(activePrompt)}</div>` : ''}
 
         <label for="practiceDraftInput" class="field-label" style="margin-top:8px;">Bài viết của bạn (tự lưu nháp trên máy)</label>
-        <textarea id="practiceDraftInput" class="text-area" placeholder="Viết bài tiếng Anh tại đây để chấm 4 tiêu chí kèm kiểm tra khóa trần Hard Cap...">${escHtml(draft)}</textarea>
+        <textarea id="practiceDraftInput" class="text-area" placeholder="Viết bài tiếng Anh tại đây để chấm 4 mục rõ ràng bằng tiếng Việt đời thường...">${escHtml(draft)}</textarea>
         <p class="helper-text" id="draftWordCount" style="margin-top:6px;">${wc} / ${targetWc} từ mục tiêu</p>
 
+        ${selfChecks.length ? `
+          <div class="selfcheck-box">
+            <div class="field-label" style="color:var(--navy);margin-bottom:4px;">Bảng tiêu chí tự kiểm tra (Tầng 3)</div>
+            <div class="check-list">
+              ${selfChecks.map((sc, idx) => {
+                const ckKey = `w_${lesson.id}_${idx}`;
+                return `<label class="check-row"><input type="checkbox" data-selfcheck-key="${escHtml(ckKey)}" ${ui.pSelfChecks[ckKey] ? 'checked' : ''}><span>${escHtml(sc)}</span></label>`;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
         <div class="btn-row">
-          <button type="button" class="btn-crimson" id="runRubricBtn" ${ui.rubricLoading ? 'disabled' : ''}>${ui.rubricLoading ? 'Đang chấm...' : 'Chấm Hard Cap IELTS'}</button>
-          <button type="button" class="btn-secondary" id="runLtBtn" ${ui.ltLoading ? 'disabled' : ''}>${ui.ltLoading ? 'Đang quét...' : 'Soát LanguageTool'}</button>
+          <button type="button" class="btn-crimson" id="runRubricBtn" ${ui.rubricLoading ? 'disabled' : ''}>${ui.rubricLoading ? 'Đang chấm...' : 'Chấm 4 mục chi tiết'}</button>
+          <button type="button" class="btn-secondary" id="runLtBtn" ${ui.ltLoading ? 'disabled' : ''}>${ui.ltLoading ? 'Đang quét...' : 'Soát lỗi ngữ pháp'}</button>
           ${wp ? `<button type="button" class="btn-outline" id="loadBuggyBtn">Mẫu có lỗi</button>` : ''}
         </div>
 
         ${res ? `
           <div class="rubric-banner">
             <div>
-              <div class="item-title" style="color:#FFFFFF;">Kết quả chuẩn Hội đồng thi</div>
-              <p class="countdown-sub">${res.wcInfo.effectiveWords} từ thực · ${res.complexCount}/${res.sentencesCount} câu phức · B2/C1: ${res.academicPct}%</p>
-              <p class="countdown-sub">Tổng Writing: (T1 + 2 x T2) / 3${comp ? ` = Band ${comp.toFixed(1)}` : ''}</p>
+              <div class="item-title" style="color:#FFFFFF;">Nhận xét bài viết 4 mục</div>
+              <p class="countdown-sub">${res.wcInfo.effectiveWords} từ tự viết · ${res.complexCount}/${res.sentencesCount} câu phức · Từ học thuật: ${res.academicPct}%</p>
+              <p class="countdown-sub">Điểm tổng Viết: (Phần 1 + 2 x Phần 2) / 3${comp ? ` = ${comp.toFixed(1)}` : ''}</p>
             </div>
             <div class="rubric-band-box">${res.overallBand.toFixed(1)}</div>
           </div>
 
-          <div class="kpi-4-bar" aria-label="4 tiêu chí chấm điểm ngang trọng số 25%">
+          <div class="kpi-4-bar" aria-label="4 mục chấm điểm bài viết">
             ${res.criteria.map((cr) => `
               <div class="kpi-cell ${cr.capped ? 'capped' : ''}">
                 <span class="kpi-code">${escHtml(cr.code)}</span>
                 <span class="kpi-band">${cr.band}</span>
-                <span class="kpi-weight">${cr.capped ? 'Khóa trần' : '25%'}</span>
+                <span class="kpi-weight">${cr.capped ? 'Cần sửa trước' : '25%'}</span>
               </div>
             `).join('')}
           </div>
 
           ${res.hardCaps.length ? `
             <div class="cap-alert" role="alert">
-              <div class="cap-alert-title">Phát hiện Khóa trần điểm (Hard Caps)</div>
+              <div class="cap-alert-title">Điểm cần khắc phục ưu tiên</div>
               ${res.hardCaps.map((c) => {
                 const dk = resolveDeck(c.knowId);
                 return `
                   <div style="margin-top:6px;">
                     <p><strong>${escHtml(c.code)}:</strong> ${escHtml(c.reason)}</p>
-                    ${dk ? `<button type="button" class="know-link-btn crimson" style="margin-top:6px;" data-open-deck="${escHtml(dk.id)}">Học lại Bài ${dk.num}: ${escHtml(dk.shortTitle)} -></button>` : ''}
+                    ${dk ? `<button type="button" class="know-link-btn crimson" style="margin-top:6px;" data-open-deck="${escHtml(dk.id)}">Ôn lại Bài ${dk.num}: ${escHtml(dk.shortTitle)}</button>` : ''}
                   </div>
                 `;
               }).join('')}
@@ -2552,19 +2748,20 @@
             ${res.criteria.map((cr) => `
               <div class="criteria-item">
                 <div class="criteria-top">
-                  <span class="item-title">${escHtml(cr.code)}: ${escHtml(cr.name)}</span>
-                  <span class="criteria-score ${cr.capped ? 'capped' : ''}">Band ${cr.band}${cr.capped ? ' (Trần)' : ''}</span>
+                  <span class="item-title">${escHtml(cr.name)}</span>
+                  <span class="criteria-score ${cr.capped ? 'capped' : ''}">Mức ${cr.band}</span>
                 </div>
-                <p class="helper-text">Bằng chứng: "${escHtml(cr.evidence)}"</p>
-                <p style="margin-top:4px;"><strong>Cách nâng +0.5:</strong> ${escHtml(cr.nextAction)}</p>
+                <p class="helper-text">Đoạn đối chiếu: "${escHtml(cr.evidence)}"</p>
+                <p style="margin-top:4px;"><strong>Gợi ý sửa:</strong> ${escHtml(cr.nextAction)}</p>
+                ${cr.sampleFix ? `<div class="sample-fix-box"><strong>Câu mẫu viết chuẩn đối chiếu:</strong> ${escHtml(cr.sampleFix)}</div>` : ''}
               </div>
             `).join('')}
           </div>
 
           ${res.detectedMistakes && res.detectedMistakes.length ? `
             <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
-              <div class="item-title">Lỗ hổng phát hiện (${res.detectedMistakes.length})</div>
-              <p class="helper-text">Đẩy vào Sổ Lỗi hoặc mở ngay bài học 5 bước tương ứng.</p>
+              <div class="item-title">Các lỗi đã ghi nhận (${res.detectedMistakes.length})</div>
+              <p class="helper-text">Lưu vào Sổ Lỗi để nhắc ôn sau 1 ngày, 3 ngày và 7 ngày.</p>
               ${res.detectedMistakes.slice(0, 6).map((m, mIdx) => {
                 const dk = resolveDeck(m.lessonId);
                 return `
@@ -2572,8 +2769,8 @@
                     <div class="item-title">${escHtml(m.category)}</div>
                     <p class="helper-text">${escHtml(m.rule)}</p>
                     <div class="btn-row">
-                      <button type="button" class="btn-sm crimson" data-push-rubric-err="${mIdx}">Lưu vào Sổ Lỗi</button>
-                      ${dk ? `<button type="button" class="know-link-btn" data-open-deck="${escHtml(dk.id)}">Bài ${dk.num}: ${escHtml(dk.shortTitle)}</button>` : ''}
+                      <button type="button" class="btn-sm crimson" data-push-rubric-err="${mIdx}">Lưu Sổ Lỗi (1–3–7 ngày)</button>
+                      ${dk ? `<button type="button" class="know-link-btn" data-open-deck="${escHtml(dk.id)}">Bài ${dk.num}</button>` : ''}
                     </div>
                   </div>
                 `;
@@ -2597,9 +2794,9 @@
 
         ${ui.ltResult ? `
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
-            <div class="item-title">LanguageTool (en-GB): ${ui.ltResult.ok ? `${ui.ltResult.matches.length} gợi ý` : 'Chế độ Offline'}</div>
+            <div class="item-title">Kết quả soát ngữ pháp: ${ui.ltResult.ok ? `${ui.ltResult.matches.length} gợi ý` : 'Chế độ ngoại tuyến'}</div>
             ${ui.ltResult.ok && ui.ltResult.matches.length ? ui.ltResult.matches.slice(0, 6).map((m, idx) => {
-              const mapped = RUBRIC && RUBRIC.mapLtCategoryToLesson ? RUBRIC.mapLtCategoryToLesson(m.category, m.message) : { category: m.category, lessonId: 'g-articles' };
+              const mapped = RUBRIC && RUBRIC.mapLtCategoryToLesson ? RUBRIC.mapLtCategoryToLesson(m.category, m.message) : { category: 'Lỗi ngữ pháp câu', lessonId: 'g-articles' };
               const dk = resolveDeck(mapped.lessonId);
               return `
                 <div class="criteria-item">
@@ -2607,7 +2804,7 @@
                   <p class="helper-text">${escHtml(m.message)}</p>
                   <div class="btn-row">
                     ${m.replacements.map((rep) => `<button type="button" class="btn-sm soft" data-lt-idx="${idx}" data-lt-rep="${escHtml(rep)}">Sửa: ${escHtml(rep)}</button>`).join('')}
-                    <button type="button" class="btn-sm crimson" data-push-lt-err="${idx}">Lưu vào Sổ Lỗi</button>
+                    <button type="button" class="btn-sm crimson" data-push-lt-err="${idx}">Lưu Sổ Lỗi</button>
                     ${dk ? `<button type="button" class="know-link-btn" data-open-know="${escHtml(dk.id)}">Bài ${dk.num}</button>` : ''}
                   </div>
                 </div>
@@ -2626,24 +2823,47 @@
     const pronCnt = (ui.speakPronChecks.endings ? 1 : 0) + (ui.speakPronChecks.stress ? 1 : 0) + (ui.speakPronChecks.chunking ? 1 : 0);
     const pronBand = pronCnt === 3 ? '7.0' : pronCnt === 2 ? '6.5' : pronCnt === 1 ? '6.0' : '5.0';
     const speakLinked = SPEAKING_LINKED_DECKS[partKey] || SPEAKING_LINKED_DECKS.part1;
+    const cueCards = (sp && Array.isArray(sp.cueCards) && sp.cueCards.length) ? sp.cueCards : null;
+    const c2Idx = cueCards ? Math.min(cueCards.length - 1, Math.max(0, ui.speakPart2Idx || 0)) : 0;
+    const activeCue = cueCards ? cueCards[c2Idx].text : (sp && sp.cueCard ? sp.cueCard : '');
+    const selfChecks = (sp && Array.isArray(sp.selfCheck)) ? sp.selfCheck : [];
 
     return `
       ${renderLinkedKnowledgeStrip(speakLinked)}
       <div class="flat-section" style="padding-top:4px;">
-        <h2 class="section-title">Speaking Voice Lab (Part 1 - 2 - 3)</h2>
-        <p class="helper-text">Bấm giờ chuẩn phòng thi, ghi âm nghe lại tại chỗ và đo tốc độ WPM.</p>
+        <h2 class="section-title">Phòng Luyện Nói (Phần 1 – Phần 2 – Phần 3)</h2>
+        <p class="helper-text">Bấm giờ thực tế, ghi âm nghe lại tại chỗ và nhận xét 4 mục rõ ràng.</p>
         <div class="pron-notice">
-          <strong>Nguyên tắc Pronunciation (P):</strong> Phát âm chỉ tự kiểm chứng trên âm thanh ghi âm thực tế, không suy diễn từ chữ viết.
+          <strong>Nguyên tắc kiểm tra phát âm:</strong> Độ rõ phát âm chỉ tự kiểm tra trên bản ghi âm thực tế, không chấm qua chữ viết.
         </div>
 
         <div class="top-subtabs" style="margin-top:8px;">
-          <button type="button" class="subtab-btn ${partKey === 'part1' ? 'active' : ''}" data-speak-part="part1">Part 1</button>
-          <button type="button" class="subtab-btn ${partKey === 'part2' ? 'active' : ''}" data-speak-part="part2">Part 2 (1p+2p)</button>
-          <button type="button" class="subtab-btn ${partKey === 'part3' ? 'active' : ''}" data-speak-part="part3">Part 3</button>
+          <button type="button" class="subtab-btn ${partKey === 'part1' ? 'active' : ''}" data-speak-part="part1">Phần 1</button>
+          <button type="button" class="subtab-btn ${partKey === 'part2' ? 'active' : ''}" data-speak-part="part2">Phần 2 (4 thẻ)</button>
+          <button type="button" class="subtab-btn ${partKey === 'part3' ? 'active' : ''}" data-speak-part="part3">Phần 3 (5 dạng)</button>
         </div>
 
-        ${sp && sp.cueCard ? `<div class="prompt-strip" style="white-space:pre-line;">${escHtml(sp.cueCard)}</div>` : ''}
+        ${cueCards ? `
+          <label for="speakPart2Select" class="field-label" style="margin-top:8px;">Chọn 1 trong 4 thẻ gợi ý trọng tâm</label>
+          <select id="speakPart2Select" class="text-input">
+            ${cueCards.map((cc, i) => `<option value="${i}" ${i === c2Idx ? 'selected' : ''}>${escHtml(cc.label)}</option>`).join('')}
+          </select>
+        ` : ''}
+
+        ${activeCue ? `<div class="prompt-strip" style="white-space:pre-line;">${escHtml(activeCue)}</div>` : ''}
         ${sp && sp.prompts ? `<div class="prompt-strip">${sp.prompts.map((p) => `<p style="margin-bottom:4px;">• ${escHtml(p)}</p>`).join('')}</div>` : ''}
+
+        ${selfChecks.length ? `
+          <div class="selfcheck-box">
+            <div class="field-label" style="color:var(--navy);margin-bottom:4px;">Bảng tiêu chí tự kiểm tra khi nói (Tầng 3)</div>
+            <div class="check-list">
+              ${selfChecks.map((sc, idx) => {
+                const ckKey = `s_${partKey}_${idx}`;
+                return `<label class="check-row"><input type="checkbox" data-selfcheck-key="${escHtml(ckKey)}" ${ui.pSelfChecks[ckKey] ? 'checked' : ''}><span>${escHtml(sc)}</span></label>`;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
 
         <div class="timer-box" id="examTimerVal">${ui.examTimerSec > 0 ? `${escHtml(ui.examTimerLabel)}: ${formatSec(ui.examTimerSec)}` : (partKey === 'part2' ? '01:00 / 02:00' : formatSec(sp ? sp.speakSec : 30))}</div>
         <div class="btn-row">
@@ -2655,39 +2875,39 @@
 
       <div class="flat-section">
         <div class="kd-sec-head">
-          <h3 class="section-title">Ghi âm &amp; Phân tích FC · LR · GRA · P</h3>
+          <h3 class="section-title">Ghi âm &amp; Nhận xét 4 mục</h3>
           <span class="helper-text">${ui.speechRecSupported ? 'Tự nhận giọng' : 'Nhập tay'}</span>
         </div>
-        <p class="helper-text" id="recStatusText" style="margin-bottom:8px;">${ui.isRecording ? `Đang thu âm: ${formatSec(ui.recSeconds)}` : (ui.recUrl ? `Đã thu (${formatSec(ui.speakDurationSec)}), bấm Play bên dưới để nghe lại âm cuối.` : 'Bấm Ghi âm để thu giọng nói và tự chuyển thành văn bản.')}</p>
+        <p class="helper-text" id="recStatusText" style="margin-bottom:8px;">${ui.isRecording ? `Đang thu âm: ${formatSec(ui.recSeconds)}` : (ui.recUrl ? `Đã thu (${formatSec(ui.speakDurationSec)}), bấm phát lại bên dưới để tự nghe âm cuối.` : 'Bấm Ghi âm để thu giọng nói và tự chuyển thành văn bản.')}</p>
         <div class="btn-row" style="margin-top:0;">
           ${!ui.isRecording
             ? `<button type="button" class="btn-crimson" id="startRecBtn">Ghi âm giọng nói</button>`
             : `<button type="button" class="btn-primary" id="stopRecBtn">Dừng &amp; Phân tích</button>`}
-          <button type="button" class="btn-outline" id="analyzeSpeakBtn">Phân tích chữ</button>
+          <button type="button" class="btn-outline" id="analyzeSpeakBtn">Nhận xét bài nói</button>
         </div>
         ${ui.recUrl ? `<div id="speakWaveBox" class="wave-box"></div><audio class="audio-native" controls src="${ui.recUrl}"></audio>` : ''}
 
-        <label for="speakTranscriptInput" class="field-label" style="margin-top:10px;">Transcript bài nói</label>
-        <textarea id="speakTranscriptInput" class="text-area" style="min-height:84px;" placeholder="Lời bạn nói hiện tự động tại đây hoặc dán transcript để đo WPM và từ vựng B2/C1...">${escHtml(ui.speakTranscript + (ui.speakInterim ? ' ' + ui.speakInterim : ''))}</textarea>
+        <label for="speakTranscriptInput" class="field-label" style="margin-top:10px;">Nội dung bài nói của bạn</label>
+        <textarea id="speakTranscriptInput" class="text-area" style="min-height:84px;" placeholder="Lời bạn nói hiện tự động tại đây hoặc dán bài nói để xem nhịp nói và nhận xét 4 mục...">${escHtml(ui.speakTranscript + (ui.speakInterim ? ' ' + ui.speakInterim : ''))}</textarea>
 
         ${sa ? `
           <div class="metrics-4">
-            <div class="metric-cell"><span class="metric-val">${sa.wpm}</span><span class="helper-text">WPM</span></div>
+            <div class="metric-cell"><span class="metric-val">${sa.wpm}</span><span class="helper-text">Từ / phút</span></div>
             <div class="metric-cell"><span class="metric-val">${sa.fillersCount + sa.repeatsCount}</span><span class="helper-text">Ngập ngừng</span></div>
-            <div class="metric-cell"><span class="metric-val">${sa.b2c1Pct}%</span><span class="helper-text">B2/C1</span></div>
+            <div class="metric-cell"><span class="metric-val">${sa.b2c1Pct}%</span><span class="helper-text">Từ học thuật</span></div>
             <div class="metric-cell"><span class="metric-val">${sa.complexCount}</span><span class="helper-text">Câu phức</span></div>
           </div>
           <div class="criteria-list">
-            <div class="criteria-item"><div class="criteria-top"><span class="item-title">FC: Độ trôi chảy</span><span class="criteria-score">Band ${sa.scores.fc}</span></div><p class="helper-text">${escHtml(sa.notes.fc)}</p></div>
-            <div class="criteria-item"><div class="criteria-top"><span class="item-title">LR: Từ vựng</span><span class="criteria-score">Band ${sa.scores.lr}</span></div><p class="helper-text">${escHtml(sa.notes.lr)}</p></div>
-            <div class="criteria-item"><div class="criteria-top"><span class="item-title">GRA: Ngữ pháp</span><span class="criteria-score">Band ${sa.scores.gra}</span></div><p class="helper-text">${escHtml(sa.notes.gra)}</p></div>
+            <div class="criteria-item"><div class="criteria-top"><span class="item-title">1. Độ trôi chảy và mạch ý</span><span class="criteria-score">Mức ${sa.scores.fc}</span></div><p class="helper-text">${escHtml(sa.notes.fc)}</p></div>
+            <div class="criteria-item"><div class="criteria-top"><span class="item-title">2. Từ vựng và cách diễn đạt</span><span class="criteria-score">Mức ${sa.scores.lr}</span></div><p class="helper-text">${escHtml(sa.notes.lr)}</p></div>
+            <div class="criteria-item"><div class="criteria-top"><span class="item-title">3. Ngữ pháp và độ chính xác</span><span class="criteria-score">Mức ${sa.scores.gra}</span></div><p class="helper-text">${escHtml(sa.notes.gra)}</p></div>
             <div class="criteria-item">
-              <div class="criteria-top"><span class="item-title">P: Phát âm (Nghe lại audio)</span><span class="criteria-score">Tự soát ${pronBand}</span></div>
+              <div class="criteria-top"><span class="item-title">4. Phát âm rõ ràng (Nghe lại bản ghi)</span><span class="criteria-score">Tự soát ${pronBand}</span></div>
               <p class="helper-text">${escHtml(sa.notes.p)}</p>
               <div class="check-list">
                 <label class="check-row"><input type="checkbox" data-pron-chk="endings" ${ui.speakPronChecks.endings ? 'checked' : ''}><span>Bật rõ âm cuối -s, -ed, -t, -k</span></label>
-                <label class="check-row"><input type="checkbox" data-pron-chk="stress" ${ui.speakPronChecks.stress ? 'checked' : ''}><span>Đúng trọng âm các từ 2-3 âm tiết</span></label>
-                <label class="check-row"><input type="checkbox" data-pron-chk="chunking" ${ui.speakPronChecks.chunking ? 'checked' : ''}><span>Ngắt theo cụm nghĩa tự nhiên</span></label>
+                <label class="check-row"><input type="checkbox" data-pron-chk="stress" ${ui.speakPronChecks.stress ? 'checked' : ''}><span>Đặt đúng trọng âm từ 2–3 âm tiết</span></label>
+                <label class="check-row"><input type="checkbox" data-pron-chk="chunking" ${ui.speakPronChecks.chunking ? 'checked' : ''}><span>Ngắt nghỉ theo từng cụm nghĩa tự nhiên</span></label>
               </div>
             </div>
           </div>
@@ -2703,14 +2923,14 @@
     const listTests = MICRO_TESTS.listening || [];
     return `
       <div class="flat-section" style="padding-top:4px;">
-        <h2 class="section-title">Thi thử CDI 10 phút (Đồng bộ bài lớp học)</h2>
-        <p class="helper-text">Đồng hồ bấm giờ, đánh dấu dẫn chứng, nộp bài tự soi bằng chứng và lưu Sổ Lỗi.</p>
+        <h2 class="section-title">Đề mẫu Đọc &amp; Nghe (Cambridge 11–19 &amp; Tài liệu gốc)</h2>
+        <p class="helper-text">Đồng hồ bấm giờ 10 phút, đánh dấu câu dẫn chứng, nộp bài tự soi đáp án và lưu câu sai vào Sổ Lỗi.</p>
         <div class="clean-list" style="margin-top:8px;">
           ${readTests.map((mt, idx) => `
             <div class="clean-list-item">
               <div class="clean-list-main">
                 <div class="item-title">${escHtml(mt.title)}</div>
-                <p class="helper-text">Reading · ${(mt.questions || []).length} câu · 10 phút</p>
+                <p class="helper-text">Kỹ năng Đọc · ${(mt.questions || []).length} câu · 10 phút</p>
               </div>
               <button type="button" class="btn-sm crimson" data-start-mt="reading" data-mt-idx="${idx}">Làm bài</button>
             </div>
@@ -2719,7 +2939,7 @@
             <div class="clean-list-item">
               <div class="clean-list-main">
                 <div class="item-title">${escHtml(mt.title)}</div>
-                <p class="helper-text">Listening Audio · ${(mt.questions || []).length} câu · 10 phút</p>
+                <p class="helper-text">Kỹ năng Nghe có âm thanh · ${(mt.questions || []).length} câu · 10 phút</p>
               </div>
               <button type="button" class="btn-sm navy" data-start-mt="listening" data-mt-idx="${idx}">Nghe thi</button>
             </div>
@@ -2732,7 +2952,7 @@
           ${renderLinkedKnowledgeStrip(currDic.linkedKnowledgeIds || ['l-form'])}
           <div class="kd-sec-head">
             <div>
-              <h3 class="section-title">Listening Dictation (${ui.dicIdx + 1}/${sets.length})</h3>
+              <h3 class="section-title">Nghe chép chính tả từng câu (${ui.dicIdx + 1}/${sets.length})</h3>
               <p class="helper-text">${escHtml(currDic.part)}: ${escHtml(currDic.hint)}</p>
             </div>
             <button type="button" class="btn-sm soft" id="nextDicBtn">Câu tiếp</button>
@@ -2759,14 +2979,14 @@
       <div class="flat-section">
         <div class="kd-sec-head">
           <div>
-            <h3 class="section-title">Trình mở MP3 &amp; Lặp đoạn A-B</h3>
-            <p class="helper-text">Mở file nghe từ điện thoại kèm tua lùi -3s / -5s để luyện nghe sâu.</p>
+            <h3 class="section-title">Trình mở file nghe &amp; Lặp đoạn A–B</h3>
+            <p class="helper-text">Mở file nghe từ điện thoại kèm tua lùi -3 giây / -5 giây để luyện nghe sâu.</p>
           </div>
-          <label class="btn-sm soft" for="mp3FileInput" style="cursor:pointer;">Mở MP3</label>
+          <label class="btn-sm soft" for="mp3FileInput" style="cursor:pointer;">Mở file nghe</label>
         </div>
         <input id="mp3FileInput" type="file" accept="audio/*" class="sr-only">
         ${ui.mp3Url ? `
-          <p class="helper-text" style="margin-bottom:6px;">File: ${escHtml(ui.mp3Name)}</p>
+          <p class="helper-text" style="margin-bottom:6px;">Tệp đang mở: ${escHtml(ui.mp3Name)}</p>
           <div id="mp3WaveBox" class="wave-box"></div>
           <audio id="localAudioEl" class="audio-native" controls src="${ui.mp3Url}"></audio>
           <div class="btn-row">
@@ -2782,7 +3002,7 @@
 
       <div class="flat-section">
         <h3 class="section-title">Nguồn đề thi thật miễn phí</h3>
-        <p class="helper-text">Đề chuẩn từ British Council, IDP, DOL và STUDY4.</p>
+        <p class="helper-text">Đề chuẩn từ British Council, IDP, DOL, STUDY4 và bài nghe video trên lớp.</p>
         <div class="clean-list" style="margin-top:8px;">
           ${OFFICIAL_PRACTICE_LINKS.map((lk) => `
             <a class="clean-list-item" href="${escHtml(lk.url)}" target="_blank" rel="noopener noreferrer">
@@ -2790,7 +3010,7 @@
                 <div class="item-title">${escHtml(lk.title)}</div>
                 <p class="helper-text">${escHtml(lk.badge)}</p>
               </div>
-              <span class="helper-text">Mở -></span>
+              <span class="helper-text">Mở</span>
             </a>
           `).join('')}
         </div>
@@ -2808,19 +3028,19 @@
       <div class="flat-section" style="padding-top:4px;">
         <div class="kd-sec-head">
           <div>
-            <h2 class="section-title">Quét từ học thuật &amp; Tách trục S-V-O</h2>
-            <p class="helper-text">Dán đoạn tiếng Anh bất kỳ để tự gạch chân đỏ các từ B2/C1.</p>
+            <h2 class="section-title">Quét từ học thuật &amp; Tách trục chính câu</h2>
+            <p class="helper-text">Dán đoạn tiếng Anh bất kỳ để tự gạch chân đỏ các từ học thuật quan trọng.</p>
           </div>
           <button type="button" class="btn-sm soft" id="loadWikiBtn" ${ui.scannerReadingLoading ? 'disabled' : ''}>${ui.scannerReadingLoading ? 'Đang tải...' : 'Đoạn mẫu'}</button>
         </div>
-        <textarea id="scannerInput" class="text-area" placeholder="Dán đoạn Reading hoặc Writing vào đây...">${escHtml(ui.scannerInput)}</textarea>
+        <textarea id="scannerInput" class="text-area" placeholder="Dán đoạn Đọc hoặc Viết tiếng Anh vào đây...">${escHtml(ui.scannerInput)}</textarea>
         <div class="btn-row">
           <button type="button" class="btn-primary" id="runScanBtn">Quét từ khó</button>
-          <button type="button" class="btn-outline" id="toggleLinearBtn">${ui.linearMode ? 'Tắt tách S-V-O' : 'Tách khung S-V-O'}</button>
+          <button type="button" class="btn-outline" id="toggleLinearBtn">${ui.linearMode ? 'Tắt tách trục câu' : 'Làm nổi trục chính câu'}</button>
         </div>
         ${ui.scannerResultHtml ? `
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
-            <p class="helper-text" style="margin-bottom:6px;">Khoanh vùng ${ui.scannerFoundCount} từ học thuật. Chạm từ gạch đỏ để xem Từ vựng 360°.</p>
+            <p class="helper-text" style="margin-bottom:6px;">Khoanh vùng ${ui.scannerFoundCount} từ học thuật. Chạm từ gạch đỏ để học 3 bước.</p>
             <div class="reading-serif">${ui.linearMode ? applyLinearthinking(ui.scannerInput).replace(/\n/g, '<br>') : ui.scannerResultHtml}</div>
           </div>
         ` : ''}
@@ -2828,7 +3048,7 @@
 
       <div class="flat-section">
         <h3 class="section-title">Gợi ý Ý tưởng 6 Lăng kính (15 chủ đề)</h3>
-        <p class="helper-text">Bật luận điểm nhân quả thực tế cho Writing Task 2 &amp; Speaking Part 3.</p>
+        <p class="helper-text">Bật luận điểm thực tế cho bài Viết Phần 2 và Nói Phần 3.</p>
         <select id="ideaTopicSelect" class="text-input" style="margin:8px 0 10px;">
           ${IDEA_TOPICS.map((t) => `<option value="${escHtml(t.id)}" ${t.id === ideaTopic.id ? 'selected' : ''}>${escHtml(t.vi)} (${escHtml(t.title)})</option>`).join('')}
         </select>
@@ -2843,8 +3063,8 @@
           `).join('')}
         </div>
         <div class="kd-sec-head" style="margin-top:12px;">
-          <span class="item-title">Collocations tự nhiên Band 6.5+</span>
-          <button type="button" class="btn-sm soft" id="boostIdeaCollocBtn" data-topic-id="${escHtml(ideaTopic.id)}" ${ui.ideaCollocLoading ? 'disabled' : ''}>${ui.ideaCollocLoading ? 'Đang tải...' : 'Mở rộng Live'}</button>
+          <span class="item-title">Cụm từ ghép tự nhiên theo chủ đề</span>
+          <button type="button" class="btn-sm soft" id="boostIdeaCollocBtn" data-topic-id="${escHtml(ideaTopic.id)}" ${ui.ideaCollocLoading ? 'disabled' : ''}>${ui.ideaCollocLoading ? 'Đang tải...' : 'Gợi ý thêm'}</button>
         </div>
         <div class="btn-row">
           ${ideaTopic.collocations.map((c) => `<button type="button" class="btn-sm outline" data-quick-speak="${escHtml(c.en)}">${escHtml(c.en)}</button>`).join('')}
@@ -2862,12 +3082,12 @@
     else body = renderPracticeScannerAndIdeas();
 
     appMain.innerHTML = `
-      <h1 class="page-title">Phòng Luyện &amp; Thi thử CDI</h1>
-      <p class="helper-text">Chấm khóa trần Hard Cap chuẩn giám khảo và luyện phản xạ bấm giờ.</p>
+      <h1 class="page-title">Phòng Luyện Tầng 3 &amp; Chấm bài</h1>
+      <p class="helper-text">Đề mẫu Cambridge 8–21, Collins, Mindset 1–2 kèm bảng tự kiểm tra và chấm 4 mục.</p>
       <div class="top-subtabs cols-4" role="tablist" aria-label="Chế độ luyện tập">
-        <button type="button" class="subtab-btn ${ui.pSubTab === 'writing' ? 'active' : ''}" data-p-subtab="writing">Writing</button>
-        <button type="button" class="subtab-btn ${ui.pSubTab === 'speaking' ? 'active' : ''}" data-p-subtab="speaking">Speaking</button>
-        <button type="button" class="subtab-btn ${ui.pSubTab === 'microtest' ? 'active' : ''}" data-p-subtab="microtest">CDI Test</button>
+        <button type="button" class="subtab-btn ${ui.pSubTab === 'writing' ? 'active' : ''}" data-p-subtab="writing">Viết</button>
+        <button type="button" class="subtab-btn ${ui.pSubTab === 'speaking' ? 'active' : ''}" data-p-subtab="speaking">Nói</button>
+        <button type="button" class="subtab-btn ${ui.pSubTab === 'microtest' ? 'active' : ''}" data-p-subtab="microtest">Đọc &amp; Nghe</button>
         <button type="button" class="subtab-btn ${ui.pSubTab === 'scanner' ? 'active' : ''}" data-p-subtab="scanner">Quét &amp; Ý</button>
       </div>
       ${body}
@@ -2998,23 +3218,23 @@
 
     return `
       <p class="helper-text" style="margin-bottom:8px;">
-        Lỗi sai ở Bước 5 bài học và phòng chấm bài được tự lưu vào đây. Chạm nút trạng thái để xoay vòng: <strong>Chưa sửa -> Đang sửa -> Đã vá</strong> (${fixedCnt}/${allM.length} đã vá).
+        Mọi câu làm sai tự động lưu vào đây và nhắc ôn theo lịch <strong>1 ngày – 3 ngày – 7 ngày</strong> (${fixedCnt}/${allM.length} đã vững).
       </p>
 
       <div class="accordion-stack" style="margin-bottom:10px;">
         <details class="deep-md-details">
           <summary class="deep-md-summary">
-            <span>+ Ghi thêm lỗi thủ công theo mã chuẩn</span>
+            <span>+ Ghi thêm lỗi cần ôn (lịch 1–3–7 ngày)</span>
             <span class="helper-text">Mở</span>
           </summary>
           <div class="deep-md-inner">
             <form id="addManualErrorForm" class="plan-form-grid" style="margin-top:0;">
-              <label for="errCodeSel" class="field-label">Chọn mã lỗi 4 kỹ năng</label>
+              <label for="errCodeSel" class="field-label">Chọn nhóm lỗi 4 kỹ năng</label>
               <select id="errCodeSel" class="text-input">
-                ${(appData.errorCodes || []).map((ec) => `<option value="${escHtml(ec.code)}">${escHtml(ec.code)} (${escHtml(ec.skill.toUpperCase())}): ${escHtml(ec.label)}</option>`).join('')}
+                ${(appData.errorCodes || []).map((ec) => `<option value="${escHtml(ec.code)}">${escHtml(ec.skill.toUpperCase())}: ${escHtml(ec.label)}</option>`).join('')}
               </select>
               <input id="errOrigInput" type="text" class="text-input" placeholder="Chỗ sai hoặc nhầm lẫn..." required>
-              <input id="errFixInput" type="text" class="text-input" placeholder="Quy tắc sửa đúng..." required>
+              <input id="errFixInput" type="text" class="text-input" placeholder="Cách viết / cách làm đúng..." required>
               <button type="submit" class="btn-crimson full-width">Lưu vào Sổ Lỗi</button>
             </form>
           </div>
@@ -3029,29 +3249,32 @@
 
       ${!filteredM.length ? `
         <div class="empty-box">
-          <div class="item-title">Không có lỗ hổng nào ở trạng thái này</div>
-          <p class="helper-text">Khi bạn chọn nhầm ở Bước 5 bài học hoặc chấm bài Writing/CDI, lỗ hổng sẽ tự lưu kèm mã lỗi tại đây.</p>
+          <div class="item-title">Không có lỗi nào ở mục này</div>
+          <p class="helper-text">Khi bạn chọn nhầm ở bài tập Tầng 1, Tầng 2 hoặc chấm bài Tầng 3, câu sai sẽ tự lưu kèm lịch ôn 1 – 3 – 7 ngày tại đây.</p>
         </div>
       ` : `
         <div class="clean-list">
           ${filteredM.slice(0, 30).map((m) => {
             const dk = resolveDeck(m.lessonId);
-            const code = inferErrorCode(m);
             const st = getMistakeStatus(m);
+            const sch = getMistakeSchedule(m);
+            const schLabel = formatMistakeScheduleLabel(m);
             const stCls = st === 'Đã vá' ? 'st-retested' : st === 'Đang sửa' ? 'st-practising' : 'st-new';
             const key = String(m.id || m.original || '');
+            const nextDays = sch.stage === 0 ? 'mốc 3 ngày' : sch.stage === 1 ? 'mốc 7 ngày' : 'Đã vững';
             return `
               <div class="clean-list-item">
                 <div class="clean-list-main">
                   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-                    <span class="tag-navy">${escHtml(code)}</span>
+                    <span class="tag-navy">${escHtml(schLabel)}</span>
                     <span class="item-title">${escHtml(m.category)}</span>
                   </div>
-                  <p class="helper-text">Sai: ${escHtml(m.original || '')} -> Đúng: ${escHtml(m.fix || '')}</p>
+                  <p class="helper-text">Chưa chuẩn: ${escHtml(m.original || '')} · Sửa đúng: ${escHtml(m.fix || '')}</p>
                   ${m.rule ? `<p class="helper-text">${escHtml(m.rule)}</p>` : ''}
                   <div class="btn-row" style="margin-top:6px;">
                     <button type="button" class="status-cycle-btn ${stCls}" data-cycle-status="${escHtml(key)}">${escHtml(st)}</button>
-                    ${dk ? `<button type="button" class="btn-sm soft" data-open-deck="${escHtml(dk.id)}">Vá Bài ${dk.num} -></button>` : ''}
+                    ${st !== 'Đã vá' ? `<button type="button" class="btn-sm navy" data-advance-review="${escHtml(key)}">Đã ôn đúng (${escHtml(nextDays)})</button>` : ''}
+                    ${dk ? `<button type="button" class="btn-sm soft" data-open-deck="${escHtml(dk.id)}">Ôn Bài ${dk.num}</button>` : ''}
                   </div>
                 </div>
                 <button type="button" class="icon-btn" data-del-mistake="${m.id}" aria-label="Xóa lỗi này">×</button>
@@ -3101,7 +3324,7 @@
       bodyHtml = `
         <div class="flat-section" style="padding-top:0;">
           <h2 class="section-title">Xuất tài liệu &amp; Sao lưu dữ liệu</h2>
-          <p class="helper-text">Xuất Sổ Lỗi ra PDF, xuất bộ thẻ FSRS sang Anki CSV hoặc sao lưu toàn bộ tiến độ.</p>
+          <p class="helper-text">Xuất Sổ Lỗi ra PDF, xuất sổ từ sang Anki hoặc sao lưu toàn bộ tiến độ.</p>
           <div class="btn-row">
             <button type="button" class="btn-crimson" id="exportPdfBtn">Xuất Sổ Lỗi PDF</button>
             <button type="button" class="btn-primary" id="exportAnkiCsvBtn">Xuất Anki (.csv)</button>
@@ -3248,7 +3471,7 @@
     }
     await refreshDbState(false);
     render();
-    showToast(`Kết quả CDI: ${score}/${qs.length} câu đúng`);
+    showToast(`Kết quả làm bài: ${score}/${qs.length} câu đúng`);
   }
 
   function renderMicroTestModal() {
@@ -3264,11 +3487,11 @@
           <div class="mt-header">
             <div style="min-width:0;">
               <div id="mtTitle" class="item-title">${escHtml(mt.title)}</div>
-              <div class="helper-text">Phòng thi CDI 10 phút</div>
+              <div class="helper-text">Bài luyện tập 10 phút</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
               <span class="mt-timer" id="mtTimerVal">${formatSec(Math.max(0, ui.mtSec))}</span>
-              <button type="button" class="icon-btn" id="closeMtBtn" aria-label="Đóng phòng thi CDI">×</button>
+              <button type="button" class="icon-btn" id="closeMtBtn" aria-label="Đóng bài luyện tập">×</button>
             </div>
           </div>
 
@@ -3581,9 +3804,19 @@
   appMain.addEventListener('change', (e) => {
     if (e.target.id === 'writingLessonSelect') {
       ui.pWritingLessonId = e.target.value;
+      ui.pWritingVariantIdx = 0;
       ui.rubricResult = null;
       ui.ltResult = null;
       render();
+    } else if (e.target.id === 'writingVariantSelect') {
+      ui.pWritingVariantIdx = Number(e.target.value) || 0;
+      ui.rubricResult = null;
+      render();
+    } else if (e.target.id === 'speakPart2Select') {
+      ui.speakPart2Idx = Number(e.target.value) || 0;
+      render();
+    } else if (e.target.matches('[data-selfcheck-key]')) {
+      ui.pSelfChecks[e.target.getAttribute('data-selfcheck-key')] = Boolean(e.target.checked);
     } else if (e.target.id === 'vbTopicSelect') {
       ui.vocabBankTopic = e.target.value;
       render();
@@ -3781,6 +4014,26 @@
       showToast(`Trạng thái lỗi: ${next}`);
       return;
     }
+    const advRevBtn = t.closest('[data-advance-review]');
+    if (advRevBtn) {
+      const key = advRevBtn.getAttribute('data-advance-review');
+      if (!store.mistakeSchedule) store.mistakeSchedule = {};
+      const currSch = store.mistakeSchedule[key] || { stage: 0, nextAt: Date.now() };
+      const nextStage = (currSch.stage || 0) + 1;
+      if (nextStage >= 3) {
+        store.mistakeStatus[key] = 'Đã vá';
+        store.mistakeSchedule[key] = { stage: 3, nextAt: Date.now() + 30 * 86400000 };
+        showToast('Tuyệt vời! Bạn đã hoàn tất lịch ôn 1 – 3 – 7 ngày cho lỗi này');
+      } else {
+        const nextDays = REVIEW_DAY_STAGES[nextStage];
+        store.mistakeStatus[key] = 'Đang sửa';
+        store.mistakeSchedule[key] = { stage: nextStage, nextAt: Date.now() + nextDays * 86400000 };
+        showToast(`Đã chuyển sang lịch nhắc ôn sau ${nextDays} ngày`);
+      }
+      saveStore();
+      render();
+      return;
+    }
     const delSl = t.closest('[data-del-studylog]');
     if (delSl) {
       const idx = Number(delSl.getAttribute('data-del-studylog'));
@@ -3803,7 +4056,7 @@
         store.drafts[ui.pWritingLessonId] = wp.buggySample;
         saveStore();
         render();
-        showToast('Đã nạp bài mẫu có lỗi để thử chấm Hard Cap');
+        showToast('Đã nạp bài mẫu có lỗi để thử chấm 4 mục');
       }
       return;
     }
@@ -4005,7 +4258,7 @@
         if (rating === 1) ui.reviewQueue.push(curr);
         if (ui.reviewIdx + 1 >= ui.reviewQueue.length) {
           ui.reviewMode = null; ui.reviewRevealed = false;
-          showToast('Đã hoàn thành lượt ôn FSRS');
+          showToast('Đã hoàn thành lượt ôn từ nhắc lịch');
         } else {
           ui.reviewIdx += 1; ui.reviewRevealed = false; ui.reviewInput = '';
         }

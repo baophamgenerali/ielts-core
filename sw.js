@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v16-classroom';
+const CACHE_NAME = 'ielts-core-v17-tier3-plainvi';
 const ASSETS = [
   './',
   './index.html',

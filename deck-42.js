@@ -1,27 +1,24 @@
 /* ==========================================================================
-   IELTS CORE: 42-Module Micro-Learning 5-Step Deck (TESOL & Classroom Sync)
-   Synced with Classroom Handout ("LỚP HỌC NHỎ - IELTS Core 1 & Core 2")
-   Authored with english-pedagogy-authoring skill:
-   - Backward Design (1 lesson = 1 concrete outcome, Step 5 aligned to Steps 1-4)
-   - Concrete-to-Abstract (real English example right in Step 1)
-   - Worked-Example Bridging (2 explicit upgrade techniques in Step 4)
-   - Low Affective Filter (calm adult coaching voice, zero answer leakage)
+   IELTS CORE: 42-Module 6-Step Deck (Ví dụ trước Quy tắc sau + Luyện 3 Tầng)
+   Zero specialist abbreviations, calm adult coaching voice, original chart SVGs.
    ========================================================================== */
 
 window.IELTS_DECK_42 = (function () {
   'use strict';
 
   const SVGS = {
-  "tenses3": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ chọn thì theo mốc thời gian\">\n      <line x1=\"16\" y1=\"47\" x2=\"324\" y2=\"47\" stroke=\"#CBD5E1\" stroke-width=\"2\"/>\n      <rect x=\"12\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"61\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">ĐÃ QUA (1981–07)</text>\n      <text x=\"61\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Quá khứ đơn / HT</text>\n      <text x=\"61\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">fell / had fallen</text>\n      <rect x=\"121\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">MỞ BÀI / STATIVE</text>\n      <text x=\"170\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Hiện tại đơn</text>\n      <text x=\"170\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">illustrates / know</text>\n      <rect x=\"230\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"279\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">TƯƠNG LAI (2035)</text>\n      <text x=\"279\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Cấu trúc dự báo</text>\n      <text x=\"279\" y=\"70\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">is projected to</text>\n    </svg>",
-  "spreadsChart": "<svg viewBox=\"0 0 340 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ Spreads 1981 đến 2007 theo bài học trên lớp\">\n      <line x1=\"34\" y1=\"14\" x2=\"34\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <line x1=\"34\" y1=\"90\" x2=\"322\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <text x=\"28\" y=\"20\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">160g</text>\n      <text x=\"28\" y=\"54\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">80g</text>\n      <text x=\"28\" y=\"90\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">0g</text>\n      <text x=\"42\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1981</text>\n      <text x=\"104\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1986</text>\n      <text x=\"196\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1996</text>\n      <text x=\"252\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2001</text>\n      <text x=\"308\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2007</text>\n      <path d=\"M42 26 L104 16 L196 46 L252 58 L308 66\" stroke=\"#1E3A5F\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"104\" cy=\"16\" r=\"3\" fill=\"#1E3A5F\"/>\n      <circle cx=\"308\" cy=\"66\" r=\"3\" fill=\"#1E3A5F\"/>\n      <text x=\"116\" y=\"16\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">Butter 140→160→50g</text>\n      <path d=\"M42 48 L104 46 L196 50 L252 56 L308 72\" stroke=\"#64748B\" stroke-width=\"2\" stroke-dasharray=\"5 3\" stroke-linecap=\"round\"/>\n      <circle cx=\"308\" cy=\"72\" r=\"2.8\" fill=\"#64748B\"/>\n      <text x=\"50\" y=\"43\" fill=\"#64748B\" font-size=\"9.5\">Margarine 90→40g</text>\n      <path d=\"M196 84 L252 56 L308 46\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"196\" cy=\"84\" r=\"3\" fill=\"#C83E37\"/>\n      <circle cx=\"308\" cy=\"46\" r=\"3.5\" fill=\"#C83E37\"/>\n      <text x=\"234\" y=\"38\" fill=\"#C83E37\" font-size=\"9.5\" font-weight=\"700\">Low-fat 10→85g</text>\n    </svg>",
+  "tenses3": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ chọn thì theo mốc thời gian\">\n      <line x1=\"16\" y1=\"47\" x2=\"324\" y2=\"47\" stroke=\"#CBD5E1\" stroke-width=\"2\"/>\n      <rect x=\"12\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"61\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">ĐÃ QUA (1981–07)</text>\n      <text x=\"61\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Quá khứ đơn / Hoàn thành</text>\n      <text x=\"61\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">fell / had fallen</text>\n      <rect x=\"121\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">MỞ BÀI / TRẠNG THÁI</text>\n      <text x=\"170\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Hiện tại đơn</text>\n      <text x=\"170\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">illustrates / know</text>\n      <rect x=\"230\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"279\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">TƯƠNG LAI (2035)</text>\n      <text x=\"279\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Cấu trúc dự báo</text>\n      <text x=\"279\" y=\"70\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">is projected to</text>\n    </svg>",
+  "spreadsChart": "<svg viewBox=\"0 0 340 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ Cambridge 9 Test 1 Tiêu thụ 3 loại bơ 1981 đến 2007\">\n      <line x1=\"34\" y1=\"14\" x2=\"34\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <line x1=\"34\" y1=\"90\" x2=\"322\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <text x=\"28\" y=\"20\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">160g</text>\n      <text x=\"28\" y=\"54\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">80g</text>\n      <text x=\"28\" y=\"90\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">0g</text>\n      <text x=\"42\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1981</text>\n      <text x=\"104\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1986</text>\n      <text x=\"196\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1996</text>\n      <text x=\"252\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2001</text>\n      <text x=\"308\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2007</text>\n      <path d=\"M42 26 L104 16 L196 46 L252 58 L308 66\" stroke=\"#1E3A5F\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"104\" cy=\"16\" r=\"3\" fill=\"#1E3A5F\"/>\n      <circle cx=\"308\" cy=\"66\" r=\"3\" fill=\"#1E3A5F\"/>\n      <text x=\"116\" y=\"16\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">Butter 140→160→50g</text>\n      <path d=\"M42 48 L104 46 L196 50 L252 56 L308 72\" stroke=\"#64748B\" stroke-width=\"2\" stroke-dasharray=\"5 3\" stroke-linecap=\"round\"/>\n      <circle cx=\"308\" cy=\"72\" r=\"2.8\" fill=\"#64748B\"/>\n      <text x=\"50\" y=\"43\" fill=\"#64748B\" font-size=\"9.5\">Margarine 90→40g</text>\n      <path d=\"M196 84 L252 56 L308 46\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"196\" cy=\"84\" r=\"3\" fill=\"#C83E37\"/>\n      <circle cx=\"308\" cy=\"46\" r=\"3.5\" fill=\"#C83E37\"/>\n      <text x=\"234\" y=\"38\" fill=\"#C83E37\" font-size=\"9.5\" font-weight=\"700\">Low-fat 10→85g</text>\n    </svg>",
+  "fastFoodChart": "<svg viewBox=\"0 0 340 116\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ Thức ăn nhanh của thanh thiếu niên Úc 1975 đến 2000\">\n      <line x1=\"34\" y1=\"14\" x2=\"34\" y2=\"92\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <line x1=\"34\" y1=\"92\" x2=\"322\" y2=\"92\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <text x=\"28\" y=\"20\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">100</text>\n      <text x=\"28\" y=\"56\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">50</text>\n      <text x=\"28\" y=\"92\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">0</text>\n      <text x=\"46\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1975</text>\n      <text x=\"112\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1980</text>\n      <text x=\"178\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1985</text>\n      <text x=\"244\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1995</text>\n      <text x=\"308\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2000</text>\n      <path d=\"M46 20 L112 31 L178 24 L244 54 L308 64\" stroke=\"#64748B\" stroke-width=\"2\" stroke-dasharray=\"5 3\" stroke-linecap=\"round\"/>\n      <text x=\"52\" y=\"15\" fill=\"#64748B\" font-size=\"9.5\" font-weight=\"700\">Fish &amp; Chips 100→38</text>\n      <path d=\"M46 88 L112 72 L178 44 L244 26 L308 26\" stroke=\"#1E3A5F\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n      <text x=\"216\" y=\"42\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">Pizza 5→85 (đi ngang)</text>\n      <path d=\"M46 84 L112 64 L178 26 L244 21 L308 18\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"308\" cy=\"18\" r=\"3.5\" fill=\"#C83E37\"/>\n      <text x=\"184\" y=\"14\" fill=\"#C83E37\" font-size=\"9.5\" font-weight=\"700\">Hamburgers 10→102</text>\n    </svg>",
+  "energyExportsChart": "<svg viewBox=\"0 0 340 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ Xuất khẩu năng lượng theo năm Cambridge 14 Test 2\">\n      <line x1=\"34\" y1=\"14\" x2=\"34\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <line x1=\"34\" y1=\"90\" x2=\"322\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <text x=\"28\" y=\"22\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">80</text>\n      <text x=\"28\" y=\"56\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">40</text>\n      <text x=\"28\" y=\"90\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">0</text>\n      <text x=\"54\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2005</text>\n      <text x=\"140\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2010</text>\n      <text x=\"226\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2015</text>\n      <text x=\"306\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2020</text>\n      <path d=\"M54 58 L140 44 L226 30 L306 20\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <text x=\"192\" y=\"22\" fill=\"#C83E37\" font-size=\"9.5\" font-weight=\"700\">Khí tự nhiên 35→74</text>\n      <path d=\"M54 34 L140 38 L226 48 L306 58\" stroke=\"#1E3A5F\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n      <text x=\"58\" y=\"28\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">Dầu mỏ 62→36</text>\n      <path d=\"M54 78 L140 74 L226 68 L306 52\" stroke=\"#64748B\" stroke-width=\"2\" stroke-dasharray=\"5 3\" stroke-linecap=\"round\"/>\n      <text x=\"170\" y=\"82\" fill=\"#64748B\" font-size=\"9.5\">Năng lượng sạch 14→42</text>\n    </svg>",
   "staticLand": "<svg viewBox=\"0 0 340 100\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ tĩnh Thoái hóa đất nông nghiệp Cambridge 8\">\n      <text x=\"12\" y=\"14\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">NGUYÊN NHÂN THOÁI HÓA ĐẤT (1 MỐC · SO SÁNH THỨ HẠNG)</text>\n      <text x=\"12\" y=\"34\" fill=\"#0F172A\" font-size=\"10\" font-weight=\"700\">Over-grazing</text>\n      <rect x=\"116\" y=\"23\" width=\"175\" height=\"14\" rx=\"3\" fill=\"#C83E37\"/>\n      <text x=\"298\" y=\"34\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">35%</text>\n      <text x=\"12\" y=\"54\" fill=\"#0F172A\" font-size=\"10\">Tree clearance</text>\n      <rect x=\"116\" y=\"43\" width=\"150\" height=\"14\" rx=\"3\" fill=\"#1E3A5F\"/>\n      <text x=\"273\" y=\"54\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">30%</text>\n      <text x=\"12\" y=\"74\" fill=\"#0F172A\" font-size=\"10\">Over-cultivation</text>\n      <rect x=\"116\" y=\"63\" width=\"140\" height=\"14\" rx=\"3\" fill=\"#1E3A5F\" opacity=\"0.72\"/>\n      <text x=\"263\" y=\"74\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">28%</text>\n      <text x=\"12\" y=\"94\" fill=\"#64748B\" font-size=\"10\">Other reasons</text>\n      <rect x=\"116\" y=\"83\" width=\"35\" height=\"14\" rx=\"3\" fill=\"#94A3B8\"/>\n      <text x=\"158\" y=\"94\" fill=\"#64748B\" font-size=\"10\" font-weight=\"700\">7%</text>\n    </svg>",
-  "slopes4": "<svg viewBox=\"0 0 340 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Minh họa 4 kiểu chuyển động của đường số liệu\">\n      <line x1=\"16\" y1=\"92\" x2=\"324\" y2=\"92\" stroke=\"#E2E8F0\" stroke-width=\"1.5\"/>\n      <path d=\"M24 88 L50 20\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"50\" cy=\"20\" r=\"3.5\" fill=\"#C83E37\"/>\n      <text x=\"44\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">rocketed</text>\n      <path d=\"M100 88 L142 36\" stroke=\"#1E3A5F\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"142\" cy=\"36\" r=\"3.5\" fill=\"#1E3A5F\"/>\n      <text x=\"128\" y=\"28\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">rose sharply</text>\n      <path d=\"M180 86 L200 74 L220 62 L240 50\" stroke=\"#1E3A5F\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 3\"/>\n      <circle cx=\"240\" cy=\"50\" r=\"3.5\" fill=\"#1E3A5F\"/>\n      <text x=\"212\" y=\"42\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">rose steadily</text>\n      <path d=\"M266 74 L322 72\" stroke=\"#64748B\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"322\" cy=\"72\" r=\"3.5\" fill=\"#64748B\"/>\n      <text x=\"294\" y=\"64\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\" font-weight=\"700\">remained steady</text>\n      <text x=\"44\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Tăng đột ngột</text>\n      <text x=\"128\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Mức độ mạnh</text>\n      <text x=\"212\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Nhịp đều đặn</text>\n      <text x=\"294\" y=\"106\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Ổn định</text>\n    </svg>",
+  "spending1968_2018": "<svg viewBox=\"0 0 340 114\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ Chi tiêu hộ gia đình năm 1968 và năm 2018\">\n      <text x=\"12\" y=\"14\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">CHI TIÊU HỘ GIA ĐÌNH: 1968 (Xanh) vs 2018 (Đỏ)</text>\n      <text x=\"12\" y=\"35\" fill=\"#0F172A\" font-size=\"10\" font-weight=\"700\">Thực phẩm</text>\n      <rect x=\"92\" y=\"24\" width=\"165\" height=\"8\" rx=\"2\" fill=\"#1E3A5F\"/><text x=\"262\" y=\"32\" fill=\"#1E3A5F\" font-size=\"9\">33%</text>\n      <rect x=\"92\" y=\"34\" width=\"90\" height=\"8\" rx=\"2\" fill=\"#C83E37\"/><text x=\"187\" y=\"42\" fill=\"#C83E37\" font-size=\"9\" font-weight=\"700\">18%</text>\n      <text x=\"12\" y=\"61\" fill=\"#0F172A\" font-size=\"10\" font-weight=\"700\">Giải trí</text>\n      <rect x=\"92\" y=\"50\" width=\"40\" height=\"8\" rx=\"2\" fill=\"#1E3A5F\"/><text x=\"137\" y=\"58\" fill=\"#1E3A5F\" font-size=\"9\">8%</text>\n      <rect x=\"92\" y=\"60\" width=\"125\" height=\"8\" rx=\"2\" fill=\"#C83E37\"/><text x=\"222\" y=\"68\" fill=\"#C83E37\" font-size=\"9\" font-weight=\"700\">25%</text>\n      <text x=\"12\" y=\"87\" fill=\"#0F172A\" font-size=\"10\" font-weight=\"700\">Nhà ở</text>\n      <rect x=\"92\" y=\"76\" width=\"50\" height=\"8\" rx=\"2\" fill=\"#1E3A5F\"/><text x=\"147\" y=\"84\" fill=\"#1E3A5F\" font-size=\"9\">10%</text>\n      <rect x=\"92\" y=\"86\" width=\"100\" height=\"8\" rx=\"2\" fill=\"#C83E37\"/><text x=\"197\" y=\"94\" fill=\"#C83E37\" font-size=\"9\" font-weight=\"700\">20%</text>\n      <text x=\"12\" y=\"109\" fill=\"#64748B\" font-size=\"9.5\">Đồ gia dụng: giữ nguyên 7% ở cả hai năm</text>\n    </svg>",
   "mapsSplit": "<svg viewBox=\"0 0 340 106\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ phân biệt in the north và to the east of\">\n      <rect x=\"14\" y=\"12\" width=\"198\" height=\"82\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <line x1=\"14\" y1=\"53\" x2=\"212\" y2=\"53\" stroke=\"#C83E37\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n      <text x=\"113\" y=\"31\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">NỬA BẮC: in the north of</text>\n      <text x=\"113\" y=\"45\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Nằm bên trong ranh giới khu vực</text>\n      <text x=\"113\" y=\"72\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">NỬA NAM: in the south of</text>\n      <text x=\"113\" y=\"86\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Mô tả gọn từng nửa theo thứ tự</text>\n      <rect x=\"226\" y=\"24\" width=\"100\" height=\"58\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"276\" y=\"48\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">to the east of</text>\n      <text x=\"276\" y=\"64\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Tách rời bên ngoài</text>\n    </svg>",
-  "processFlow": "<svg viewBox=\"0 0 340 90\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ ghép bước quy trình bằng Once và after which\">\n      <rect x=\"10\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"58\" y=\"40\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">1. Sơ chế</text>\n      <text x=\"58\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">are sorted</text>\n      <path d=\"M108 45 L120 45\" stroke=\"#C83E37\" stroke-width=\"2\"/>\n      <rect x=\"122\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"40\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">Once + has been V3</text>\n      <text x=\"170\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">after which + is V3</text>\n      <path d=\"M220 45 L232 45\" stroke=\"#C83E37\" stroke-width=\"2\"/>\n      <rect x=\"234\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"282\" y=\"40\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">2. Thành phẩm</text>\n      <text x=\"282\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">is packaged</text>\n    </svg>",
-  "peeChain": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn mắt xích triển khai đoạn thân bài P-E-E + Result\">\n      <rect x=\"8\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"45\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">1. Point</text>\n      <text x=\"45\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Luận điểm</text>\n      <rect x=\"92\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"129\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">2. Explain</text>\n      <text x=\"129\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Giải thích</text>\n      <rect x=\"176\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"213\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">3. Example</text>\n      <text x=\"213\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Ví dụ gần</text>\n      <rect x=\"260\" y=\"16\" width=\"72\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"296\" y=\"38\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">4. Result</text>\n      <text x=\"296\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Hệ quả</text>\n    </svg>",
-  "outweighBars": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Tỷ lệ độ sâu giữa Thân bài 1 và Thân bài 2 dạng Outweigh\">\n      <rect x=\"14\" y=\"14\" width=\"136\" height=\"24\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.5\"/>\n      <text x=\"22\" y=\"30\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">Thân bài 1: Mặt yếu (~80 từ)</text>\n      <text x=\"160\" y=\"30\" fill=\"#64748B\" font-size=\"10\">Admittedly, 1 hạn chế</text>\n      <rect x=\"14\" y=\"48\" width=\"218\" height=\"26\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.8\"/>\n      <text x=\"22\" y=\"65\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">Thân bài 2: Mặt mạnh (~115 từ)</text>\n      <text x=\"240\" y=\"65\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">Áp đảo rõ</text>\n    </svg>",
-  "tfngLogic": "<svg viewBox=\"0 0 340 90\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"So sánh TRUE, FALSE và NOT GIVEN\">\n      <rect x=\"10\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"60\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">TRUE / YES</text>\n      <text x=\"60\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Khớp ý qua cách</text>\n      <text x=\"60\" y=\"66\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">diễn đạt tương đương</text>\n      <rect x=\"120\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">FALSE / NO</text>\n      <text x=\"170\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Có dẫn chứng</text>\n      <text x=\"170\" y=\"66\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">ngược trực tiếp</text>\n      <rect x=\"230\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.5\"/>\n      <text x=\"280\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">NOT GIVEN</text>\n      <text x=\"280\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Bài không đủ dữ kiện</text>\n      <text x=\"280\" y=\"66\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">để bác hay nhận</text>\n    </svg>",
-  "narrativeArc": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn chặng kể chuyện Speaking Part 2 trên lớp\">\n      <path d=\"M24 70 C80 68, 130 52, 196 22 C236 22, 274 48, 316 58\" stroke=\"#C83E37\" stroke-width=\"2.5\" fill=\"none\"/>\n      <circle cx=\"28\" cy=\"70\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"48\" y=\"86\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">1. Set the scene</text>\n      <circle cx=\"116\" cy=\"54\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"122\" y=\"72\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">2. The story</text>\n      <circle cx=\"196\" cy=\"22\" r=\"4.5\" fill=\"#C83E37\"/>\n      <text x=\"196\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">3. The feeling</text>\n      <circle cx=\"312\" cy=\"57\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"284\" y=\"78\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">4. Why it matters</text>\n    </svg>"
+  "processFlow": "<svg viewBox=\"0 0 340 90\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ ghép bước quy trình bằng Once và after which\">\n      <rect x=\"10\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"58\" y=\"40\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">1. Sơ chế</text>\n      <text x=\"58\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">are sorted</text>\n      <path d=\"M108 45 L120 45\" stroke=\"#C83E37\" stroke-width=\"2\"/>\n      <rect x=\"122\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"40\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">Once + hoàn tất</text>\n      <text x=\"170\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">after which + bước sau</text>\n      <path d=\"M220 45 L232 45\" stroke=\"#C83E37\" stroke-width=\"2\"/>\n      <rect x=\"234\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"282\" y=\"40\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">2. Thành phẩm</text>\n      <text x=\"282\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">is packaged</text>\n    </svg>",
+  "peeChain": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn mắt xích triển khai đoạn thân bài Luận điểm, Giải thích, Ví dụ và Hệ quả\">\n      <rect x=\"8\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"45\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">1. Luận điểm</text>\n      <text x=\"45\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Ý chính đoạn</text>\n      <rect x=\"92\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"129\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">2. Giải thích</text>\n      <text x=\"129\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Vì sao đúng</text>\n      <rect x=\"176\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"213\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">3. Ví dụ</text>\n      <text x=\"213\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Minh họa thật</text>\n      <rect x=\"260\" y=\"16\" width=\"72\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"296\" y=\"38\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">4. Hệ quả</text>\n      <text x=\"296\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Kết quả cuối</text>\n    </svg>",
+  "outweighBars": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Tỷ lệ độ sâu giữa Thân bài 1 và Thân bài 2 dạng So sánh lợi hại\">\n      <rect x=\"14\" y=\"14\" width=\"136\" height=\"24\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.5\"/>\n      <text x=\"22\" y=\"30\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">Thân bài 1: Mặt yếu (~80 từ)</text>\n      <text x=\"160\" y=\"30\" fill=\"#64748B\" font-size=\"10\">Thừa nhận 1 hạn chế</text>\n      <rect x=\"14\" y=\"48\" width=\"218\" height=\"26\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.8\"/>\n      <text x=\"22\" y=\"65\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">Thân bài 2: Mặt mạnh (~115 từ)</text>\n      <text x=\"240\" y=\"65\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">Áp đảo rõ</text>\n    </svg>",
+  "tfngLogic": "<svg viewBox=\"0 0 340 90\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"So sánh Đúng, Sai và Không có thông tin\">\n      <rect x=\"10\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"60\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">ĐÚNG (TRUE)</text>\n      <text x=\"60\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Khớp ý qua cách</text>\n      <text x=\"60\" y=\"66\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">diễn đạt tương đương</text>\n      <rect x=\"120\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">SAI (FALSE)</text>\n      <text x=\"170\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Có dẫn chứng</text>\n      <text x=\"170\" y=\"66\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">ngược trực tiếp</text>\n      <rect x=\"230\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.5\"/>\n      <text x=\"280\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">KHÔNG ĐỀ CẬP</text>\n      <text x=\"280\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Bài không đủ dữ kiện</text>\n      <text x=\"280\" y=\"66\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">để bác hay nhận</text>\n    </svg>",
+  "narrativeArc": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn chặng kể chuyện Nói Phần 2 trên lớp\">\n      <path d=\"M24 70 C80 68, 130 52, 196 22 C236 22, 274 48, 316 58\" stroke=\"#C83E37\" stroke-width=\"2.5\" fill=\"none\"/>\n      <circle cx=\"28\" cy=\"70\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"48\" y=\"86\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">1. Bối cảnh</text>\n      <circle cx=\"116\" cy=\"54\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"122\" y=\"72\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">2. Câu chuyện</text>\n      <circle cx=\"196\" cy=\"22\" r=\"4.5\" fill=\"#C83E37\"/>\n      <text x=\"196\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">3. Cảm xúc</text>\n      <circle cx=\"312\" cy=\"57\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"286\" y=\"78\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">4. Ý nghĩa</text>\n    </svg>"
 };
 
   const DECKS = [
@@ -32,10 +29,10 @@ window.IELTS_DECK_42 = (function () {
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
     "shortTitle": "THÌ & ĐỘNG TỪ TRẠNG THÁI",
-    "title": "Bài 1. Chọn đúng thì và động từ trạng thái (Core 1)",
+    "title": "Bài 1. Chọn đúng thì và động từ trạng thái",
     "sub": "Chọn đúng thì cho biểu đồ quá khứ, tương lai và tránh thêm -ing vào động từ trạng thái.",
     "step1": {
-      "headline": "Để vượt Band 6.0 phần GRA, bạn cần chia thì khớp đúng mốc thời gian biểu đồ và tách biệt động từ hành động với động từ trạng thái (stative verbs).",
+      "headline": "Để vượt mức mục tiêu phần Ngữ pháp và độ chính xác, bạn cần chia thì khớp đúng mốc thời gian biểu đồ và tách biệt động từ hành động với động từ trạng thái (stative verbs).",
       "example": "The graph illustrates spread consumption from 1981 to 2007. By 2007, butter had fallen to 50g, while solar power is projected to reach 50% by 2035.",
       "points": [
         "Mở bài Task 1 luôn dùng Hiện tại đơn (illustrates, compares); mốc đã khép lại dùng Quá khứ đơn (hoặc Quá khứ hoàn thành với By + năm).",
@@ -43,11 +40,11 @@ window.IELTS_DECK_42 = (function () {
       ]
     },
     "step2": {
-      "svg": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ chọn thì theo mốc thời gian\">\n      <line x1=\"16\" y1=\"47\" x2=\"324\" y2=\"47\" stroke=\"#CBD5E1\" stroke-width=\"2\"/>\n      <rect x=\"12\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"61\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">ĐÃ QUA (1981–07)</text>\n      <text x=\"61\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Quá khứ đơn / HT</text>\n      <text x=\"61\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">fell / had fallen</text>\n      <rect x=\"121\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">MỞ BÀI / STATIVE</text>\n      <text x=\"170\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Hiện tại đơn</text>\n      <text x=\"170\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">illustrates / know</text>\n      <rect x=\"230\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"279\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">TƯƠNG LAI (2035)</text>\n      <text x=\"279\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10.5\">Cấu trúc dự báo</text>\n      <text x=\"279\" y=\"70\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">is projected to</text>\n    </svg>",
+      "svg": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ chọn thì theo mốc thời gian\">\n      <line x1=\"16\" y1=\"47\" x2=\"324\" y2=\"47\" stroke=\"#CBD5E1\" stroke-width=\"2\"/>\n      <rect x=\"12\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"61\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">ĐÃ QUA (1981–07)</text>\n      <text x=\"61\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Quá khứ đơn / Hoàn thành</text>\n      <text x=\"61\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">fell / had fallen</text>\n      <rect x=\"121\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">MỞ BÀI / TRẠNG THÁI</text>\n      <text x=\"170\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Hiện tại đơn</text>\n      <text x=\"170\" y=\"70\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">illustrates / know</text>\n      <rect x=\"230\" y=\"14\" width=\"98\" height=\"66\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"279\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">TƯƠNG LAI (2035)</text>\n      <text x=\"279\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Cấu trúc dự báo</text>\n      <text x=\"279\" y=\"70\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">is projected to</text>\n    </svg>",
       "rows": [
         [
           "Quá khứ & By + năm",
-          "Quá khứ đơn / had + V3",
+          "Quá khứ đơn / had + phân từ hai",
           "In 1981 butter stood at 140g; by 2007 it had fallen to 50g."
         ],
         [
@@ -83,7 +80,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "W-T",
       "okWhy": "Chính xác: mở bài dùng hiện tại đơn illustrates và mốc hoàn tất By 2007 dùng quá khứ hoàn thành had fallen.",
-      "errWhy": "Prefer là động từ trạng thái không chia tiếp diễn, mở bài cần hiện tại đơn và động từ fall không dùng bị động."
+      "errWhy": "Prefer là động từ trạng thái không chia tiếp diễn, mở bài cần hiện tại đơn và động từ fall không dùng bị động.",
+      "errLabel": "Lỗi chọn thì động từ"
+    },
+    "step6": {
+      "prompt": "Điền dạng động từ đúng cho mốc hoàn tất năm 2007 trong biểu đồ Tiêu thụ bơ:",
+      "template": "By 2007, butter consumption ______ significantly to approximately 50 grams per week.",
+      "choices": [
+        "had fallen",
+        "was fallen",
+        "is falling"
+      ],
+      "ans": 0,
+      "okWhy": "Mốc By + năm trong quá khứ (By 2007) đi với quá khứ hoàn thành chủ động had fallen.",
+      "errWhy": "Động từ fall không chia bị động và mốc năm 2007 đã khép lại nên dùng quá khứ hoàn thành had fallen.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-dynamic",
+        "label": "Tầng 3: Viết đề Tiêu thụ bơ 1981–2007"
+      }
     }
   },
   {
@@ -93,7 +108,7 @@ window.IELTS_DECK_42 = (function () {
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
     "shortTitle": "SO SÁNH & TỶ LỆ",
-    "title": "Bài 2. So sánh số liệu cân xứng và phân số (Core 1–2)",
+    "title": "Bài 2. So sánh số liệu cân xứng và phân số",
     "sub": "Gộp hai số liệu bằng tỷ lệ gấp bội, phân số và đại từ thay thế that of.",
     "step1": {
       "headline": "Đề Task 1 luôn yêu cầu so sánh đối tượng. Dùng phân số và tỷ lệ gấp bội như trong bài mẫu Spreads và Chi tiêu 1968–2018 giúp số liệu có sức nặng hơn.",
@@ -143,7 +158,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "W-CC",
       "okWhy": "Chính xác: dùng mẫu gấp đôi chuẩn twice as high as và đại từ that để so tỷ lệ với tỷ lệ.",
-      "errWhy": "Không dùng more double than, và nếu thiếu that in thì câu đang so tỷ lệ chi tiêu với cả năm 1968."
+      "errWhy": "Không dùng more double than, và nếu thiếu that in thì câu đang so tỷ lệ chi tiêu với cả năm 1968.",
+      "errLabel": "Lỗi mạch lạc và liên kết câu"
+    },
+    "step6": {
+      "prompt": "Điền cụm thay thế cân xứng để so sánh chi tiêu nhà ở năm 2018 với năm 1968:",
+      "template": "The share of income spent on housing in 2018 was twice as high as ______ in 1968.",
+      "choices": [
+        "that",
+        "those",
+        "it"
+      ],
+      "ans": 0,
+      "okWhy": "The share là danh từ số ít nên dùng đại từ that để hai vế cùng so tỷ lệ với nhau.",
+      "errWhy": "The share là số ít nên không dùng those, và tiếng Anh dùng that trước cụm giới từ in 1968.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-static",
+        "label": "Tầng 3: Viết đề Chi tiêu 1968 và 2018"
+      }
     }
   },
   {
@@ -203,7 +236,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "W-AR",
       "okWhy": "Chính xác: dùng động từ chủ động accounted for cùng đầy đủ mạo từ the trước so sánh nhất smallest.",
-      "errWhy": "Cần giữ account for hoặc make up ở dạng chủ động và luôn đặt mạo từ the trước so sánh nhất."
+      "errWhy": "Cần giữ account for hoặc make up ở dạng chủ động và luôn đặt mạo từ the trước so sánh nhất.",
+      "errLabel": "Lỗi mạo từ và số nhiều"
+    },
+    "step6": {
+      "prompt": "Điền cụm động từ chủ động đúng để nêu tỷ trọng dẫn đầu trong biểu đồ Thoái hóa đất:",
+      "template": "Over-grazing ______ the largest share of degraded agricultural land, at 35%.",
+      "choices": [
+        "was accounted for",
+        "accounted",
+        "accounted for"
+      ],
+      "ans": 2,
+      "okWhy": "Account for mang nghĩa chiếm bao nhiêu phần trăm nên chia chủ động accounted for và luôn giữ giới từ for.",
+      "errWhy": "Cần giữ động từ chủ động và đầy đủ giới từ for (accounted for).",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-static",
+        "label": "Tầng 3: Viết đề Thoái hóa đất nông nghiệp"
+      }
     }
   },
   {
@@ -263,7 +314,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "W-T",
       "okWhy": "Chính xác: vùng đất bị chuyển đổi dùng bị động was converted into, còn hồ nước giữ nguyên dùng chủ động remained.",
-      "errWhy": "Đất đai cần chia bị động (was converted), trong khi remain và disappear luôn chia ở dạng chủ động."
+      "errWhy": "Đất đai cần chia bị động (was converted), trong khi remain và disappear luôn chia ở dạng chủ động.",
+      "errLabel": "Lỗi chọn thì động từ"
+    },
+    "step6": {
+      "prompt": "Điền dạng động từ đúng cho hai công trình trong bài mô tả Bản đồ quá khứ:",
+      "template": "The old warehouse was demolished, whereas the central park ______ unchanged.",
+      "choices": [
+        "was remained",
+        "remained",
+        "is remained"
+      ],
+      "ans": 1,
+      "okWhy": "Động từ remain tự diễn tả trạng thái giữ nguyên nên luôn chia ở dạng chủ động remained.",
+      "errWhy": "Không thêm was hoặc is trước remain vì đây là động từ chỉ trạng thái.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-maps",
+        "label": "Tầng 3: Viết đề Bản đồ thay đổi"
+      }
     }
   },
   {
@@ -279,7 +348,7 @@ window.IELTS_DECK_42 = (function () {
       "headline": "Quy trình diễn ra lặp đi lặp lại theo quy luật nên luôn dùng Hiện tại đơn. Điểm quyết định độ chính xác là phân biệt ai thực hiện hành động.",
       "example": "In recycling, glass bottles are sorted by colour, whereas in nature, adult salmon swim upstream to lay eggs.",
       "points": [
-        "Quy trình sản xuất (tái chế, làm gạch, pha trà): vật liệu chịu tác động từ máy móc hoặc công nhân nên dùng Hiện tại đơn bị động (is/are + V3).",
+        "Quy trình sản xuất (tái chế, làm gạch, pha trà): vật liệu chịu tác động từ máy móc hoặc công nhân nên dùng Hiện tại đơn bị động (is/are + động từ phân từ hai).",
         "Vòng đời tự nhiên (cá hồi, ếch, chu trình nước): sinh vật hoặc nước tự vận động nên dùng Hiện tại đơn chủ động (grows, evaporates)."
       ]
     },
@@ -287,12 +356,12 @@ window.IELTS_DECK_42 = (function () {
       "rows": [
         [
           "Sản xuất nhân tạo",
-          "is / are + V3 (phân từ hai)",
+          "is / are + động từ phân từ hai (phân từ hai)",
           "The clay is shaped into bricks and baked in a kiln."
         ],
         [
           "Sinh học / Tự nhiên",
-          "V / V-s / V-es (chủ động)",
+          "động từ nguyên mẫu hoặc thêm -s/-es (chủ động)",
           "Rainwater evaporates from the ocean and forms clouds."
         ],
         [
@@ -311,7 +380,7 @@ window.IELTS_DECK_42 = (function () {
     "step4": {
       "b50": "Workers wash the beans. Then machines roast the beans. Next, the beans are ground into powder.",
       "b65": "After **being washed** and **roasted**, the coffee beans **are ground** into a fine powder.",
-      "why": "Hai kỹ thuật đã dùng: bỏ chủ ngữ workers/machines không cần thiết để chuyển sang bị động và gộp hai bước đầu bằng After being + V3."
+      "why": "Hai kỹ thuật đã dùng: bỏ chủ ngữ workers/machines không cần thiết để chuyển sang bị động và gộp hai bước đầu bằng After being + phân từ hai."
     },
     "step5": {
       "q": "Cặp câu nào chia đúng dạng động từ cho một bước sản xuất và một bước trong vòng đời tự nhiên?",
@@ -323,7 +392,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "W-T",
       "okWhy": "Chính xác: sữa được tiệt trùng bằng máy nên dùng bị động is pasteurised, còn cá hồi tự lớn nên dùng chủ động grow.",
-      "errWhy": "Sữa không tự tiệt trùng (cần bị động is pasteurised), còn cá hồi tự phát triển theo tự nhiên (dùng chủ động grow)."
+      "errWhy": "Sữa không tự tiệt trùng (cần bị động is pasteurised), còn cá hồi tự phát triển theo tự nhiên (dùng chủ động grow).",
+      "errLabel": "Lỗi chọn thì động từ"
+    },
+    "step6": {
+      "prompt": "Điền dạng động từ đúng cho một bước sản xuất công nghiệp (chịu tác động máy móc):",
+      "template": "Once collected from homes, the glass bottles ______ by colour in a recycling plant.",
+      "choices": [
+        "sort",
+        "are sorted",
+        "is sorted"
+      ],
+      "ans": 1,
+      "okWhy": "Chai thủy tinh (số nhiều) chịu tác động từ công nhân và máy móc nên chia bị động số nhiều are sorted.",
+      "errWhy": "Bottles là số nhiều và không tự phân loại nên phải chia hiện tại đơn bị động are sorted.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-process",
+        "label": "Tầng 3: Viết đề Quy trình sản xuất"
+      }
     }
   },
   {
@@ -336,10 +423,10 @@ window.IELTS_DECK_42 = (function () {
     "title": "Bài 6. Ghép hai bước liên tiếp bằng Once và after which",
     "sub": "Thoát kiểu kể rời rạc First, Then, Next để câu liền mạch hơn.",
     "step1": {
-      "headline": "Nếu 8 câu liên tiếp đều mở đầu bằng First, Then, Next, điểm CC (mạch lạc) và GRA (độ đa dạng câu) sẽ khó vượt Band 6.0.",
+      "headline": "Nếu 8 câu liên tiếp đều mở đầu bằng First, Then, Next, mức độ mạch lạc và liên kết câu và độ đa dạng ngữ pháp sẽ khó vượt mức mục tiêu.",
       "example": "Once the bottles have been washed, they are crushed into small pieces, after which the glass is melted.",
       "points": [
-        "Cấu trúc Once + S + has/have been V3 nhấn mạnh bước trước đã hoàn tất xong rồi bước sau mới bắt đầu.",
+        "Cấu trúc Once + chủ ngữ + has/have been + phân từ hai nhấn mạnh bước trước đã hoàn tất xong rồi bước sau mới bắt đầu.",
         "Cụm dấu phẩy + after which nối thẳng hai bước thành một câu ghép gọn gàng mà không mắc lỗi nối phẩy sai ngữ pháp."
       ]
     },
@@ -347,7 +434,7 @@ window.IELTS_DECK_42 = (function () {
       "rows": [
         [
           "Xong bước 1 mới qua bước 2",
-          "Once + S + has/have been V3, S + is/are V3",
+          "Once + chủ ngữ + has/have been + phân từ hai, Chủ ngữ + is/are + phân từ hai",
           "Once the clay has been dug up, it is filtered."
         ],
         [
@@ -357,7 +444,7 @@ window.IELTS_DECK_42 = (function () {
         ],
         [
           "Nối trước bước kế tiếp",
-          "before + being V3",
+          "before + being + phân từ hai",
           "The fruit is peeled before being sliced."
         ]
       ],
@@ -371,7 +458,7 @@ window.IELTS_DECK_42 = (function () {
     "step4": {
       "b50": "First, the cocoa beans are dried. Then, they are roasted. Next, they are crushed to remove shells.",
       "b65": "**Once** the cocoa beans **have been dried**, they are roasted, **after which** the outer shells are removed.",
-      "why": "Hai kỹ thuật đã dùng: gộp hai câu đầu bằng Once + have been V3 và nối câu thứ ba bằng cụm dấu phẩy + after which."
+      "why": "Hai kỹ thuật đã dùng: gộp hai câu đầu bằng Once + have been + phân từ hai và nối câu thứ ba bằng cụm dấu phẩy + after which."
     },
     "step5": {
       "q": "Vì sao câu \"The bottles are crushed, after that they are melted.\" chưa đúng ngữ pháp chuẩn?",
@@ -383,7 +470,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "W-SB",
       "okWhy": "Chính xác: đổi thành after which hoặc tách hai câu bằng dấu chấm sẽ xử lý dứt điểm lỗi nối câu bằng dấu phẩy.",
-      "errWhy": "Lỗi ở đây nằm ở cách nối hai mệnh đề hoàn chỉnh sau dấu phẩy bằng cụm trạng từ after that."
+      "errWhy": "Lỗi ở đây nằm ở cách nối hai mệnh đề hoàn chỉnh sau dấu phẩy bằng cụm trạng từ after that.",
+      "errLabel": "Lỗi nối câu và dấu câu"
+    },
+    "step6": {
+      "prompt": "Điền từ nối đúng để ghép hai bước quy trình sau dấu phẩy mà không sai ngữ pháp:",
+      "template": "The clay bricks are baked in a kiln, ______ they are left to cool for two days.",
+      "choices": [
+        "after that",
+        "then",
+        "after which"
+      ],
+      "ans": 2,
+      "okWhy": "Cụm dấu phẩy kết hợp after which đóng vai trò cầu nối ngữ pháp liền mạch giữa hai mệnh đề.",
+      "errWhy": "After that và then không được nối trực tiếp hai câu hoàn chỉnh chỉ bằng một dấu phẩy.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-process",
+        "label": "Tầng 3: Viết đề Quy trình sản xuất"
+      }
     }
   },
   {
@@ -407,12 +512,12 @@ window.IELTS_DECK_42 = (function () {
       "rows": [
         [
           "Mẫu bị động chuẩn",
-          "S + is/are projected to + V nguyên mẫu",
+          "Chủ ngữ + is/are projected to + động từ nguyên mẫu nguyên mẫu",
           "Urban populations are projected to grow by 15%."
         ],
         [
           "Mẫu chủ ngữ giả",
-          "It is estimated that + S + will + V",
+          "It is estimated that + chủ ngữ + will + động từ nguyên mẫu",
           "It is estimated that solar use will reach 45%."
         ],
         [
@@ -426,7 +531,7 @@ window.IELTS_DECK_42 = (function () {
     "step3": {
       "wrong": "By 2040, renewable energy is projected reaching 60%, and oil demand will predicted to drop.",
       "right": "By 2040, renewable energy is projected to reach 60%, and oil demand is predicted to drop.",
-      "why": "Sau is projected phải dùng to + V nguyên mẫu (to reach), và cấu trúc bị động dự báo dùng trợ động từ is chứ không dùng will đứng trước predicted."
+      "why": "Sau is projected phải dùng to + động từ nguyên mẫu nguyên mẫu (to reach), và cấu trúc bị động dự báo dùng trợ động từ is chứ không dùng will đứng trước predicted."
     },
     "step4": {
       "b50": "In 2040, city population will increase to 70%. Rural population will decrease to 30%.",
@@ -443,7 +548,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "W-T",
       "okWhy": "Chính xác: chủ ngữ số ít đi với is projected to và động từ nguyên mẫu overtake.",
-      "errWhy": "Cấu trúc dự báo chuẩn là S + is/are + projected/expected/predicted + to + V nguyên mẫu."
+      "errWhy": "Cấu trúc dự báo chuẩn là Chủ ngữ + is/are + projected/expected/predicted + to + động từ nguyên mẫu nguyên mẫu.",
+      "errLabel": "Lỗi chọn thì động từ"
+    },
+    "step6": {
+      "prompt": "Điền cấu trúc dự báo khách quan cho số liệu năm 2040:",
+      "template": "By 2040, renewable energy ______ to supply more than half of the country’s power.",
+      "choices": [
+        "is projected",
+        "will projected",
+        "projects"
+      ],
+      "ans": 0,
+      "okWhy": "Mẫu dự báo khách quan cho chủ ngữ số ít là is projected đi cùng to và động từ nguyên mẫu.",
+      "errWhy": "Cấu trúc bị động dự báo dùng động từ to be (is projected to), không ghép will đứng trước projected.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-future",
+        "label": "Tầng 3: Viết đề Dự báo tương lai"
+      }
     }
   },
   {
@@ -452,11 +575,11 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-relative-clauses",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "MỆNH ĐỀ QUAN HỆ (CORE 1)",
+    "shortTitle": "MỆNH ĐỀ QUAN HỆ",
     "title": "Bài 8. Mệnh đề quan hệ xác định và không xác định",
     "sub": "Phân biệt Defining vs Non-defining, dùng đúng whose và where theo ví dụ Online Education.",
     "step1": {
-      "headline": "Theo bài học Lesson 5, mệnh đề quan hệ giúp bạn nối thông tin nền và hệ quả ngay trong câu mà không bị tách vụn thành nhiều câu ngắn.",
+      "headline": "Theo bài học trên lớp, mệnh đề quan hệ giúp bạn nối thông tin nền và hệ quả ngay trong câu mà không bị tách vụn thành nhiều câu ngắn.",
       "example": "Online courses, which are often cheaper than traditional programs, help students eliminate commuting costs.",
       "points": [
         "Mệnh đề xác định (không dấu phẩy) làm rõ đối tượng nào và có thể dùng who, which hoặc that (Students who study consistently improve faster).",
@@ -477,7 +600,7 @@ window.IELTS_DECK_42 = (function () {
         ],
         [
           "Sở hữu & Địa điểm",
-          "whose + danh từ · where + S + V",
+          "whose + danh từ · where + chủ ngữ và động từ",
           "A learner whose motivation is high succeeds. / Universities where students access global resources."
         ]
       ],
@@ -503,7 +626,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "W-SV",
       "okWhy": "Chính xác: dùng which trong cặp dấu phẩy và chia động từ appeal khớp với chủ ngữ số nhiều Online courses.",
-      "errWhy": "Không dùng that sau dấu phẩy, và khi chủ ngữ chính là Online courses (số nhiều) thì động từ chính phải là appeal."
+      "errWhy": "Không dùng that sau dấu phẩy, và khi chủ ngữ chính là Online courses (số nhiều) thì động từ chính phải là appeal.",
+      "errLabel": "Lỗi hòa hợp chủ ngữ và động từ"
+    },
+    "step6": {
+      "prompt": "Điền đại từ quan hệ đúng sau dấu phẩy cho câu về Học trực tuyến:",
+      "template": "Online courses, ______ are often more affordable than traditional classes, save commuting costs.",
+      "choices": [
+        "that",
+        "which",
+        "what"
+      ],
+      "ans": 1,
+      "okWhy": "Trong mệnh đề bổ sung nằm giữa hai dấu phẩy, luôn dùng which cho sự vật chứ không dùng that.",
+      "errWhy": "Không dùng that hoặc what ngay sau dấu phẩy trong mệnh đề quan hệ bổ sung thông tin phụ.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-outweigh",
+        "label": "Tầng 3: Viết đề Học trực tuyến"
+      }
     }
   },
   {
@@ -512,31 +653,31 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-concession",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "TỪ NỐI & NHƯỢNG BỘ (CORE 1)",
+    "shortTitle": "TỪ NỐI & NHƯỢNG BỘ",
     "title": "Bài 9. Ba nhóm từ nối và nhượng bộ Although / Despite",
-    "sub": "Dùng đúng dấu câu cho 3 nhóm từ nối (SC, C, S) và giới từ nối theo ví dụ Nhà ở.",
+    "sub": "Dùng đúng dấu câu cho 3 nhóm từ nối câu và giới từ nối theo ví dụ Nhà ở.",
     "step1": {
-      "headline": "Ở Lesson 3, lỗi dấu câu phổ biến nhất là nhầm nhóm nối câu (However) với liên từ phụ thuộc (Although) và giới từ (Despite, Due to).",
+      "headline": "trong bài Nhà ở trên lớp, lỗi dấu câu phổ biến nhất là nhầm nhóm nối câu (However) với liên từ phụ thuộc (Although) và giới từ (Despite, Due to).",
       "example": "Although some people find apartments noisy due to shared walls, the convenience usually outweighs this drawback.",
       "points": [
-        "Although và Whereas mở mệnh đề đầy đủ (S + V) và chỉ ngăn bằng dấu phẩy ở giữa, không thêm but.",
+        "Although và Whereas mở mệnh đề đầy đủ (chủ ngữ và động từ) và chỉ ngăn bằng dấu phẩy ở giữa, không thêm but.",
         "Despite, In spite of và Due to là giới từ nên đi cùng cụm danh từ hoặc V-ing (despite higher maintenance costs), còn However đứng sau dấu chấm hoặc chấm phẩy."
       ]
     },
     "step2": {
       "rows": [
         [
-          "Liên từ phụ thuộc (S)",
-          "Although / Whereas / Because + S + V",
+          "Liên từ phụ thuộc",
+          "Although / Whereas / Because + chủ ngữ và động từ",
           "Although houses offer privacy, they require costly renovations."
         ],
         [
           "Giới từ (+ Cụm danh từ)",
-          "Despite / In spite of / Due to + NP",
+          "Despite / In spite of / Due to + cụm danh từ",
           "Despite the higher cost of living, many prefer city apartments."
         ],
         [
-          "Trạng từ nối (SC)",
+          "Trạng từ nối câu",
           "; however, / ; therefore, / . In addition,",
           "Apartments have shared walls; however, they provide modern amenities."
         ]
@@ -554,7 +695,7 @@ window.IELTS_DECK_42 = (function () {
       "why": "Hai kỹ thuật đã dùng: nén câu đầu thành cụm danh từ sau giới từ Despite và nâng từ vựng good facilities thành useful amenities."
     },
     "step5": {
-      "q": "Câu nào áp dụng chính xác quy tắc từ nối và giới từ cho chủ đề Nhà ở (Lesson 3)?",
+      "q": "Câu nào áp dụng chính xác quy tắc từ nối và giới từ cho chủ đề Nhà ở (bài trên lớp)?",
       "opts": [
         "Despite apartments have shared walls, they offer convenient facilities.",
         "Although apartments have shared walls, but they offer convenient facilities.",
@@ -563,7 +704,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "W-SB",
       "okWhy": "Chính xác: sau giới từ Despite là cụm danh từ (shared walls and noise) và vế chính liền mạch không thừa từ nối.",
-      "errWhy": "Although không đi kèm but, và sau giới từ Despite phải dùng cụm danh từ hoặc V-ing thay vì mệnh đề đầy đủ."
+      "errWhy": "Although không đi kèm but, và sau giới từ Despite phải dùng cụm danh từ hoặc V-ing thay vì mệnh đề đầy đủ.",
+      "errLabel": "Lỗi nối câu và dấu câu"
+    },
+    "step6": {
+      "prompt": "Điền giới từ nối đúng trước cụm danh từ cho chủ đề Căn hộ chung cư:",
+      "template": "______ the noise from shared walls, many young workers still prefer city apartments.",
+      "choices": [
+        "Although",
+        "However",
+        "Despite"
+      ],
+      "ans": 2,
+      "okWhy": "Phía sau chỗ trống là một cụm danh từ (the noise from shared walls) nên dùng giới từ Despite.",
+      "errWhy": "Although cần một mệnh đề có đủ chủ ngữ và động từ, còn However không mở đầu cụm danh từ.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-discussion",
+        "label": "Tầng 3: Viết đề Chung cư hay Nhà riêng"
+      }
     }
   },
   {
@@ -572,7 +731,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-modal-hedging",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "VĂN PHONG HỌC THUẬT (CORE 2)",
+    "shortTitle": "VĂN PHONG HỌC THUẬT",
     "title": "Bài 10. Văn phong học thuật và giảm nhẹ Hedging",
     "sub": "Loại bỏ viết tắt, từ văn nói và thói quen vơ đũa cả nắm trong Writing Task 2.",
     "step1": {
@@ -623,7 +782,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "W-HD",
       "okWhy": "Chính xác: dùng ngôn ngữ giảm nhẹ (tend to, many residents) và giữ văn phong trang trọng, không viết tắt hay dùng từ suồng sã.",
-      "errWhy": "Các từ always, everybody, stuff, cuz, shouldn't, kids và cụm e.g...etc. đều không phù hợp với bài luận học thuật IELTS."
+      "errWhy": "Các từ always, everybody, stuff, cuz, shouldn't, kids và cụm e.g...etc. đều không phù hợp với bài luận học thuật IELTS.",
+      "errLabel": "Lỗi văn phong trang trọng"
+    },
+    "step6": {
+      "prompt": "Điền cụm ngôn ngữ giảm nhẹ khách quan thay cho cách nói vơ đũa cả nắm:",
+      "template": "Financial penalties ______ encourage households to sort plastic and glass more carefully.",
+      "choices": [
+        "always force everyone to",
+        "tend to",
+        "for sure"
+      ],
+      "ans": 1,
+      "okWhy": "Cụm tend to diễn đạt xu hướng khách quan và chừng mực trong văn viết trang trọng.",
+      "errWhy": "Always force everyone quá cực đoan còn for sure là cách nói suồng sã không hợp văn viết học thuật.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-opinion",
+        "label": "Tầng 3: Viết đề Phạt không tái chế rác"
+      }
     }
   },
   {
@@ -683,7 +860,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "W-WF",
       "okWhy": "Chính xác: dùng giới từ Due to kết hợp tính từ steady đứng trước danh từ fall.",
-      "errWhy": "Sau Due to cần một cụm danh từ, và đứng trước danh từ fall phải là tính từ steady chứ không dùng trạng từ steadily."
+      "errWhy": "Sau Due to cần một cụm danh từ, và đứng trước danh từ fall phải là tính từ steady chứ không dùng trạng từ steadily.",
+      "errLabel": "Lỗi từ loại và giới từ"
+    },
+    "step6": {
+      "prompt": "Điền cụm danh từ chuẩn sau giới từ nguyên nhân Due to:",
+      "template": "Due to ______, many families struggle to find affordable housing in major cities.",
+      "choices": [
+        "cities grow fast",
+        "rapidly urban grow",
+        "rapid urban growth"
+      ],
+      "ans": 2,
+      "okWhy": "Sau giới từ Due to cần một cụm danh từ gọn gàng gồm tính từ và danh từ (rapid urban growth).",
+      "errWhy": "Không đặt cả mệnh đề có động từ chia thì (cities grow) hay trạng từ (rapidly) đứng trực tiếp làm cụm danh từ sau Due to.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-discussion",
+        "label": "Tầng 3: Viết đề Chung cư cao tầng"
+      }
     }
   },
   {
@@ -692,14 +887,14 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-used-to-would",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "USED TO, WOULD & SINCE (CORE 2)",
+    "shortTitle": "USED TO, WOULD & SINCE",
     "title": "Bài 12. Grammar Clinic: used to, be used to, would và since",
     "sub": "Sửa 4 lỗi thì hay gặp nhất trong Speaking Part 1 khi so sánh quá khứ với hiện tại.",
     "step1": {
       "headline": "Theo mục Grammar Clinic của Core 2 Speaking, bốn cấu trúc used to, be used to, would và since + quá khứ đơn rất dễ bị nhầm khi kể chuyện thay đổi thói quen.",
       "example": "Back in high school, I used to hang out with my friends daily. Since I started working, we have drifted apart a little.",
       "points": [
-        "used to + V0 kể thói quen hoặc trạng thái đã dừng trong quá khứ; còn be / get used to + V-ing diễn tả việc đã quen ở hiện tại.",
+        "used to + động từ nguyên mẫu kể thói quen hoặc trạng thái đã dừng trong quá khứ; còn be / get used to + động từ nguyên mẫu-ing diễn tả việc đã quen ở hiện tại.",
         "would chỉ kể hành động lặp lại (would meet up), không dùng cho trạng thái (know, live); còn sau since + quá khứ đơn, vế chính chia Hiện tại hoàn thành."
       ]
     },
@@ -707,12 +902,12 @@ window.IELTS_DECK_42 = (function () {
       "rows": [
         [
           "Quá khứ đã chấm dứt",
-          "used to + V0 (hành động & trạng thái)",
+          "used to + động từ nguyên mẫu (hành động & trạng thái)",
           "I used to know all my neighbours when I was a kid."
         ],
         [
           "Đã quen hiện tại",
-          "be / get used to + V-ing / danh từ",
+          "be / get used to + động từ nguyên mẫu-ing / danh từ",
           "Now I am used to working long office hours."
         ],
         [
@@ -743,7 +938,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "S-G",
       "okWhy": "Chính xác: dùng used to cho trạng thái live, ghép since + moved với have got used to và danh từ busy traffic.",
-      "errWhy": "Động từ trạng thái know không đi với would, và sau am used to phải là V-ing (waking)."
+      "errWhy": "Động từ trạng thái know không đi với would, và sau am used to phải là V-ing (waking).",
+      "errLabel": "Lỗi ngữ pháp khi nói"
+    },
+    "step6": {
+      "prompt": "Điền cấu trúc đúng cho thói quen đã quen ở hiện tại (bài Nói Phần 1):",
+      "template": "I used to live in a quiet town, but now I ______ commuting in heavy traffic.",
+      "choices": [
+        "am used to",
+        "used to",
+        "would"
+      ],
+      "ans": 0,
+      "okWhy": "Sau chỗ trống là động từ thêm đuôi -ing (commuting) ở hiện tại nên dùng am used to.",
+      "errWhy": "Used to và would đi với động từ nguyên mẫu cho quá khứ, không đi với động từ đuôi -ing.",
+      "practice": {
+        "tab": "speaking",
+        "id": "part1",
+        "label": "Tầng 3: Luyện Nói Phần 1 (Bạn bè & Nhà ở)"
+      }
     }
   },
   {
@@ -759,25 +972,25 @@ window.IELTS_DECK_42 = (function () {
       "headline": "Nếu nêu giải pháp rồi dừng lại ngay, đoạn văn sẽ thiếu chiều sâu. Gắn thêm vế kết quả bằng câu điều kiện giúp bạn chứng minh giải pháp thực sự có ích.",
       "example": "If local councils subsidise electric buses, more commuters will switch away from private cars.",
       "points": [
-        "Câu điều kiện loại 1 (If + Hiện tại đơn, S + will/may + V): dùng cho giải pháp thực tế, có khả năng áp dụng cao.",
-        "Câu điều kiện loại 2 (If + Quá khứ đơn, S + would/could + V): dùng cho tình huống giả định ở hiện tại để so sánh hoặc lập luận."
+        "Câu điều kiện loại 1 (If + Hiện tại đơn, chủ ngữ + will/may + động từ nguyên mẫu): dùng cho giải pháp thực tế, có khả năng áp dụng cao.",
+        "Câu điều kiện loại 2 (If + Quá khứ đơn, chủ ngữ + would/could + động từ nguyên mẫu): dùng cho tình huống giả định ở hiện tại để so sánh hoặc lập luận."
       ]
     },
     "step2": {
       "rows": [
         [
           "Loại 1: Giải pháp thực tế",
-          "If + V hiện tại, S + will / may + V",
+          "If + động từ hiện tại đơn, chủ ngữ + will/may + động từ nguyên mẫu",
           "If schools teach budgeting, young adults will manage debt better."
         ],
         [
           "Loại 2: Giả định hiện tại",
-          "If + V quá khứ, S + would / could + V",
+          "If + động từ quá khứ, chủ ngữ + would/could + động từ nguyên mẫu",
           "If cities banned cars downtown, air quality would improve."
         ],
         [
           "Giả định phủ định",
-          "Without + cụm danh từ, S + would + V",
+          "Without + cụm danh từ, chủ ngữ + would + động từ nguyên mẫu",
           "Without strict fines, factories would continue polluting rivers."
         ]
       ],
@@ -803,7 +1016,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "W-T",
       "okWhy": "Chính xác: vế If chia hiện tại đơn (build) khớp hoàn toàn với vế kết quả loại 1 (will cycle).",
-      "errWhy": "Không dùng will trong mệnh đề If, và không trộn lẫn quá khứ đơn (built) với will ở vế kết quả."
+      "errWhy": "Không dùng will trong mệnh đề If, và không trộn lẫn quá khứ đơn (built) với will ở vế kết quả.",
+      "errLabel": "Lỗi chọn thì động từ"
+    },
+    "step6": {
+      "prompt": "Điền dạng động từ đúng cho câu điều kiện loại 1 (đưa giải pháp thực tế):",
+      "template": "If local councils ______ electric buses, more commuters will switch from private cars.",
+      "choices": [
+        "will subsidise",
+        "subsidise",
+        "subsidised"
+      ],
+      "ans": 1,
+      "okWhy": "Trong câu điều kiện loại 1 (vế sau có will), mệnh đề If chia ở hiện tại đơn (subsidise).",
+      "errWhy": "Không đặt will ngay trong mệnh đề If, và quá khứ đơn subsidised chỉ đi với would ở vế sau.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-problem-solution",
+        "label": "Tầng 3: Viết đề Nguyên nhân & Giải pháp"
+      }
     }
   },
   {
@@ -863,7 +1094,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "W-AR",
       "okWhy": "Chính xác: research và homework là danh từ không đếm được (không thêm a và không có -s, chia động từ số ít shows), còn children ở dạng số nhiều.",
-      "errWhy": "Research và homework không đếm được nên không đi sau a và không thêm đuôi -s; danh từ đếm được child không đứng trần số ít."
+      "errWhy": "Research và homework không đếm được nên không đi sau a và không thêm đuôi -s; danh từ đếm được child không đứng trần số ít.",
+      "errLabel": "Lỗi mạo từ và số nhiều"
+    },
+    "step6": {
+      "prompt": "Điền cụm danh từ đúng về mạo từ và danh từ không đếm được:",
+      "template": "Recent ______ shows that excessive homework places unnecessary pressure on students.",
+      "choices": [
+        "researches",
+        "a research",
+        "research"
+      ],
+      "ans": 2,
+      "okWhy": "Research là danh từ không đếm được nên không thêm a và không thêm đuôi số nhiều -s.",
+      "errWhy": "Không dùng a hoặc thêm đuôi -s với danh từ không đếm được như research, information, equipment.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-opinion",
+        "label": "Tầng 3: Viết bài và kiểm tra lỗi"
+      }
     }
   },
   {
@@ -873,7 +1122,7 @@ window.IELTS_DECK_42 = (function () {
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
     "shortTitle": "6 LĂNG KÍNH & 3 PARAPHRASE",
-    "title": "Bài 15. Bật ý bằng 6 lăng kính và 3 cách Paraphrase (Core 1–2)",
+    "title": "Bài 15. Bật ý bằng 6 lăng kính và 3 cách Paraphrase",
     "sub": "Tìm nhanh hai luận điểm và nhận diện đúng 3 kiểu Paraphrase cốt lõi.",
     "step1": {
       "headline": "Để không bí ý ở Task 2 và bắt kịp Paraphrase ở Listening/Reading, hãy kết hợp 6 lăng kính đời sống với 3 công thức đổi cách diễn đạt học trên lớp.",
@@ -893,7 +1142,7 @@ window.IELTS_DECK_42 = (function () {
         [
           "2. Phủ định từ trái nghĩa",
           "cheap / not expensive · different / not the same",
-          "Rất hay gặp trong Listening MCQ và Reading."
+          "Rất hay gặp trong Nghe trắc nghiệm nhiều lựa chọn và Reading."
         ],
         [
           "3. Ví dụ thay từ chung",
@@ -923,7 +1172,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "W-TA",
       "okWhy": "Chính xác: cheap tương đương not expensive là cách Paraphrase bằng phủ định của từ trái nghĩa, xuất hiện rất thường xuyên trong IELTS.",
-      "errWhy": "Not expensive đảo nghĩa của từ trái nghĩa (expensive), không phải liệt kê ví dụ hay đổi thể bị động."
+      "errWhy": "Not expensive đảo nghĩa của từ trái nghĩa (expensive), không phải liệt kê ví dụ hay đổi thể bị động.",
+      "errLabel": "Lỗi trả lời đúng yêu cầu đề"
+    },
+    "step6": {
+      "prompt": "Chọn cụm diễn đạt lại tự nhiên cho ý \"cheap\" theo cách phủ định từ trái nghĩa:",
+      "template": "The ticket price was described as affordable, meaning it was ______.",
+      "choices": [
+        "not expensive",
+        "very costly",
+        "completely priceless"
+      ],
+      "ans": 0,
+      "okWhy": "Dùng phủ định của từ trái nghĩa (not expensive tương đương cheap / affordable) là cách diễn đạt lại rất hay gặp.",
+      "errWhy": "Very costly mang nghĩa ngược lại là đắt đỏ, còn priceless mang nghĩa vô giá.",
+      "practice": {
+        "tab": "microtest",
+        "id": "listening",
+        "label": "Tầng 3: Làm đề Nghe nhận diện từ đồng nghĩa"
+      }
     }
   },
   {
@@ -936,7 +1203,7 @@ window.IELTS_DECK_42 = (function () {
     "title": "Bài 16. Task 1: Dynamic Charts (Spreads 1981–2007)",
     "sub": "Viết Overview không số liệu, chọn cách gom nhóm thân bài và dùng chuẩn to / by.",
     "step1": {
-      "headline": "Để bứt từ Band 5 lên 6+ ở biểu đồ thời gian (như bài Spreads 1981–2007 trên lớp), bạn cần một Overview rõ xu hướng chung và gom nhóm thông minh thay vì kể từng năm.",
+      "headline": "Để bứt từ mức nền lên 6+ ở biểu đồ thời gian (như bài Spreads 1981–2007 trên lớp), bạn cần một Overview rõ xu hướng chung và gom nhóm thông minh thay vì kể từng năm.",
       "example": "Overall, while consumption of both butter and margarine declined significantly, low-fat spreads followed the opposite trend, becoming the most consumed type by 2007.",
       "points": [
         "Mở bài giữ tên loại biểu đồ (line graph) và tính tổng độ dài giai đoạn (over a 26-year period, from 1981 to 2007); Overview chỉ nêu xu hướng chính, không chèn số lẻ.",
@@ -944,7 +1211,7 @@ window.IELTS_DECK_42 = (function () {
       ]
     },
     "step2": {
-      "svg": "<svg viewBox=\"0 0 340 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ Spreads 1981 đến 2007 theo bài học trên lớp\">\n      <line x1=\"34\" y1=\"14\" x2=\"34\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <line x1=\"34\" y1=\"90\" x2=\"322\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <text x=\"28\" y=\"20\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">160g</text>\n      <text x=\"28\" y=\"54\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">80g</text>\n      <text x=\"28\" y=\"90\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">0g</text>\n      <text x=\"42\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1981</text>\n      <text x=\"104\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1986</text>\n      <text x=\"196\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1996</text>\n      <text x=\"252\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2001</text>\n      <text x=\"308\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2007</text>\n      <path d=\"M42 26 L104 16 L196 46 L252 58 L308 66\" stroke=\"#1E3A5F\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"104\" cy=\"16\" r=\"3\" fill=\"#1E3A5F\"/>\n      <circle cx=\"308\" cy=\"66\" r=\"3\" fill=\"#1E3A5F\"/>\n      <text x=\"116\" y=\"16\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">Butter 140→160→50g</text>\n      <path d=\"M42 48 L104 46 L196 50 L252 56 L308 72\" stroke=\"#64748B\" stroke-width=\"2\" stroke-dasharray=\"5 3\" stroke-linecap=\"round\"/>\n      <circle cx=\"308\" cy=\"72\" r=\"2.8\" fill=\"#64748B\"/>\n      <text x=\"50\" y=\"43\" fill=\"#64748B\" font-size=\"9.5\">Margarine 90→40g</text>\n      <path d=\"M196 84 L252 56 L308 46\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"196\" cy=\"84\" r=\"3\" fill=\"#C83E37\"/>\n      <circle cx=\"308\" cy=\"46\" r=\"3.5\" fill=\"#C83E37\"/>\n      <text x=\"234\" y=\"38\" fill=\"#C83E37\" font-size=\"9.5\" font-weight=\"700\">Low-fat 10→85g</text>\n    </svg>",
+      "svg": "<svg viewBox=\"0 0 340 112\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Biểu đồ Cambridge 9 Test 1 Tiêu thụ 3 loại bơ 1981 đến 2007\">\n      <line x1=\"34\" y1=\"14\" x2=\"34\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <line x1=\"34\" y1=\"90\" x2=\"322\" y2=\"90\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n      <text x=\"28\" y=\"20\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">160g</text>\n      <text x=\"28\" y=\"54\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">80g</text>\n      <text x=\"28\" y=\"90\" text-anchor=\"end\" fill=\"#64748B\" font-size=\"9\">0g</text>\n      <text x=\"42\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1981</text>\n      <text x=\"104\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1986</text>\n      <text x=\"196\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">1996</text>\n      <text x=\"252\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2001</text>\n      <text x=\"308\" y=\"104\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">2007</text>\n      <path d=\"M42 26 L104 16 L196 46 L252 58 L308 66\" stroke=\"#1E3A5F\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"104\" cy=\"16\" r=\"3\" fill=\"#1E3A5F\"/>\n      <circle cx=\"308\" cy=\"66\" r=\"3\" fill=\"#1E3A5F\"/>\n      <text x=\"116\" y=\"16\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">Butter 140→160→50g</text>\n      <path d=\"M42 48 L104 46 L196 50 L252 56 L308 72\" stroke=\"#64748B\" stroke-width=\"2\" stroke-dasharray=\"5 3\" stroke-linecap=\"round\"/>\n      <circle cx=\"308\" cy=\"72\" r=\"2.8\" fill=\"#64748B\"/>\n      <text x=\"50\" y=\"43\" fill=\"#64748B\" font-size=\"9.5\">Margarine 90→40g</text>\n      <path d=\"M196 84 L252 56 L308 46\" stroke=\"#C83E37\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n      <circle cx=\"196\" cy=\"84\" r=\"3\" fill=\"#C83E37\"/>\n      <circle cx=\"308\" cy=\"46\" r=\"3.5\" fill=\"#C83E37\"/>\n      <text x=\"234\" y=\"38\" fill=\"#C83E37\" font-size=\"9.5\" font-weight=\"700\">Low-fat 10→85g</text>\n    </svg>",
       "rows": [
         [
           "Mức độ vs Nhịp độ",
@@ -984,7 +1251,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "W-TA",
       "okWhy": "Chính xác: chạm mốc cuối dùng to 50%, và khoảng tăng từ 20% lên 50% là 30 điểm phần trăm (30 percentage points).",
-      "errWhy": "Chữ by đi với khoảng chênh lệch chứ không đi với mốc cuối 50%, và plummet mang nghĩa giảm sâu nên không dùng cho xu hướng tăng."
+      "errWhy": "Chữ by đi với khoảng chênh lệch chứ không đi với mốc cuối 50%, và plummet mang nghĩa giảm sâu nên không dùng cho xu hướng tăng.",
+      "errLabel": "Lỗi trả lời đúng yêu cầu đề"
+    },
+    "step6": {
+      "prompt": "Điền giới từ chỉ khoảng chênh lệch giữa hai mức tỷ lệ phần trăm:",
+      "template": "Bicycle usage rose from 20% to 50%, which was an increase ______ 30 percentage points.",
+      "choices": [
+        "to",
+        "at",
+        "of"
+      ],
+      "ans": 2,
+      "okWhy": "Sau danh từ an increase, dùng giới từ of trước mức chênh lệch (an increase of 30 percentage points).",
+      "errWhy": "Giới từ to đi với mốc đích cuối cùng (50%), còn đứng sau danh từ an increase để nêu mức tăng thêm hãy dùng of.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-dynamic",
+        "label": "Tầng 3: Viết đề Biểu đồ Tiêu thụ bơ"
+      }
     }
   },
   {
@@ -993,7 +1278,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t1-static",
     "skill": "writing",
     "part": "Task 1",
-    "shortTitle": "STATIC CHARTS (CORE 2)",
+    "shortTitle": "STATIC CHARTS",
     "title": "Bài 17. Task 1: Static Charts (Thoái hóa đất & Chi tiêu 1968–2018)",
     "sub": "So sánh thứ hạng tĩnh, phân biệt 2 chiến lược nhóm thân bài và tránh động từ tăng giảm.",
     "step1": {
@@ -1045,7 +1330,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "W-TA",
       "okWhy": "Chính xác: dùng cấu trúc so sánh nhất và thứ hạng followed closely by mà không tự suy diễn xu hướng tăng giảm.",
-      "errWhy": "Khi biểu đồ chỉ chụp một thời điểm duy nhất, các động từ diễn biến như sharp rise hay fell dramatically là thiếu cơ sở dữ liệu."
+      "errWhy": "Khi biểu đồ chỉ chụp một thời điểm duy nhất, các động từ diễn biến như sharp rise hay fell dramatically là thiếu cơ sở dữ liệu.",
+      "errLabel": "Lỗi trả lời đúng yêu cầu đề"
+    },
+    "step6": {
+      "prompt": "Điền động từ so sánh tĩnh đúng cho biểu đồ chi tiêu chỉ chụp 2 mốc rời (1968 và 2018):",
+      "template": "In 1968, food ______ 33% of weekly household spending, whereas leisure stood at 8%.",
+      "choices": [
+        "increased sharply to",
+        "accounted for",
+        "rose steadily to"
+      ],
+      "ans": 1,
+      "okWhy": "Khi so sánh tại một mốc năm cố định (1968), dùng động từ tỷ trọng tĩnh accounted for.",
+      "errWhy": "Không dùng động từ diễn biến tăng giảm như increased hay rose cho một ảnh chụp tĩnh.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-static",
+        "label": "Tầng 3: Viết đề Chi tiêu 1968 và 2018"
+      }
     }
   },
   {
@@ -1106,7 +1409,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "W-WF",
       "okWhy": "Chính xác: bãi đỗ xe nằm tách rời bên ngoài bệnh viện nên dùng to the west of.",
-      "errWhy": "Cụm in the west of the hospital mang nghĩa bãi đỗ xe nằm lọt bên trong tòa nhà bệnh viện."
+      "errWhy": "Cụm in the west of the hospital mang nghĩa bãi đỗ xe nằm lọt bên trong tòa nhà bệnh viện.",
+      "errLabel": "Lỗi từ loại và giới từ"
+    },
+    "step6": {
+      "prompt": "Điền đúng giới từ phương hướng khi bãi đỗ xe nằm tách rời bên ngoài tòa bệnh viện:",
+      "template": "A new car park was built immediately ______ the west of the main hospital.",
+      "choices": [
+        "in",
+        "inside",
+        "to"
+      ],
+      "ans": 2,
+      "okWhy": "Vì bãi đỗ xe nằm tách rời bên ngoài bệnh viện nên dùng giới từ to (to the west of).",
+      "errWhy": "Giới từ in hoặc inside mang nghĩa nằm lọt vào bên trong khuôn viên hoặc tòa nhà bệnh viện.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-maps",
+        "label": "Tầng 3: Viết đề Bản đồ"
+      }
     }
   },
   {
@@ -1127,16 +1448,16 @@ window.IELTS_DECK_42 = (function () {
       ]
     },
     "step2": {
-      "svg": "<svg viewBox=\"0 0 340 90\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ ghép bước quy trình bằng Once và after which\">\n      <rect x=\"10\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"58\" y=\"40\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">1. Sơ chế</text>\n      <text x=\"58\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">are sorted</text>\n      <path d=\"M108 45 L120 45\" stroke=\"#C83E37\" stroke-width=\"2\"/>\n      <rect x=\"122\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"40\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">Once + has been V3</text>\n      <text x=\"170\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">after which + is V3</text>\n      <path d=\"M220 45 L232 45\" stroke=\"#C83E37\" stroke-width=\"2\"/>\n      <rect x=\"234\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"282\" y=\"40\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">2. Thành phẩm</text>\n      <text x=\"282\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">is packaged</text>\n    </svg>",
+      "svg": "<svg viewBox=\"0 0 340 90\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Sơ đồ ghép bước quy trình bằng Once và after which\">\n      <rect x=\"10\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"58\" y=\"40\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">1. Sơ chế</text>\n      <text x=\"58\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">are sorted</text>\n      <path d=\"M108 45 L120 45\" stroke=\"#C83E37\" stroke-width=\"2\"/>\n      <rect x=\"122\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"40\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">Once + hoàn tất</text>\n      <text x=\"170\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">after which + bước sau</text>\n      <path d=\"M220 45 L232 45\" stroke=\"#C83E37\" stroke-width=\"2\"/>\n      <rect x=\"234\" y=\"18\" width=\"96\" height=\"54\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"282\" y=\"40\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">2. Thành phẩm</text>\n      <text x=\"282\" y=\"57\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">is packaged</text>\n    </svg>",
       "rows": [
         [
           "Mở đầu quy trình",
-          "The process begins when + S + is/are V3",
+          "The process begins when + Chủ ngữ + is/are + phân từ hai",
           "The process begins when raw clay is dug from the ground."
         ],
         [
           "Ghép bước giữa",
-          "Once + S + has/have been V3, ... · after which ...",
+          "Once + chủ ngữ + has/have been + phân từ hai, ... · after which ...",
           "Once the bricks have been shaped, they are dried in an oven."
         ],
         [
@@ -1155,7 +1476,7 @@ window.IELTS_DECK_42 = (function () {
     "step4": {
       "b50": "First, workers sort the bottles. Then machines wash them. Then machines crush them into small pieces.",
       "b65": "At the initial stage, collected bottles **are sorted by colour** and **thoroughly washed**, **before being crushed** into small fragments.",
-      "why": "Hai kỹ thuật đã dùng: đổi từ ngữ mở đầu lặp First/Then sang cụm At the initial stage và nối hai bước liên tiếp bằng before being + V3."
+      "why": "Hai kỹ thuật đã dùng: đổi từ ngữ mở đầu lặp First/Then sang cụm At the initial stage và nối hai bước liên tiếp bằng before being + phân từ hai."
     },
     "step5": {
       "q": "Nội dung nào phù hợp nhất để đưa vào đoạn Overview của bài Task 1 Process?",
@@ -1167,7 +1488,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "W-TA",
       "okWhy": "Chính xác: đoạn Overview cần tóm gọn khung tổng thể gồm số bước, loại quy trình và hai đầu vào ra.",
-      "errWhy": "Overview không đưa ý kiến cá nhân và không đi vào thông số tiểu tiết của từng bước riêng lẻ."
+      "errWhy": "Overview không đưa ý kiến cá nhân và không đi vào thông số tiểu tiết của từng bước riêng lẻ.",
+      "errLabel": "Lỗi trả lời đúng yêu cầu đề"
+    },
+    "step6": {
+      "prompt": "Điền cụm nối mở đầu hợp lý để tóm gọn hai bước liên tiếp trong quy trình tái chế:",
+      "template": "______ the plastic bottles have been washed, they are crushed into tiny fragments.",
+      "choices": [
+        "Once",
+        "During",
+        "Despite"
+      ],
+      "ans": 0,
+      "okWhy": "Once đi với mệnh đề hoàn thành (have been washed) báo hiệu xong bước trước mới sang bước sau.",
+      "errWhy": "During và Despite là giới từ chỉ đi với cụm danh từ chứ không đi với cả mệnh đề.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-process",
+        "label": "Tầng 3: Viết đề Quy trình"
+      }
     }
   },
   {
@@ -1227,7 +1566,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "W-TA",
       "okWhy": "Chính xác: tóm lược được cả xu hướng tăng của biểu đồ đường lẫn nguồn điện dẫn đầu của biểu đồ tròn mà không liệt kê số chi tiết.",
-      "errWhy": "Overview cần nêu rõ xu hướng/đặc điểm nổi bật của cả hai hình và không chèn số liệu chi tiết hay câu chung chung."
+      "errWhy": "Overview cần nêu rõ xu hướng/đặc điểm nổi bật của cả hai hình và không chèn số liệu chi tiết hay câu chung chung.",
+      "errLabel": "Lỗi trả lời đúng yêu cầu đề"
+    },
+    "step6": {
+      "prompt": "Điền từ nối đối chiếu để đoạn Tổng quan bao quát đủ cả hai biểu đồ kết hợp:",
+      "template": "Overall, visitor numbers climbed markedly, ______ accommodation took the largest share of costs.",
+      "choices": [
+        "because",
+        "therefore",
+        "whereas"
+      ],
+      "ans": 2,
+      "okWhy": "Whereas nối mượt hai ý chính của hai biểu đồ khác nhau ngay trong cùng một câu tổng quan.",
+      "errWhy": "Hai vế này không có quan hệ nguyên nhân hay kết quả nên không dùng because hay therefore.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-mixed",
+        "label": "Tầng 3: Viết đề Biểu đồ kết hợp"
+      }
     }
   },
   {
@@ -1256,7 +1613,7 @@ window.IELTS_DECK_42 = (function () {
         ],
         [
           "Chuyển sang tương lai",
-          "Looking ahead to 2040, S + is projected to + V",
+          "Looking ahead to 2040, S + is projected to + động từ nguyên mẫu",
           "Looking ahead to 2040, rail use is expected to overtake cars."
         ],
         [
@@ -1287,7 +1644,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "W-T",
       "okWhy": "Chính xác: năm 2010 dùng quá khứ đơn stood at, còn mốc 2040 dùng cấu trúc dự báo is predicted to fall.",
-      "errWhy": "Năm 2010 đã qua cần chia quá khứ đơn, còn năm 2040 chưa xảy ra cần dùng mẫu dự báo chứ không chia quá khứ đơn."
+      "errWhy": "Năm 2010 đã qua cần chia quá khứ đơn, còn năm 2040 chưa xảy ra cần dùng mẫu dự báo chứ không chia quá khứ đơn.",
+      "errLabel": "Lỗi chọn thì động từ"
+    },
+    "step6": {
+      "prompt": "Điền đúng cấu trúc dự báo cho giai đoạn tương lai (năm 2035):",
+      "template": "Bus ridership stood at 25% in 2010 and ______ to reach 45% by 2035.",
+      "choices": [
+        "is forecast",
+        "forecasted",
+        "was expected"
+      ],
+      "ans": 0,
+      "okWhy": "Mốc 2035 ở tương lai nên dùng hiện tại bị động dự báo is forecast to (từ forecast giữ nguyên).",
+      "errWhy": "Không dùng was expected (quá khứ) hay động từ chủ động cho con số dự báo tương lai.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt1-future",
+        "label": "Tầng 3: Viết đề Biểu đồ dự báo"
+      }
     }
   },
   {
@@ -1296,9 +1671,9 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t2-opinion",
     "skill": "writing",
     "part": "Task 2",
-    "shortTitle": "OPINION ESSAY (CORE 2)",
+    "shortTitle": "OPINION ESSAY",
     "title": "Bài 22. Task 2: Opinion Essay (Phạt tái chế & Mở bài 3 bước)",
-    "sub": "Viết Mở bài 3 bước chuẩn Core 2 và triển khai thân bài theo khung P-E-E + Result.",
+    "sub": "Viết Mở bài 3 bước chuẩn Core 2 và triển khai thân bài theo khung Luận điểm, Giải thích, Ví dụ và Hệ quả.",
     "step1": {
       "headline": "Với đề Opinion trên lớp (như phạt tiền hộ gia đình không tái chế rác), bạn cần nêu rõ lập trường từ Mở bài 3 bước và giữ nguyên lập trường đó đến cuối bài.",
       "example": "Some people think that households should be fined for not recycling waste. I completely agree with this view because fines create immediate motivation and reduce landfill pressure.",
@@ -1308,7 +1683,7 @@ window.IELTS_DECK_42 = (function () {
       ]
     },
     "step2": {
-      "svg": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn mắt xích triển khai đoạn thân bài P-E-E + Result\">\n      <rect x=\"8\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"45\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">1. Point</text>\n      <text x=\"45\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Luận điểm</text>\n      <rect x=\"92\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"129\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">2. Explain</text>\n      <text x=\"129\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Giải thích</text>\n      <rect x=\"176\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"213\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">3. Example</text>\n      <text x=\"213\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Ví dụ gần</text>\n      <rect x=\"260\" y=\"16\" width=\"72\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"296\" y=\"38\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">4. Result</text>\n      <text x=\"296\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Hệ quả</text>\n    </svg>",
+      "svg": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn mắt xích triển khai đoạn thân bài Luận điểm, Giải thích, Ví dụ và Hệ quả\">\n      <rect x=\"8\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"45\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">1. Luận điểm</text>\n      <text x=\"45\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Ý chính đoạn</text>\n      <rect x=\"92\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"129\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">2. Giải thích</text>\n      <text x=\"129\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Vì sao đúng</text>\n      <rect x=\"176\" y=\"16\" width=\"74\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"213\" y=\"38\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">3. Ví dụ</text>\n      <text x=\"213\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Minh họa thật</text>\n      <rect x=\"260\" y=\"16\" width=\"72\" height=\"52\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"296\" y=\"38\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">4. Hệ quả</text>\n      <text x=\"296\" y=\"54\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"9.5\">Kết quả cuối</text>\n    </svg>",
       "rows": [
         [
           "1. Point (Ý chính)",
@@ -1331,7 +1706,7 @@ window.IELTS_DECK_42 = (function () {
     "step3": {
       "wrong": "Mở bài: \"I completely agree that residents should be fined.\" Kết bài: \"In conclusion, fines have good and bad sides, so I partly agree.\"",
       "right": "Mở bài: \"I completely agree that fines encourage recycling.\" Kết bài: \"In conclusion, I strongly believe financial penalties are an effective way to promote waste sorting.\"",
-      "why": "Đổi lập trường từ đồng ý hoàn toàn ở Mở bài sang đồng ý một phần ở Kết bài làm bài luận tự mâu thuẫn về quan điểm (TR)."
+      "why": "Đổi lập trường từ đồng ý hoàn toàn ở Mở bài sang đồng ý một phần ở Kết bài làm bài luận tự mâu thuẫn về mức độ trả lời đúng yêu cầu đề."
     },
     "step4": {
       "b50": "Fining people for not recycling is good because nobody likes losing money and the city gets cleaner.",
@@ -1348,7 +1723,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "W-TA",
       "okWhy": "Chính xác: Mở bài 3 bước giúp giám khảo nắm ngay lập trường và lộ trình hai đoạn thân bài ngay từ đầu.",
-      "errWhy": "Không để dành quan điểm tới Kết bài hay chép nguyên đề; cần paraphrase, chọn lập trường rõ và báo trước hai lý do."
+      "errWhy": "Không để dành quan điểm tới Kết bài hay chép nguyên đề; cần paraphrase, chọn lập trường rõ và báo trước hai lý do.",
+      "errLabel": "Lỗi trả lời đúng yêu cầu đề"
+    },
+    "step6": {
+      "prompt": "Điền cụm từ nối vào câu Giải thích trong khung Luận điểm – Giải thích – Ví dụ – Hệ quả:",
+      "template": "Financial penalties motivate families to sort waste. ______ people pay closer attention when money is involved.",
+      "choices": [
+        "This is because",
+        "In conclusion,",
+        "For example,"
+      ],
+      "ans": 0,
+      "okWhy": "This is because mở ra câu giải thích cơ chế ngay sau câu luận điểm chính.",
+      "errWhy": "In conclusion chỉ dùng ở kết bài, còn vế sau đang giải thích lý do chứ chưa đưa ví dụ cụ thể.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-opinion",
+        "label": "Tầng 3: Viết đề Phạt không tái chế rác"
+      }
     }
   },
   {
@@ -1408,7 +1801,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "W-TA",
       "okWhy": "Chính xác: dùng proponents argue that giữ được giọng phân tích khách quan mà không làm lẫn với quan điểm cá nhân của bạn.",
-      "errWhy": "Dùng I agree sẽ mâu thuẫn với Thân bài 2, còn bác bỏ gay gắt ngay câu đầu khiến phần phân tích phía A thiếu khách quan."
+      "errWhy": "Dùng I agree sẽ mâu thuẫn với Thân bài 2, còn bác bỏ gay gắt ngay câu đầu khiến phần phân tích phía A thiếu khách quan.",
+      "errLabel": "Lỗi trả lời đúng yêu cầu đề"
+    },
+    "step6": {
+      "prompt": "Điền cụm mở đầu giữ giọng phân tích khách quan cho phía bạn KHÔNG chọn ở Thân bài 1:",
+      "template": "______, proponents of detached houses argue that they offer greater privacy for families.",
+      "choices": [
+        "On the one hand",
+        "I completely agree that",
+        "In conclusion"
+      ],
+      "ans": 0,
+      "okWhy": "On the one hand kết hợp proponents argue giữ thái độ trung lập cho quan điểm thứ nhất.",
+      "errWhy": "Dùng I completely agree ở Thân bài 1 sẽ mâu thuẫn với quan điểm bạn chọn ở Thân bài 2.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-discussion",
+        "label": "Tầng 3: Viết đề Chung cư hay Nhà riêng"
+      }
     }
   },
   {
@@ -1421,7 +1832,7 @@ window.IELTS_DECK_42 = (function () {
     "title": "Bài 24. Task 2: Do the Advantages Outweigh the Disadvantages?",
     "sub": "Phân bổ độ sâu bất đối xứng để chứng minh bên nào nặng ký hơn (ví dụ Online Education).",
     "step1": {
-      "headline": "Từ \"outweigh\" yêu cầu đặt hai mặt lên bàn cân xem bên nào lớn hơn. Với chủ đề Học trực tuyến (Lesson 5), bạn cần phân tích đủ cả hai mặt nhưng làm rõ một bên vượt trội.",
+      "headline": "Từ \"outweigh\" yêu cầu đặt hai mặt lên bàn cân xem bên nào lớn hơn. Với chủ đề Học trực tuyến (bài trên lớp), bạn cần phân tích đủ cả hai mặt nhưng làm rõ một bên vượt trội.",
       "example": "Although online learning can limit face-to-face interaction, its flexible schedule and cost savings clearly outweigh this drawback.",
       "points": [
         "Tránh viết hai đoạn thân bài dài và mạnh ngang nhau rồi đột ngột kết luận một bên lớn hơn, vì lập luận sẽ thiếu sức thuyết phục.",
@@ -1429,7 +1840,7 @@ window.IELTS_DECK_42 = (function () {
       ]
     },
     "step2": {
-      "svg": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Tỷ lệ độ sâu giữa Thân bài 1 và Thân bài 2 dạng Outweigh\">\n      <rect x=\"14\" y=\"14\" width=\"136\" height=\"24\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.5\"/>\n      <text x=\"22\" y=\"30\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">Thân bài 1: Mặt yếu (~80 từ)</text>\n      <text x=\"160\" y=\"30\" fill=\"#64748B\" font-size=\"10\">Admittedly, 1 hạn chế</text>\n      <rect x=\"14\" y=\"48\" width=\"218\" height=\"26\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.8\"/>\n      <text x=\"22\" y=\"65\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">Thân bài 2: Mặt mạnh (~115 từ)</text>\n      <text x=\"240\" y=\"65\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">Áp đảo rõ</text>\n    </svg>",
+      "svg": "<svg viewBox=\"0 0 340 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Tỷ lệ độ sâu giữa Thân bài 1 và Thân bài 2 dạng So sánh lợi hại\">\n      <rect x=\"14\" y=\"14\" width=\"136\" height=\"24\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.5\"/>\n      <text x=\"22\" y=\"30\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">Thân bài 1: Mặt yếu (~80 từ)</text>\n      <text x=\"160\" y=\"30\" fill=\"#64748B\" font-size=\"10\">Thừa nhận 1 hạn chế</text>\n      <rect x=\"14\" y=\"48\" width=\"218\" height=\"26\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.8\"/>\n      <text x=\"22\" y=\"65\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">Thân bài 2: Mặt mạnh (~115 từ)</text>\n      <text x=\"240\" y=\"65\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">Áp đảo rõ</text>\n    </svg>",
       "rows": [
         [
           "Mở bài chọn cán cân",
@@ -1457,7 +1868,7 @@ window.IELTS_DECK_42 = (function () {
     "step4": {
       "b50": "Online classes have some bad points like fewer friends. They also have good points like studying at home cheaply.",
       "b65": "**Admittedly**, online study lacks face-to-face interaction; **nevertheless**, this drawback is **outweighed by** a flexible learning schedule and eliminated commuting costs.",
-      "why": "Hai kỹ thuật đã dùng: gắn từ nhượng bộ Admittedly cho mặt yếu và dùng động từ is outweighed by để chốt thẳng cán cân kèm cụm từ chuẩn Lesson 5."
+      "why": "Hai kỹ thuật đã dùng: gắn từ nhượng bộ Admittedly cho mặt yếu và dùng động từ is outweighed by để chốt thẳng cán cân kèm cụm từ trong bài Học trực tuyến."
     },
     "step5": {
       "q": "Nếu bạn chọn quan điểm \"Lợi ích của học trực tuyến vượt trội hơn tác hại\", bố cục thân bài nào thuyết phục nhất?",
@@ -1469,7 +1880,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "W-TA",
       "okWhy": "Chính xác: vừa đề cập đủ hai mặt theo yêu cầu đề, vừa thể hiện rõ sức nặng nghiêng về phía lợi ích.",
-      "errWhy": "Bỏ qua hẳn một mặt sẽ thiếu vế câu hỏi, còn viết phần tác hại dài hơn lợi ích lại đi ngược với kết luận của chính bạn."
+      "errWhy": "Bỏ qua hẳn một mặt sẽ thiếu vế câu hỏi, còn viết phần tác hại dài hơn lợi ích lại đi ngược với kết luận của chính bạn.",
+      "errLabel": "Lỗi trả lời đúng yêu cầu đề"
+    },
+    "step6": {
+      "prompt": "Điền cặp từ chuyển trọng tâm để chứng minh lợi ích học trực tuyến nặng ký hơn hạn chế:",
+      "template": "Admittedly, online study lacks face-to-face contact; ______, this drawback is outweighed by flexible schedules.",
+      "choices": [
+        "nevertheless",
+        "furthermore",
+        "similarly"
+      ],
+      "ans": 0,
+      "okWhy": "Nevertheless báo hiệu sự chuyển chiều đối lập từ mặt yếu sang mặt mạnh vượt trội.",
+      "errWhy": "Furthermore và similarly dùng để bổ sung ý cùng chiều chứ không đảo chiều cán cân so sánh.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-outweigh",
+        "label": "Tầng 3: Viết đề Học trực tuyến"
+      }
     }
   },
   {
@@ -1529,7 +1958,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "W-TA",
       "okWhy": "Chính xác: trả lời đúng chữ Causes ở đoạn 1 và đưa giải pháp cụ thể khớp 1–1 ở đoạn 2.",
-      "errWhy": "Cần bám đúng câu hỏi về nguyên nhân (Causes) và tránh những giải pháp chung chung không nêu rõ ai làm gì."
+      "errWhy": "Cần bám đúng câu hỏi về nguyên nhân (Causes) và tránh những giải pháp chung chung không nêu rõ ai làm gì.",
+      "errLabel": "Lỗi trả lời đúng yêu cầu đề"
+    },
+    "step6": {
+      "prompt": "Điền cụm dẫn giải pháp khớp trực tiếp với nguyên nhân xe buýt chạy chậm:",
+      "template": "A key cause of traffic jams is slow buses. ______, city councils should create dedicated bus lanes.",
+      "choices": [
+        "To tackle this issue",
+        "On the contrary",
+        "For instance"
+      ],
+      "ans": 0,
+      "okWhy": "To tackle this issue liên kết trực tiếp giải pháp với đúng nguyên nhân vừa nêu ngay câu trước.",
+      "errWhy": "Câu sau là biện pháp khắc phục chứ không phải ý trái ngược (On the contrary) hay ví dụ minh họa.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-problem-solution",
+        "label": "Tầng 3: Viết đề Nguyên nhân & Giải pháp"
+      }
     }
   },
   {
@@ -1572,7 +2019,7 @@ window.IELTS_DECK_42 = (function () {
     "step3": {
       "wrong": "Viết 170 từ giải thích lý do mọi người thích làm việc tự do, rồi chỉ thêm 2 câu ngắn ở cuối nói \"I think it is good.\"",
       "right": "Dành ~100 từ ở Thân bài 1 giải thích hai lý do chọn làm tự do, và ~105 từ ở Thân bài 2 chứng minh vì sao xu hướng này phần lớn tích cực.",
-      "why": "Trả lời sơ sài một trong hai câu hỏi khiến bài viết mất cân đối và ảnh hưởng trực tiếp tới điểm hoàn thành nhiệm vụ (TR)."
+      "why": "Trả lời sơ sài một trong hai câu hỏi khiến bài viết mất cân đối và ảnh hưởng trực tiếp tới điểm trả lời đúng yêu cầu đề."
     },
     "step4": {
       "b50": "Many people shop online now. This essay will look at why they do this and whether it is good.",
@@ -1589,7 +2036,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "W-TA",
       "okWhy": "Chính xác: chia 1 đoạn cho mỗi câu hỏi và nêu sẵn hướng trả lời từ Mở bài giúp bài viết rõ cấu trúc và cân đối độ sâu.",
-      "errWhy": "Nếu dồn câu hỏi 2 xuống một câu kết bài hoặc gộp chung lộn xộn, một trong hai yêu cầu đề sẽ bị trả lời quá nông."
+      "errWhy": "Nếu dồn câu hỏi 2 xuống một câu kết bài hoặc gộp chung lộn xộn, một trong hai yêu cầu đề sẽ bị trả lời quá nông.",
+      "errLabel": "Lỗi trả lời đúng yêu cầu đề"
+    },
+    "step6": {
+      "prompt": "Điền cụm mở đầu trả lời dứt khoát cả hai câu hỏi ngay tại Mở bài dạng Hai câu hỏi:",
+      "template": "The surge in online shopping ______ busy work schedules, and I regard it as largely beneficial.",
+      "choices": [
+        "stems primarily from",
+        "will discuss both",
+        "looks at"
+      ],
+      "ans": 0,
+      "okWhy": "Stems primarily from trả lời thẳng nguyên nhân cho câu hỏi thứ nhất ngay trong câu luận điểm.",
+      "errWhy": "Tránh câu hứa hẹn chung chung như will discuss both hay looks at mà không nêu sẵn câu trả lời.",
+      "practice": {
+        "tab": "writing",
+        "id": "wt2-two-part",
+        "label": "Tầng 3: Viết đề Hai câu hỏi trực tiếp"
+      }
     }
   },
   {
@@ -1598,12 +2063,12 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p1-gap-fill",
     "skill": "reading",
     "part": "Passage 1",
-    "shortTitle": "NOTE COMPLETION (CBI)",
+    "shortTitle": "NOTE COMPLETION",
     "title": "Bài 27. Reading: Điền từ Note Completion (City Brands Index)",
-    "sub": "Đoán loại từ trước khi đọc và giữ nguyên dạng từ khớp giới hạn chữ (Lesson 3).",
+    "sub": "Đoán loại từ trước khi đọc và giữ nguyên dạng từ khớp giới hạn chữ (bài trên lớp).",
     "step1": {
       "headline": "Đa số câu điền từ trong Passage 1 (như bài City Brands Index trên lớp) đi theo đúng thứ tự bài đọc. Bước quyết định tốc độ là đoán loại từ cần điền trước khi quét bài.",
-      "example": "CBI (ONE WORD OR A NUMBER): \"looks at the way cities are marketed like ________.\" Bài đọc: \"...as if they were products.\" Đáp án: products.",
+      "example": "Chỉ số thương hiệu thành phố (ONE WORD OR A NUMBER): \"looks at the way cities are marketed like ________.\" Bài đọc: \"...as if they were products.\" Đáp án: products.",
       "points": [
         "Kiểm tra kỹ giới hạn từ in hoa ở đầu đề (như ONE WORD OR A NUMBER) để biết có được viết số (50) hoặc danh từ số nhiều (categories) hay không.",
         "Nhìn hai chữ ngay trước chỗ trống để đoán loại từ (danh từ, con số hay động từ nguyên mẫu sau to) và chép nguyên dạng từ bài đọc."
@@ -1630,13 +2095,13 @@ window.IELTS_DECK_42 = (function () {
       "note": "Không tự ý đổi loại từ hoặc cắt đuôi -s của từ gốc trong bài đọc; hãy chọn đúng từ đã khớp sẵn ngữ pháp của câu ghi chú."
     },
     "step3": {
-      "wrong": "Đề CBI giới hạn ONE WORD OR A NUMBER. Bài đọc ghi \"six different categories\". Thí sinh chép \"different categories\" hoặc cắt thành \"category\".",
+      "wrong": "Đề Chỉ số thương hiệu thành phố giới hạn ONE WORD OR A NUMBER. Bài đọc ghi \"six different categories\". Thí sinh chép \"different categories\" hoặc cắt thành \"category\".",
       "right": "Chép duy nhất từ \"categories\" để vừa khớp giới hạn một từ vừa khớp con số \"six\" đứng ngay phía trước.",
       "why": "Viết thừa một từ vượt giới hạn hoặc tự cắt đuôi -s làm sai ngữ pháp sau chữ six đều không được tính điểm."
     },
     "step4": {
       "b50": "Đọc câu hỏi rồi quét từng chữ giống hệt trong bài đọc, dễ bỏ lỡ khi bài đổi cách diễn đạt.",
-      "b65": "CBI Note: \"useful for local ________.\" Passage: \"The index is **especially valuable** to **city governments**.\" (ONE WORD): **governments**.",
+      "b65": "Chỉ số thương hiệu thành phố Note: \"useful for local ________.\" Passage: \"The index is **especially valuable** to **city governments**.\" (ONE WORD): **governments**.",
       "why": "Hai kỹ thuật đã dùng: đoán trước cần danh từ chỉ nhóm người sau local, sau đó nối cặp đồng nghĩa useful với valuable để khoanh thẳng từ governments."
     },
     "step5": {
@@ -1649,7 +2114,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "R-V",
       "okWhy": "Chính xác: \"2008\" nằm gọn trong giới hạn một con số và khớp vị trí bổ nghĩa trước chữ survey.",
-      "errWhy": "In 2008 có thêm giới từ thừa làm sai ngữ pháp sau mạo từ the, còn 143 nations chỉ số lượng quốc gia chứ không phải tên đợt khảo sát."
+      "errWhy": "In 2008 có thêm giới từ thừa làm sai ngữ pháp sau mạo từ the, còn 143 nations chỉ số lượng quốc gia chứ không phải tên đợt khảo sát.",
+      "errLabel": "Lỗi từ đồng nghĩa khi đọc"
+    },
+    "step6": {
+      "prompt": "Điền đúng dạng từ vào câu ghi chú bài City Brands Index (giới hạn MỘT TỪ):",
+      "template": "The survey divides global cities into six different ______ to measure their reputation.",
+      "choices": [
+        "category",
+        "categories",
+        "six categories"
+      ],
+      "ans": 1,
+      "okWhy": "Chữ six different đòi hỏi danh từ số nhiều categories và đúng giới hạn một từ.",
+      "errWhy": "Category thiếu số nhiều sau chữ six, còn six categories lặp chữ six và vượt giới hạn một từ.",
+      "practice": {
+        "tab": "microtest",
+        "id": "reading",
+        "label": "Tầng 3: Làm đề Đọc điền từ ghi chú"
+      }
     }
   },
   {
@@ -1709,7 +2192,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "DQ",
       "okWhy": "Chính xác: \"7 working days\" gồm 1 con số và 2 từ, vừa đủ nghĩa vừa khớp hoàn toàn giới hạn đề.",
-      "errWhy": "Within 7 working days có 3 từ + 1 số (vượt giới hạn 2 từ), còn a week of working days dài 5 từ và tự đổi từ gốc."
+      "errWhy": "Within 7 working days có 3 từ + 1 số (vượt giới hạn 2 từ), còn a week of working days dài 5 từ và tự đổi từ gốc.",
+      "errLabel": "Lỗi đọc kỹ từ để hỏi và giới hạn từ"
+    },
+    "step6": {
+      "prompt": "Chọn đáp án gọn đúng giới hạn KHÔNG QUÁ BA TỪ cho câu hỏi Báo cáo tội phạm:",
+      "template": "Question: Where did the incident take place? Answer: ______.",
+      "choices": [
+        "right opposite the museum",
+        "opposite the museum",
+        "it happened opposite the museum"
+      ],
+      "ans": 1,
+      "okWhy": "Opposite the museum gọn đúng 3 từ và trả lời chính xác câu hỏi địa điểm.",
+      "errWhy": "Hai phương án còn lại đều có từ 4 từ trở lên, vượt giới hạn đề bài cho phép.",
+      "practice": {
+        "tab": "microtest",
+        "id": "listening",
+        "label": "Tầng 3: Làm đề Nghe trả lời ngắn"
+      }
     }
   },
   {
@@ -1730,7 +2231,7 @@ window.IELTS_DECK_42 = (function () {
       ]
     },
     "step2": {
-      "svg": "<svg viewBox=\"0 0 340 90\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"So sánh TRUE, FALSE và NOT GIVEN\">\n      <rect x=\"10\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"60\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">TRUE / YES</text>\n      <text x=\"60\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Khớp ý qua cách</text>\n      <text x=\"60\" y=\"66\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">diễn đạt tương đương</text>\n      <rect x=\"120\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10.5\" font-weight=\"700\">FALSE / NO</text>\n      <text x=\"170\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Có dẫn chứng</text>\n      <text x=\"170\" y=\"66\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">ngược trực tiếp</text>\n      <rect x=\"230\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.5\"/>\n      <text x=\"280\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10.5\" font-weight=\"700\">NOT GIVEN</text>\n      <text x=\"280\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Bài không đủ dữ kiện</text>\n      <text x=\"280\" y=\"66\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">để bác hay nhận</text>\n    </svg>",
+      "svg": "<svg viewBox=\"0 0 340 90\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"So sánh Đúng, Sai và Không có thông tin\">\n      <rect x=\"10\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.5\"/>\n      <text x=\"60\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"10\" font-weight=\"700\">ĐÚNG (TRUE)</text>\n      <text x=\"60\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Khớp ý qua cách</text>\n      <text x=\"60\" y=\"66\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">diễn đạt tương đương</text>\n      <rect x=\"120\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#C83E37\" stroke-width=\"1.5\"/>\n      <text x=\"170\" y=\"36\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">SAI (FALSE)</text>\n      <text x=\"170\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Có dẫn chứng</text>\n      <text x=\"170\" y=\"66\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">ngược trực tiếp</text>\n      <rect x=\"230\" y=\"14\" width=\"100\" height=\"62\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.5\"/>\n      <text x=\"280\" y=\"36\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">KHÔNG ĐỀ CẬP</text>\n      <text x=\"280\" y=\"53\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">Bài không đủ dữ kiện</text>\n      <text x=\"280\" y=\"66\" text-anchor=\"middle\" fill=\"#64748B\" font-size=\"10\">để bác hay nhận</text>\n    </svg>",
       "rows": [
         [
           "TRUE",
@@ -1770,7 +2271,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "R-R",
       "okWhy": "Chính xác: bài đọc chỉ so sánh giờ đóng cửa, hoàn toàn không nêu số lượng bệnh nhân điều trị mỗi ngày.",
-      "errWhy": "Mở cửa muộn hơn không đồng nghĩa với việc bài đọc khẳng định hay phủ định số bệnh nhân đông hơn."
+      "errWhy": "Mở cửa muộn hơn không đồng nghĩa với việc bài đọc khẳng định hay phủ định số bệnh nhân đông hơn.",
+      "errLabel": "Lỗi phân biệt Sai và Không có thông tin"
+    },
+    "step6": {
+      "prompt": "Điền nhãn đúng cho câu hỏi: Bài đọc chỉ nêu giống lúa SUSIBA2 giúp giảm khí mê-tan, không nhắc nông dân đã trồng rộng rãi chưa:",
+      "template": "Statement: Most Asian farmers have already switched to SUSIBA2. Verdict: ______.",
+      "choices": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+      ],
+      "ans": 2,
+      "okWhy": "Bài đọc không có dữ kiện khẳng định hay phủ định mức độ áp dụng đại trà nên chọn NOT GIVEN.",
+      "errWhy": "Chỉ chọn FALSE khi có câu dẫn chứng bác bỏ trực tiếp; thiếu dữ kiện thì chọn NOT GIVEN.",
+      "practice": {
+        "tab": "microtest",
+        "id": "reading",
+        "label": "Tầng 3: Làm đề Đọc Đúng / Sai / Không có thông tin"
+      }
     }
   },
   {
@@ -1830,7 +2349,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "R-R",
       "okWhy": "Chính xác: vế sau chữ yet cho thấy tác giả bác bỏ hiệu quả của việc mở rộng cao tốc.",
-      "errWhy": "Vế đầu là quan điểm của some city planners; thái độ thực của tác giả nằm sau chữ yet (merely attract more cars)."
+      "errWhy": "Vế đầu là quan điểm của some city planners; thái độ thực của tác giả nằm sau chữ yet (merely attract more cars).",
+      "errLabel": "Lỗi phân biệt Sai và Không có thông tin"
+    },
+    "step6": {
+      "prompt": "Điền từ chuyển ý báo hiệu tác giả chuẩn bị bác bỏ quan điểm người khác vừa trích dẫn:",
+      "template": "Some planners claim wider roads reduce traffic jams, ______ long-term data proves extra lanes attract more cars.",
+      "choices": [
+        "therefore",
+        "yet",
+        "moreover"
+      ],
+      "ans": 1,
+      "okWhy": "Chữ yet đánh dấu bước ngoặt chuyển sang quan điểm thực sự đối lập của chính tác giả.",
+      "errWhy": "Therefore và moreover nối ý cùng chiều, không phù hợp khi vế sau bác bỏ vế đầu.",
+      "practice": {
+        "tab": "microtest",
+        "id": "reading",
+        "label": "Tầng 3: Làm đề Đọc quan điểm tác giả"
+      }
     }
   },
   {
@@ -1890,7 +2427,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "R-L",
       "okWhy": "Chính xác: tiêu đề bao trùm cả điểm xuất phát (giới hạn cũ) lẫn bước ngoặt chính sau chữ Yet (đột phá công nghệ mới).",
-      "errWhy": "Câu 1 chỉ là bối cảnh dẫn nhập; trọng tâm cả đoạn nằm ở bước tiến công nghệ sau chữ Yet."
+      "errWhy": "Câu 1 chỉ là bối cảnh dẫn nhập; trọng tâm cả đoạn nằm ở bước tiến công nghệ sau chữ Yet.",
+      "errLabel": "Lỗi nắm ý chính toàn đoạn"
+    },
+    "step6": {
+      "prompt": "Khi đọc đoạn văn chọn tiêu đề, bạn nên đặt trọng tâm vào vị trí nào ngay sau câu mở đoạn?",
+      "template": "Nếu câu 2 mở đầu bằng từ chuyển ý ______, ý chính toàn đoạn thường nằm ngay phía sau nó.",
+      "choices": [
+        "For example",
+        "Such as",
+        "However"
+      ],
+      "ans": 2,
+      "okWhy": "However hoặc Yet đánh dấu sự đảo chiều sang luận điểm thật sự của cả đoạn văn.",
+      "errWhy": "For example và Such as chỉ mở đầu chi tiết ví dụ phụ minh họa.",
+      "practice": {
+        "tab": "microtest",
+        "id": "reading",
+        "label": "Tầng 3: Làm đề Đọc tổng hợp"
+      }
     }
   },
   {
@@ -1904,7 +2459,7 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Khoanh toàn bộ tên riêng trước rồi đọc nối tiếp 1–2 câu xung quanh mỗi lần xuất hiện.",
     "step1": {
       "headline": "Câu hỏi Matching Features không đi theo thứ tự bài đọc, nhưng lại có ưu điểm rất lớn: tên riêng, năm tháng hoặc quốc gia cực kỳ dễ quét mắt.",
-      "example": "Trong bài The Ballpoint Pen (Lesson 5), khoanh nhanh 3 mốc tên John Loud (1888), Ladislas Biro (1935) và Papermate (1950) giúp bạn nối đặc điểm cực nhanh.",
+      "example": "Trong bài The Ballpoint Pen (bài trên lớp), khoanh nhanh 3 mốc tên John Loud (1888), Ladislas Biro (1935) và Papermate (1950) giúp bạn nối đặc điểm cực nhanh.",
       "points": [
         "Tên một nhà nghiên cứu hoặc công ty có thể xuất hiện ở 2–3 đoạn khác nhau trong bài; cần kiểm tra đủ tất cả các vị trí của tên đó.",
         "Luôn đọc thêm 1–2 câu ngay sau câu có tên riêng, vì bài đọc thường dùng đại từ (He adds, They warn) để nêu phát hiện chính của họ."
@@ -1950,7 +2505,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "R-G",
       "okWhy": "Chính xác: đọc trọn cụm câu có đại từ thay thế (he, she, they, the researcher) giúp bạn không bỏ lỡ ý chính của chuyên gia đó.",
-      "errWhy": "Câu chứa tên riêng là mốc định vị quan trọng, nhưng ý kiến của họ thường trải dài sang 1–2 câu liền kề phía sau."
+      "errWhy": "Câu chứa tên riêng là mốc định vị quan trọng, nhưng ý kiến của họ thường trải dài sang 1–2 câu liền kề phía sau.",
+      "errLabel": "Lỗi đối chiếu ngữ pháp khi đọc"
+    },
+    "step6": {
+      "prompt": "Điền thói quen đọc đúng ngay khi bạn tìm thấy tên một nhà khoa học trong bài Nối thông tin:",
+      "template": "Sau câu giới thiệu tên \"Dr Patel\", hãy đọc tiếp 1–2 câu có đại từ ______ để bắt trọn kết luận của ông ấy.",
+      "choices": [
+        "He warns that",
+        "In 1888",
+        "However many cities"
+      ],
+      "ans": 0,
+      "okWhy": "Câu đầu hay giới thiệu chức danh, còn quan điểm cốt lõi nằm ở câu sau qua đại từ thay thế He warns that.",
+      "errWhy": "Bỏ qua câu tiếp theo chứa đại từ he/she là lý do phổ biến nhất khiến bạn hụt thông tin nối tên.",
+      "practice": {
+        "tab": "microtest",
+        "id": "reading",
+        "label": "Tầng 3: Làm đề Đọc Nối thông tin"
+      }
     }
   },
   {
@@ -1964,17 +2537,17 @@ window.IELTS_DECK_42 = (function () {
     "sub": "Loại nhanh vế đuôi sai ngữ pháp trước khi kiểm chứng ý trong bài đọc.",
     "step1": {
       "headline": "Ở dạng Matching Sentence Endings, nửa đầu câu hỏi luôn đi theo đúng thứ tự bài đọc. Bạn có thể loại bỏ hơn nửa phương án sai chỉ bằng kiểm tra ngữ pháp nối câu.",
-      "example": "Nửa đầu: \"Higher fuel taxes encouraged factories...\" (Động từ encourage cần to + V nên loại ngay các đuôi bắt đầu bằng danh từ hoặc -ing).",
+      "example": "Nửa đầu: \"Higher fuel taxes encouraged factories...\" (Động từ encourage cần to + động từ nguyên mẫu nên loại ngay các đuôi bắt đầu bằng danh từ hoặc -ing).",
       "points": [
         "Đọc nửa đầu câu hỏi, khoanh tên riêng hoặc từ khóa rồi xác định đúng vị trí câu trong bài đọc trước.",
-        "Dùng bộ lọc kép: vế đuôi đúng phải vừa nối mượt về mặt ngữ pháp (chia số ít/nhiều, giới từ, to V) vừa khớp chính xác ý bài đọc."
+        "Dùng bộ lọc kép: vế đuôi đúng phải vừa nối mượt về mặt ngữ pháp (chia số ít/nhiều, giới từ, to + động từ nguyên mẫu) vừa khớp chính xác ý bài đọc."
       ]
     },
     "step2": {
       "rows": [
         [
           "Lọc cấu trúc động từ",
-          "encourage + O + to V · prevent + O + from V-ing",
+          "encourage + đối tượng + to + động từ nguyên mẫu · prevent + đối tượng + from + động từ đuôi -ing",
           "Loại ngay các vế đuôi không khớp cấu trúc động từ ở nửa đầu."
         ],
         [
@@ -1998,7 +2571,7 @@ window.IELTS_DECK_42 = (function () {
     "step4": {
       "b50": "Thử ghép lần lượt cả 7 đuôi A–G vào từng câu hỏi rồi đọc đi đọc lại cả đoạn văn, dễ rối mắt.",
       "b65": "Passage: \"Stricter **carbon levies** prompted carmakers **to invest in battery plants**.\" Stem: \"New emissions fees pushed manufacturers...\" Đuôi khớp: \"**to expand electric battery production**\".",
-      "why": "Hai kỹ thuật đã dùng: lọc nhanh động từ pushed + O + to V để chọn nhóm đuôi bắt đầu bằng to, sau đó khớp nghĩa invest in battery plants với expand production."
+      "why": "Hai kỹ thuật đã dùng: lọc nhanh động từ pushed + đối tượng + to + động từ nguyên mẫu để chọn nhóm đuôi bắt đầu bằng to, sau đó khớp nghĩa invest in battery plants với expand production."
     },
     "step5": {
       "q": "Bài đọc: \"Rising energy bills led small bakeries to adopt solar ovens.\" Nửa đầu câu hỏi: \"Higher electricity costs prompted small bakeries...\". Vế đuôi nào đúng cả ngữ pháp lẫn ý bài đọc?",
@@ -2009,8 +2582,26 @@ window.IELTS_DECK_42 = (function () {
       ],
       "ans": 1,
       "errCode": "R-G",
-      "okWhy": "Chính xác: động từ prompt đi với to + V (to start using) và ý nghĩa khớp hoàn toàn với adopt solar ovens trong bài.",
-      "errWhy": "Cấu trúc prompt + đối tượng cần theo sau bằng to + V nguyên mẫu, đồng thời nội dung phải khớp việc chuyển sang lò năng lượng mặt trời."
+      "okWhy": "Chính xác: động từ prompt đi với to + động từ nguyên mẫu (to start using) và ý nghĩa khớp hoàn toàn với adopt solar ovens trong bài.",
+      "errWhy": "Cấu trúc prompt + đối tượng cần theo sau bằng to + động từ nguyên mẫu nguyên mẫu, đồng thời nội dung phải khớp việc chuyển sang lò năng lượng mặt trời.",
+      "errLabel": "Lỗi đối chiếu ngữ pháp khi đọc"
+    },
+    "step6": {
+      "prompt": "Điền cụm động từ khớp cấu trúc ngữ pháp của động từ prompt:",
+      "template": "Higher electricity bills prompted small bakeries ______ solar-powered ovens.",
+      "choices": [
+        "switched to",
+        "adopting",
+        "to adopt"
+      ],
+      "ans": 2,
+      "okWhy": "Cấu trúc đúng là prompt + đối tượng + to + động từ nguyên mẫu (to adopt).",
+      "errWhy": "Switched to chia thì quá khứ thừa động từ chính, còn adopting sai cấu trúc sau prompt.",
+      "practice": {
+        "tab": "microtest",
+        "id": "reading",
+        "label": "Tầng 3: Làm đề Đọc nâng cao"
+      }
     }
   },
   {
@@ -2020,10 +2611,10 @@ window.IELTS_DECK_42 = (function () {
     "skill": "reading",
     "part": "Passage 3",
     "shortTitle": "MULTIPLE CHOICE (LESSON 5)",
-    "title": "Bài 34. Reading: Trắc nghiệm MCQ và 3 bẫy nhiễu (Lesson 5)",
+    "title": "Bài 34. Reading: Trắc nghiệm nhiều lựa chọn và 3 bẫy nhiễu (bài trên lớp)",
     "sub": "Bắt đúng từ đồng nghĩa (downside), chuỗi nguyên nhân ban đầu và loại nhiễu trùng từ.",
     "step1": {
-      "headline": "Qua các bài đọc Lesson 5 (Rice & Global Warming, Air Conditioning 1902, Air Disasters), đáp án đúng MCQ luôn nằm ở ý paraphrase chứ không nằm ở câu có nhiều từ trùng nhất.",
+      "headline": "Qua các bài đọc bài học trên lớp (Rice & Global Warming, Air Conditioning 1902, Air Disasters), đáp án đúng trắc nghiệm luôn nằm ở ý paraphrase chứ không nằm ở câu có nhiều từ trùng nhất.",
       "example": "Bài Rice: \"What is the negative effect of growing rice?\" Bài đọc: \"The downside is that rice paddies release 17% of methane.\" (downside = negative effect).",
       "points": [
         "Đọc đoạn chứa dẫn chứng và tự trả lời bằng ý của bạn trước, sau đó mới so bốn lựa chọn A, B, C, D.",
@@ -2061,7 +2652,7 @@ window.IELTS_DECK_42 = (function () {
       "why": "Hai kỹ thuật đã dùng: nối trực tiếp cặp từ đồng nghĩa downside với negative effect và quy chiếu methane thành greenhouse gas."
     },
     "step5": {
-      "q": "Bài đọc (Lesson 5): \"In 1902, Willis Carrier designed the first electrical air-conditioning unit to stop paper from expanding due to humidity at a Brooklyn printing plant.\" Mục đích ban đầu của phát minh này là gì?",
+      "q": "Bài đọc (bài trên lớp): \"In 1902, Willis Carrier designed the first electrical air-conditioning unit to stop paper from expanding due to humidity at a Brooklyn printing plant.\" Mục đích ban đầu của phát minh này là gì?",
       "opts": [
         "To make residential apartments cooler during hot summers.",
         "To reduce electricity costs for printing companies.",
@@ -2070,7 +2661,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "R-V",
       "okWhy": "Chính xác: printing plant được diễn đạt lại thành factory, khớp trực tiếp với lý do kiểm soát độ ẩm giấy in.",
-      "errWhy": "Bài đọc không nói về làm mát căn hộ hay giảm tiền điện; mục đích ban đầu là xử lý độ ẩm trong nhà máy in."
+      "errWhy": "Bài đọc không nói về làm mát căn hộ hay giảm tiền điện; mục đích ban đầu là xử lý độ ẩm trong nhà máy in.",
+      "errLabel": "Lỗi từ đồng nghĩa khi đọc"
+    },
+    "step6": {
+      "prompt": "Điền cụm diễn đạt đồng nghĩa khớp với \"Brooklyn printing plant\" trong bài Máy điều hòa (1902):",
+      "template": "Willis Carrier built the first air conditioner to solve a humidity problem inside ______.",
+      "choices": [
+        "a factory",
+        "a private flat",
+        "a shopping mall"
+      ],
+      "ans": 0,
+      "okWhy": "Printing plant (nhà máy in) được diễn đạt lại gọn gàng thành a factory trong đáp án trắc nghiệm.",
+      "errWhy": "Phát minh năm 1902 phục vụ kiểm soát độ ẩm giấy trong xưởng in, không phải nhà ở hay trung tâm mua sắm.",
+      "practice": {
+        "tab": "microtest",
+        "id": "reading",
+        "label": "Tầng 3: Làm đề Đọc Trắc nghiệm nhiều lựa chọn"
+      }
     }
   },
   {
@@ -2079,7 +2688,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "listening-p1-distractor",
     "skill": "listening",
     "part": "Part 1",
-    "shortTitle": "PART 1 BẪY TỰ SỬA (CORE 1)",
+    "shortTitle": "PART 1 BẪY TỰ SỬA",
     "title": "Bài 35. Listening Part 1: Bẫy tự sửa, thì và số (Collins & Lesson 4)",
     "sub": "Nghe trọn câu chốt sau tín hiệu đính chính, phân biệt -teen/-ty và tầng trệt Anh–Anh.",
     "step1": {
@@ -2130,7 +2739,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "AT",
       "okWhy": "Chính xác: ngày 23 và thứ Bảy là dự tính ban đầu; sau tín hiệu Oh wait, người nói chốt ngày 24 tháng 7.",
-      "errWhy": "Cần nghe hết câu qua tín hiệu đính chính Oh wait để lấy ngày cuối cùng được thống nhất."
+      "errWhy": "Cần nghe hết câu qua tín hiệu đính chính Oh wait để lấy ngày cuối cùng được thống nhất.",
+      "errLabel": "Lỗi bẫy tự sửa và đồng ý một phần khi nghe"
+    },
+    "step6": {
+      "prompt": "Điền tín hiệu đính chính báo hiệu người nói chuẩn bị sửa lại thông tin ban đầu:",
+      "template": "Let us book the flight for 23rd July. ______, that is Saturday, so make it the 24th instead.",
+      "choices": [
+        "Oh sorry",
+        "For example",
+        "Furthermore"
+      ],
+      "ans": 0,
+      "okWhy": "Cụm Oh sorry, Actually hoặc Wait báo hiệu con số đúng nằm ngay phía sau.",
+      "errWhy": "For example và Furthermore không phải tín hiệu tự sửa lỗi trong hội thoại.",
+      "practice": {
+        "tab": "microtest",
+        "id": "listening",
+        "label": "Tầng 3: Làm đề Nghe bẫy tự sửa"
+      }
     }
   },
   {
@@ -2190,7 +2817,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "AT",
       "okWhy": "Chính xác: đi thẳng qua vườn hồng, rẽ trái tại đài phun nước và lấy ô nằm ngay bên phải lối đi đó.",
-      "errWhy": "Cần bám đúng chuỗi hành động theo thứ tự thời gian: qua vườn hồng, rẽ trái ở đài phun nước, rồi mới nhìn sang bên phải."
+      "errWhy": "Cần bám đúng chuỗi hành động theo thứ tự thời gian: qua vườn hồng, rẽ trái ở đài phun nước, rồi mới nhìn sang bên phải.",
+      "errLabel": "Lỗi bẫy tự sửa và đồng ý một phần khi nghe"
+    },
+    "step6": {
+      "prompt": "Điền giới từ vị trí chuẩn khi tiệm quà tặng nằm phía bên kia sảnh nhìn thẳng sang cửa ra:",
+      "template": "Walk past the ticket desk, and the gift shop is located directly ______ the exits.",
+      "choices": [
+        "opposite",
+        "inside",
+        "before"
+      ],
+      "ans": 0,
+      "okWhy": "Opposite diễn tả hai địa điểm nằm đối diện nhau qua một khoảng sảnh hoặc con đường.",
+      "errWhy": "Inside mang nghĩa ở bên trong còn before mang nghĩa ở trước khi tới cửa ra.",
+      "practice": {
+        "tab": "microtest",
+        "id": "listening",
+        "label": "Tầng 3: Làm đề Nghe Bản đồ & Vị trí"
+      }
     }
   },
   {
@@ -2199,8 +2844,8 @@ window.IELTS_DECK_42 = (function () {
     "alias": "listening-p3-partly-agree",
     "skill": "listening",
     "part": "Part 3",
-    "shortTitle": "PART 3 THẢO LUẬN (CORE 1)",
-    "title": "Bài 37. Listening Part 3: Đồng ý một phần và bẫy chi tiết (Lesson 2 & 6)",
+    "shortTitle": "PART 3 THẢO LUẬN",
+    "title": "Bài 37. Listening Part 3: Đồng ý một phần và bẫy chi tiết (bài trên lớp)",
     "sub": "Chờ câu chốt cuối cùng của hai người và cảnh giác bẫy số ngày / từ originally.",
     "step1": {
       "headline": "Qua các bài hội thoại trên lớp (Fashion Event, Art History Group Project, Award Dinner Caterers), người nói luôn tung ra phương án ban đầu rồi mới chỉnh lại khi trao đổi.",
@@ -2233,7 +2878,7 @@ window.IELTS_DECK_42 = (function () {
     "step3": {
       "wrong": "Fashion Event: \"We have the hall for three days from Wednesday to Friday. Wednesday is for setting up, and the event itself runs on Thursday and Friday.\" Thí sinh chọn 3 days.",
       "right": "Chọn 2 days vì câu hỏi hỏi thời lượng của chính sự kiện (the event itself), không tính ngày dựng sân khấu.",
-      "why": "Nghe thấy con số 3 days đầu tiên mà bỏ qua phần tách ngày dựng sân khấu là bẫy rất phổ biến ở Listening MCQ."
+      "why": "Nghe thấy con số 3 days đầu tiên mà bỏ qua phần tách ngày dựng sân khấu là bẫy rất phổ biến ở Nghe trắc nghiệm nhiều lựa chọn."
     },
     "step4": {
       "b50": "Nghe một sinh viên khen ý tưởng đầu tiên là chọn ngay phương án đó, bỏ lỡ lượt chốt sau cùng.",
@@ -2250,7 +2895,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "AT",
       "okWhy": "Chính xác: thứ Tư chỉ để dựng sân khấu (setting up), còn bản thân sự kiện diễn ra trong hai ngày tiếp theo.",
-      "errWhy": "3 ngày là tổng thời gian thuê hội trường bao gồm cả ngày chuẩn bị, không phải số ngày diễn ra sự kiện."
+      "errWhy": "3 ngày là tổng thời gian thuê hội trường bao gồm cả ngày chuẩn bị, không phải số ngày diễn ra sự kiện.",
+      "errLabel": "Lỗi bẫy tự sửa và đồng ý một phần khi nghe"
+    },
+    "step6": {
+      "prompt": "Điền từ chuyển ý báo hiệu người nói chỉ đồng ý xã giao một phần rồi chuẩn bị phản bác:",
+      "template": "That is true, hiring a live band sounds fun, ______ it would exceed our student budget.",
+      "choices": [
+        "and",
+        "so",
+        "but"
+      ],
+      "ans": 2,
+      "okWhy": "Cấu trúc That is true, ... but ... báo hiệu vế sau chữ but mới là lý do bác bỏ đề xuất.",
+      "errWhy": "And và so nối hai vế cùng chiều, không phù hợp với lý do phản đối ngân sách ở vế sau.",
+      "practice": {
+        "tab": "microtest",
+        "id": "listening",
+        "label": "Tầng 3: Làm đề Nghe Thảo luận nhóm"
+      }
     }
   },
   {
@@ -2310,7 +2973,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "WF",
       "okWhy": "Chính xác: \"customs\" giữ đúng dạng số nhiều theo băng nghe và khớp giới hạn ONE WORD ONLY.",
-      "errWhy": "Local customs có hai từ vượt giới hạn, còn bỏ đuôi -s thành custom sẽ thiếu âm cuối và sai ngữ pháp."
+      "errWhy": "Local customs có hai từ vượt giới hạn, còn bỏ đuôi -s thành custom sẽ thiếu âm cuối và sai ngữ pháp.",
+      "errLabel": "Lỗi thiếu âm cuối số nhiều khi nghe"
+    },
+    "step6": {
+      "prompt": "Điền đúng dạng số nhiều của danh từ trong bài nghe Social Contact in the UK:",
+      "template": "Newcomers can adapt more smoothly by learning the language and local ______.",
+      "choices": [
+        "custom",
+        "customs",
+        "a customs"
+      ],
+      "ans": 1,
+      "okWhy": "Local customs (phong tục tập quán địa phương) luôn giữ đuôi số nhiều -s khi không có mạo từ a/an.",
+      "errWhy": "Custom đếm được nên không đứng trần số ít, và không ghép mạo từ a với danh từ số nhiều.",
+      "practice": {
+        "tab": "microtest",
+        "id": "listening",
+        "label": "Tầng 3: Luyện Nghe chép chính tả âm cuối"
+      }
     }
   },
   {
@@ -2319,15 +3000,15 @@ window.IELTS_DECK_42 = (function () {
     "alias": "speaking-p1-then-now",
     "skill": "speaking",
     "part": "Part 1",
-    "shortTitle": "SPEAKING PART 1 (CORE 2)",
+    "shortTitle": "SPEAKING PART 1",
     "title": "Bài 39. Speaking Part 1: Khung Then–Change–Now và 3 công cụ mở ý",
     "sub": "Trả lời tự nhiên 3–4 câu về Bạn bè, Nhà ở và Sở thích đúng bài mẫu trên lớp.",
     "step1": {
-      "headline": "Theo giáo án Core 2 Speaking, cách dễ nhất để thoát câu trả lời cụt 1 dòng là dùng khung Then – Change – Now hoặc 3 công cụ: Kể chuyện ngắn, Hỏi WH và Kết hợp.",
+      "headline": "Theo giáo án Core 2 Speaking, cách dễ nhất để thoát câu trả lời cụt 1 dòng là dùng khung Then – Change – Now hoặc 3 công cụ: Kể chuyện ngắn, Hỏi Ai, Cái gì, Khi nào, Ở đâu, Tại sao và Kết hợp.",
       "example": "Friends: \"Not as much as I would like, to be honest. Back in high school, I used to hang out with friends daily. Since I started working, we meet up once or twice a month.\"",
       "points": [
         "Mở đầu thẳng vào câu hỏi, lùi về quá khứ bằng used to, đánh dấu bước ngoặt bằng Since I started..., rồi chốt thói quen hiện tại bằng these days / tend to.",
-        "Ghi nhớ cụm động từ thể thao (Lesson 6): play + bóng/đối kháng (tennis, chess), do + cá nhân (gymnastics, yoga), go + đuôi -ing (swimming, skiing)."
+        "Ghi nhớ cụm động từ thể thao (bài trên lớp): play + bóng/đối kháng (tennis, chess), do + cá nhân (gymnastics, yoga), go + đuôi -ing (swimming, skiing)."
       ]
     },
     "step2": {
@@ -2345,10 +3026,10 @@ window.IELTS_DECK_42 = (function () {
         [
           "3. Hiện tại (Now) + Sở thích",
           "So these days we meet up... / Outdoor walks do wonders for me.",
-          "Dùng cụm B2 tự nhiên: do wonders for, be inclined towards."
+          "Dùng cụm nâng cao tự nhiên: do wonders for, be inclined towards."
         ]
       ],
-      "note": "Ba công cụ mở rộng Part 1 trên lớp: (1) Narrative kể nhanh Then–Change–Now, (2) WH trả lời Who/Where/When/Why, hoặc (3) Mix kết hợp cả hai trong 20–30 giây."
+      "note": "Ba công cụ mở rộng Part 1 trên lớp: (1) Narrative kể nhanh Then–Change–Now, (2) hỏi Ai, Ở đâu, Khi nào, Tại sao, hoặc (3) Mix kết hợp cả hai trong 20–30 giây."
     },
     "step3": {
       "wrong": "Giám khảo: \"Do you like sports?\" Thí sinh đáp: \"Yes, I play swimming and I do football because it is good.\"",
@@ -2358,7 +3039,7 @@ window.IELTS_DECK_42 = (function () {
     "step4": {
       "b50": "Do you prefer a house or an apartment? I prefer a flat because it is near my work and has nice facilities.",
       "b65": "To be honest, I **am more inclined towards** residing in a flat, mainly because it sits **within walking distance of** my office and offers **modern amenities**.",
-      "why": "Hai kỹ thuật đã dùng: nâng động từ prefer thành be inclined towards và thay cụm B1 near/nice facilities bằng within walking distance of và modern amenities."
+      "why": "Hai kỹ thuật đã dùng: nâng động từ prefer thành be inclined towards và thay cụm cơ bản near/nice facilities bằng within walking distance of và modern amenities."
     },
     "step5": {
       "q": "Câu trả lời Part 1 nào dùng đúng động từ thể thao (play / do / go) và mở rộng tự nhiên theo khung Then–Change–Now?",
@@ -2369,8 +3050,26 @@ window.IELTS_DECK_42 = (function () {
       ],
       "ans": 1,
       "errCode": "S-F",
-      "okWhy": "Chính xác: dùng chuẩn play basketball, go jogging, kết hợp mượt Then–Change–Now và cụm B2 does wonders for.",
-      "errWhy": "Swimming/jogging đi với go, football/basketball đi với play và gymnastics đi với do."
+      "okWhy": "Chính xác: dùng chuẩn play basketball, go jogging, kết hợp mượt Then–Change–Now và cụm nâng cao does wonders for.",
+      "errWhy": "Swimming/jogging đi với go, football/basketball đi với play và gymnastics đi với do.",
+      "errLabel": "Lỗi độ trôi chảy khi nói"
+    },
+    "step6": {
+      "prompt": "Điền đúng động từ thể thao đi cùng môn bơi lội cho câu trả lời Nói Phần 1:",
+      "template": "I used to play football in college, but these days I usually ______ swimming to unwind.",
+      "choices": [
+        "play",
+        "do",
+        "go"
+      ],
+      "ans": 2,
+      "okWhy": "Các môn vận động kết thúc bằng đuôi -ing (swimming, jogging, skiing) luôn đi với động từ go.",
+      "errWhy": "Play dùng cho môn chơi bóng/đối kháng còn do dùng cho môn rèn luyện cá nhân như yoga, gymnastics.",
+      "practice": {
+        "tab": "speaking",
+        "id": "part1",
+        "label": "Tầng 3: Luyện Nói Phần 1 bấm giờ"
+      }
     }
   },
   {
@@ -2383,7 +3082,7 @@ window.IELTS_DECK_42 = (function () {
     "title": "Bài 40. Speaking Part 2: 4 chặng kể chuyện và Show, Don't Tell",
     "sub": "Kể khoảnh khắc sống động như bài mẫu Ms Hoa thay vì liệt kê tính từ rời rạc.",
     "step1": {
-      "headline": "Giáo án Lesson 8 và Core 2 chỉ ra sự khác biệt lớn nhất giữa Band 5 và Band 6.5 ở Part 2: đừng chỉ liệt kê tính từ (\"kind, helpful\"), hãy kể một cảnh thật chứng minh điều đó (Show, Don't Tell).",
+      "headline": "Giáo án bài học trên lớp và Core 2 chỉ ra sự khác biệt lớn nhất giữa mức nền và mức mục tiêu ở Part 2: đừng chỉ liệt kê tính từ (\"kind, helpful\"), hãy kể một cảnh thật chứng minh điều đó (Show, Don't Tell).",
       "example": "Bài mẫu Ms Hoa: Thay vì chỉ nói \"she was patient\", hãy kể \"when I froze during a presentation, she stayed 20 minutes after class to practise with me.\"",
       "points": [
         "Bốn chặng chuẩn trên lớp cho trọn 2 phút: 1. Set the scene (bối cảnh), 2. The story (kể 1 tình huống cụ thể), 3. The feeling (cảm xúc lúc đó), 4. Why it matters (ý nghĩa đến nay).",
@@ -2391,7 +3090,7 @@ window.IELTS_DECK_42 = (function () {
       ]
     },
     "step2": {
-      "svg": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn chặng kể chuyện Speaking Part 2 trên lớp\">\n      <path d=\"M24 70 C80 68, 130 52, 196 22 C236 22, 274 48, 316 58\" stroke=\"#C83E37\" stroke-width=\"2.5\" fill=\"none\"/>\n      <circle cx=\"28\" cy=\"70\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"48\" y=\"86\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">1. Set the scene</text>\n      <circle cx=\"116\" cy=\"54\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"122\" y=\"72\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">2. The story</text>\n      <circle cx=\"196\" cy=\"22\" r=\"4.5\" fill=\"#C83E37\"/>\n      <text x=\"196\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">3. The feeling</text>\n      <circle cx=\"312\" cy=\"57\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"284\" y=\"78\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">4. Why it matters</text>\n    </svg>",
+      "svg": "<svg viewBox=\"0 0 340 94\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Bốn chặng kể chuyện Nói Phần 2 trên lớp\">\n      <path d=\"M24 70 C80 68, 130 52, 196 22 C236 22, 274 48, 316 58\" stroke=\"#C83E37\" stroke-width=\"2.5\" fill=\"none\"/>\n      <circle cx=\"28\" cy=\"70\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"48\" y=\"86\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">1. Bối cảnh</text>\n      <circle cx=\"116\" cy=\"54\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"122\" y=\"72\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">2. Câu chuyện</text>\n      <circle cx=\"196\" cy=\"22\" r=\"4.5\" fill=\"#C83E37\"/>\n      <text x=\"196\" y=\"13\" text-anchor=\"middle\" fill=\"#C83E37\" font-size=\"10\" font-weight=\"700\">3. Cảm xúc</text>\n      <circle cx=\"312\" cy=\"57\" r=\"4\" fill=\"#1E3A5F\"/>\n      <text x=\"286\" y=\"78\" text-anchor=\"middle\" fill=\"#1E3A5F\" font-size=\"9.5\" font-weight=\"700\">4. Ý nghĩa</text>\n    </svg>",
       "rows": [
         [
           "1. Set the scene (20s)",
@@ -2419,7 +3118,7 @@ window.IELTS_DECK_42 = (function () {
     "step4": {
       "b50": "I want to live in a big, quiet apartment near the city with a nice view. It is simple and relaxing.",
       "b65": "Ideally, I would love to **reside in a spacious, minimalist flat** with **breathtaking views**, situated in a **tranquil area** where I can **recharge my batteries** after work.",
-      "why": "Hai kỹ thuật đã dùng: thay loạt tính từ B1 (big, quiet, nice, simple) bằng bộ từ B2 bài Nhà ở (spacious, tranquil, minimalist, breathtaking) và thêm cụm thành ngữ recharge my batteries."
+      "why": "Hai kỹ thuật đã dùng: thay loạt tính từ cơ bản (big, quiet, nice, simple) bằng bộ từ nâng cao bài Nhà ở (spacious, tranquil, minimalist, breathtaking) và thêm cụm thành ngữ recharge my batteries."
     },
     "step5": {
       "q": "Theo nguyên tắc \"Show, Don't Tell\" (bài mẫu cô giáo Ms Hoa), cách nào giúp bạn nói trọn 2 phút và tạo ấn tượng tốt hơn?",
@@ -2431,7 +3130,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 1,
       "errCode": "S-V",
       "okWhy": "Chính xác: kể một tình huống cụ thể theo 4 chặng vừa thể hiện rõ tính cách vừa giúp bạn giữ mạch nói tự nhiên trọn 2 phút.",
-      "errWhy": "Liệt kê tính từ rời rạc hoặc trả lời từng dòng ngắn rất dễ làm bạn hết ý trước mốc 1 phút."
+      "errWhy": "Liệt kê tính từ rời rạc hoặc trả lời từng dòng ngắn rất dễ làm bạn hết ý trước mốc 1 phút.",
+      "errLabel": "Lỗi chọn từ khi nói"
+    },
+    "step6": {
+      "prompt": "Điền tính từ nâng cấp tự nhiên thay cho từ đơn giản \"friendly\" khi tả cô giáo (Nói Phần 2):",
+      "template": "Ms Hoa was remarkably ______, so every student felt comfortable asking her questions after class.",
+      "choices": [
+        "approachable",
+        "hectic",
+        "overdue"
+      ],
+      "ans": 0,
+      "okWhy": "Approachable mang nghĩa dễ gần, cởi mở, khớp hoàn toàn với hành động học sinh thoải mái hỏi bài.",
+      "errWhy": "Hectic mang nghĩa bận rộn quay cuồng còn overdue là quá hạn (sách/hóa đơn).",
+      "practice": {
+        "tab": "speaking",
+        "id": "part2",
+        "label": "Tầng 3: Luyện Nói Phần 2 (4 thẻ gợi ý)"
+      }
     }
   },
   {
@@ -2441,13 +3158,13 @@ window.IELTS_DECK_42 = (function () {
     "skill": "speaking",
     "part": "Part 3",
     "shortTitle": "SPEAKING PART 3 (5 DẠNG)",
-    "title": "Bài 41. Speaking Part 3: 5 dạng câu hỏi và 5 từ nối lý do (Lesson 8)",
-    "sub": "Nhận diện nhanh 5 dạng câu hỏi xã hội và triển khai mượt bằng A–R–E.",
+    "title": "Bài 41. Speaking Part 3: 5 dạng câu hỏi và 5 từ nối lý do (bài trên lớp)",
+    "sub": "Nhận diện nhanh 5 dạng câu hỏi xã hội và triển khai mượt bằng Trả lời trực tiếp, Lý do và Ví dụ.",
     "step1": {
-      "headline": "Giáo án Lesson 8 tổng hợp trọn vẹn 5 dạng câu hỏi Speaking Part 3: Đề xuất (Suggestion), Quan điểm (Opinion), So sánh (Comparison), Nguyên nhân (Reason) và Dự đoán (Speculation).",
+      "headline": "Giáo án bài học trên lớp tổng hợp trọn vẹn 5 dạng câu hỏi Speaking Part 3: Đề xuất (Suggestion), Quan điểm (Opinion), So sánh (Comparison), Nguyên nhân (Reason) và Dự đoán (Speculation).",
       "example": "[Reason] \"Many adults struggle to make time for hobbies, mainly due to long working hours; for instance, office workers often spend evenings catching up on emails.\"",
       "points": [
-        "Mở rộng góc nhìn từ cá nhân (I) sang xã hội (young workers, urban families, companies) và đi theo 3 bước A–R–E (Answer, Reason, Example).",
+        "Mở rộng góc nhìn từ cá nhân (I) sang xã hội (young workers, urban families, companies) và đi theo 3 bước Trả lời trực tiếp, Lý do và Ví dụ (Answer, Reason, Example).",
         "Xoay vòng 5 nhóm từ nối lý do chuẩn trên lớp: because/since/as (+ S+V), due to/owing to (+ cụm danh từ), This is because..., The main reason is that..., và as a result of."
       ]
     },
@@ -2459,12 +3176,12 @@ window.IELTS_DECK_42 = (function () {
           "Xác định ngay dạng câu hỏi trong 2 giây để chọn mẫu mở đầu khớp."
         ],
         [
-          "5 từ nối lý do (Lesson 8)",
+          "5 từ nối lý do (bài trên lớp)",
           "because / since · due to / owing to · The main reason is that",
           "Đổi linh hoạt giữa mệnh đề (because) và cụm danh từ (due to)."
         ],
         [
-          "Khung A – R – E",
+          "Khung Trả lời trực tiếp, Lý do và Ví dụ",
           "Answer (xã hội) · Reason (lăng kính) · Example (thực tế)",
           "Thêm 1 ví dụ nhóm người cụ thể (For instance, busy parents...)."
         ]
@@ -2482,7 +3199,7 @@ window.IELTS_DECK_42 = (function () {
       "why": "Hai kỹ thuật đã dùng: tách rõ lý do bằng mainly because kèm từ vựng chính xác (adolescents, tranquil outdoor activities) và đối chiếu hai thế hệ bằng whereas."
     },
     "step5": {
-      "q": "Câu trả lời Part 3 nào dùng đúng từ nối lý do (Lesson 8) và giữ đúng góc nhìn xã hội A–R–E?",
+      "q": "Câu trả lời Part 3 nào dùng đúng từ nối lý do (bài trên lớp) và giữ đúng góc nhìn xã hội Trả lời trực tiếp, Lý do và Ví dụ?",
       "opts": [
         "Many urban workers struggle to unwind, mainly due to tight deadlines and long commutes; for instance, a large number of employees still check work messages late at night.",
         "Because of people work too much, my cousin never goes to the gym on Sundays.",
@@ -2491,7 +3208,25 @@ window.IELTS_DECK_42 = (function () {
       "ans": 0,
       "errCode": "S-G",
       "okWhy": "Chính xác: dùng chuẩn due to + cụm danh từ, giữ góc nhìn xã hội (urban workers, employees) và đủ 3 bước Answer–Reason–Example.",
-      "errWhy": "Sau because of phải là cụm danh từ thay vì mệnh đề people work, và câu Part 3 cần mở rộng hơn mức một câu ngắn hay chuyện riêng một người."
+      "errWhy": "Sau because of phải là cụm danh từ thay vì mệnh đề people work, và câu Part 3 cần mở rộng hơn mức một câu ngắn hay chuyện riêng một người.",
+      "errLabel": "Lỗi ngữ pháp khi nói"
+    },
+    "step6": {
+      "prompt": "Điền từ nối lý do đúng trước cụm danh từ cho câu trả lời Nói Phần 3:",
+      "template": "Many office workers struggle to find time for hobbies, mainly ______ tight deadlines and long commutes.",
+      "choices": [
+        "because",
+        "since",
+        "due to"
+      ],
+      "ans": 2,
+      "okWhy": "Tight deadlines and long commutes là cụm danh từ nên phải dùng giới từ due to.",
+      "errWhy": "Because và since cần theo sau bởi một mệnh đề hoàn chỉnh có cả chủ ngữ và động từ.",
+      "practice": {
+        "tab": "speaking",
+        "id": "part3",
+        "label": "Tầng 3: Luyện Nói Phần 3 (5 dạng câu hỏi)"
+      }
     }
   },
   {
@@ -2551,20 +3286,38 @@ window.IELTS_DECK_42 = (function () {
       "ans": 2,
       "errCode": "S-P1",
       "okWhy": "Chính xác: độ rõ âm cuối, đúng trọng âm và ngắt cụm tự nhiên tác động trực tiếp đến mức độ nghe hiểu và thang chấm Pronunciation.",
-      "errWhy": "Giọng vùng miền không quyết định band điểm IELTS; ưu tiên hàng đầu luôn là sự rõ ràng và nhịp điệu tự nhiên."
+      "errWhy": "Giọng vùng miền không quyết định band điểm IELTS; ưu tiên hàng đầu luôn là sự rõ ràng và nhịp điệu tự nhiên.",
+      "errLabel": "Lỗi phát âm âm cuối và ngắt cụm"
+    },
+    "step6": {
+      "prompt": "Chọn cách chia âm cuối quá khứ chuẩn để người nghe nhận ra ngay thì quá khứ khi bạn nói:",
+      "template": "Last year, I ______ (/t/) in a large company and improved (/d/) my presentation skills.",
+      "choices": [
+        "work",
+        "worked",
+        "working"
+      ],
+      "ans": 1,
+      "okWhy": "Bật rõ âm cuối /t/ ở worked giúp bảo toàn cả độ rõ phát âm lẫn ngữ pháp quá khứ.",
+      "errWhy": "Nuốt đuôi -ed thành work làm người nghe hiểu nhầm bạn đang chia sai thì hiện tại.",
+      "practice": {
+        "tab": "speaking",
+        "id": "part1",
+        "label": "Tầng 3: Ghi âm và tự kiểm tra phát âm"
+      }
     }
   }
 ];
 
-  // Vocabulary Bank: 8 Core Topics & 7 Communicative Functions (Classroom Synced)
+  // Vocabulary Bank: 8 Core Topics & 7 Communicative Functions (Zero Abbreviations)
   const VOCAB_BANK_8 = [
   {
     "id": "vb-edu",
-    "topic": "1. Online Education & Study (Lesson 5)",
+    "topic": "1. Giáo dục trực tuyến & Học tập",
     "items": [
       {
         "en": "flexible learning schedule",
-        "vi": "lịch học linh hoạt (học trực tuyến)",
+        "vi": "lịch học linh hoạt",
         "note": "offer a flexible learning schedule"
       },
       {
@@ -2601,67 +3354,67 @@ window.IELTS_DECK_42 = (function () {
   },
   {
     "id": "vb-city",
-    "topic": "2. Accommodation & Housing (Lesson 3 & 4)",
+    "topic": "2. Nhà ở & Chỗ ở",
     "items": [
       {
-        "en": "detached / semi-detached house",
-        "vi": "nhà riêng biệt / nhà song lập",
+        "en": "detached house",
+        "vi": "nhà ở riêng biệt không chung tường",
         "note": "offers privacy but higher maintenance costs"
       },
       {
         "en": "high-rise apartment block",
-        "vi": "chung cư cao tầng (Cam 21)",
+        "vi": "tòa chung cư cao tầng (Cambridge 21)",
         "note": "provides modern amenities and security"
       },
       {
-        "en": "spacious / minimalist",
-        "vi": "rộng rãi / tối giản (B1: big / simple)",
+        "en": "spacious",
+        "vi": "rộng rãi, thoáng đãng (thay cho big)",
         "note": "a spacious flat with a minimalist design"
       },
       {
-        "en": "tranquil residential area",
-        "vi": "khu dân cư yên tĩnh (B1: quiet)",
-        "note": "situated on the outskirts of the city"
+        "en": "tranquil",
+        "vi": "yên bình, tĩnh lặng (thay cho quiet)",
+        "note": "a tranquil residential area on the outskirts"
       },
       {
         "en": "within walking distance of",
-        "vi": "trong tầm đi bộ tới (B1: near)",
+        "vi": "trong tầm đi bộ tới (thay cho near)",
         "note": "in the vicinity of public parks and shops"
       },
       {
         "en": "modern amenities",
-        "vi": "tiện nghi hiện đại (B1: facilities)",
+        "vi": "tiện nghi hiện đại (thay cho facilities)",
         "note": "communal garden, gym, en-suite bathroom"
       },
       {
         "en": "be inclined towards",
-        "vi": "có xu hướng thích hơn (B1: prefer)",
+        "vi": "có xu hướng thích hơn (thay cho prefer)",
         "note": "I am more inclined towards residing in a flat"
       }
     ]
   },
   {
     "id": "vb-health",
-    "topic": "3. Hobbies, Sports & Leisure (Lesson 6 & 8)",
+    "topic": "3. Sở thích, Thể thao & Thời gian rảnh",
     "items": [
       {
         "en": "do wonders for",
-        "vi": "có tác dụng tuyệt vời cho (sức khỏe)",
+        "vi": "có tác dụng tuyệt vời cho sức khỏe",
         "note": "outdoor walks do wonders for my mood"
       },
       {
-        "en": "unwind / recharge my batteries",
-        "vi": "thư giãn, nạp lại năng lượng",
-        "note": "after a hectic workday at the office"
+        "en": "unwind",
+        "vi": "thư giãn, xả hơi (thay cho relax)",
+        "note": "unwind after a hectic workday at the office"
       },
       {
-        "en": "play / do / go + sport",
-        "vi": "chia động từ chuẩn cho thể thao",
-        "note": "play tennis · do gymnastics · go swimming"
+        "en": "recharge my batteries",
+        "vi": "nạp lại năng lượng, nghỉ ngơi phục hồi",
+        "note": "reading before bed helps me recharge my batteries"
       },
       {
-        "en": "workaholic / caught up in",
-        "vi": "người nghiện việc / bị cuốn vào",
+        "en": "workaholic",
+        "vi": "người nghiện việc, tham công tiếc việc",
         "note": "so caught up in work that I barely rest"
       },
       {
@@ -2676,50 +3429,50 @@ window.IELTS_DECK_42 = (function () {
       },
       {
         "en": "make the most of",
-        "vi": "tận dụng tối đa (thời gian rảnh)",
+        "vi": "tận dụng tối đa thời gian rảnh",
         "note": "make the most of every spare evening"
       }
     ]
   },
   {
     "id": "vb-soc",
-    "topic": "4. Friends, Neighbours & Personality (Core 2)",
+    "topic": "4. Bạn bè, Hàng xóm & Tính cách",
     "items": [
       {
-        "en": "keep in touch / drift apart",
-        "vi": "giữ liên lạc / dần xa cách",
+        "en": "drift apart",
+        "vi": "dần xa cách nhau theo thời gian",
         "note": "since starting work, we have drifted apart"
       },
       {
-        "en": "hang out / meet up",
-        "vi": "đi chơi cùng / hẹn gặp nhau",
-        "note": "meet up once or twice a month for dinner"
+        "en": "keep in touch with",
+        "vi": "giữ liên lạc thường xuyên với",
+        "note": "we keep in touch and meet up once a month"
       },
       {
-        "en": "considerate / approachable",
-        "vi": "chu đáo / dễ gần (B1: kind / friendly)",
-        "note": "an approachable lecturer who listens patiently"
+        "en": "considerate",
+        "vi": "chu đáo, biết nghĩ cho người khác (thay cho kind)",
+        "note": "a considerate friend who always listens"
       },
       {
-        "en": "down-to-earth / level-headed",
-        "vi": "giản dị, chân thật / điềm tĩnh",
-        "note": "stays level-headed under pressure"
+        "en": "approachable",
+        "vi": "dễ gần, dễ bắt chuyện (thay cho friendly)",
+        "note": "an approachable lecturer who helps students"
       },
       {
-        "en": "get on well with",
-        "vi": "hòa thuận, hợp tính với ai",
-        "note": "get on well with my next-door neighbour"
+        "en": "down-to-earth",
+        "vi": "giản dị, chân thật (thay cho nice)",
+        "note": "remains remarkably down-to-earth"
       },
       {
-        "en": "a small circle of friends",
-        "vi": "nhóm bạn thân ít người nhưng gắn bó",
-        "note": "prefer a small circle of reliable friends"
+        "en": "level-headed",
+        "vi": "điềm tĩnh, sáng suốt (thay cho calm)",
+        "note": "stays level-headed under tight deadlines"
       }
     ]
   },
   {
     "id": "vb-env",
-    "topic": "5. Environment & Recycling Fines (Core 2)",
+    "topic": "5. Môi trường & Tái chế rác thải",
     "items": [
       {
         "en": "impose financial penalties",
@@ -2727,19 +3480,19 @@ window.IELTS_DECK_42 = (function () {
         "note": "impose fines for failing to sort household waste"
       },
       {
-        "en": "create a financial incentive",
-        "vi": "tạo động lực tài chính trực tiếp",
+        "en": "financial incentive",
+        "vi": "động lực tài chính trực tiếp",
         "note": "encourages households to recycle consistently"
       },
       {
-        "en": "over-grazing / over-cultivation",
-        "vi": "chăn thả quá mức / canh tác quá mức",
-        "note": "primary causes of degraded agricultural land"
+        "en": "over-grazing",
+        "vi": "chăn thả gia súc quá mức",
+        "note": "accounted for 35% of degraded agricultural land"
       },
       {
         "en": "tree clearance",
         "vi": "chặt phá cây rừng",
-        "note": "accounted for 30% of land degradation"
+        "note": "ranked second at 30% of land degradation"
       },
       {
         "en": "carbon emissions",
@@ -2755,7 +3508,7 @@ window.IELTS_DECK_42 = (function () {
   },
   {
     "id": "vb-work",
-    "topic": "6. Work, Careers & Commuting (Core 1–2)",
+    "topic": "6. Công việc & Cân bằng cuộc sống",
     "items": [
       {
         "en": "work-life balance",
@@ -2763,9 +3516,9 @@ window.IELTS_DECK_42 = (function () {
         "note": "keep a healthy work-life balance"
       },
       {
-        "en": "hectic / taxing schedule",
-        "vi": "lịch trình bận rộn, căng thẳng",
-        "note": "after a hectic day at work"
+        "en": "hectic",
+        "vi": "bận rộn quay cuồng (thay cho very busy)",
+        "note": "after a hectic day at the office"
       },
       {
         "en": "tight deadlines",
@@ -2786,7 +3539,7 @@ window.IELTS_DECK_42 = (function () {
   },
   {
     "id": "vb-tech",
-    "topic": "7. Technology & Listening Campus (Lesson 2–6)",
+    "topic": "7. Đời sống học đường & Bài nghe thực tế",
     "items": [
       {
         "en": "digital literacy",
@@ -2794,30 +3547,30 @@ window.IELTS_DECK_42 = (function () {
         "note": "improve digital literacy among older adults"
       },
       {
-        "en": "in advance / balance",
-        "vi": "trả trước (đặt cọc) / số tiền còn lại",
+        "en": "in advance",
+        "vi": "trả trước, đặt trước thời hạn",
         "note": "pay 50% in advance and the balance later"
       },
       {
-        "en": "overdue / recalled book",
-        "vi": "sách quá hạn / sách bị gọi trả gấp",
-        "note": "return a recalled book within 7 working days"
+        "en": "overdue",
+        "vi": "quá hạn trả sách hoặc hóa đơn",
+        "note": "a small fine is charged for overdue books"
       },
       {
-        "en": "theft / robbery / burglary",
-        "vi": "trộm chung / cướp có vũ lực / đột nhập nhà",
-        "note": "phân biệt 3 từ Crime trong Listening Lesson 4"
+        "en": "burglary",
+        "vi": "đột nhập nhà hoặc tòa nhà để trộm cắp",
+        "note": "khác robbery (cướp có vũ lực) và theft (trộm chung)"
       },
       {
-        "en": "downside / drawback",
+        "en": "downside",
         "vi": "mặt trái, tác động tiêu cực",
-        "note": "paraphrase của negative effect trong Reading"
+        "note": "từ đồng nghĩa hay gặp của negative effect"
       }
     ]
   },
   {
     "id": "vb-media",
-    "topic": "8. Culture, Media & Consumer Habits",
+    "topic": "8. Văn hóa, Truyền thông & Tiêu dùng",
     "items": [
       {
         "en": "cultural heritage",
@@ -2842,7 +3595,7 @@ window.IELTS_DECK_42 = (function () {
       {
         "en": "local customs",
         "vi": "phong tục tập quán địa phương",
-        "note": "luôn giữ đuôi -s khi nói chung (Listening Lesson 4)"
+        "note": "luôn giữ đuôi số nhiều -s khi nói chung"
       }
     ]
   }
@@ -2850,7 +3603,7 @@ window.IELTS_DECK_42 = (function () {
 
   const FUNCTION_PHRASES_7 = [
   {
-    "group": "1. Mở bài 3 bước Opinion (Core 2)",
+    "group": "1. Mở bài 3 bước bài luận Quan điểm",
     "phrases": [
       "Some people think that...",
       "I completely agree / strongly disagree because...",
@@ -2858,7 +3611,7 @@ window.IELTS_DECK_42 = (function () {
     ]
   },
   {
-    "group": "2. So sánh & Tỷ lệ Task 1",
+    "group": "2. So sánh & Tỷ lệ biểu đồ",
     "phrases": [
       "accounted for",
       "roughly two-thirds of",
@@ -2868,16 +3621,16 @@ window.IELTS_DECK_42 = (function () {
     ]
   },
   {
-    "group": "3. 5 Từ nối lý do Speaking Part 3 (Lesson 8)",
+    "group": "3. Năm nhóm từ nối lý do khi Nói Phần 3",
     "phrases": [
-      "because / since / as (+ S+V)",
-      "due to / owing to (+ NP)",
+      "because / since / as (đi với câu đủ chủ vị)",
+      "due to / owing to (đi với cụm danh từ)",
       "The main reason is that...",
-      "as a result of (+ NP)"
+      "as a result of"
     ]
   },
   {
-    "group": "4. Đưa ví dụ & Kết quả (P-E-E + Result)",
+    "group": "4. Đưa ví dụ & Chốt hệ quả",
     "phrases": [
       "For instance,",
       "For example,",
@@ -2886,16 +3639,16 @@ window.IELTS_DECK_42 = (function () {
     ]
   },
   {
-    "group": "5. 3 Nhóm nối câu & Nhượng bộ (Lesson 3)",
+    "group": "5. Nhượng bộ & Chuyển chiều đối lập",
     "phrases": [
-      "Although (+ S+V),",
-      "Despite (+ NP),",
+      "Although (đi với mệnh đề),",
+      "Despite (đi với cụm danh từ),",
       "; however,",
       "Admittedly,"
     ]
   },
   {
-    "group": "6. Khung thời gian Part 1 (Core 2)",
+    "group": "6. Khung thời gian Trước đây – Thay đổi – Hiện tại",
     "phrases": [
       "Back in high school, I used to...",
       "Since I started working, I have...",
@@ -2903,7 +3656,7 @@ window.IELTS_DECK_42 = (function () {
     ]
   },
   {
-    "group": "7. Giảm nhẹ & Dự báo học thuật",
+    "group": "7. Giảm nhẹ khách quan & Dự báo tương lai",
     "phrases": [
       "tends to",
       "many residents",

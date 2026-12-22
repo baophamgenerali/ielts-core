@@ -258,112 +258,256 @@ window.IELTS_PEDAGOGY = (function () {
     ]
   };
 
-  // 3B. WRITING MINI PROMPTS & BUGGY TEST SAMPLES (Avoid blank-page syndrome in Tab 6)
+  // 3B. WRITING EXAM PROMPTS (Cambridge 8-21, Mindset 2, Collins) + Original Chart SVGs + Self-Check
   const WRITING_PROMPTS = {
     'wt1-dynamic': {
       linkedKnowledgeIds: ['writing-t1-dynamic', 'grammar-comparison', 'grammar-past-perfect'],
-      prompt: 'Bài trên lớp (Cam 9 Test 1 — Spreads 1981–2007): Viết Mở bài + Overview hoặc 2 câu Body cho biểu đồ tiêu thụ 3 loại bơ (Butter 140g→160g→50g, Margarine 90g→40g, Low-fat spreads bắt đầu 1996 từ 10g→vượt margarine 2001→85g năm 2007).',
+      svgKey: 'spreadsChart',
+      prompt: 'Đề mẫu Cambridge 9 (Test 1) · Tiêu thụ 3 loại bơ (1981–2007): Viết Mở bài diễn đạt lại đề, đoạn Tổng quan không ghi số liệu và 2 đoạn thân bài gom nhóm theo xu hướng.',
+      variants: [
+        {
+          label: 'Cambridge 9 Test 1: Tiêu thụ 3 loại bơ (1981–2007)',
+          svgKey: 'spreadsChart',
+          prompt: 'Đề mẫu Cambridge 9 (Test 1) · Tiêu thụ 3 loại bơ (1981–2007): Butter 140g→160g→50g, Margarine 90g→40g, Low-fat spreads bắt đầu năm 1996 từ 10g→vượt margarine năm 2001→85g năm 2007.'
+        },
+        {
+          label: 'Đề tài liệu gốc: Thức ăn nhanh thanh thiếu niên Úc (1975–2000)',
+          svgKey: 'fastFoodChart',
+          prompt: 'Đề mẫu Thức ăn nhanh thanh thiếu niên Úc (1975–2000): Fish & Chips giảm từ 100 xuống 38; Pizza tăng từ 5 lên 85 năm 1995 rồi đi ngang; Hamburgers tăng từ 10, vượt Fish & Chips năm 1985 và chạm 102 năm 2000.'
+        },
+        {
+          label: 'Cambridge 14 Test 2: Xuất khẩu năng lượng (2005–2020)',
+          svgKey: 'energyExportsChart',
+          prompt: 'Đề mẫu Cambridge 14 (Test 2) · Xuất khẩu năng lượng (2005–2020): Khí tự nhiên tăng đều từ 35 lên 74, dầu mỏ giảm từ 62 xuống 36, năng lượng sạch tăng từ 14 lên 42.'
+        }
+      ],
+      selfCheck: [
+        'Mở bài diễn đạt lại đề bằng Hiện tại đơn, giữ tên loại biểu đồ và khoảng thời gian.',
+        'Đoạn Tổng quan nêu 2 xu hướng lớn nhất và không chèn số liệu chi tiết.',
+        'Chia 2 đoạn thân bài theo thời gian hoặc nhóm tăng giảm, không viết đoạn Kết bài.'
+      ],
       buggySample: "The graph showed spreads from 1981 to 2007. Overall, butter went down from 140g to 50g and it's very interesting! In conclusion, low-fat went up a lot."
     },
     'wt1-static': {
       linkedKnowledgeIds: ['writing-t1-static', 'grammar-comparison', 'grammar-articles'],
-      prompt: 'Bài trên lớp (Static Charts): Viết 2–3 câu so sánh chi tiêu hộ gia đình 1968 vs 2018 (Food 33%→18%, Leisure 8%→25%, Housing 10%→20%, Household goods giữ nguyên 7%) HOẶC biểu đồ tròn Thoái hóa đất (Over-grazing 35%, Tree clearance 30%, Over-cultivation 28%, Other 7%).',
+      svgKey: 'staticLand',
+      prompt: 'Đề mẫu Cambridge 8 (Test 1) · Nguyên nhân đất nông nghiệp giảm năng suất: Over-grazing 35%, Tree clearance 30%, Over-cultivation 28%, Other reasons 7%. Chỉ dùng ngôn ngữ so sánh tĩnh.',
+      variants: [
+        {
+          label: 'Cambridge 8 Test 1: Nguyên nhân thoái hóa đất nông nghiệp',
+          svgKey: 'staticLand',
+          prompt: 'Đề mẫu Cambridge 8 (Test 1) · Biểu đồ 1 mốc thời gian: Over-grazing 35%, Tree clearance 30%, Over-cultivation 28%, Other reasons 7%. Xếp hạng từ cao nhất đến thấp nhất, không dùng động từ tăng giảm.'
+        },
+        {
+          label: 'Đề tài liệu gốc: Chi tiêu hộ gia đình năm 1968 và 2018',
+          svgKey: 'spending1968_2018',
+          prompt: 'Đề mẫu Chi tiêu hộ gia đình (2 mốc rời 1968 và 2018): Thực phẩm 33% so với 18%, Giải trí 8% so với 25%, Nhà ở 10% so với 20%, Đồ gia dụng giữ nguyên 7%.'
+        }
+      ],
+      selfCheck: [
+        'Không dùng động từ diễn biến tăng giảm (rose, fell, increased) cho biểu đồ tĩnh.',
+        'Có ít nhất 2 cấu trúc so sánh gấp bội hoặc tỷ trọng (accounted for, twice as high as).',
+        'Nêu rõ hạng mục cao nhất, thấp nhất và gom nhóm gọn thành 2 đoạn thân bài.'
+      ],
       buggySample: 'In 1968, spending on food increased to 33% while leisure decreased to 8%. Over-grazing was accounted for highest percentage at 35%!'
     },
     'wt1-process': {
       linkedKnowledgeIds: ['writing-t1-process', 'grammar-passive-maps', 'grammar-participle'],
-      prompt: 'Viết thử 2 câu bị động Hiện tại đơn mô tả bước: Chai nhựa được rửa sạch, sau đó nghiền nhỏ thành hạt.',
+      svgKey: 'processFlow',
+      prompt: 'Đề mẫu Quy trình tái chế chai nhựa: Viết đoạn Tổng quan nêu số bước, điểm đầu, điểm cuối và mô tả quá trình rửa, phân loại, nghiền nhỏ bằng bị động Hiện tại đơn.',
+      selfCheck: [
+        'Tổng quan nêu rõ tổng số bước, điểm bắt đầu và sản phẩm cuối cùng.',
+        'Dùng Hiện tại đơn bị động cho các bước do máy móc/con người thực hiện.',
+        'Ghép các bước liên tiếp bằng Once hoặc after which thay vì lặp First, Then.'
+      ],
       buggySample: "First, workers wash the bottles. Then, it's crushed into small pieces, that are very clean!"
     },
     'wt1-maps': {
       linkedKnowledgeIds: ['writing-t1-maps', 'grammar-passive-maps', 'grammar-past-perfect'],
-      prompt: 'Viết thử 2 câu mô tả bản đồ 1995 đến 2015: Nông trại phía bắc bị phá để xây sân golf, còn con đường chính giữ nguyên.',
+      svgKey: 'mapsSplit',
+      prompt: 'Đề mẫu Bản đồ thay đổi thị trấn (1995–2015): Nông trại phía bắc bị phá để xây khu dân cư và sân thể thao, bãi đỗ xe xây bên ngoài phía đông bệnh viện, con đường chính giữ nguyên.',
+      selfCheck: [
+        'Phân biệt đúng in the north of (bên trong) và to the east of (tách rời bên ngoài).',
+        'Chia bị động cho công trình bị xây/phá và giữ chủ động cho động từ remain.',
+        'Chia 2 thân bài theo trục không gian (phía bắc và phía nam) rõ ràng.'
+      ],
       buggySample: 'In the north, the farmland was demolished and the main road was remained unchanged!'
     },
     'wt1-mixed': {
       linkedKnowledgeIds: ['writing-t1-mixed', 'grammar-comparison', 'grammar-concession'],
-      prompt: 'Viết thử câu Overview kết nối 2 biểu đồ: Biểu đồ đường (lượng rác nhựa tăng) và biểu đồ tròn (65% từ bao bì thực phẩm).',
+      prompt: 'Đề mẫu Biểu đồ kết hợp: Biểu đồ đường (lượng rác nhựa tăng đều 2000–2020) đi kèm Biểu đồ tròn (bao bì thực phẩm chiếm 65% năm 2020). Viết Tổng quan bao quát cả hai hình.',
+      selfCheck: [
+        'Đoạn Tổng quan nhắc đủ đặc điểm nổi bật của cả hai biểu đồ.',
+        'Thân bài 1 mô tả trọn biểu đồ thứ nhất, Thân bài 2 mô tả biểu đồ thứ hai.'
+      ],
       buggySample: 'Overall, plastic waste increased a lot. Food packaging was 65%.'
     },
     'wt1-future': {
       linkedKnowledgeIds: ['writing-t1-future', 'grammar-passive-maps', 'grammar-hedging'],
-      prompt: 'Viết thử 2 câu dự báo năm 2040: Năng lượng mặt trời dự kiến tăng gấp đôi lên 40%, còn than đá dự báo giảm mạnh.',
+      prompt: 'Đề mẫu Biểu đồ kết hợp Quá khứ và Tương lai (2010–2040): Năng lượng mặt trời năm 2010 đạt 15% và dự kiến đạt 45% vào năm 2040, còn than đá dự báo giảm mạnh.',
+      selfCheck: [
+        'Dùng Quá khứ đơn cho năm đã qua (2010) và cấu trúc dự báo (is projected / forecast to) cho năm 2040.',
+        'Không lặp từ will nhiều lần liên tiếp.'
+      ],
       buggySample: 'In 2040, solar energy will go up to 40%. Coal will drop a lot.'
     },
     'wt1-table-pie': {
       linkedKnowledgeIds: ['writing-t1-table-pie', 'grammar-comparison', 'grammar-articles'],
-      prompt: 'Viết thử 2 câu chọn lọc số liệu cao nhất và thấp nhất trong bảng chi tiêu sinh viên 5 nước năm 2022.',
+      svgKey: 'spending1968_2018',
+      prompt: 'Đề mẫu Bảng chi tiêu sinh viên 5 nước năm 2022: Chọn lọc 2–3 con số nổi bật nhất (cao nhất, thấp nhất, chênh lệch rõ nhất) thay vì chép lại mọi ô số.',
+      selfCheck: [
+        'Gom số liệu thành nhóm cao và nhóm thấp thay vì liệt kê từng nước rời rạc.',
+        'Dùng ít nhất 2 cấu trúc so sánh cân xứng (compared with, whereas).'
+      ],
       buggySample: 'Country A spent 45%. Country B spent 40%. Country C spent 35%. Country D spent 20%.'
     },
     'wt2-opinion': {
       linkedKnowledgeIds: ['writing-t2-opinion', 'grammar-hedging', 'grammar-concession'],
-      prompt: 'Bài trên lớp Core 2: "Some people think that people should be fined for not recycling their household waste. To what extent do you agree or disagree?" Hãy viết Mở bài 3 bước (Paraphrase + Lập trường + 2 lý do) hoặc 1 đoạn Body P-E-E + Result.',
+      prompt: 'Đề mẫu Mindset 2 (Bài 6) · Quan điểm: "Some people think that people should be fined for not recycling their household waste. To what extent do you agree or disagree?"',
+      variants: [
+        {
+          label: 'Mindset 2 (Bài 6): Phạt tiền người không tái chế rác thải sinh hoạt',
+          prompt: 'Đề mẫu Mindset 2 (Bài 6): "Some people think that people should be fined for not recycling their household waste. To what extent do you agree or disagree?" Viết Mở bài 3 bước và 2 thân bài theo khung Luận điểm, Giải thích, Ví dụ.'
+        },
+        {
+          label: 'Cambridge 20 (Test 1): Cung cấp nước sạch miễn phí cho mọi hộ gia đình',
+          prompt: 'Đề mẫu Cambridge 20 (Test 1): "Governments should provide free clean water to every household. To what extent do you agree or disagree?" Chốt rõ lập trường và giữ nguyên đến Kết bài.'
+        },
+        {
+          label: 'Cambridge 21 (Test 1): Xây nhà chung cư cao tầng ở thành phố lớn',
+          prompt: 'Đề mẫu Cambridge 21 (Test 1): "In large cities, people should live in tall apartment blocks rather than separate houses. To what extent do you agree or disagree?"'
+        }
+      ],
+      selfCheck: [
+        'Mở bài đủ 3 bước: diễn đạt lại đề, chốt 1 lập trường rõ ràng và nêu trước 2 lý do.',
+        'Mỗi thân bài phát triển 1 ý sâu theo chuỗi Luận điểm, Giải thích, Ví dụ và Hệ quả.',
+        'Giữ văn phong trang trọng: không viết tắt, không dùng từ suồng sã, giữ vững lập trường đến Kết bài.'
+      ],
       buggySample: "I think it's a great idea cuz everybody always throws away stuff! Although fines are strict, but we should get rid of trash, e.g. plastic, glass, etc.!"
     },
     'wt2-discussion': {
       linkedKnowledgeIds: ['writing-t2-discussion', 'grammar-concession', 'grammar-relative'],
-      prompt: 'Đề luyện tập (Cam 21 Test 1): "Some people prefer living in tall apartment blocks in large cities, while others prefer detached houses. Discuss both views and give your own opinion."',
+      prompt: 'Đề mẫu Tài liệu gốc & Cambridge 21: "Some people prefer living in tall apartment blocks in large cities, while others prefer detached houses. Discuss both views and give your own opinion."',
+      selfCheck: [
+        'Thân bài 1 phân tích khách quan quan điểm bạn không chọn (dùng proponents argue that...).',
+        'Thân bài 2 trình bày quan điểm bạn ủng hộ với lập trường rõ ràng.',
+        'Kết bài nhắc lại rõ quan điểm cá nhân mà không thêm ý mới.'
+      ],
       buggySample: "Everyone knows high-rise flats are super convenient for kids! However, you shouldn't forget that houses are awesome too."
     },
     'wt2-outweigh': {
       linkedKnowledgeIds: ['writing-t2-outweigh', 'grammar-concession', 'grammar-hedging'],
-      prompt: 'Bài trên lớp Lesson 5: "Online education is becoming increasingly common. Do the advantages outweigh the disadvantages?" Hãy viết Mở bài và Body chốt rõ bên nào nặng ký hơn.',
+      prompt: 'Đề mẫu Tài liệu gốc (Học trực tuyến): "Online education is becoming increasingly common. Do the advantages outweigh the disadvantages?"',
+      selfCheck: [
+        'Phân tích đủ cả ưu điểm lẫn nhược điểm của học trực tuyến.',
+        'Dành độ sâu lớn hơn cho phía bạn chọn để chứng minh một bên nặng ký hơn rõ ràng.',
+        'Dùng từ nối nhượng bộ (Although, Despite, Admittedly, Nevertheless) đúng cấu trúc.'
+      ],
       buggySample: "Online courses have a lot of good stuff for you, that makes everyone always happy! It's better for sure."
     },
     'wt2-problem-solution': {
       linkedKnowledgeIds: ['writing-t2-problem-solution', 'grammar-conditionals', 'grammar-passive-maps'],
-      prompt: 'Đề luyện tập: "Many city residents live an inactive lifestyle. What are the causes and what solutions can be suggested?" Hãy viết 1 cặp Nguyên nhân và Giải pháp khớp 1-1.',
+      prompt: 'Đề mẫu Nguyên nhân và Giải pháp: "Many city residents live an inactive lifestyle. What are the causes and what solutions can be suggested?"',
+      selfCheck: [
+        'Mỗi nguyên nhân ở Thân bài 1 có một giải pháp khớp trực tiếp 1–1 ở Thân bài 2.',
+        'Mỗi giải pháp nêu rõ ai thực hiện, làm cụ thể việc gì và kết quả mang lại.'
+      ],
       buggySample: "Kids and adults don't exercise cuz they watch TV, etc. The government must get rid of this problem!"
     },
     'wt2-two-part': {
       linkedKnowledgeIds: ['writing-t2-two-part', 'grammar-concession', 'grammar-articles'],
-      prompt: 'Đề luyện tập: "Why is online shopping growing so fast? Is this a positive or negative development?" Hãy trả lời thẳng cả 2 câu hỏi.',
+      prompt: 'Đề mẫu Hai câu hỏi trực tiếp: "Why is online shopping growing so fast? Is this a positive or negative development?"',
+      selfCheck: [
+        'Trả lời tóm tắt cả hai câu hỏi ngay trong đoạn Mở bài.',
+        'Phân bổ độ dài cân đối: Thân bài 1 trả lời câu hỏi 1, Thân bài 2 trả lời câu hỏi 2.'
+      ],
       buggySample: "Online shopping is super popular cuz it's cheap and everyone buys stuff online! I think it's awesome."
     },
     'wt2-paragraph-style': {
       linkedKnowledgeIds: ['writing-t2-academic-style', 'grammar-hedging', 'grammar-relative'],
-      prompt: 'Viết lại câu suồng sã sang văn phong học thuật: "Kids shouldn’t use phones too much cuz it causes bad stuff, e.g. tired eyes, etc.!"',
+      prompt: 'Luyện sửa văn phong trang trọng: Viết lại câu suồng sã sang văn viết học thuật chuẩn: "Kids shouldn’t use phones too much cuz it causes bad stuff, e.g. tired eyes, etc.!"',
+      selfCheck: [
+        'Bỏ toàn bộ dạng viết tắt và dấu chấm than.',
+        'Thay từ suồng sã (kids, stuff, tired eyes) bằng cụm trang trọng (children, eye strain).'
+      ],
       buggySample: "Kids shouldn't use phones too much cuz it causes bad stuff, e.g. tired eyes, etc.! You must get rid of this habit."
     }
   };
 
-  // 4. SPEAKING EXAM PROMPTS (Synced with Core 1 & Core 2 Classroom Handouts)
+  // 4. SPEAKING EXAM PROMPTS (Synced with Phần 2: All Part 1, 4 Part 2 Cue Cards, 5 Part 3 Types)
   const SPEAKING_PROMPTS = {
     'speak-part1': {
       prepSec: 0,
       speakSec: 30,
-      title: 'Luyện phản xạ Part 1 (20–30 giây / câu · Then–Change–Now)',
+      title: 'Nói Phần 1: Hỏi đáp ngắn về bản thân (20–30 giây / câu)',
       prompts: [
-        '[Core 2] Do you spend much time with your friends? (Gợi ý: Back in high school -> since I started working -> these days)',
-        '[Lesson 4] Do you prefer living in a house or an apartment? Why? (Gợi ý: be inclined towards, modern amenities, tranquil)',
-        '[Lesson 6] Do you like outdoor activities? What sports do you play/do/go? (Gợi ý: do wonders for, unwind)',
-        '[Core 2] Do you get on well with your neighbours? (Gợi ý: next-door neighbour, barely see)'
+        '[Nhà ở và chỗ ở] Do you prefer living in a house or an apartment? Why?',
+        '[Hoạt động ngoài trời & Sở thích] Do you like outdoor activities? What hobbies help you unwind?',
+        '[Bạn bè và hàng xóm] Do you spend much time with your friends compared with the past?',
+        '[Bạn bè và hàng xóm] Do you get on well with your neighbours?'
+      ],
+      selfCheck: [
+        'Mở rộng 2–3 câu (20–30 giây) bằng khung Trước đây – Thay đổi – Hiện tại.',
+        'Kết hợp trả lời thêm câu hỏi phụ (Ai, Khi nào, Ở đâu, Tại sao).',
+        'Dùng đúng động từ thể thao (play, do, go) và cấu trúc used to.'
       ]
     },
     'speak-part2': {
       prepSec: 60,
       speakSec: 120,
-      title: 'Cue Card Part 2 (1 phút ghi 4 chặng · Show, Don\'t Tell)',
-      cueCard: 'Cue Card 1 (Core 2 - Show, Don\'t Tell): Describe a teacher or person who has influenced you (who they are, how you know them, what they are like, and 1 specific moment showing why they matter).\n\nCue Card 2 (Lesson 4): Describe a house or an apartment you would like to live in (where it is, what it looks like, who you would live with, and why you like it).'
+      title: 'Nói Phần 2: Độc thoại 1–2 phút (4 thẻ gợi ý trọng tâm)',
+      cueCards: [
+        {
+          label: 'Thẻ 1: Ngôi nhà hoặc căn hộ lý tưởng bạn muốn sống',
+          text: 'Describe a house or an apartment you would like to live in.\n• where it would be located\n• what it would look like (spacious, minimalist, tranquil...)\n• who you would live with\n• and explain why you would like to live there.'
+        },
+        {
+          label: 'Thẻ 2: Một hoạt động bạn thường làm lúc rảnh rỗi',
+          text: 'Describe an activity you often do in your spare time.\n• what the activity is\n• when and where you usually do it\n• how it helps you unwind or recharge\n• and explain why this hobby matters to you.'
+        },
+        {
+          label: 'Thẻ 3: Một người bạn hoặc giáo viên bạn ngưỡng mộ',
+          text: 'Describe a teacher or friend who has influenced you.\n• who this person is and how you know them\n• what they are like (chứng minh bằng 1 hành động cụ thể thay vì chỉ liệt kê tính từ)\n• a specific moment you remember clearly\n• and explain how they influenced you.'
+        },
+        {
+          label: 'Thẻ 4: Một chuyến đi đáng nhớ',
+          text: 'Describe a memorable trip you took.\n• where and when you went\n• who you travelled with\n• what happened during the most memorable moment\n• and explain how you felt about that trip.'
+        }
+      ],
+      cueCard: 'Describe a house or an apartment you would like to live in.\n• where it would be located\n• what it would look like\n• who you would live with\n• and explain why you would like to live there.',
+      selfCheck: [
+        'Đi đủ 4 chặng: Bối cảnh, Câu chuyện cụ thể, Cảm xúc và Ý nghĩa.',
+        'Chứng minh tính cách hoặc cảm xúc bằng 1 tình huống thật thay vì chỉ liệt kê tính từ.',
+        'Nếu quên từ, giải thích vòng bằng từ đơn giản và tiếp tục nói mạch lạc.'
+      ]
     },
     'speak-part3': {
       prepSec: 0,
       speakSec: 45,
-      title: 'Thảo luận Part 3 (5 dạng Lesson 8 · Khung A-R-E + 5 từ nối lý do)',
+      title: 'Nói Phần 3: Thảo luận mở rộng (Đủ 5 dạng câu hỏi)',
       prompts: [
-        '[Suggestion] What can companies do to help employees balance work and leisure time?',
-        '[Comparison] How do leisure activities differ between older adults and adolescents?',
-        '[Reason/Cause] Why do many urban workers struggle to make time for hobbies? (Dùng due to / The main reason is that)',
-        '[Opinion] Do you think tall apartment blocks improve quality of life in big cities?',
-        '[Speculation] How are free-time habits likely to change as technology develops?'
+        '[Đề xuất] What can companies do to help employees balance work and leisure time?',
+        '[Quan điểm] Do you think tall apartment blocks improve quality of life in big cities?',
+        '[So sánh] How do leisure activities differ between older adults and young people?',
+        '[Nguyên nhân] Why do many urban workers struggle to make time for hobbies?',
+        '[Dự đoán tương lai] How will technology change the way families spend free time in the future?'
+      ],
+      selfCheck: [
+        'Mở rộng góc nhìn sang xã hội (người đi làm, gia đình, doanh nghiệp) thay vì chỉ kể riêng bản thân.',
+        'Trả lời trọn 3 phần: Trả lời trực tiếp, Lý do và Ví dụ thực tế.',
+        'Dùng linh hoạt các từ nối lý do (because, due to, The main reason is that...).'
       ]
     },
     'speak-pronunciation': {
       prepSec: 0,
       speakSec: 30,
-      title: 'Ghi âm kiểm tra 3 lỗi phát âm người Việt (30 giây)',
+      title: 'Luyện ghi âm và tự kiểm tra phát âm (30 giây)',
       prompts: [
-        'Đọc chậm & bật rõ âm cuối: "Last weekend, / I watched (/t/) a documentary / about sustainable cities. / Local governments / expanded (/ɪd/) public parks / and improved (/d/) bus routes (/s/) / for thousands of commuters (/z/)."'
+        'Đọc chậm, ngắt theo cụm và bật rõ âm cuối: "Last weekend, / I watched (/t/) a documentary / about sustainable cities. / Local governments / expanded (/ɪd/) public parks / and improved (/d/) bus routes (/s/) / for thousands of commuters (/z/)."'
+      ],
+      selfCheck: [
+        'Bật rõ âm cuối -s và -ed để không nhầm số ít/số nhiều hay thì quá khứ.',
+        'Đặt đúng trọng âm từ 2–3 âm tiết và nghỉ nhẹ theo cụm nghĩa.'
       ]
     }
   };
@@ -682,13 +826,13 @@ window.IELTS_PEDAGOGY = (function () {
   };
 
   // =========================================================================
-  // 9. MICRO-TESTS (10-MINUTE COMPUTER-DELIVERED SIMULATOR + POST-TEST FORENSICS)
+  // 9. MICRO-TESTS (10-MINUTE PRACTICE SETS: CAMBRIDGE 11-19, COLLINS & CLASSROOM)
   // =========================================================================
   const MICRO_TESTS = {
     reading: [
       {
         id: 'mt-read-classroom-rice',
-        title: 'Lớp học (Lesson 5 & 3): Rice, Air Conditioning & City Brands Index',
+        title: 'Tài liệu gốc: Lúa giảm khí mê-tan, Máy điều hòa (1902) & Thương hiệu thành phố',
         durationSec: 600,
         skill: 'reading',
         linkedKnowledgeIds: ['r-mcq', 'r-gapfill', 'r-tfng'],
@@ -698,13 +842,13 @@ window.IELTS_PEDAGOGY = (function () {
           'To tackle this issue, an international team developed a genetically modified variety called SUSIBA2, which redirects more starch into the grain rather than the roots and cuts methane output dramatically.',
           'In another classic example of industrial innovation, Willis Carrier designed the first modern electrical air-conditioning unit in 1902 for a Brooklyn printing plant.',
           'Carrier’s original goal was not to make homes comfortable, but to control indoor humidity so that printing paper would stop expanding and misaligning colours.',
-          'Similarly, the City Brands Index (CBI), produced every year by Simon Anholt, examines how 50 major global cities are marketed much like commercial products across six different categories.',
+          'Similarly, the City Brands Index, produced every year by Simon Anholt, examines how 50 major global cities are marketed much like commercial products across six different categories.',
           'The index is particularly valuable to city governments seeking to attract people who want to live, invest, or go on holiday there.'
         ],
         questions: [
           {
             id: 'crq1',
-            type: 'MCQ (Lesson 5)',
+            type: 'Trắc nghiệm nhiều lựa chọn',
             linkedKnowledgeIds: ['r-mcq'],
             prompt: 'According to the passage, what is a negative effect of traditional rice farming?',
             options: [
@@ -714,25 +858,25 @@ window.IELTS_PEDAGOGY = (function () {
             ],
             correct: 'B) Flooded rice fields release a significant share of global methane',
             evIdx: 1,
-            trapType: 'Paraphrase trực tiếp (downside = negative effect)',
-            paraphrase: 'negative effect ↔ The downside | 17 percent of global methane emissions',
+            trapType: 'Từ đồng nghĩa trực tiếp (downside = negative effect)',
+            paraphrase: 'negative effect tương ứng The downside (17% khí mê-tan toàn cầu)',
             why: 'Câu 2 dùng chữ downside để diễn đạt lại negative effect: ruộng lúa ngập nước tạo ra khoảng 17% lượng khí mê-tan toàn cầu.'
           },
           {
             id: 'crq2',
-            type: 'TFNG (Lesson 5)',
+            type: 'Đúng / Sai / Không có thông tin',
             linkedKnowledgeIds: ['r-tfng'],
             prompt: 'Farmers across most Asian countries have already replaced traditional rice with SUSIBA2.',
             options: ['TRUE', 'FALSE', 'NOT GIVEN'],
             correct: 'NOT GIVEN',
             evIdx: 2,
-            trapType: 'Bẫy suy diễn ngoài bài (Not Given)',
-            paraphrase: 'developed a variety (mới phát triển) ≠ already replaced across most countries',
-            why: 'Câu 3 chỉ nói nhóm nghiên cứu đã phát triển giống SUSIBA2 giúp giảm mê-tan, không hề đề cập nông dân châu Á đã trồng đại trà hay chưa.'
+            trapType: 'Suy diễn ngoài bài (Không có thông tin)',
+            paraphrase: 'developed a variety (mới phát triển) không nói đã trồng đại trà chưa',
+            why: 'Câu 3 chỉ nói nhóm nghiên cứu đã phát triển giống SUSIBA2 giúp giảm mê-tan, không đề cập nông dân châu Á đã trồng rộng rãi hay chưa.'
           },
           {
             id: 'crq3',
-            type: 'MCQ (Lesson 5)',
+            type: 'Trắc nghiệm nhiều lựa chọn',
             linkedKnowledgeIds: ['r-mcq'],
             prompt: 'Why did Willis Carrier invent the first electrical air-conditioning unit in 1902?',
             options: [
@@ -742,131 +886,174 @@ window.IELTS_PEDAGOGY = (function () {
             ],
             correct: 'B) To solve a humidity problem inside a factory',
             evIdx: 4,
-            trapType: 'Paraphrase từ chung (printing plant = factory)',
-            paraphrase: 'Brooklyn printing plant ↔ a factory | control indoor humidity',
-            why: 'Câu 4 và 5 nêu rõ mục đích ban đầu không phải làm mát nhà ở, mà kiểm soát độ ẩm cho nhà máy in ấn (printing plant).'
+            trapType: 'Diễn đạt lại bằng từ chung (printing plant = factory)',
+            paraphrase: 'Brooklyn printing plant tương ứng a factory (kiểm soát độ ẩm giấy in)',
+            why: 'Câu 4 và 5 nêu rõ mục đích ban đầu không phải làm mát nhà ở, mà kiểm soát độ ẩm cho nhà máy in ấn.'
           },
           {
             id: 'crq4',
-            type: 'Note Completion (Lesson 3 CBI)',
+            type: 'Điền từ vào ghi chú (Một từ)',
             linkedKnowledgeIds: ['r-gapfill'],
             prompt: 'ONE WORD ONLY: The City Brands Index looks at how global cities are marketed like ________.',
             options: ['products', 'commercial products', 'product'],
             correct: 'products',
             evIdx: 5,
-            trapType: 'Giới hạn từ & đuôi số nhiều (-s)',
-            paraphrase: 'marketed like ________ ↔ marketed much like commercial products',
-            why: 'Giới hạn ONE WORD ONLY nên bỏ tính từ commercial và giữ nguyên dạng số nhiều products từ bài đọc.'
+            trapType: 'Giới hạn một từ và giữ đuôi số nhiều',
+            paraphrase: 'marketed like ________ tương ứng marketed much like commercial products',
+            why: 'Giới hạn một từ nên bỏ tính từ commercial và giữ nguyên dạng số nhiều products từ bài đọc.'
           },
           {
             id: 'crq5',
-            type: 'Note Completion (Lesson 3 CBI)',
+            type: 'Điền từ vào ghi chú (Một từ)',
             linkedKnowledgeIds: ['r-gapfill'],
             prompt: 'ONE WORD ONLY: The index is especially useful for local ________ trying to attract residents and tourists.',
             options: ['government', 'city governments', 'governments'],
             correct: 'governments',
             evIdx: 6,
-            trapType: 'Paraphrase useful = valuable + số nhiều',
-            paraphrase: 'useful for local ________ ↔ valuable to city governments',
+            trapType: 'Từ đồng nghĩa useful = valuable và số nhiều',
+            paraphrase: 'useful for local ________ tương ứng valuable to city governments',
             why: 'Giữ nguyên dạng số nhiều governments để đúng giới hạn một từ và khớp ngữ pháp sau tính từ local.'
           }
         ]
       },
       {
-        id: 'mt-read-vertical',
-        title: 'Micro-Test Reading: Vertical Farming in Modern Cities',
+        id: 'mt-read-cam12-14-notes',
+        title: 'Chuẩn Cambridge 12 & 14: Vỏ cây sồi bần (Cork) & Trò chơi trẻ em',
         durationSec: 600,
         skill: 'reading',
-        linkedKnowledgeIds: ['reading-p1-tfng', 'reading-p2-headings', 'reading-p3-mcq'],
+        linkedKnowledgeIds: ['r-gapfill', 'r-shortans', 'r-tfng'],
         sentences: [
-          'As urban populations expand rapidly, traditional horizontal agriculture struggles to meet growing food demand without clearing more forests.',
-          'Vertical farming, which grows crops in stacked indoor layers under LED lights, has emerged as a promising supplement to conventional farms.',
-          'Proponents highlight that indoor farms use up to 90 percent less water than open fields because moisture is continuously recycled.',
-          'Furthermore, locating farms inside city warehouses dramatically reduces transport distances, keeping leafy greens fresher while cutting delivery emissions.',
-          'However, critics point out that vertical farms are currently limited mainly to fast-growing herbs and lettuce rather than staple grains like wheat or rice.',
-          'Another major barrier is high electricity bills, since artificial lighting and climate control systems consume far more power than free sunlight.',
-          'Although many investors believe renewable energy will eventually make indoor farming affordable for everyone, researchers caution that it is unlikely to replace open-field agriculture completely.'
+          'Cork, the thick bark of the cork oak tree, is harvested every nine years without felling the tree, making it an unusually sustainable natural material.',
+          'Because cork cells are packed with tiny air pockets, the bark is waterproof, elastic, and able to prevent fire from spreading quickly through Mediterranean forests.',
+          'Most cork is still shaped into stoppers for wine bottles, although synthetic plastic alternatives and aluminium screw caps have grown popular for everyday bottles.',
+          'Meanwhile, developmental psychologists studying children’s play in Cambridge 14 found that unstructured outdoor games help youngsters build self-control and flexible problem-solving skills.',
+          'Over the past half-century, however, free playtime in neighbourhoods has declined steadily as parents worry about road traffic and schedule more adult-led classes.',
+          'Researchers note that giving children open-ended toys such as wooden blocks encourages far richer imagination than battery-powered gadgets with fixed buttons.'
         ],
         questions: [
           {
-            id: 'q1',
-            type: 'TFNG',
-            linkedKnowledgeIds: ['reading-p1-tfng', 'grammar-comparison'],
-            prompt: 'Vertical farms require significantly less water than traditional outdoor fields.',
-            options: ['TRUE', 'FALSE', 'NOT GIVEN'],
-            correct: 'TRUE',
-            evIdx: 2,
-            trapType: 'Paraphrase trực tiếp (Số liệu)',
-            paraphrase: 'significantly less water ↔ up to 90 percent less water | outdoor fields ↔ open fields',
-            why: 'Câu 3 nêu rõ trang trại thẳng đứng dùng ít hơn tới 90% nước so với ruộng ngoài trời nhờ tái tuần hoàn độ ẩm.'
+            id: 'c12q1',
+            type: 'Điền từ vào ghi chú (Không quá một từ hoặc một số)',
+            linkedKnowledgeIds: ['r-gapfill'],
+            prompt: 'Workers strip cork bark from the same oak tree once every ________ years.',
+            options: ['9', 'every 9', 'nine years'],
+            correct: '9',
+            evIdx: 0,
+            trapType: 'Giới hạn số lượng từ và không lặp chữ years',
+            paraphrase: 'once every ________ years tương ứng harvested every nine years',
+            why: 'Câu hỏi đã có sẵn chữ every và years nên chỉ cần điền con số 9 (hoặc nine).'
           },
           {
-            id: 'q2',
-            type: 'TFNG',
-            linkedKnowledgeIds: ['reading-p1-tfng'],
-            prompt: 'All types of staple crops such as wheat and rice are now profitably grown in vertical farms.',
+            id: 'c12q2',
+            type: 'Điền từ vào ghi chú (Một từ)',
+            linkedKnowledgeIds: ['r-gapfill'],
+            prompt: 'Air pockets inside cork cells help protect Mediterranean forests from rapid ________.',
+            options: ['fire', 'forest fire', 'waterproof'],
+            correct: 'fire',
+            evIdx: 1,
+            trapType: 'Đoán danh từ sau tính từ rapid và giới hạn một từ',
+            paraphrase: 'protect from rapid ________ tương ứng prevent fire from spreading quickly',
+            why: 'Giới hạn một từ nên chọn danh từ fire khớp với cụm prevent fire from spreading quickly.'
+          },
+          {
+            id: 'c12q3',
+            type: 'Đúng / Sai / Không có thông tin',
+            linkedKnowledgeIds: ['r-tfng'],
+            prompt: 'Harvesting cork bark requires cutting down the entire oak tree.',
             options: ['TRUE', 'FALSE', 'NOT GIVEN'],
             correct: 'FALSE',
+            evIdx: 0,
+            trapType: 'Phủ định trực tiếp (without felling the tree)',
+            paraphrase: 'cutting down tương ứng felling (nhưng bài ghi without felling)',
+            why: 'Câu 1 nêu rõ vỏ cây được thu hoạch mà không cần đốn hạ cây (without felling the tree), trái ngược trực tiếp với câu hỏi.'
+          },
+          {
+            id: 'c12q4',
+            type: 'Điền từ vào ghi chú (Một từ)',
+            linkedKnowledgeIds: ['r-gapfill'],
+            prompt: 'Concern over road ________ is one reason parents restrict children’s free outdoor play.',
+            options: ['traffic', 'road traffic', 'classes'],
+            correct: 'traffic',
             evIdx: 4,
-            trapType: 'Bẫy lượng từ (All vs limited mainly to)',
-            paraphrase: 'All types of staple crops ↔ limited mainly to herbs and lettuce rather than wheat or rice',
-            why: 'Câu 5 mâu thuẫn trực tiếp: hiện tại mới chủ yếu trồng rau thơm và xà lách, không phải lúa mì hay gạo.'
-          },
+            trapType: 'Không lặp từ road đã in sẵn trước chỗ trống',
+            paraphrase: 'Concern over road ________ tương ứng worry about road traffic',
+            why: 'Chữ road đã có sẵn trước chỗ trống nên chỉ cần điền danh từ không đếm được traffic.'
+          }
+        ]
+      },
+      {
+        id: 'mt-read-cam13-15-mc',
+        title: 'Chuẩn Cambridge 13 & 15: Cảm giác buồn chán & Xe không người lái',
+        durationSec: 600,
+        skill: 'reading',
+        linkedKnowledgeIds: ['r-mcq', 'r-ynng', 'r-headings'],
+        sentences: [
+          'Psychologists who study boredom argue that feeling bored is not simply a flaw to eliminate, because mild boredom often nudges the brain to wander and form creative links.',
+          'Rather than one single emotion, researchers classify boredom into five distinct types, ranging from calm indifference to restless frustration when people feel trapped in routine.',
+          'Turning to transport technology, advocates of driverless cars predict that removing human error could eventually reduce road collisions dramatically.',
+          'Yet urban planners warn that automated vehicles will not automatically solve congestion, because passengers might accept longer daily commutes if they can read or sleep inside the car.',
+          'In addition, shared fleets of electric autonomous shuttles could free up huge areas of city-centre parking space for parks and pedestrian paths.'
+        ],
+        questions: [
           {
-            id: 'q3',
-            type: 'TFNG',
-            linkedKnowledgeIds: ['reading-p1-tfng', 'grammar-comparison'],
-            prompt: 'Vegetables grown in vertical farms taste noticeably sweeter than conventionally grown ones.',
-            options: ['TRUE', 'FALSE', 'NOT GIVEN'],
-            correct: 'NOT GIVEN',
-            evIdx: 3,
-            trapType: 'Bẫy so sánh ngoài bài (Not Given)',
-            paraphrase: 'fresher (tươi hơn) ≠ sweeter (ngọt hơn)',
-            why: 'Câu 4 chỉ nói rau xanh tươi hơn (fresher), hoàn toàn không đề cập đến vị ngọt (sweeter).'
-          },
-          {
-            id: 'q4',
-            type: 'MCQ',
-            linkedKnowledgeIds: ['reading-p3-mcq'],
-            prompt: 'What is identified as a major financial drawback of indoor vertical farming?',
+            id: 'c13q1',
+            type: 'Trắc nghiệm nhiều lựa chọn',
+            linkedKnowledgeIds: ['r-mcq'],
+            prompt: 'According to psychologists in the first sentence, why can mild boredom be useful?',
             options: [
-              'A) High water recycling fees',
-              'B) Expensive electricity consumption for lighting and climate control',
-              'C) Long-distance shipping to supermarkets'
+              'A) It proves that a person lacks discipline at work',
+              'B) It can prompt creative connections while the mind wanders',
+              'C) It completely removes daily frustration'
             ],
-            correct: 'B) Expensive electricity consumption for lighting and climate control',
-            evIdx: 5,
-            trapType: 'Bẫy trùng từ / Trái ngược',
-            paraphrase: 'major financial drawback ↔ Another major barrier is high electricity bills',
-            why: 'Câu 6 nêu thẳng rào cản lớn là hóa đơn tiền điện cao cho hệ thống đèn LED và điều hòa khí hậu.'
+            correct: 'B) It can prompt creative connections while the mind wanders',
+            evIdx: 0,
+            trapType: 'Loại đáp án cực đoan và bắt từ đồng nghĩa (nudges = prompts)',
+            paraphrase: 'nudges the brain to wander and form creative links',
+            why: 'Câu 1 nói sự buồn chán nhẹ thúc đẩy não bộ liên tưởng sáng tạo, không nói xóa bỏ hoàn toàn bực bội.'
           },
           {
-            id: 'q5',
-            type: 'YNNG',
-            linkedKnowledgeIds: ['reading-p1-tfng', 'grammar-concession'],
-            prompt: 'Researchers agree that vertical farming will soon completely replace traditional agriculture.',
+            id: 'c13q2',
+            type: 'Trắc nghiệm nhiều lựa chọn',
+            linkedKnowledgeIds: ['r-mcq'],
+            prompt: 'Why do urban planners doubt that driverless cars will automatically end traffic jams?',
+            options: [
+              'A) Passengers may be willing to travel longer distances each day',
+              'B) Automated vehicles cannot run on electric batteries',
+              'C) Human drivers will refuse to obey traffic lights'
+            ],
+            correct: 'A) Passengers may be willing to travel longer distances each day',
+            evIdx: 3,
+            trapType: 'Bẫy nguyên nhân và hệ quả thực tế trong bài',
+            paraphrase: 'accept longer daily commutes tương ứng travel longer distances each day',
+            why: 'Câu 4 giải thích hành khách có thể chấp nhận đi quãng đường xa hơn vì có thể đọc sách hoặc ngủ trên xe.'
+          },
+          {
+            id: 'c13q3',
+            type: 'Đồng ý / Không đồng ý / Không có thông tin',
+            linkedKnowledgeIds: ['r-ynng'],
+            prompt: 'Researchers view boredom as a single uniform emotion experienced the same way by everyone.',
             options: ['YES', 'NO', 'NOT GIVEN'],
             correct: 'NO',
-            evIdx: 6,
-            trapType: 'Bẫy quan điểm (Investors vs Researchers)',
-            paraphrase: 'completely replace ↔ unlikely to replace open-field agriculture completely',
-            why: 'Câu 7 đối lập trực tiếp: các nhà nghiên cứu cảnh báo rằng nó không có khả năng thay thế hoàn toàn nông nghiệp truyền thống.'
+            evIdx: 1,
+            trapType: 'Trái ngược trực tiếp (single uniform vs five distinct types)',
+            paraphrase: 'Rather than one single emotion, researchers classify boredom into five distinct types',
+            why: 'Câu 2 bác bỏ trực tiếp: buồn chán không phải một cảm xúc đơn lẻ mà được chia thành 5 loại khác biệt.'
           },
           {
-            id: 'q6',
-            type: 'Matching Headings',
-            linkedKnowledgeIds: ['reading-p2-headings'],
-            prompt: 'Choose the best heading for the entire passage using the Whole Aim rule:',
+            id: 'c13q4',
+            type: 'Trắc nghiệm nhiều lựa chọn',
+            linkedKnowledgeIds: ['r-mcq'],
+            prompt: 'What land-use benefit could shared autonomous shuttles bring to city centres?',
             options: [
-              'A) Why LED bulbs cost more than sunlight',
-              'B) Environmental advantages and practical limitations of vertical farming',
-              'C) How to grow wheat inside urban warehouses'
+              'A) Turning parking space into parks and walkways',
+              'B) Building wider motorways through suburbs',
+              'C) Lowering the cost of petrol stations'
             ],
-            correct: 'B) Environmental advantages and practical limitations of vertical farming',
-            evIdx: 1,
-            trapType: 'Bẫy chi tiết nhỏ vs Ý toàn bài (Whole Aim)',
-            paraphrase: 'promising supplement + water/emissions + major barriers',
-            why: 'Heading A chỉ nói 1 chi tiết nhỏ ở câu 6, Heading C sai nội dung; Heading B bao quát cả lợi ích môi trường và rào cản thực tế.'
+            correct: 'A) Turning parking space into parks and walkways',
+            evIdx: 4,
+            trapType: 'Diễn đạt lại cụm pedestrian paths = walkways',
+            paraphrase: 'free up parking space for parks and pedestrian paths',
+            why: 'Câu 5 nêu rõ đội xe tự hành dùng chung giúp giải phóng bãi đỗ xe trung tâm cho công viên và lối đi bộ.'
           }
         ]
       }
@@ -874,7 +1061,7 @@ window.IELTS_PEDAGOGY = (function () {
     listening: [
       {
         id: 'mt-list-classroom-core1',
-        title: 'Lớp học (Lesson 2 & 6): PS Camping, Fashion Event & Campus Safety',
+        title: 'Tài liệu gốc: Khu cắm trại PS Camping, Sự kiện thời trang & An toàn trường học',
         durationSec: 600,
         skill: 'listening',
         linkedKnowledgeIds: ['l-form', 'l-part3', 'l-lecture'],
@@ -888,117 +1075,176 @@ window.IELTS_PEDAGOGY = (function () {
         questions: [
           {
             id: 'clq1',
-            type: 'MCQ (PS Camping)',
+            type: 'Trắc nghiệm nhiều lựa chọn',
             linkedKnowledgeIds: ['l-maps', 'l-form'],
             prompt: 'Where are the washing machines located at PS Camping sites?',
             options: ['A) Inside each tent', 'B) In the central areas', 'C) Outside the main gate'],
             correct: 'B) In the central areas',
             evIdx: 1,
-            trapType: 'Vị trí khu vực (Lesson 2)',
+            trapType: 'Xác định vị trí khu vực',
             paraphrase: 'washing machines are located in the central areas',
-            why: 'Câu 2 nêu rõ máy giặt nằm tại khu trung tâm (the central areas) của mỗi khu cắm trại.'
+            why: 'Câu 2 nêu rõ máy giặt nằm tại khu trung tâm của mỗi khu cắm trại.'
           },
           {
             id: 'clq2',
-            type: 'MCQ (Fashion Event)',
+            type: 'Trắc nghiệm nhiều lựa chọn',
             linkedKnowledgeIds: ['l-part3'],
             prompt: 'How many days does the fashion event itself last?',
             options: ['A) Two days', 'B) Three days', 'C) One day'],
             correct: 'A) Two days',
             evIdx: 2,
-            trapType: 'Bẫy tổng số ngày vs số ngày sự kiện (Lesson 6)',
+            trapType: 'Bẫy tổng số ngày thuê so với số ngày sự kiện',
             paraphrase: 'hired venue 3 days: Wednesday is setup + event itself runs on the next two days',
             why: 'Hội trường thuê 3 ngày nhưng thứ Tư chỉ dựng sân khấu; bản thân sự kiện diễn ra trong 2 ngày tiếp theo.'
           },
           {
             id: 'clq3',
-            type: 'MCQ (Art History)',
+            type: 'Trắc nghiệm nhiều lựa chọn',
             linkedKnowledgeIds: ['l-part3'],
             prompt: 'Why did Beth suggest adding Botticelli to the group presentation?',
             options: ['A) He was the only Italian painter', 'B) His painting style is very different', 'C) Mandy originally chose him first'],
             correct: 'B) His painting style is very different',
             evIdx: 3,
-            trapType: 'Bẫy tên người & từ originally (Lesson 6)',
+            trapType: 'Bẫy tên người và từ chỉ ý định ban đầu (originally)',
             paraphrase: 'I added Botticelli because his style is very different',
-            why: 'Mandy ban đầu gợi ý một họa sĩ rồi chọn Michelangelo & Da Vinci; Beth thêm Botticelli vì phong cách rất khác biệt.'
+            why: 'Mandy ban đầu gợi ý một họa sĩ rồi chọn hai họa sĩ khác; Beth thêm Botticelli vì phong cách rất khác biệt.'
           },
           {
             id: 'clq4',
-            type: 'MCQ (Campus Safety)',
+            type: 'Trắc nghiệm nhiều lựa chọn',
             linkedKnowledgeIds: ['l-form', 'l-lecture'],
             prompt: 'Why should students call 3333 instead of 999 on campus late at night?',
             options: ['A) Both numbers connect to the same desk', 'B) 3333 is only open in the afternoon', 'C) Campus officers can reach students faster'],
             correct: 'C) Campus officers can reach students faster',
             evIdx: 4,
-            trapType: 'Paraphrase phủ định kép (not the same = different)',
-            paraphrase: 'react quickly and get to you faster ↔ reach students faster',
-            why: 'Câu 5 nêu rõ 3333 khác 999 (not the same) và đội an ninh trong trường phản ứng nhanh, tới chỗ sinh viên sớm hơn.'
+            trapType: 'Phủ định của từ trái nghĩa (not the same = different)',
+            paraphrase: 'react quickly and get to you faster tương ứng reach students faster',
+            why: 'Câu 5 nêu rõ 3333 khác 999 và đội an ninh trong trường phản ứng nhanh, tới chỗ sinh viên sớm hơn.'
           }
         ]
       },
       {
-        id: 'mt-list-campus',
-        title: 'Micro-Test Listening: Campus Fitness & Project Briefing',
+        id: 'mt-list-cam11-14-short',
+        title: 'Chuẩn Cambridge 11 & 14 (Phần 1): Thư viện, Báo cáo tội phạm & Nhà dân',
         durationSec: 600,
         skill: 'listening',
-        linkedKnowledgeIds: ['listening-p1-distractor', 'listening-p3-partly-agree', 'listening-p4-signposting'],
+        linkedKnowledgeIds: ['r-shortans', 'l-form', 'l-lecture'],
         sentences: [
-          'Receptionist: Welcome to Greenfield Sports Centre! Our student membership used to be thirty-five pounds a month, but from this term we lowered it to twenty-eight pounds.',
-          'Student: Great! Can I book the swimming pool for Tuesday morning at eight thirty?',
-          'Receptionist: Let me check... Oh, sorry, Tuesday morning is reserved for school training. We have open lanes on Thursday morning at eight thirty instead.',
-          'Tutor: For your renewable energy group presentation, Liam suggested covering five different countries.',
-          'Maya: That’s true, five countries sounds impressive, but we only have ten minutes, so comparing just two cities in depth would be much clearer.',
-          'Liam: Fair point. On second thoughts, focusing on two cities is definitely the smarter plan.',
-          'Lecturer: Turning now to the main challenge of urban wind turbines, noise complaints are actually minor; the primary obstacle is irregular wind speed caused by tall surrounding buildings.'
+          'Librarian: Students pay a daily fine for overdue books, and if a book is recalled by another reader, you must return it within 7 working days.',
+          'Officer: Where did you witness the street robbery? Witness: Right opposite the museum, where loud music was playing. I think the suspect had blue or green eyes.',
+          'Host Family: What sports do you play now? Student: I joined a handball club back home, actually I stopped last year, so now I play tennis and catch the train because the bus is always late.',
+          'Guide: In British universities, the café is on the ground floor at street level, while the language centre is up on the fourth floor.'
         ],
         questions: [
           {
-            id: 'lq1',
-            type: 'MCQ',
-            linkedKnowledgeIds: ['listening-p1-distractor', 'grammar-usedto-would'],
-            prompt: 'How much does a student membership cost per month right now?',
-            options: ['A) £35', 'B) £28', 'C) £30'],
-            correct: 'B) £28',
+            id: 'c11q1',
+            type: 'Trả lời ngắn (Không quá hai từ và/hoặc một số)',
+            linkedKnowledgeIds: ['r-shortans'],
+            prompt: 'How long can a student keep a recalled library book?',
+            options: ['within 7 working days', '7 working days', 'seven days only'],
+            correct: '7 working days',
             evIdx: 0,
-            trapType: 'Bẫy thông tin cũ (used to be)',
-            paraphrase: 'right now ↔ from this term we lowered it to twenty-eight pounds',
-            why: '£35 là giá cũ ("used to be"). Đáp án hiện tại là £28.'
+            trapType: 'Số cộng hai từ vẫn hợp lệ trong giới hạn đề',
+            paraphrase: 'return it within 7 working days',
+            why: '7 working days gồm 1 con số và 2 từ, bỏ giới từ within để nằm gọn trong giới hạn.'
           },
           {
-            id: 'lq2',
-            type: 'MCQ',
-            linkedKnowledgeIds: ['listening-p1-distractor'],
-            prompt: 'When will the student use the swimming pool?',
-            options: ['A) Tuesday at 8:30', 'B) Thursday at 8:30', 'C) Friday at 8:30'],
-            correct: 'B) Thursday at 8:30',
+            id: 'c11q2',
+            type: 'Trả lời ngắn (Chú ý đáp án có chữ or)',
+            linkedKnowledgeIds: ['r-shortans'],
+            prompt: 'What colour were the suspect’s eyes according to the witness?',
+            options: ['blue', 'green', 'blue or green'],
+            correct: 'blue or green',
+            evIdx: 1,
+            trapType: 'Bẫy chữ or (phải ghi đủ cả hai màu)',
+            paraphrase: 'the suspect had blue or green eyes',
+            why: 'Nhân chứng không chắc giữa hai màu nên phải giữ đủ cụm blue or green.'
+          },
+          {
+            id: 'c11q3',
+            type: 'Trả lời ngắn (Bẫy quá khứ & tự sửa)',
+            linkedKnowledgeIds: ['l-form'],
+            prompt: 'Which sport does the homestay student play nowadays?',
+            options: ['handball', 'tennis', 'both handball and tennis'],
+            correct: 'tennis',
             evIdx: 2,
-            trapType: 'Bẫy tự sửa (Oh, sorry... instead)',
-            paraphrase: 'open lanes on Thursday morning instead',
-            why: 'Sáng thứ Ba đã kín lịch trường học; nhân viên sửa sang sáng thứ Năm ("instead").'
+            trapType: 'Bẫy thói quen cũ đã dừng (stopped)',
+            paraphrase: 'actually I stopped last year, so now I play tennis',
+            why: 'Handball là câu lạc bộ cũ đã nghỉ; môn hiện tại đang chơi là tennis.'
           },
           {
-            id: 'lq3',
-            type: 'MCQ',
-            linkedKnowledgeIds: ['listening-p3-partly-agree'],
-            prompt: 'What do Liam and Maya finally decide for their presentation?',
-            options: ['A) Cover five countries', 'B) Compare two cities in depth', 'C) Extend the talk to 20 minutes'],
-            correct: 'B) Compare two cities in depth',
-            evIdx: 5,
-            trapType: 'Bẫy đồng ý một phần (That’s true, but...)',
-            paraphrase: 'On second thoughts, focusing on two cities is the smarter plan',
-            why: 'Maya đồng ý 1 phần rồi phản bác 5 quốc gia; Liam chốt "On second thoughts" chọn 2 thành phố.'
+            id: 'c11q4',
+            type: 'Trả lời ngắn (Kiểu Anh – Anh)',
+            linkedKnowledgeIds: ['l-form'],
+            prompt: 'On which floor is the university café situated?',
+            options: ['ground floor', 'first floor', 'fourth floor'],
+            correct: 'ground floor',
+            evIdx: 3,
+            trapType: 'Cách gọi tầng trệt kiểu Anh (ground floor)',
+            paraphrase: 'the café is on the ground floor at street level',
+            why: 'Tiếng Anh – Anh gọi tầng sát mặt đất là ground floor, còn tầng bốn là trung tâm ngoại ngữ.'
+          }
+        ]
+      },
+      {
+        id: 'mt-list-cam12-19-part2',
+        title: 'Chuẩn Cambridge 12 & 19 (Phần 2): Đặt tiệc, Hiệu sách & Câu lạc bộ thể thao',
+        durationSec: 600,
+        skill: 'listening',
+        linkedKnowledgeIds: ['l-maps', 'l-part3', 'l-form'],
+        sentences: [
+          'Charlotte: Silver Service is the cheapest caterer we found online, no sorry, Master Caterer costs slightly more and asks for 50 percent in advance with the balance later, yet their menu is far more reliable, so let us book Master Caterer.',
+          'Manager: Welcome to the bookshop! Stationery is our most popular section, so we keep it right at the back to make shoppers walk through the store, whereas newspapers stay at the front for quick visits.',
+          'Receptionist: At Greenfield Sports Club, student membership used to be thirty-five pounds, actually from this term it dropped to twenty-eight pounds, and open swimming lanes moved from Tuesday to Thursday morning instead.'
+        ],
+        questions: [
+          {
+            id: 'c12l1',
+            type: 'Trắc nghiệm nhiều lựa chọn',
+            linkedKnowledgeIds: ['l-part3'],
+            prompt: 'Which catering company do Charlotte and Henry finally decide to hire?',
+            options: ['A) Silver Service', 'B) Master Caterer', 'C) Foodwise'],
+            correct: 'B) Master Caterer',
+            evIdx: 0,
+            trapType: 'Bẫy tự sửa và chốt phương án đáng tin cậy hơn',
+            paraphrase: 'no sorry... so let us book Master Caterer',
+            why: 'Silver Service chỉ rẻ nhất, nhưng hai người chốt đặt Master Caterer vì thực đơn đáng tin cậy hơn.'
           },
           {
-            id: 'lq4',
-            type: 'MCQ',
-            linkedKnowledgeIds: ['listening-p4-signposting', 'listening-p4-mcq-matching'],
-            prompt: 'According to the lecturer, what is the primary obstacle for urban wind turbines?',
-            options: ['A) Noise complaints', 'B) Irregular wind speed from tall buildings', 'C) High land taxes'],
-            correct: 'B) Irregular wind speed from tall buildings',
-            evIdx: 6,
-            trapType: 'Bẫy Signposting & Phủ định nhẹ (actually minor)',
-            paraphrase: 'primary obstacle ↔ irregular wind speed caused by tall surrounding buildings',
-            why: 'Signpost "Turning now to..." dẫn vào mục thách thức; tiếng ồn chỉ là vấn đề nhỏ (minor), rào cản chính là tốc độ gió thất thường.'
+            id: 'c12l2',
+            type: 'Nối thông tin khu vực',
+            linkedKnowledgeIds: ['l-maps'],
+            prompt: 'Why is the stationery section placed right at the back of the bookshop?',
+            options: ['A) It is the quietest department', 'B) So customers walk past other displays first', 'C) Because it is being removed soon'],
+            correct: 'B) So customers walk past other displays first',
+            evIdx: 1,
+            trapType: 'Lý do sắp xếp vị trí trong cửa hàng',
+            paraphrase: 'keep it right at the back to make shoppers walk through the store',
+            why: 'Văn phòng phẩm bán chạy nhất nên đặt phía cuối để khách đi xuyên qua toàn bộ cửa hàng.'
+          },
+          {
+            id: 'c12l3',
+            type: 'Trắc nghiệm nhiều lựa chọn',
+            linkedKnowledgeIds: ['l-form'],
+            prompt: 'How much is the current monthly student membership at Greenfield Sports Club?',
+            options: ['A) £35', 'B) £28', 'C) £50'],
+            correct: 'B) £28',
+            evIdx: 2,
+            trapType: 'Bẫy thông tin cũ (used to be) và từ đính chính (actually)',
+            paraphrase: 'actually from this term it dropped to twenty-eight pounds',
+            why: '35 bảng là mức phí cũ; mức phí hiện tại sau chữ actually là 28 bảng.'
+          },
+          {
+            id: 'c12l4',
+            type: 'Trắc nghiệm nhiều lựa chọn',
+            linkedKnowledgeIds: ['l-form'],
+            prompt: 'When are the open swimming lanes available now?',
+            options: ['A) Tuesday morning', 'B) Thursday morning', 'C) Friday evening'],
+            correct: 'B) Thursday morning',
+            evIdx: 2,
+            trapType: 'Bẫy đổi lịch với từ instead',
+            paraphrase: 'moved from Tuesday to Thursday morning instead',
+            why: 'Lịch bơi tự do đã dời từ thứ Ba sang sáng thứ Năm (Thursday morning instead).'
           }
         ]
       }
@@ -1006,49 +1252,49 @@ window.IELTS_PEDAGOGY = (function () {
   };
 
   // =========================================================================
-  // 10. LISTENING DICTATION SETS (Synced with Core 1 Classroom Audio Scripts)
+  // 10. LISTENING DICTATION SETS (Zero Abbreviations, Classroom + Collins)
   // =========================================================================
   const DICTATION_SETS = [
     {
       id: 'dic-class-1',
-      part: 'Lớp học (Collins Unit 1): Bẫy tự sửa ngày',
+      part: 'Luyện nghe Phần 1: Bẫy tự sửa ngày (Collins)',
       linkedKnowledgeIds: ['l-form', 'g-tenses'],
-      hint: 'Nghe kỹ bẫy tự sửa giữa 23rd và 24th July cùng âm cuối.',
+      hint: 'Nghe kỹ cụm tự sửa oh sorry và ngày chốt cuối cùng.',
       text: 'I thought we booked the twenty-third of July, oh sorry, that is Saturday, so make it the twenty-fourth instead.'
     },
     {
       id: 'dic-class-2',
-      part: 'Lớp học (Homestay Interview): Bẫy quá khứ & từ chối',
+      part: 'Luyện nghe Phần 1: Bẫy quá khứ & từ chối (Phỏng vấn nhà dân)',
       linkedKnowledgeIds: ['l-form', 'g-usedto'],
       hint: 'Chú ý động từ đã dừng (stopped) và phương tiện cuối cùng (train).',
       text: 'I joined the handball club at school, but I stopped, and now I play tennis and catch the train because the bus is always late.'
     },
     {
       id: 'dic-class-3',
-      part: 'Lớp học (Library & Crime): Số + từ và bẫy chữ or',
+      part: 'Luyện nghe Phần 1: Thư viện & Báo cáo tội phạm',
       linkedKnowledgeIds: ['r-shortans', 'l-form'],
-      hint: 'Nghe rõ cụm 7 working days, overdue books và opposite the museum.',
+      hint: 'Nghe rõ cụm seven working days, recalled books và opposite the museum.',
       text: 'Borrowers have seven working days to return recalled books, and the witness saw the robbery opposite the museum.'
     },
     {
       id: 'dic-class-4',
-      part: 'Lớp học (Caterers & Fashion Event): Đặt cọc & Số ngày',
+      part: 'Luyện nghe Phần 2–3: Đặt tiệc & Sự kiện thời trang',
       linkedKnowledgeIds: ['l-part3', 'g2'],
-      hint: 'Nghe kỹ advance, balance và tách ngày setup khỏi 2 ngày sự kiện.',
+      hint: 'Nghe kỹ in advance, balance và số ngày diễn ra sự kiện thật.',
       text: 'Master Caterer asks for fifty percent in advance and the balance later, while the fashion event itself runs for two days.'
     },
     {
       id: 'dic-class-5',
-      part: 'Lớp học (Animals & Social Contact): Bài giảng & đuôi -s',
+      part: 'Luyện nghe Phần 4: Bài giảng học thuật & đuôi số nhiều',
       linkedKnowledgeIds: ['l-lecture', 'g-articles'],
       hint: 'Bắt âm cuối số nhiều ở customs, feathers và parasites.',
       text: 'Over two hundred bird species rub ants on their feathers because formic acid kills parasites, and newcomers should learn local customs.'
     },
     {
       id: 'dic-class-6',
-      part: 'Part 2: Bản đồ & giới từ vị trí (Bookshop)',
+      part: 'Luyện nghe Phần 2: Sắp xếp khu vực trong hiệu sách',
       linkedKnowledgeIds: ['l-maps', 'g1'],
-      hint: 'Nghe kỹ cụm at the back, at the front và adjacent to.',
+      hint: 'Nghe kỹ cụm at the back, adjacent to và front entrance.',
       text: 'Stationery is placed right at the back so customers walk through the shop, while newspapers sit adjacent to the front entrance.'
     }
   ];

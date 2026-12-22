@@ -435,7 +435,7 @@ a {
 
 .deck-seg-bar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 5px;
   margin-top: 6px;
 }
@@ -2171,6 +2171,10 @@ a {
   margin-top: 12px;
 }
 
+#vocabSheet .sheet-actions-row {
+  grid-template-columns: 1fr;
+}
+
 .ks-body {
   display: flex;
   flex-direction: column;
@@ -2240,4 +2244,82 @@ a {
   font-weight: var(--fw-bold);
   font-size: var(--fs-sm);
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6-STEP TIER-2 CONTROLLED FILL FRAME, 3-STEP HOME ROUTINE & SELF-CHECK
+   ========================================================================== */
+.deck-fill-box {
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--navy);
+  border-radius: var(--r-sm);
+  background: var(--navy-tint);
+  font-size: var(--fs-lg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.deck-fill-slot {
+  display: inline-block;
+  padding: 0 6px;
+  border-bottom: 2px solid var(--crimson);
+  font-weight: var(--fw-bold);
+  color: var(--crimson);
+}
+
+.deck-fill-slot.filled-ok {
+  border-bottom-color: var(--navy);
+  color: var(--navy);
+  background: var(--white);
+  border-radius: var(--r-xs);
+}
+
+.deck-tier3-btn {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--navy);
+  border-radius: var(--r-sm);
+  background: var(--white);
+  color: var(--navy);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  text-align: center;
+}
+
+.sample-fix-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--navy);
+  background: var(--navy-tint);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.selfcheck-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--white);
+}
+
+.flow3-num {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-xs);
+  background: var(--navy);
+  color: var(--white);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.flow3-num.crimson {
+  background: var(--crimson);
 }
