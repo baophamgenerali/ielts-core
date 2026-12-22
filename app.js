@@ -34,18 +34,18 @@
       name: 'Writing',
       color: 'navy',
       tag: '11 bài',
-      desc: '6 dạng biểu đồ Task 1 và 5 dạng luận học thuật Task 2 theo chuỗi nhân quả.',
+      desc: '6 dạng biểu đồ Task 1 và 5 dạng luận học thuật Task 2 theo ví dụ thật.',
       parts: [
         {
           id: 'task1',
           name: 'Task 1 (Biểu đồ, Bản đồ, Quy trình)',
-          desc: '6 bài từ Bài 16 đến Bài 21: đọc xu hướng, chia không gian và né khóa trần TA Band 5.',
+          desc: '6 bài từ Bài 16 đến Bài 21: đọc xu hướng, chia không gian và viết Overview rõ ràng.',
           deckIds: ['w-line', 'w-static', 'w-maps', 'w-process', 'w-mixed', 'w-future']
         },
         {
           id: 'task2',
           name: 'Task 2 (Luận học thuật 5 dạng)',
-          desc: '5 bài từ Bài 22 đến Bài 26: lập trường xuyên suốt và chuỗi giải thích P-E-E + Result.',
+          desc: '5 bài từ Bài 22 đến Bài 26: giữ lập trường xuyên suốt và triển khai đoạn theo P-E-E.',
           deckIds: ['w-opinion', 'w-discuss', 'w-outweigh', 'w-probsol', 'w-twopart']
         }
       ]
@@ -959,11 +959,11 @@
   // =========================================================================
   const STEP_META = [
     null,
-    { name: 'Bản chất & Góc nhìn giám khảo', nextLabel: 'Tiếp: Quy tắc & Trực quan ->' },
-    { name: 'Quy tắc suy luận & Trực quan', nextLabel: 'Tiếp: Bẫy hay dính ->' },
-    { name: 'Bẫy hay dính & Lý do', nextLabel: 'Tiếp: Nâng câu Band 6.5 ->' },
-    { name: 'Nâng câu thật Band 5.0 -> 6.5', nextLabel: 'Tiếp: Tự suy luận ->' },
-    { name: 'Tự suy luận chốt bài', nextLabel: '' }
+    { name: 'Mục tiêu & Ví dụ mẫu', nextLabel: 'Tiếp: Quy tắc & Minh họa' },
+    { name: 'Quy tắc & Minh họa', nextLabel: 'Tiếp: Đối chiếu lỗi hay gặp' },
+    { name: 'Đối chiếu lỗi hay gặp', nextLabel: 'Tiếp: Nâng câu Band 6.5' },
+    { name: 'Nâng câu từ Band 5.0 lên 6.5', nextLabel: 'Tiếp: Kiểm tra nhanh' },
+    { name: 'Kiểm tra nhanh 1 câu', nextLabel: '' }
   ];
 
   function openLessonDeck(idOrNum, startStep) {
@@ -1006,6 +1006,12 @@
     if (step === 1) {
       stepBodyHtml = `
         <div class="deck-headline-rule">${escHtml(deck.step1.headline)}</div>
+        ${deck.step1.example ? `
+          <div class="deck-step1-example">
+            <span class="field-label" style="color:var(--navy);margin-bottom:2px;">VÍ DỤ MẪU</span>
+            <div>${escHtml(deck.step1.example)}</div>
+          </div>
+        ` : ''}
         <ul class="deck-points">
           ${(deck.step1.points || []).map((pt, i) => `
             <li class="deck-point-row">
@@ -1031,21 +1037,21 @@
             </tbody>
           </table>
         ` : ''}
-        ${s2.note ? `<div class="deck-causal-note"><strong>Vì sao:</strong> ${escHtml(s2.note)}</div>` : ''}
+        ${s2.note ? `<div class="deck-causal-note"><strong>Lưu ý thực hành:</strong> ${escHtml(s2.note)}</div>` : ''}
       `;
     } else if (step === 3) {
       const s3 = deck.step3 || {};
       stepBodyHtml = `
         <div class="deck-contrast-card is-wrong">
-          <span class="deck-contrast-tag">SAI (HAY MẤT ĐIỂM)</span>
+          <span class="deck-contrast-tag">CHƯA CHUẨN</span>
           <div>${escHtml(s3.wrong || '')}</div>
         </div>
         <div class="deck-contrast-card is-right">
-          <span class="deck-contrast-tag">ĐÚNG (CHUẨN BAND 6.5+)</span>
+          <span class="deck-contrast-tag">CÁCH VIẾT CHUẨN (BAND 6.5+)</span>
           <div>${escHtml(s3.right || '')}</div>
         </div>
         <div class="deck-causal-note">
-          <strong>Lý do nhân quả:</strong> ${escHtml(s3.why || '')}
+          <strong>Giải thích:</strong> ${escHtml(s3.why || '')}
         </div>
       `;
     } else if (step === 4) {
@@ -1056,18 +1062,18 @@
           <div>${escHtml(s4.b50 || '')}</div>
         </div>
         <div class="deck-b65-block">
-          <div class="field-label" style="color:var(--navy);">NÂNG CẤP BAND 6.5+ (CHẠM TỪ GẠCH ĐỎ ĐỂ TRA 360°)</div>
+          <div class="field-label" style="color:var(--navy);">BẢN NÂNG CẤP BAND 6.5+</div>
           <div>${highlightStep4Upgrade(s4.b65 || '')}</div>
         </div>
         <div class="deck-audio-row">
-          <span class="helper-text">Chạm từ gạch chân đỏ để xem Từ vựng 360° tại chỗ.</span>
+          <span class="helper-text">Chạm từ gạch chân đỏ để mở Từ vựng 360° tại chỗ.</span>
           <div style="display:flex;gap:6px;flex-shrink:0;">
             <button type="button" class="btn-sm soft" id="deckSpeak10Btn">Nghe 1.0x</button>
             <button type="button" class="btn-sm outline" id="deckSpeak085Btn">0.85x</button>
           </div>
         </div>
         <div class="deck-causal-note">
-          <strong>Điểm ăn tiền:</strong> ${escHtml(s4.why || '')}
+          <strong>Cách biến đổi:</strong> ${escHtml(s4.why || '')}
         </div>
       `;
     } else {
@@ -1100,9 +1106,9 @@
         ` : ''}
         ${isWrong ? `
           <div class="deck-feedback err">
-            <strong>Mâu thuẫn:</strong> ${escHtml(s5.errWhy || '')}
+            <strong>Gợi ý sửa:</strong> ${escHtml(s5.errWhy || '')}
             <div style="margin-top:4px;font-weight:700;color:var(--crimson);">
-              Đã tự lưu lỗ hổng [${escHtml(s5.errCode || 'W-TA')}] vào Sổ Lỗi (Chưa sửa). Hãy chọn lại đáp án đúng ở trên để khóa bài!
+              Đã tự lưu lỗi [${escHtml(s5.errCode || 'W-TA')}] vào Sổ Lỗi (Chưa sửa) để bạn ôn lại sau. Hãy chọn lại đáp án đúng để hoàn thành bài.
             </div>
           </div>
         ` : ''}
@@ -1112,7 +1118,7 @@
     const canFinish = step === 5 && (ui.deckQuizPick === deck.step5.ans || done);
     const nextBtnText = step < 5
       ? meta.nextLabel
-      : (canFinish ? `Hoàn thành Bài ${deck.num} ->` : 'Chọn đáp án đúng ở trên để chốt bài');
+      : (canFinish ? `Hoàn thành Bài ${deck.num}` : 'Chọn đáp án đúng ở trên để chốt bài');
 
     deckShell.innerHTML = `
       <header class="deck-top">
@@ -1136,7 +1142,7 @@
         <div class="deck-step-head">
           <div class="deck-step-kicker">BƯỚC ${step}/5 · ${escHtml(meta.name.toUpperCase())}</div>
           <h2 id="deckStepTitle" class="deck-step-title">${escHtml(deck.title)}</h2>
-          <p class="deck-step-sub">${escHtml(deck.sub)}</p>
+          ${step === 1 ? `<p class="deck-step-sub">${escHtml(deck.sub)}</p>` : ''}
         </div>
         ${stepBodyHtml}
       </div>
@@ -1865,7 +1871,7 @@
       return `
         <div class="section-head">
           <h2 class="section-title">Chọn Kỹ năng (27 học phần chuyên sâu)</h2>
-          <p class="helper-text">Mỗi bài được chia gọn thành 5 khung suy luận nhân quả vừa khít màn hình.</p>
+          <p class="helper-text">Mỗi bài gói gọn trong 5 bước thực hành vừa khít màn hình, có ví dụ thật và câu kiểm tra nhanh.</p>
         </div>
         <div class="skills-2x2">
           ${SKILL_TREE_42.map((sk) => {
@@ -1963,7 +1969,7 @@
           <h2 class="section-title">Ngữ pháp lõi &amp; Paraphrase (15 bài)</h2>
           <span class="helper-text">${gram.done}/${gram.total} xong</span>
         </div>
-        <p class="helper-text">Giải thích rõ nhân quả vì sao dùng cấu trúc đó, chạy cùng cơ chế từng khung bấm Tiếp.</p>
+        <p class="helper-text">Giải thích rõ bản chất bằng ví dụ thật, chạy cùng luồng 5 bước gọn gàng.</p>
       </div>
       <div class="clean-list">
         ${gram.list.map((d) => {
@@ -2457,7 +2463,7 @@
 
     appMain.innerHTML = `
       <h1 class="page-title">Kho Kiến thức 42 Học phần</h1>
-      <p class="helper-text">Học sâu bằng suy luận nhân quả trên từng khung ngắn, không nhồi nhét chữ.</p>
+      <p class="helper-text">Mỗi bài học tập trung 1 mục tiêu cốt lõi, ví dụ thực tế trước rồi mới rút quy tắc.</p>
       <div class="top-subtabs cols-4" role="tablist" aria-label="Phân mục kho kiến thức">
         <button type="button" role="tab" aria-selected="${ui.kSubTab === 'skills'}" class="subtab-btn ${ui.kSubTab === 'skills' ? 'active' : ''}" data-k-subtab="skills">4 Kỹ năng</button>
         <button type="button" role="tab" aria-selected="${ui.kSubTab === 'grammar'}" class="subtab-btn ${ui.kSubTab === 'grammar' ? 'active' : ''}" data-k-subtab="grammar">Ngữ pháp</button>

@@ -490,15 +490,24 @@ a {
   margin-top: 2px;
 }
 
-/* Step 1: Examiner Rule & Causal Points */
+/* Step 1: Concrete Example & Examiner Focus */
 .deck-headline-rule {
-  padding: 10px 12px;
+  padding: 9px 12px;
   border-left: 3px solid var(--crimson);
   background: var(--crimson-tint);
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
   color: var(--ink);
-  line-height: 1.45;
+  line-height: 1.42;
+}
+
+.deck-step1-example {
+  padding: 9px 12px;
+  border-left: 3px solid var(--navy);
+  background: var(--navy-tint);
+  font-size: var(--fs-md);
+  color: var(--ink);
+  line-height: 1.44;
 }
 
 .deck-points {
