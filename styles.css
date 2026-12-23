@@ -490,24 +490,26 @@ a {
   margin-top: 2px;
 }
 
-/* Step 1: Concrete Example & Examiner Focus */
+/* Step 1: Concrete Example First, Calm Inductive Rule Second */
 .deck-headline-rule {
-  padding: 9px 12px;
-  border-left: 3px solid var(--crimson);
-  background: var(--crimson-tint);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--navy);
+  border-radius: var(--r-xs);
+  background: var(--white);
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
   color: var(--ink);
-  line-height: 1.42;
+  line-height: 1.4;
 }
 
 .deck-step1-example {
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-left: 3px solid var(--navy);
   background: var(--navy-tint);
   font-size: var(--fs-md);
   color: var(--ink);
-  line-height: 1.44;
+  line-height: 1.42;
 }
 
 .deck-points {
@@ -2322,4 +2324,34 @@ a {
 
 .flow3-num.crimson {
   background: var(--crimson);
+}
+
+/* Beginner-First 3-Step 5-10 Minute Routine Hero Card */
+.routine-hero-card {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  margin-bottom: 16px;
+}
+
+.routine-hero-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.routine-step1-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--navy-tint);
+}
+
+.routine-step-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
 }

@@ -1,18 +1,19 @@
-const CACHE_NAME = 'ielts-core-v18-clean-audit';
+const CACHE_NAME = 'ielts-core-v20-fresh';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
-  './data.js',
-  './vocab-pack.js',
-  './visuals.js',
-  './pedagogy.js',
-  './curriculum-42.js',
-  './deck-42.js',
-  './live-api.js',
-  './db.js',
-  './rubric-engine.js',
-  './app.js',
+  './styles.css?v=20',
+  './data.js?v=20',
+  './vocab-pack.js?v=20',
+  './visuals.js?v=20',
+  './pedagogy.js?v=20',
+  './curriculum-42.js?v=20',
+  './deck-42.js?v=20',
+  './live-api.js?v=20',
+  './db.js?v=20',
+  './rubric-engine.js?v=20',
+  './app.js?v=20',
   './data/ielts_curriculum_42.json',
   './manifest.json',
   './icon-192.png'
@@ -39,7 +40,17 @@ const EXTERNAL_API_HOSTS = [
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS).then(() => Promise.allSettled(CDN_LIBS.map((u) => cache.add(u)))))
+      .then(async (cache) => {
+        await Promise.allSettled(
+          ASSETS.map(async (url) => {
+            const resp = await fetch(new Request(url, { cache: 'reload' }));
+            if (resp && resp.ok) {
+              await cache.put(url, resp);
+            }
+          })
+        );
+        await Promise.allSettled(CDN_LIBS.map((u) => cache.add(u)));
+      })
       .catch(() => {})
   );
   self.skipWaiting();
@@ -47,11 +58,10 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (e) => {
@@ -64,7 +74,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Never cache live API responses or errors in Service Worker
+  // Never cache live external API calls
   if (EXTERNAL_API_HOSTS.some((h) => reqUrl.hostname === h || reqUrl.hostname.endsWith('.' + h))) {
     return;
   }
@@ -83,10 +93,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Same-origin: Network-First with Cache fallback so GitHub Pages updates appear immediately
+  // Same-origin: True Network-First bypassing HTTP disk cache so GitHub Pages updates appear immediately
   if (reqUrl.origin === self.location.origin) {
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: 'no-cache' })
         .then((resp) => {
           if (resp && resp.ok && resp.type === 'basic') {
             const copy = resp.clone();
@@ -95,7 +105,9 @@ self.addEventListener('fetch', (e) => {
           return resp;
         })
         .catch(() =>
-          caches.match(e.request).then((cached) => cached || caches.match('./index.html'))
+          caches.match(e.request)
+            .then((cached) => cached || caches.match(reqUrl.pathname))
+            .then((cached) => cached || caches.match('./index.html'))
         )
     );
   }

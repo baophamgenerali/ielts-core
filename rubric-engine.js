@@ -90,11 +90,14 @@ window.IELTS_RUBRIC = (function () {
   const REFERENCING_RE = /\b(this|these|that|those|such|they|them|their|it|its|the former|the latter)\b/gi;
   const PASSIVE_OR_HEDGE_RE = /\b((?:is|are|was|were|be|been)\s+[a-z]{3,}(?:ed|en|built|made|shown|seen|given|taken|grown|sold|used|done)|tend(?:s)? to|may|might|could|is projected to|is expected to|is predicted to|is forecast to|likely to)\b/gi;
   const CONTRACTIONS_RE = /\b(don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|weren't|haven't|hasn't|it's|that's|there's|i'm|you're|we're|they're|cuz)\b/gi;
-  const INFORMAL_RE = /\b(stuff|things|kids|get rid of|for sure|etc\.?|a lot of|awesome|super|gonna|wanna)\b|!/gi;
+  const INFORMAL_RE = /\b(stuff|things|kids|get rid of|for sure|etc\.?|a lot of|a lot|awesome|super|gonna|wanna)\b|!/gi;
   const OVERGEN_RE = /\b(everyone|everybody|nobody|always|never|all people)\b/gi;
   const STATIC_CHANGE_RE = /\b(rose|risen|rise|fell|fallen|fall|increased|increase|decreased|decrease|declined|decline|dropped|drop|trend|peaked|peak|fluctuated|fluctuate)\b/gi;
-  const BAD_PASSIVE_RE = /\b(was|were|is|are|been)\s+(remained|happened|occurred|appeared)\b/gi;
+  const BAD_PASSIVE_RE = /\b(was|were|is|are|been)\s+(remained|happened|occurred|appeared|accounted)\b/gi;
   const DESPITE_CLAUSE_RE = /\bdespite\s+(?:the\s+)?(?:people|it|they|he|she|we|apartments|houses|cities)\s+(?:is|are|was|were|have|has|had|rains|work|live)\b/i;
+  const T1_PAST_OPENING_RE = /\bthe\s+(?:line\s+|bar\s+|pie\s+)?(?:graph|chart|table|diagram|map)s?\s+(showed|illustrated|compared|gave|depicted)\b/i;
+  const T1_CONCLUSION_RE = /\b(in conclusion|to conclude|to sum up|in summary)\b/i;
+  const T1_SUBJECTIVE_RE = /\b(very interesting|interesting|amazing|wonderful|terrible|awesome|shocking|fantastic|luckily|unfortunately)\b/i;
 
   // Natural everyday -> academic replacement hints for Criterion 3 (Từ vựng và cách diễn đạt)
   const NATURAL_UPGRADES = {
@@ -170,11 +173,47 @@ window.IELTS_RUBRIC = (function () {
     [/\b(was|were|is|are)\s+remained\b/gi, 'remained'],
     [/\b(was|were|is|are)\s+happened\b/gi, 'happened'],
     [/\b(was|were|is|are)\s+occurred\b/gi, 'occurred'],
+    [/\b(was|were|is|are)\s+accounted\s+for\b/gi, 'accounted for'],
+    [/\bwent\s+up\s+a\s+lot\b/gi, 'rose significantly'],
+    [/\bwent\s+down\s+a\s+lot\b/gi, 'declined sharply'],
+    [/\bwent\s+up\b/gi, 'increased'],
+    [/\bwent\s+down\b/gi, 'declined'],
+    [/\bgo\s+up\b/gi, 'increase'],
+    [/\bdrop\s+a\s+lot\b/gi, 'drop markedly'],
+    [/\bincreased\s+a\s+lot\b/gi, 'increased markedly'],
+    [/\bsuper\s+(convenient|popular)\b/gi, 'highly $1'],
+    [/\bawesome\b/gi, 'beneficial'],
+    [/,\s*e\.g\.\s*([^.!?]+?),?\s*etc\.?/gi, ', such as $1'],
+    [/,\s*etc\.?/gi, ''],
     [/(\b(?:Although|Even though)\b[^.!?]{3,100}?),\s*but\b/gi, '$1,'],
     [/!/g, '.']
   ];
 
-  function buildCorrectedVersion(originalText, ltMatches) {
+  const T1_REPLACEMENTS = [
+    [/\b(The\s+(?:line\s+|bar\s+|pie\s+)?(?:graph|chart|table|diagram))\s+showed\b/gi, '$1 illustrates'],
+    [/\b(The\s+(?:two\s+)?maps)\s+showed\b/gi, '$1 illustrate'],
+    [/,?\s*and\s+it\s+is\s+very\s+interesting\b/gi, ''],
+    [/\bIn\s+conclusion\s*,/gi, 'Meanwhile,'],
+    [/\bTo\s+conclude\s*,/gi, 'Meanwhile,']
+  ];
+
+  const MODEL_COMPARISON_BY_LESSON = {
+    'wt1-dynamic': 'The line graph illustrates the consumption of three spreads from 1981 to 2007. Overall, while butter and margarine declined steadily, low-fat spreads rose significantly by the end of the period.',
+    'wt1-static': 'In 1968, food accounted for the largest share of household spending at 33%, whereas leisure made up only 8%.',
+    'wt1-process': 'First, used plastic bottles are washed thoroughly, after which they are crushed into small clean pieces.',
+    'wt1-maps': 'In the north of the town, farmland was demolished to build new housing, whereas the main road remained unchanged.',
+    'wt1-mixed': 'Overall, plastic waste rose steadily over the two decades, while food packaging accounted for the largest share at 65% in 2020.',
+    'wt1-future': 'In 2010, solar energy accounted for 15% of output, and this figure is projected to reach 45% by 2040.',
+    'wt1-table-pie': 'Country A allocated the highest share at 45%, which was more than twice as high as the 20% recorded in Country D.',
+    'wt2-opinion': 'Although financial penalties may seem strict, they tend to encourage many households to sort waste such as plastic and glass.',
+    'wt2-discussion': 'Many city residents find high-rise apartments convenient for commuting, whereas others prefer the quiet space of detached houses.',
+    'wt2-outweigh': 'Online courses offer flexible schedules and lower costs, which enables many working adults to upgrade their skills.',
+    'wt2-problem-solution': 'Many children and office workers exercise less because of screen entertainment, so local councils should expand accessible public parks.',
+    'wt2-two-part': 'Online shopping is growing rapidly due to affordable prices and home delivery, and I consider this a largely positive trend.',
+    'wt2-paragraph-style': 'Children should not use smartphones excessively because prolonged screen time can cause eye strain and poor sleep.'
+  };
+
+  function buildCorrectedVersion(originalText, ltMatches, isT1) {
     let text = String(originalText || '');
     if (Array.isArray(ltMatches) && ltMatches.length) {
       const sorted = ltMatches
@@ -191,7 +230,12 @@ window.IELTS_RUBRIC = (function () {
     SAFE_REPLACEMENTS.forEach(([re, rep]) => {
       text = text.replace(re, rep);
     });
-    return text;
+    if (isT1) {
+      T1_REPLACEMENTS.forEach(([re, rep]) => {
+        text = text.replace(re, rep);
+      });
+    }
+    return text.replace(/\s+\./g, '.').replace(/\.{2,}/g, '.');
   }
 
   function buildWordDiffHtml(originalText, correctedText) {
@@ -284,6 +328,8 @@ window.IELTS_RUBRIC = (function () {
     const lessonKnowId = toKnowId(lesson.knowId || lesson.id);
 
     // 1. Giới hạn điểm cần khắc phục trước (ngôn ngữ nhẹ nhàng, chẩn đoán rõ ràng)
+    const targetWords = isT1 ? 150 : 250;
+    let capCoh = 9;
     if (wcInfo.effectiveWords <= 20) {
       capAll = 1;
       hardCaps.push({
@@ -292,11 +338,33 @@ window.IELTS_RUBRIC = (function () {
         knowId: lessonKnowId,
         reason: `Bài mới có ${wcInfo.effectiveWords} từ tự viết (từ 20 từ trở xuống). Bạn cần triển khai thêm ý để giám khảo có đủ dữ liệu chấm điểm.`
       });
+    } else if (wcInfo.effectiveWords < 60) {
+      capTask = Math.min(capTask, 4);
+      capCoh = Math.min(capCoh, 4);
+      hardCaps.push({
+        code: 'Độ dài chưa đủ',
+        maxBand: 4,
+        knowId: lessonKnowId,
+        reason: `Bài mới có ${wcInfo.effectiveWords}/${targetWords} từ mục tiêu (dưới 60 từ). Hãy triển khai đầy đủ Mở bài, Tổng quan và 2 đoạn Thân bài để vượt mức 4.`
+      });
+    } else if (wcInfo.effectiveWords < Math.round(targetWords * 0.7)) {
+      capTask = Math.min(capTask, 5);
+      hardCaps.push({
+        code: 'Bài viết còn ngắn',
+        maxBand: 5,
+        knowId: lessonKnowId,
+        reason: `Bài hiện có ${wcInfo.effectiveWords}/${targetWords} từ mục tiêu. Bạn nên bổ sung thêm ví dụ hoặc số liệu so sánh để đạt tối thiểu ${targetWords} từ.`
+      });
     }
 
     const hasOverview = OVERVIEW_RE.test(text);
     const hasData = DATA_RE.test(text);
     const hasStaticChangeTrap = lesson.id === 'wt1-static' && STATIC_CHANGE_RE.test(text);
+    const overviewSents = sentences.filter((s) => OVERVIEW_RE.test(s));
+    const hasNumbersInOverview = isT1 && overviewSents.some((s) => /\d/.test(s));
+    const hasT1PastOpening = isT1 && T1_PAST_OPENING_RE.test(sentences[0] || text);
+    const hasT1Conclusion = isT1 && T1_CONCLUSION_RE.test(text);
+    const hasT1Subjective = isT1 && T1_SUBJECTIVE_RE.test(text);
 
     if (isT1) {
       if (!hasOverview) {
@@ -314,6 +382,55 @@ window.IELTS_RUBRIC = (function () {
           original: (sentences[0] || text).slice(0, 100),
           fix: 'Overall, while [đối tượng 1] declined, [đối tượng 2] followed the opposite trend.',
           rule: 'Bài mô tả biểu đồ luôn cần đoạn Tổng quan nêu 2 xu hướng lớn nhất mà không chèn số lẻ.'
+        });
+      }
+      if (hasNumbersInOverview) {
+        capTask = Math.min(capTask, 5);
+        hardCaps.push({
+          code: 'Số liệu trong Tổng quan',
+          maxBand: 5,
+          knowId: lessonKnowId,
+          reason: 'Câu Tổng quan (Overall) đang chèn số liệu cụ thể. Hãy cất toàn bộ con số xuống 2 đoạn Thân bài và chỉ nêu xu hướng chung ở Tổng quan.'
+        });
+        detectedMistakes.push({
+          skill: 'writing',
+          category: 'Chèn số liệu cụ thể vào câu Tổng quan',
+          lessonId: lessonKnowId,
+          original: (overviewSents[0] || '').slice(0, 100),
+          fix: 'Overall, while butter consumption declined, low-fat spreads rose noticeably (bỏ số gam ra khỏi Tổng quan).',
+          rule: 'Đoạn Tổng quan chỉ khái quát xu hướng tăng giảm và vị trí cao nhất, không liệt kê số lẻ.'
+        });
+      }
+      if (hasT1PastOpening) {
+        detectedMistakes.push({
+          skill: 'writing',
+          category: 'Mở bài biểu đồ chia nhầm thì quá khứ',
+          lessonId: 'g-tenses',
+          original: (sentences[0] || '').slice(0, 90),
+          fix: 'The graph illustrates / compares ... (luôn dùng Hiện tại đơn cho câu giới thiệu biểu đồ).',
+          rule: 'Bản thân hình vẽ biểu đồ đang hiển thị trước mắt người đọc nên động từ giới thiệu biểu đồ luôn chia Hiện tại đơn.'
+        });
+      }
+      if (hasT1Conclusion) {
+        capCoh = Math.min(capCoh, 5);
+        detectedMistakes.push({
+          skill: 'writing',
+          category: 'Viết thừa Kết bài (In conclusion) ở Viết Phần 1',
+          lessonId: lessonKnowId,
+          original: 'In conclusion, ...',
+          fix: 'Bỏ In conclusion; Viết Phần 1 chỉ gồm Mở bài, Tổng quan và 2 đoạn Thân bài.',
+          rule: 'Viết Phần 1 đã có đoạn Tổng quan tóm tắt xu hướng nên không viết thêm đoạn Kết bài.'
+        });
+      }
+      if (hasT1Subjective) {
+        capTask = Math.min(capTask, 5);
+        detectedMistakes.push({
+          skill: 'writing',
+          category: 'Chèn cảm xúc cá nhân vào bài mô tả biểu đồ',
+          lessonId: lessonKnowId,
+          original: (text.match(T1_SUBJECTIVE_RE) || ['very interesting'])[0],
+          fix: 'Bỏ nhận xét cảm tính; chỉ báo cáo khách quan xu hướng và con số trên hình.',
+          rule: 'Bài báo cáo biểu đồ yêu cầu giọng văn trung lập, không bình luận khen chê hay bày tỏ cảm xúc.'
         });
       }
       if (!hasData && lesson.id !== 'wt1-process') {
@@ -499,16 +616,15 @@ window.IELTS_RUBRIC = (function () {
     });
 
     // 2. Chấm 4 mục theo thang điểm 1–9
-    const targetWords = isT1 ? 150 : 250;
-
     let taskRaw = 5.5;
     if (wcInfo.effectiveWords >= targetWords) taskRaw += 1.0;
     else if (wcInfo.effectiveWords >= Math.round(targetWords * 0.6)) taskRaw += 0.3;
     else if (wcInfo.effectiveWords < 60) taskRaw -= 1.0;
     if (isT1) {
-      if (hasOverview) taskRaw += 0.7;
+      if (hasOverview && !hasNumbersInOverview) taskRaw += 0.7;
       if (hasData) taskRaw += 0.5;
       if (paragraphs.length >= 3) taskRaw += 0.4;
+      if (hasT1Subjective || hasT1Conclusion) taskRaw -= 0.6;
     } else {
       if (!t2MissingPart) taskRaw += 0.8;
       if (paragraphs.length >= 4) taskRaw += 0.5;
@@ -527,7 +643,8 @@ window.IELTS_RUBRIC = (function () {
     else if (uniqueCohesives.size >= 2) cohRaw += 0.5;
     if (refHits.length >= 3) cohRaw += 0.6;
     if (sentences.length >= 4 && cohesiveHits.length > sentences.length * 0.9) cohRaw -= 0.5;
-    const cohBand = Math.max(1, Math.min(9, capAll, Math.round(cohRaw)));
+    if (hasT1Conclusion) cohRaw -= 0.6;
+    const cohBand = Math.max(1, Math.min(9, capAll, capCoh, Math.round(cohRaw)));
 
     let advancedCount = 0;
     uniqueTokens.forEach((w) => {
@@ -547,11 +664,12 @@ window.IELTS_RUBRIC = (function () {
     else if (academicPct >= 10 || (advancedCount + curatedHits) >= 3) lexRaw += 1.0;
     else if (advancedCount + curatedHits >= 1) lexRaw += 0.4;
     if (ttr >= 0.62 && tokens.length >= 50) lexRaw += 0.6;
-    if (contractions.length || informals.length) lexRaw -= 0.8;
+    if (contractions.length || informals.length || hasT1Subjective) lexRaw -= 0.9;
+    if (wcInfo.effectiveWords < 60) lexRaw = Math.min(lexRaw, 4.4);
     const lexBand = Math.max(1, Math.min(9, capAll, Math.round(lexRaw)));
 
     const passiveHedgeHits = text.match(PASSIVE_OR_HEDGE_RE) || [];
-    const offlineGramErrs = contractions.length + badPassives.length + (hasCommaThat ? 1 : 0) + (hasAlthoughBut ? 1 : 0) + (hasDespiteClause ? 1 : 0);
+    const offlineGramErrs = contractions.length + badPassives.length + (hasCommaThat ? 1 : 0) + (hasAlthoughBut ? 1 : 0) + (hasDespiteClause ? 1 : 0) + (hasT1PastOpening ? 1 : 0);
     const totalGramErrs = ltMatches.length + offlineGramErrs;
     const errPer100 = tokens.length ? (totalGramErrs / tokens.length) * 100 : 0;
 
@@ -564,11 +682,10 @@ window.IELTS_RUBRIC = (function () {
     else if (errPer100 > 4) gramRaw -= 0.6;
     const gramBand = Math.max(1, Math.min(9, capAll, capGram, Math.round(gramRaw)));
 
-    // Build 1 concrete corrected model sentence for Criterion 4 (Ngữ pháp và độ chính xác)
-    const correctedText = buildCorrectedVersion(text, ltMatches);
-    const correctedSents = splitSentences(correctedText);
-    const sampleFixSentence = correctedSents[0] || (isT1
-      ? 'Overall, while butter consumption declined steadily, low-fat spreads rose rapidly to become the leading choice by 2007.'
+    // Build 1 concrete, genuinely clean model comparison sentence for Criterion 4 (never echo flawed user sentence!)
+    const correctedText = buildCorrectedVersion(text, ltMatches, isT1);
+    const sampleFixSentence = MODEL_COMPARISON_BY_LESSON[lesson.id] || (isT1
+      ? 'The line graph illustrates the consumption of three spreads from 1981 to 2007. Overall, while butter declined steadily, low-fat spreads rose significantly.'
       : 'Although financial penalties may feel strict at first, they tend to encourage many households to sort waste consistently.');
 
     // Build concrete plain-Vietnamese feedback for all 4 sections (Phần 4)
@@ -600,27 +717,35 @@ window.IELTS_RUBRIC = (function () {
         evidence: isT1 ? overviewSent : firstSent,
         nextAction: capAll <= 1
           ? `Hãy viết tối thiểu ${targetWords} từ bằng cách diễn đạt của riêng bạn để đủ ý.`
-          : isT1
-            ? (!hasOverview
-                ? 'Thêm 2 câu Tổng quan ngay sau Mở bài (bắt đầu bằng Overall,...) nêu xu hướng chính mà không ghi số liệu.'
-                : !hasData
-                  ? 'Bổ sung số liệu so sánh cụ thể từ biểu đồ (phần trăm, năm, gấp đôi) vào hai đoạn thân bài.'
-                  : 'So sánh đối chiếu chéo giữa các nhóm số liệu (cao nhất với thấp nhất, điểm vượt nhau) thay vì kể rời từng mốc.')
-            : (t2MissingPart
-                ? t2MissingPart
-                : 'Mỗi đoạn thân bài giữ đúng 1 luận điểm chính, đi trọn chuỗi Luận điểm, Giải thích, Ví dụ cụ thể và Hệ quả, không đổi lập trường ở Kết bài.')
+          : wcInfo.effectiveWords < 60
+            ? `Bài mới có ${wcInfo.effectiveWords}/${targetWords} từ (quá ngắn). Hãy viết đủ Mở bài, Tổng quan và 2 đoạn Thân bài so sánh số liệu.`
+            : isT1
+              ? (!hasOverview
+                  ? 'Thêm 2 câu Tổng quan ngay sau Mở bài (bắt đầu bằng Overall,...) nêu xu hướng chính mà không ghi số liệu.'
+                  : hasNumbersInOverview
+                    ? 'Bỏ các con số cụ thể ra khỏi câu Tổng quan (Overall) và chuyển toàn bộ số liệu xuống 2 đoạn Thân bài.'
+                    : hasT1Subjective
+                      ? 'Bỏ nhận xét cảm xúc cá nhân (như very interesting); chỉ báo cáo số liệu khách quan.'
+                      : !hasData
+                        ? 'Bổ sung số liệu so sánh cụ thể từ biểu đồ (phần trăm, năm, gấp đôi) vào hai đoạn thân bài.'
+                        : 'So sánh đối chiếu chéo giữa các nhóm số liệu (cao nhất với thấp nhất, điểm vượt nhau) thay vì kể rời từng mốc.')
+              : (t2MissingPart
+                  ? t2MissingPart
+                  : 'Mỗi đoạn thân bài giữ đúng 1 luận điểm chính, đi trọn chuỗi Luận điểm, Giải thích, Ví dụ cụ thể và Hệ quả, không đổi lập trường ở Kết bài.')
       },
       {
         code: 'Mạch lạc',
         name: '2. Mạch lạc và liên kết câu',
         band: cohBand,
-        capped: capAll <= 1,
+        capped: capAll <= 1 || capCoh < 9,
         evidence: cohesiveSent,
-        nextAction: paragraphs.length < 3
-          ? 'Tách rõ 4 đoạn (Mở bài, Tổng quan hoặc Thân bài 1, Thân bài 2, và Kết bài với Phần 2) để người đọc theo dõi mượt mắt.'
-          : uniqueCohesives.size < 3
-            ? 'Câu văn còn hơi rời rạc; hãy chèn thêm từ nối phù hợp như Tuy nhiên (However), Bên cạnh đó (In addition), hoặc Ngược lại (In contrast).'
-            : 'Các đoạn nối mạch ổn định; hãy dùng thêm đại từ thay thế (This trend, These measures) thay vì mở đầu câu nào cũng bằng từ nối.'
+        nextAction: hasT1Conclusion
+          ? 'Viết Phần 1 không viết đoạn Kết bài (In conclusion); hãy đổi thành đoạn Thân bài 2 mô tả nhóm số liệu còn lại.'
+          : paragraphs.length < 3
+            ? 'Tách rõ các đoạn xuống dòng (Mở bài, Tổng quan, Thân bài 1, Thân bài 2) để người đọc theo dõi mượt mắt.'
+            : uniqueCohesives.size < 3
+              ? 'Câu văn còn hơi rời rạc; hãy chèn thêm từ nối phù hợp như Tuy nhiên (However), Bên cạnh đó (In addition), hoặc Ngược lại (In contrast).'
+              : 'Các đoạn nối mạch ổn định; hãy dùng thêm đại từ thay thế (This trend, These measures) thay vì mở đầu câu nào cũng bằng từ nối.'
       },
       {
         code: 'Từ vựng',

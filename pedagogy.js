@@ -266,17 +266,17 @@ window.IELTS_PEDAGOGY = (function () {
       prompt: 'Đề mẫu Cambridge 9 (Test 1) · Tiêu thụ 3 loại bơ (1981–2007): Viết Mở bài diễn đạt lại đề, đoạn Tổng quan không ghi số liệu và 2 đoạn thân bài gom nhóm theo xu hướng.',
       variants: [
         {
-          label: 'Cambridge 9 Test 1: Tiêu thụ 3 loại bơ (1981–2007)',
+          label: 'Cam 9 Test 1: Tiêu thụ 3 loại bơ',
           svgKey: 'spreadsChart',
           prompt: 'Đề mẫu Cambridge 9 (Test 1) · Tiêu thụ 3 loại bơ (1981–2007): Butter 140g→160g→50g, Margarine 90g→40g, Low-fat spreads bắt đầu năm 1996 từ 10g→vượt margarine năm 2001→85g năm 2007.'
         },
         {
-          label: 'Đề tài liệu gốc: Thức ăn nhanh thanh thiếu niên Úc (1975–2000)',
+          label: 'Tài liệu gốc: Thức ăn nhanh ở Úc',
           svgKey: 'fastFoodChart',
           prompt: 'Đề mẫu Thức ăn nhanh thanh thiếu niên Úc (1975–2000): Fish & Chips giảm từ 100 xuống 38; Pizza tăng từ 5 lên 85 năm 1995 rồi đi ngang; Hamburgers tăng từ 10, vượt Fish & Chips năm 1985 và chạm 102 năm 2000.'
         },
         {
-          label: 'Cambridge 14 Test 2: Xuất khẩu năng lượng (2005–2020)',
+          label: 'Cam 14 Test 2: Xuất khẩu năng lượng',
           svgKey: 'energyExportsChart',
           prompt: 'Đề mẫu Cambridge 14 (Test 2) · Xuất khẩu năng lượng (2005–2020): Khí tự nhiên tăng đều từ 35 lên 74, dầu mỏ giảm từ 62 xuống 36, năng lượng sạch tăng từ 14 lên 42.'
         }
@@ -294,12 +294,12 @@ window.IELTS_PEDAGOGY = (function () {
       prompt: 'Đề mẫu Cambridge 8 (Test 1) · Nguyên nhân đất nông nghiệp giảm năng suất: Over-grazing 35%, Tree clearance 30%, Over-cultivation 28%, Other reasons 7%. Chỉ dùng ngôn ngữ so sánh tĩnh.',
       variants: [
         {
-          label: 'Cambridge 8 Test 1: Nguyên nhân thoái hóa đất nông nghiệp',
+          label: 'Cam 8 Test 1: Thoái hóa đất nông nghiệp',
           svgKey: 'staticLand',
           prompt: 'Đề mẫu Cambridge 8 (Test 1) · Biểu đồ 1 mốc thời gian: Over-grazing 35%, Tree clearance 30%, Over-cultivation 28%, Other reasons 7%. Xếp hạng từ cao nhất đến thấp nhất, không dùng động từ tăng giảm.'
         },
         {
-          label: 'Đề tài liệu gốc: Chi tiêu hộ gia đình năm 1968 và 2018',
+          label: 'Tài liệu gốc: Chi tiêu năm 1968 & 2018',
           svgKey: 'spending1968_2018',
           prompt: 'Đề mẫu Chi tiêu hộ gia đình (2 mốc rời 1968 và 2018): Thực phẩm 33% so với 18%, Giải trí 8% so với 25%, Nhà ở 10% so với 20%, Đồ gia dụng giữ nguyên 7%.'
         }
@@ -366,15 +366,15 @@ window.IELTS_PEDAGOGY = (function () {
       prompt: 'Đề mẫu Mindset 2 (Bài 6) · Quan điểm: "Some people think that people should be fined for not recycling their household waste. To what extent do you agree or disagree?"',
       variants: [
         {
-          label: 'Mindset 2 (Bài 6): Phạt tiền người không tái chế rác thải sinh hoạt',
+          label: 'Mindset 2 Bài 6: Phạt tiền không tái chế',
           prompt: 'Đề mẫu Mindset 2 (Bài 6): "Some people think that people should be fined for not recycling their household waste. To what extent do you agree or disagree?" Viết Mở bài 3 bước và 2 thân bài theo khung Luận điểm, Giải thích, Ví dụ.'
         },
         {
-          label: 'Cambridge 20 (Test 1): Cung cấp nước sạch miễn phí cho mọi hộ gia đình',
+          label: 'Cam 20 Test 1: Nước sạch miễn phí',
           prompt: 'Đề mẫu Cambridge 20 (Test 1): "Governments should provide free clean water to every household. To what extent do you agree or disagree?" Chốt rõ lập trường và giữ nguyên đến Kết bài.'
         },
         {
-          label: 'Cambridge 21 (Test 1): Xây nhà chung cư cao tầng ở thành phố lớn',
+          label: 'Cam 21 Test 1: Chung cư cao tầng ở đô thị',
           prompt: 'Đề mẫu Cambridge 21 (Test 1): "In large cities, people should live in tall apartment blocks rather than separate houses. To what extent do you agree or disagree?"'
         }
       ],

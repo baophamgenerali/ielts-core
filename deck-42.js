@@ -28,12 +28,12 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-chart-tenses",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "THÌ & ĐỘNG TỪ TRẠNG THÁI",
+    "shortTitle": "Chọn thì & Động từ trạng thái",
     "title": "Bài 1. Chọn đúng thì và động từ trạng thái",
     "sub": "Chọn đúng thì cho biểu đồ quá khứ, tương lai và tránh thêm -ing vào động từ trạng thái.",
     "step1": {
-      "headline": "Để vượt mức mục tiêu phần Ngữ pháp và độ chính xác, bạn cần chia thì khớp đúng mốc thời gian biểu đồ và tách biệt động từ hành động với động từ trạng thái (stative verbs).",
-      "example": "The graph **illustrates** spread consumption from 1981 to 2007. By 2007, butter **had fallen** to 50g, while solar power **is projected to reach** 50% by 2035.",
+      "headline": "Quy luật rút ra: bạn cần chia thì khớp đúng mốc thời gian biểu đồ và tách biệt động từ hành động với động từ trạng thái .",
+      "example": "The chart **illustrates** coffee sales from 2000 to 2020. Sales **fell** in 2010, yet many adults still **prefer** fresh coffee today.",
       "points": [
         "Mở bài Task 1 luôn dùng Hiện tại đơn (illustrates, compares); mốc đã khép lại dùng Quá khứ đơn (hoặc Quá khứ hoàn thành với By + năm).",
         "Động từ chỉ cảm xúc, suy nghĩ, sở hữu (know, believe, belong, prefer) mô tả trạng thái nên không chia tiếp diễn (-ing)."
@@ -107,7 +107,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-comparison",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "SO SÁNH & TỶ LỆ",
+    "shortTitle": "So sánh số liệu & Tỷ lệ",
     "title": "Bài 2. So sánh số liệu cân xứng và phân số",
     "sub": "Gộp hai số liệu bằng tỷ lệ gấp bội, phân số và đại từ thay thế that of.",
     "step1": {
@@ -185,7 +185,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-superlatives",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "SO SÁNH NHẤT & TỶ TRỌNG",
+    "shortTitle": "So sánh nhất & Tỷ trọng",
     "title": "Bài 3. So sánh nhất và từ vựng tỷ trọng biểu đồ tròn",
     "sub": "Chỉ ra nguyên nhân dẫn đầu và nhóm nhỏ nhất mà không lặp từ percentage.",
     "step1": {
@@ -263,7 +263,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-passive-maps",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "BỊ ĐỘNG TRONG MAPS",
+    "shortTitle": "Câu bị động trong Bản đồ",
     "title": "Bài 4. Câu bị động cho biểu đồ Bản đồ",
     "sub": "Phân biệt công trình bị xây phá với các động từ luôn chia chủ động.",
     "step1": {
@@ -341,7 +341,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-passive-present",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "BỊ ĐỘNG QUY TRÌNH",
+    "shortTitle": "Bị động & Chủ động Quy trình",
     "title": "Bài 5. Phân biệt quy trình nhân tạo và tự nhiên",
     "sub": "Biết khi nào chia bị động sản xuất và khi nào chia chủ động tự nhiên.",
     "step1": {
@@ -419,7 +419,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-sequencers",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "NỐI BƯỚC QUY TRÌNH",
+    "shortTitle": "Từ nối các bước Quy trình",
     "title": "Bài 6. Ghép hai bước liên tiếp bằng Once và after which",
     "sub": "Thoát kiểu kể rời rạc First, Then, Next để câu liền mạch hơn.",
     "step1": {
@@ -497,7 +497,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-future-projections",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "DỰ BÁO TƯƠNG LAI",
+    "shortTitle": "Cấu trúc Dự báo tương lai",
     "title": "Bài 7. Viết số liệu dự báo khách quan",
     "sub": "Dùng cấu trúc dự báo học thuật thay cho will lặp lại.",
     "step1": {
@@ -575,7 +575,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-relative-clauses",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "MỆNH ĐỀ QUAN HỆ",
+    "shortTitle": "Mệnh đề quan hệ nối câu",
     "title": "Bài 8. Mệnh đề quan hệ xác định và không xác định",
     "sub": "Phân biệt Defining vs Non-defining, dùng đúng whose và where theo ví dụ Online Education.",
     "step1": {
@@ -653,7 +653,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-concession",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "TỪ NỐI & NHƯỢNG BỘ",
+    "shortTitle": "Từ nối & Câu nhượng bộ",
     "title": "Bài 9. Ba nhóm từ nối và nhượng bộ Although / Despite",
     "sub": "Dùng đúng dấu câu cho 3 nhóm từ nối câu và giới từ nối theo ví dụ Nhà ở.",
     "step1": {
@@ -731,7 +731,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-modal-hedging",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "VĂN PHONG HỌC THUẬT",
+    "shortTitle": "Văn phong trang trọng",
     "title": "Bài 10. Văn phong học thuật và giảm nhẹ Hedging",
     "sub": "Loại bỏ viết tắt, từ văn nói và thói quen vơ đũa cả nắm trong Viết Phần 2.",
     "step1": {
@@ -809,7 +809,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-nominalization",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "DANH TỪ HÓA Ý TƯỞNG",
+    "shortTitle": "Cụm danh từ cô đọng",
     "title": "Bài 11. Danh từ hóa để câu văn gọn và học thuật hơn",
     "sub": "Biến mệnh đề dài dòng thành cụm danh từ súc tích cho Writing.",
     "step1": {
@@ -887,7 +887,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-used-to-would",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "USED TO, WOULD & SINCE",
+    "shortTitle": "Thói quen cũ & Hiện tại",
     "title": "Bài 12. Grammar Clinic: used to, be used to, would và since",
     "sub": "Sửa 4 lỗi thì hay gặp nhất trong Nói Phần 1 khi so sánh quá khứ với hiện tại.",
     "step1": {
@@ -965,7 +965,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-conditionals",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "CÂU ĐIỀU KIỆN",
+    "shortTitle": "Câu điều kiện Giải pháp",
     "title": "Bài 13. Mở rộng giải pháp bằng câu điều kiện loại 1 và 2",
     "sub": "Nối giải pháp với kết quả cụ thể để lập luận bài luận và Nói Phần 3 sắc nét hơn.",
     "step1": {
@@ -1043,7 +1043,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "grammar-articles-plurals",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "MẠO TỪ & SỐ NHIỀU",
+    "shortTitle": "Mạo từ & Danh từ số nhiều",
     "title": "Bài 14. Tránh lỗi danh từ đứng trần và danh từ không đếm được",
     "sub": "Xử lý hai lỗi ngữ pháp phổ biến nhất khi dịch từ tiếng Việt sang tiếng Anh.",
     "step1": {
@@ -1121,7 +1121,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "vocab-6lens-paraphrase",
     "skill": "grammar",
     "part": "Ngữ pháp lõi",
-    "shortTitle": "6 LĂNG KÍNH & 3 PARAPHRASE",
+    "shortTitle": "6 lăng kính & Diễn đạt lại",
     "title": "Bài 15. Bật ý bằng 6 lăng kính và 3 cách Paraphrase",
     "sub": "Tìm nhanh hai luận điểm và nhận diện đúng 3 kiểu Paraphrase cốt lõi.",
     "step1": {
@@ -1199,11 +1199,11 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t1-dynamic",
     "skill": "writing",
     "part": "Viết Phần 1",
-    "shortTitle": "DYNAMIC CHARTS (SPREADS)",
-    "title": "Bài 16. Viết Phần 1: Dynamic Charts (Spreads 1981–2007)",
+    "shortTitle": "Biểu đồ có mốc thời gian",
+    "title": "Bài 16. Viết Phần 1: Biểu đồ có thời gian (Tiêu thụ bơ 1981–2007)",
     "sub": "Viết đoạn Tổng quan không số liệu, chọn cách gom nhóm thân bài và dùng chuẩn to / by.",
     "step1": {
-      "headline": "Để bứt từ mức nền lên 6+ ở biểu đồ thời gian (như bài Spreads 1981–2007 trên lớp), bạn cần một đoạn Tổng quan rõ xu hướng chung và gom nhóm thông minh thay vì kể từng năm.",
+      "headline": "Quy luật rút ra: bạn cần một đoạn Tổng quan rõ xu hướng chung và gom nhóm thông minh thay vì kể từng năm.",
       "example": "**Overall**, while consumption of both butter and margarine **declined significantly**, low-fat spreads **followed the opposite trend** by 2007.",
       "points": [
         "Mở bài giữ tên loại biểu đồ (line graph) và tính tổng độ dài giai đoạn (over a 26-year period, from 1981 to 2007); đoạn Tổng quan chỉ nêu xu hướng chính, không chèn số lẻ.",
@@ -1278,8 +1278,8 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t1-static",
     "skill": "writing",
     "part": "Viết Phần 1",
-    "shortTitle": "STATIC CHARTS",
-    "title": "Bài 17. Viết Phần 1: Static Charts (Thoái hóa đất & Chi tiêu 1968–2018)",
+    "shortTitle": "Biểu đồ tĩnh (1 hoặc 2 năm)",
+    "title": "Bài 17. Viết Phần 1: Biểu đồ tĩnh (Thoái hóa đất & Chi tiêu)",
     "sub": "So sánh thứ hạng tĩnh, phân biệt 2 chiến lược nhóm thân bài và tránh động từ tăng giảm.",
     "step1": {
       "headline": "Theo quy tắc cốt lõi trên lớp, khi biểu đồ chỉ chụp một thời điểm (như biểu đồ tròn Thoái hóa đất) hoặc hai mốc đứng tách biệt (1968 và 2018), hãy tập trung so sánh thay vì kể xu hướng.",
@@ -1357,8 +1357,8 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t1-maps",
     "skill": "writing",
     "part": "Viết Phần 1",
-    "shortTitle": "MAPS BẢN ĐỒ",
-    "title": "Bài 18. Viết Phần 1: Maps (Chia không gian và giới từ phương hướng)",
+    "shortTitle": "Bản đồ thay đổi khu vực",
+    "title": "Bài 18. Viết Phần 1: Bản đồ (Chia không gian & giới từ vị trí)",
     "sub": "Quét bản đồ theo trục Bắc Nam và phân biệt chính xác in với to.",
     "step1": {
       "headline": "Để người đọc hình dung rõ bản đồ mà không cần nhìn lại hình, bạn cần chia không gian theo hai nửa gọn gàng và đặt đúng giới từ vị trí.",
@@ -1436,8 +1436,8 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t1-process",
     "skill": "writing",
     "part": "Viết Phần 1",
-    "shortTitle": "PROCESS QUY TRÌNH",
-    "title": "Bài 19. Viết Phần 1: Process (Tóm tắt quy trình không bỏ sót bước)",
+    "shortTitle": "Sơ đồ quy trình các bước",
+    "title": "Bài 19. Viết Phần 1: Quy trình (Tóm tắt đủ bước đầu cuối)",
     "sub": "Đếm số giai đoạn, nêu điểm đầu cuối và ghép các bước liền mạch.",
     "step1": {
       "headline": "Với dạng Quy trình (Process), giám khảo kiểm tra xem bạn có bao quát đầy đủ mọi bước theo đúng thứ tự và nêu được điểm đầu, điểm cuối hay không.",
@@ -1515,8 +1515,8 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t1-mixed",
     "skill": "writing",
     "part": "Viết Phần 1",
-    "shortTitle": "MIXED CHARTS",
-    "title": "Bài 20. Viết Phần 1: Mixed Charts (Hai biểu đồ kết hợp)",
+    "shortTitle": "Hai biểu đồ kết hợp",
+    "title": "Bài 20. Viết Phần 1: Hai biểu đồ kết hợp",
     "sub": "Bao quát cả hai biểu đồ trong đoạn Tổng quan và tách hai thân bài rạch ròi.",
     "step1": {
       "headline": "Điểm quan trọng nhất khi gặp hai biểu đồ cùng lúc là đoạn Tổng quan phải nhắc tới đặc điểm nổi bật của cả hai hình, không bỏ quên hình nào.",
@@ -1593,7 +1593,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t1-future",
     "skill": "writing",
     "part": "Viết Phần 1",
-    "shortTitle": "FUTURE PROJECTIONS",
+    "shortTitle": "Biểu đồ quá khứ & tương lai",
     "title": "Bài 21. Viết Phần 1: Biểu đồ kết hợp Quá khứ và Tương lai",
     "sub": "Phân chia rõ ranh giới thời gian giữa dữ liệu thực tế và số liệu dự báo.",
     "step1": {
@@ -1671,8 +1671,8 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t2-opinion",
     "skill": "writing",
     "part": "Viết Phần 2",
-    "shortTitle": "OPINION ESSAY",
-    "title": "Bài 22. Task 2: Opinion Essay (Phạt tái chế & Mở bài 3 bước)",
+    "shortTitle": "Luận nêu quan điểm",
+    "title": "Bài 22. Task 2: Luận nêu quan điểm (Mở bài 3 bước)",
     "sub": "Viết Mở bài 3 bước chuẩn Core 2 và triển khai thân bài theo khung Luận điểm, Giải thích, Ví dụ và Hệ quả.",
     "step1": {
       "headline": "Với đề Opinion trên lớp (như phạt tiền hộ gia đình không tái chế rác), bạn cần nêu rõ lập trường từ Mở bài 3 bước và giữ nguyên lập trường đó đến cuối bài.",
@@ -1750,8 +1750,8 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t2-discussion",
     "skill": "writing",
     "part": "Viết Phần 2",
-    "shortTitle": "DISCUSSION ESSAY",
-    "title": "Bài 23. Task 2: Discuss Both Views & Give Your Opinion",
+    "shortTitle": "Luận thảo luận hai chiều",
+    "title": "Bài 23. Task 2: Thảo luận hai chiều & nêu ý kiến riêng",
     "sub": "Tách bạch giọng người khác với quan điểm của chính bạn trong hai thân bài.",
     "step1": {
       "headline": "Đề bài có hai yêu cầu song song: phân tích công bằng cả hai luồng ý kiến và nêu rõ lập trường cá nhân của bạn ở Mở bài, Thân bài 2 và Kết bài.",
@@ -1828,8 +1828,8 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t2-outweigh",
     "skill": "writing",
     "part": "Viết Phần 2",
-    "shortTitle": "OUTWEIGH ESSAY",
-    "title": "Bài 24. Task 2: Do the Advantages Outweigh the Disadvantages?",
+    "shortTitle": "Luận so sánh lợi và hại",
+    "title": "Bài 24. Task 2: So sánh ưu điểm và nhược điểm",
     "sub": "Phân bổ độ sâu bất đối xứng để chứng minh bên nào nặng ký hơn (ví dụ Online Education).",
     "step1": {
       "headline": "Từ \"outweigh\" yêu cầu đặt hai mặt lên bàn cân xem bên nào lớn hơn. Với chủ đề Học trực tuyến (bài trên lớp), bạn cần phân tích đủ cả hai mặt nhưng làm rõ một bên vượt trội.",
@@ -1907,8 +1907,8 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t2-problem-solution",
     "skill": "writing",
     "part": "Viết Phần 2",
-    "shortTitle": "PROBLEM & SOLUTION",
-    "title": "Bài 25. Task 2: Causes / Problems & Solutions (Khớp 1–1)",
+    "shortTitle": "Luận nguyên nhân & giải pháp",
+    "title": "Bài 25. Task 2: Nguyên nhân và giải pháp khớp 1–1",
     "sub": "Ghép mỗi nguyên nhân với một giải pháp cụ thể có chủ thể thực hiện.",
     "step1": {
       "headline": "Những câu giải pháp chung chung như \"governments should take action\" rất khó tạo ấn tượng. Giải pháp thuyết phục cần khớp trực tiếp với nguyên nhân đã nêu.",
@@ -1985,8 +1985,8 @@ window.IELTS_DECK_42 = (function () {
     "alias": "writing-t2-two-part",
     "skill": "writing",
     "part": "Viết Phần 2",
-    "shortTitle": "TWO-PART QUESTIONS",
-    "title": "Bài 26. Task 2: Hai câu hỏi trực tiếp (Two-Part)",
+    "shortTitle": "Luận hai câu hỏi trực tiếp",
+    "title": "Bài 26. Task 2: Trả lời hai câu hỏi trực tiếp",
     "sub": "Phân bổ cân đối một đoạn thân bài cho từng dấu chấm hỏi.",
     "step1": {
       "headline": "Đề Two-Part đặt ra hai câu hỏi riêng biệt (ví dụ: Vì sao xu hướng này xảy ra? Đây là tích cực hay tiêu cực?). Bạn cần trả lời đầy đủ cả hai vế ngay từ mở bài.",
@@ -2063,7 +2063,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p1-gap-fill",
     "skill": "reading",
     "part": "Bài đọc 1",
-    "shortTitle": "NOTE COMPLETION",
+    "shortTitle": "Đọc điền từ vào ghi chú",
     "title": "Bài 27. Reading: Điền từ Note Completion (City Brands Index)",
     "sub": "Đoán loại từ trước khi đọc và giữ nguyên dạng từ khớp giới hạn chữ (bài trên lớp).",
     "step1": {
@@ -2141,7 +2141,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p1-short-answer",
     "skill": "reading",
     "part": "Bài đọc 1",
-    "shortTitle": "SHORT ANSWER (LESSON 4)",
+    "shortTitle": "Trả lời ngắn đúng giới hạn từ",
     "title": "Bài 28. Reading & Listening: Trả lời ngắn và bẫy giới hạn từ",
     "sub": "Gạch chân từ để hỏi, tính đúng giới hạn số + từ và chú ý bẫy chữ or.",
     "step1": {
@@ -2219,7 +2219,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p1-tfng",
     "skill": "reading",
     "part": "Bài đọc 1",
-    "shortTitle": "TRUE / FALSE / NG",
+    "shortTitle": "Đúng / Sai / Không đề cập",
     "title": "Bài 29. Reading: Phân biệt rõ FALSE với NOT GIVEN",
     "sub": "Kiểm chứng bằng chứng trực tiếp trong văn bản thay vì suy diễn ngoài đời.",
     "step1": {
@@ -2298,7 +2298,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p2-ynng",
     "skill": "reading",
     "part": "Bài đọc 2",
-    "shortTitle": "YES / NO / NG",
+    "shortTitle": "Đọc đúng quan điểm tác giả",
     "title": "Bài 30. Reading: Đọc đúng quan điểm tác giả (YES / NO / NG)",
     "sub": "Tách biệt ý kiến của tác giả bài viết với lời trích dẫn của người khác.",
     "step1": {
@@ -2376,7 +2376,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p2-headings",
     "skill": "reading",
     "part": "Bài đọc 2",
-    "shortTitle": "MATCHING HEADINGS",
+    "shortTitle": "Chọn tiêu đề cho đoạn văn",
     "title": "Bài 31. Reading: Matching Headings theo trục ý toàn đoạn",
     "sub": "Tóm ý chính cả đoạn trước khi đối chiếu danh sách tiêu đề để né bẫy tiểu tiết.",
     "step1": {
@@ -2454,7 +2454,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p2-features",
     "skill": "reading",
     "part": "Bài đọc 2",
-    "shortTitle": "MATCHING FEATURES",
+    "shortTitle": "Nối đặc điểm với tên riêng",
     "title": "Bài 32. Reading: Nối đặc điểm với tên riêng nhanh bằng kỹ thuật quét",
     "sub": "Khoanh toàn bộ tên riêng trước rồi đọc nối tiếp 1–2 câu xung quanh mỗi lần xuất hiện.",
     "step1": {
@@ -2532,7 +2532,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p3-endings",
     "skill": "reading",
     "part": "Bài đọc 3",
-    "shortTitle": "SENTENCE ENDINGS",
+    "shortTitle": "Nối vế câu đúng ngữ pháp",
     "title": "Bài 33. Reading: Nối vế câu bằng lọc ngữ pháp và nghĩa",
     "sub": "Loại nhanh vế đuôi sai ngữ pháp trước khi kiểm chứng ý trong bài đọc.",
     "step1": {
@@ -2610,7 +2610,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "reading-p3-mcq",
     "skill": "reading",
     "part": "Bài đọc 3",
-    "shortTitle": "MULTIPLE CHOICE (LESSON 5)",
+    "shortTitle": "Trắc nghiệm loại đáp án nhiễu",
     "title": "Bài 34. Reading: Trắc nghiệm nhiều lựa chọn và 3 bẫy nhiễu (bài trên lớp)",
     "sub": "Bắt đúng từ đồng nghĩa (downside), chuỗi nguyên nhân ban đầu và loại nhiễu trùng từ.",
     "step1": {
@@ -2688,7 +2688,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "listening-p1-distractor",
     "skill": "listening",
     "part": "Phần 1",
-    "shortTitle": "PHẦN 1 BẪY TỰ SỬA",
+    "shortTitle": "Nghe Phần 1: Bẫy tự sửa",
     "title": "Bài 35. Nghe Phần 1: Bẫy tự sửa, thì và số (Collins & Lesson 4)",
     "sub": "Nghe trọn câu chốt sau tín hiệu đính chính, phân biệt -teen/-ty và tầng trệt Anh–Anh.",
     "step1": {
@@ -2766,7 +2766,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "listening-p2-maps",
     "skill": "listening",
     "part": "Phần 2",
-    "shortTitle": "PHẦN 2 MAPS & BOOKSHOP",
+    "shortTitle": "Nghe Phần 2: Định hướng bản đồ",
     "title": "Bài 36. Nghe Phần 2: Định hướng bản đồ và vị trí (Bookshop)",
     "sub": "Bám điểm xuất phát, phân biệt phía trước/sau và nghe kỹ cụm chỉ hướng.",
     "step1": {
@@ -2844,7 +2844,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "listening-p3-partly-agree",
     "skill": "listening",
     "part": "Phần 3",
-    "shortTitle": "PHẦN 3 THẢO LUẬN",
+    "shortTitle": "Nghe Phần 3: Đồng ý một phần",
     "title": "Bài 37. Nghe Phần 3: Đồng ý một phần và bẫy chi tiết (bài trên lớp)",
     "sub": "Chờ câu chốt cuối cùng của hai người và cảnh giác bẫy số ngày / từ originally.",
     "step1": {
@@ -2922,7 +2922,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "listening-p4-signposting",
     "skill": "listening",
     "part": "Phần 4",
-    "shortTitle": "PHẦN 4 BÀI GIẢNG (LESSON 2)",
+    "shortTitle": "Nghe Phần 4: Biển báo chuyển mục",
     "title": "Bài 38. Nghe Phần 4: Bài giảng học thuật, Paraphrase và đuôi -s",
     "sub": "Theo kịp 10 câu liên tiếp bằng từ dẫn mục và kiểm tra âm cuối (Medical & Animals).",
     "step1": {
@@ -3000,7 +3000,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "speaking-p1-then-now",
     "skill": "speaking",
     "part": "Phần 1",
-    "shortTitle": "SPEAKING PHẦN 1",
+    "shortTitle": "Nói Phần 1: Trước đây & Hiện tại",
     "title": "Bài 39. Nói Phần 1: Khung Then–Change–Now và 3 công cụ mở ý",
     "sub": "Trả lời tự nhiên 3–4 câu về Bạn bè, Nhà ở và Sở thích đúng bài mẫu trên lớp.",
     "step1": {
@@ -3078,7 +3078,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "speaking-p2-narrative",
     "skill": "speaking",
     "part": "Phần 2",
-    "shortTitle": "SPEAKING PHẦN 2 (SHOW, DON'T TELL)",
+    "shortTitle": "Nói Phần 2: Kể chuyện 4 chặng",
     "title": "Bài 40. Nói Phần 2: 4 chặng kể chuyện và Show, Don't Tell",
     "sub": "Kể khoảnh khắc sống động như bài mẫu Ms Hoa thay vì liệt kê tính từ rời rạc.",
     "step1": {
@@ -3157,7 +3157,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "speaking-p3-are",
     "skill": "speaking",
     "part": "Phần 3",
-    "shortTitle": "SPEAKING PHẦN 3 (5 DẠNG)",
+    "shortTitle": "Nói Phần 3: Mở rộng ý xã hội",
     "title": "Bài 41. Nói Phần 3: 5 dạng câu hỏi và 5 từ nối lý do (bài trên lớp)",
     "sub": "Nhận diện nhanh 5 dạng câu hỏi xã hội và triển khai mượt bằng Trả lời trực tiếp, Lý do và Ví dụ.",
     "step1": {
@@ -3235,7 +3235,7 @@ window.IELTS_DECK_42 = (function () {
     "alias": "speaking-pronunciation",
     "skill": "speaking",
     "part": "Phát âm",
-    "shortTitle": "3 LỖI PHÁT ÂM CỐT LÕI",
+    "shortTitle": "Phát âm: Âm cuối & Ngắt cụm",
     "title": "Bài 42. Phát âm: 3 điểm cần chỉnh để người nghe hiểu rõ ngay",
     "sub": "Sửa âm cuối -s/-ed, đặt đúng trọng âm từ và ngắt nhịp theo cụm nghĩa.",
     "step1": {

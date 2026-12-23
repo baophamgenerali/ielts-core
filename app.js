@@ -990,12 +990,12 @@
   // =========================================================================
   const STEP_META = [
     null,
-    { name: 'Ví dụ trước, quy tắc sau', nextLabel: 'Tiếp: Minh họa & Cấu trúc' },
-    { name: 'Minh họa & Khung cấu trúc', nextLabel: 'Tiếp: Soi lỗi hay nhầm' },
-    { name: 'Soi lỗi hay nhầm', nextLabel: 'Tiếp: Nâng câu đạt mục tiêu' },
-    { name: 'Nâng câu từ cơ bản lên mục tiêu', nextLabel: 'Tiếp: Tầng 1 Nhận diện' },
-    { name: 'Tầng 1 · Nhận diện câu đúng / sai', nextLabel: 'Tiếp: Tầng 2 Điền khung' },
-    { name: 'Tầng 2 · Điền từ vào khung mẫu', nextLabel: '' }
+    { phase: 'PHẦN 1: HIỂU BẢN CHẤT', name: 'Ví dụ trước, quy tắc sau', nextLabel: 'Tiếp: Sơ đồ & Khung câu' },
+    { phase: 'PHẦN 1: HIỂU BẢN CHẤT', name: 'Sơ đồ & Khung cấu trúc', nextLabel: 'Tiếp: Soi lỗi hay nhầm' },
+    { phase: 'PHẦN 1: HIỂU BẢN CHẤT', name: 'Soi lỗi hay nhầm', nextLabel: 'Tiếp: Bắc cầu nâng câu' },
+    { phase: 'PHẦN 1: HIỂU BẢN CHẤT', name: 'Bắc cầu nâng câu mục tiêu', nextLabel: 'Tiếp: Luyện Tầng 1 Nhận diện' },
+    { phase: 'PHẦN 2 · LUYỆN TẦNG 1', name: 'Nhận diện câu đúng / sai', nextLabel: 'Tiếp: Luyện Tầng 2 Điền khung' },
+    { phase: 'PHẦN 2 · LUYỆN TẦNG 2', name: 'Điền từ vào khung mẫu', nextLabel: '' }
   ];
 
   function openLessonDeck(idOrNum, startStep) {
@@ -1050,6 +1050,9 @@
 
     if (step === 1) {
       // NGUYÊN TẮC 2: Ví dụ trước (gạch chân/in đậm 1-2 cụm quan trọng), quy tắc sau!
+      const cleanHeadline = String(deck.step1.headline || '')
+        .replace(/^Quy luật rút ra:\s*/i, '')
+        .replace(/^[a-zà-ỹ]/, (ch) => ch.toUpperCase());
       stepBodyHtml = `
         ${deck.step1.example ? `
           <div class="deck-step1-example">
@@ -1057,7 +1060,10 @@
             <div>${formatStep1Example(deck.step1.example)}</div>
           </div>
         ` : ''}
-        <div class="deck-headline-rule">${escHtml(deck.step1.headline)}</div>
+        <div class="deck-headline-rule">
+          <span class="field-label" style="color:var(--navy);margin-bottom:2px;">QUY LUẬT RÚT RA</span>
+          <div>${escHtml(cleanHeadline)}</div>
+        </div>
         <ul class="deck-points">
           ${(deck.step1.points || []).map((pt, i) => `
             <li class="deck-point-row">
@@ -1223,7 +1229,7 @@
             Xem toàn bài dạng văn bản
           </button>
         </div>
-        <div class="deck-meta-line">BÀI ${deck.num} · ${escHtml(deck.shortTitle)} · BƯỚC ${step}/6</div>
+        <div class="deck-meta-line">BÀI ${deck.num} · ${escHtml(deck.shortTitle)} · MÀN ${step}/6</div>
         <div class="deck-seg-bar" aria-hidden="true">
           ${[1, 2, 3, 4, 5, 6].map((n) => `<span class="deck-seg ${n < step ? 'done' : n === step ? 'active' : ''}"></span>`).join('')}
         </div>
@@ -1231,7 +1237,7 @@
 
       <div class="deck-body" id="deckStepViewport">
         <div class="deck-step-head">
-          <div class="deck-step-kicker">BƯỚC ${step}/6 · ${escHtml(meta.name.toUpperCase())}</div>
+          <div class="deck-step-kicker">${escHtml(meta.phase)} (MÀN ${step}/6) · ${escHtml(meta.name.toUpperCase())}</div>
           <h2 id="deckStepTitle" class="deck-step-title">${escHtml(deck.title)}</h2>
           ${step === 1 ? `<p class="deck-step-sub">${escHtml(deck.sub)}</p>` : ''}
         </div>
@@ -1815,7 +1821,7 @@
   }
 
   // =========================================================================
-  // TAB 1: TRANG CHU (KNOWLEDGE-FIRST DASHBOARD, ZERO STREAK / GAMIFICATION)
+  // TAB 1: TRANG CHU (BEGINNER-FIRST 3-STEP 5-10 MIN LEARNING ROUTINE ABOVE THE FOLD)
   // =========================================================================
   function renderHomeTab() {
     const initial = (store.learnerName || 'H').trim().charAt(0).toUpperCase();
@@ -1824,7 +1830,7 @@
     const totalDone42 = (DECK42.DECKS || []).filter(isDeckDone).length;
     const nextDeck = (DECK42.DECKS || []).find((d) => !isDeckDone(d)) || (DECK42.DECKS || [])[0];
     const gramProg = getGrammar15Progress();
-    const cd = getCountdownParts();
+    const cdDaysNum = Number(getCountdownParts().d) || 0;
     const q = ui.homeQuery.trim();
     const searchHits = q ? searchDecks42(q) : [];
     const looksEnglish = /^[a-zA-Z][a-zA-Z\s'-]{1,28}$/.test(q);
@@ -1835,12 +1841,17 @@
           <span class="avatar-square" aria-hidden="true">${escHtml(initial)}</span>
           <div class="user-meta">
             <div class="user-name">${escHtml(store.learnerName)}</div>
-            <div class="helper-text">Mục tiêu Band ${escHtml(store.targetBand)}</div>
+            <div class="helper-text">Mục tiêu ${escHtml(store.targetBand)} · Còn ${cdDaysNum} ngày</div>
           </div>
         </button>
         <div class="topbar-right">
           <button type="button" class="mode-crimson-btn" id="toggleExamModuleBtn" aria-label="Chuyển đổi IELTS Academic và General">
-            IELTS ${escHtml(store.examModule)}
+            ${escHtml(store.examModule)}
+          </button>
+          <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Đổi mục tiêu Band và ngày thi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
           </button>
           <button type="button" class="icon-btn" id="homeBellBtn" aria-label="Mở sổ từ đến hạn ôn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1852,14 +1863,12 @@
       </header>
 
       <section class="hero-block" aria-label="Tìm kiếm bài học và từ vựng">
-        <h1 class="page-title">Học chắc <span class="text-crimson">IELTS</span> 4 kỹ năng</h1>
-        <p class="helper-text">Ví dụ trước, quy tắc sau, luyện 3 tầng và nhắc ôn Sổ Lỗi theo lịch 1–3–7 ngày.</p>
-        <form id="homeSearchForm" class="search-form" role="search">
+        <form id="homeSearchForm" class="search-form" style="margin-top:0;" role="search">
           <label for="homeSearchInput" class="sr-only">Tra từ tiếng Anh hoặc tìm trong 42 bài học</label>
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
-          <input id="homeSearchInput" class="search-input" type="search" autocomplete="off" value="${escHtml(ui.homeQuery)}" placeholder="Gõ từ tiếng Anh, Bài 16, Maps, remain...">
+          <input id="homeSearchInput" class="search-input" type="search" autocomplete="off" value="${escHtml(ui.homeQuery)}" placeholder="Tìm bài học hoặc gõ từ tiếng Anh...">
           ${q ? `<button type="button" class="search-clear-btn" id="clearHomeSearchBtn" aria-label="Xóa từ khóa">×</button>` : ''}
         </form>
         ${q ? `
@@ -1879,7 +1888,7 @@
                   <div class="item-title">${escHtml(h.title)}</div>
                   <div class="helper-text">${escHtml(h.sub)}</div>
                 </div>
-                <span class="tag-navy">6 bước</span>
+                <span class="tag-navy">Mở bài</span>
               </button>
             `).join('')}
             ${!looksEnglish && !searchHits.length ? `
@@ -1891,92 +1900,57 @@
         ` : ''}
       </section>
 
-      <section class="countdown-card" aria-label="Mục tiêu Band và đếm ngược ngày thi">
-        <div class="target-crimson-box">
-          <span class="target-crimson-label">Target</span>
-          <span class="target-crimson-val">${escHtml(store.targetBand)}</span>
+      <!-- HERO PRIMARY CARD: Lộ trình 5-10 phút (Quy trình học 3 bước ngay màn hình đầu) -->
+      <section class="routine-hero-card" aria-label="Quy trình học 3 bước trong 5 đến 10 phút">
+        <div class="routine-hero-head">
+          <div>
+            <span class="micro-kicker text-crimson">QUY TRÌNH HỌC 3 BƯỚC · 5–10 PHÚT</span>
+            <h1 class="page-title" style="margin-top:2px;">Học qua ví dụ thật, luyện 3 tầng</h1>
+          </div>
+          <span class="tag-navy">${totalDone42}/42 bài</span>
         </div>
-        <div class="countdown-right">
-          <div class="countdown-top">
-            <div>
-              <div class="countdown-heading">Đếm ngược ngày thi</div>
-              <div class="countdown-sub">Dự kiến: ${escHtml(store.examDate)}</div>
+        <p class="helper-text" style="margin-top:4px;">Không viết tắt học thuật, luôn thấy câu mẫu trước rồi mới rút ra quy luật ngắn gọn.</p>
+
+        <div class="routine-step1-box">
+          <div class="routine-step-meta">
+            <span class="flow3-num">1</span>
+            <div class="clean-list-main">
+              <div class="item-title">Bước 1 (2 phút) · Hiểu bản chất qua ví dụ</div>
+              <p class="helper-text">${escHtml(nextDeck ? nextDeck.sub : 'Mở bài học tiếp theo')}</p>
             </div>
-            <button type="button" class="gear-btn" id="openSettingsBtn" aria-label="Đổi Target Band và ngày thi">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-              </svg>
-            </button>
           </div>
-          <div class="countdown-grid" aria-live="off">
-            <div class="cd-cell"><span class="cd-num" id="cdDays">${cd.d}</span><span class="cd-unit">Ngày</span></div>
-            <div class="cd-cell"><span class="cd-num" id="cdHours">${cd.h}</span><span class="cd-unit">Giờ</span></div>
-            <div class="cd-cell"><span class="cd-num" id="cdMins">${cd.m}</span><span class="cd-unit">Phút</span></div>
-            <div class="cd-cell"><span class="cd-num" id="cdSecs">${cd.s}</span><span class="cd-unit">Giây</span></div>
-          </div>
+          <button type="button" class="btn-primary full-width" id="homeFlowStep1Btn" data-open-deck="${escHtml(nextDeck ? nextDeck.id : 'g-tenses')}" style="margin-top:10px;">
+            Bắt đầu ngay: ${escHtml(nextDeck ? `Bài ${nextDeck.num} · ${nextDeck.shortTitle}` : 'Bài 1')}
+          </button>
+        </div>
+
+        <div class="clean-list" style="margin-top:10px;">
+          <button type="button" class="clean-list-item" id="homeGoGradeBtn">
+            <span class="flow3-num crimson">2</span>
+            <div class="clean-list-main">
+              <div class="item-title">Bước 2 (3–5 phút) · Luyện 3 tầng &amp; Chấm 4 mục</div>
+              <p class="helper-text">Nhận diện · Điền khung · Tự làm đề Cambridge &amp; Mindset</p>
+            </div>
+            <span class="tag-crimson">Đề mẫu</span>
+          </button>
+
+          <button type="button" class="clean-list-item" id="homeGoErrorLogBtn" style="border-bottom:none;padding-bottom:2px;">
+            <span class="flow3-num">3</span>
+            <div class="clean-list-main">
+              <div class="item-title">Bước 3 (2 phút) · Ôn Sổ Lỗi &amp; Từ (1–3–7 ngày)</div>
+              <p class="helper-text">${unfixedErrors > 0 || dueCount > 0 ? `Cần ôn: ${unfixedErrors} lỗi · ${dueCount} từ đến hạn` : 'Chưa có lỗi tồn đọng, câu làm sai sẽ tự lưu vào đây'}</p>
+            </div>
+            <span class="tag-navy">${unfixedErrors + dueCount > 0 ? `${unfixedErrors + dueCount} mục` : 'Sổ ôn'}</span>
+          </button>
         </div>
       </section>
 
-      <!-- Single Horizontal KPI Strip -->
-      <section class="kpi-strip" aria-label="Tổng quan học tập">
-        <div class="kpi-strip-item">
-          <span class="kpi-strip-val">${totalDone42}/42</span>
-          <span class="helper-text">Học phần xong</span>
-        </div>
-        <div class="kpi-strip-item">
-          <span class="kpi-strip-val ${dueCount > 0 ? 'crimson' : ''}">${dueCount}</span>
-          <span class="helper-text">Từ đến hạn ôn</span>
-        </div>
-        <div class="kpi-strip-item">
-          <span class="kpi-strip-val ${unfixedErrors > 0 ? 'crimson' : ''}">${unfixedErrors}</span>
-          <span class="helper-text">Lỗi lịch 1–3–7</span>
-        </div>
-      </section>
-
-      <!-- Quy trình học 3 bước trên điện thoại (5 - 10 phút) -->
       <div class="section-head">
         <div class="section-head-row">
-          <h2 class="section-title">Quy trình học 3 bước (5–10 phút)</h2>
-          <span class="helper-text">Rõ mạch, không rối</span>
+          <h2 class="section-title">Bốn kỹ năng &amp; Ngữ pháp nền</h2>
+          <span class="helper-text">Đã học ${totalDone42}/42 bài</span>
         </div>
-        <p class="helper-text">Mỗi khi có 5–10 phút rảnh, đi gọn đúng 3 bước dưới đây.</p>
-      </div>
-
-      <div class="clean-list" style="margin-bottom:14px;">
-        <button type="button" class="clean-list-item" id="homeFlowStep1Btn" data-open-deck="${escHtml(nextDeck ? nextDeck.id : 'g-tenses')}">
-          <span class="flow3-num">1</span>
-          <div class="clean-list-main">
-            <div class="item-title">Xem nhanh bản chất (2 phút)</div>
-            <p class="helper-text">Tiếp theo: ${escHtml(nextDeck ? nextDeck.title : 'Bài 1')}</p>
-          </div>
-          <span class="tag-navy">Mở bài</span>
-        </button>
-
-        <button type="button" class="clean-list-item" id="homeGoGradeBtn">
-          <span class="flow3-num crimson">2</span>
-          <div class="clean-list-main">
-            <div class="item-title">Luyện tập 3 tầng (3–5 phút)</div>
-            <p class="helper-text">Nhận diện câu đúng/sai · Điền khung · Tự làm đề Cambridge &amp; Mindset</p>
-          </div>
-          <span class="tag-crimson">Luyện ngay</span>
-        </button>
-
-        <button type="button" class="clean-list-item" id="homeGoErrorLogBtn">
-          <span class="flow3-num">3</span>
-          <div class="clean-list-main">
-            <div class="item-title">Ôn Sổ Lỗi &amp; Từ vựng (2 phút)</div>
-            <p class="helper-text">Nhắc lịch 1 ngày – 3 ngày – 7 ngày (${unfixedErrors} lỗi · ${dueCount} từ đến hạn)</p>
-          </div>
-          <span class="tag-navy">Xem sổ</span>
-        </button>
-      </div>
-
-      <div class="section-head">
-        <div class="section-head-row">
-          <h2 class="section-title">Bốn kỹ năng (27 học phần)</h2>
-          <span class="helper-text">6 khung / bài</span>
-        </div>
-        <p class="helper-text">Chạm từng kỹ năng để mở bài học vừa khít màn hình, không cần cuộn dài.</p>
+        <p class="helper-text">Chạm từng kỹ năng để chọn bài học vừa gọn một màn hình điện thoại.</p>
       </div>
 
       <section class="skills-2x2" aria-label="Bốn kỹ năng IELTS">
@@ -2000,16 +1974,11 @@
         }).join('')}
       </section>
 
-      <div class="section-head">
-        <h2 class="section-title">Ngữ pháp nền &amp; Công cụ bổ trợ</h2>
-        <p class="helper-text">15 bài Ngữ pháp lõi theo ví dụ thật và bộ Phụ lục A–G.</p>
-      </div>
-
       <div class="clean-list">
         <button type="button" class="clean-list-item" id="homeGoGrammar15Btn">
           <div class="clean-list-main">
             <div class="item-title">Ngữ pháp lõi &amp; Diễn đạt lại (Bài 1 – 15)</div>
-            <p class="helper-text">Đã hoàn thành ${gramProg.done}/${gramProg.total} bài theo luồng 6 bước</p>
+            <p class="helper-text">Đã hoàn thành ${gramProg.done}/${gramProg.total} bài nền tảng</p>
           </div>
           <span class="tag-navy">${gramProg.pct}%</span>
         </button>
@@ -2335,9 +2304,9 @@
         <div class="section-head">
           <div class="section-head-row">
             <h2 class="section-title">Ôn từ nhắc lịch (${dueCount} đến hạn)</h2>
-            <button type="button" class="btn-sm soft" id="exportAnkiCsvBtn">Xuất thẻ Anki</button>
+            <span class="tag-navy">${cards.length} từ đã lưu</span>
           </div>
-          <p class="helper-text">${cards.length} từ đã lưu. Tự động nhắc ôn theo ngữ cảnh câu để nhớ lâu không cần học vẹt.</p>
+          <p class="helper-text">Tự động nhắc ôn theo ngữ cảnh câu để nhớ lâu không cần học vẹt.</p>
         </div>
 
         <div class="fsrs-grid-4">
@@ -2364,7 +2333,7 @@
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
-          <input id="vocabSearchInput" class="search-input" type="search" value="${escHtml(ui.vocabQuery)}" placeholder="Nhập từ bất kỳ (ví dụ: unwind, spacious, crucial)...">
+          <input id="vocabSearchInput" class="search-input" type="search" value="${escHtml(ui.vocabQuery)}" placeholder="Nhập từ tiếng Anh cần tra...">
         </form>
       </div>
 
@@ -2659,19 +2628,19 @@
   // TAB 3: PHONG LUYEN & CHAM BAI TANG 3 (CAMBRIDGE 8-21, MINDSET 2, COLLINS)
   // =========================================================================
   const WRITING_PLAIN_TITLES = {
-    'wt1-dynamic': 'Biểu đồ có mốc thời gian (Đường / Cột qua nhiều năm)',
-    'wt1-static': 'Biểu đồ tĩnh (1 năm hoặc 2 năm rời nhau)',
-    'wt1-process': 'Sơ đồ quy trình sản xuất và tự nhiên',
-    'wt1-maps': 'Bản đồ thay đổi không gian khu vực',
-    'wt1-mixed': 'Hai biểu đồ kết hợp',
-    'wt1-future': 'Biểu đồ kết hợp quá khứ và dự báo tương lai',
-    'wt1-table-pie': 'Bảng số liệu và nhiều biểu đồ tròn',
-    'wt2-opinion': 'Bài luận nêu quan điểm (Đồng ý hay Không đồng ý)',
-    'wt2-discussion': 'Bài luận thảo luận hai chiều và nêu ý kiến riêng',
-    'wt2-outweigh': 'Bài luận so sánh ưu điểm và nhược điểm',
-    'wt2-problem-solution': 'Bài luận nguyên nhân và giải pháp',
-    'wt2-two-part': 'Bài luận trả lời hai câu hỏi trực tiếp',
-    'wt2-paragraph-style': 'Viết đoạn văn chuẩn và văn phong trang trọng'
+    'wt1-dynamic': 'Phần 1: Biểu đồ theo năm',
+    'wt1-static': 'Phần 1: Biểu đồ tĩnh (1-2 mốc)',
+    'wt1-process': 'Phần 1: Sơ đồ quy trình',
+    'wt1-maps': 'Phần 1: Bản đồ thay đổi khu vực',
+    'wt1-mixed': 'Phần 1: Hai biểu đồ kết hợp',
+    'wt1-future': 'Phần 1: Quá khứ & dự báo tương lai',
+    'wt1-table-pie': 'Phần 1: Bảng số liệu & biểu đồ tròn',
+    'wt2-opinion': 'Phần 2: Luận nêu quan điểm',
+    'wt2-discussion': 'Phần 2: Thảo luận hai chiều',
+    'wt2-outweigh': 'Phần 2: So sánh lợi và hại',
+    'wt2-problem-solution': 'Phần 2: Nguyên nhân & giải pháp',
+    'wt2-two-part': 'Phần 2: Hai câu hỏi trực tiếp',
+    'wt2-paragraph-style': 'Phần 2: Đoạn văn & văn phong chuẩn'
   };
 
   function renderPracticeWriting() {
@@ -2701,7 +2670,7 @@
       <div class="flat-section" style="padding-top:4px;">
         <label for="writingLessonSelect" class="field-label">Chọn dạng bài Viết (Tầng 3 · Tự làm hoàn chỉnh)</label>
         <select id="writingLessonSelect" class="text-input">
-          ${writingLessons.map((l) => `<option value="${escHtml(l.id)}" ${l.id === lesson.id ? 'selected' : ''}>${l.category === 'wt1' ? 'Viết Phần 1' : 'Viết Phần 2'}: ${escHtml(WRITING_PLAIN_TITLES[l.id] || cleanDash(l.title))}</option>`).join('')}
+          ${writingLessons.map((l) => `<option value="${escHtml(l.id)}" ${l.id === lesson.id ? 'selected' : ''}>${escHtml(WRITING_PLAIN_TITLES[l.id] || cleanDash(l.title))}</option>`).join('')}
         </select>
 
         ${variants ? `
@@ -3115,7 +3084,7 @@
         <button type="button" class="subtab-btn ${ui.pSubTab === 'writing' ? 'active' : ''}" data-p-subtab="writing">Viết</button>
         <button type="button" class="subtab-btn ${ui.pSubTab === 'speaking' ? 'active' : ''}" data-p-subtab="speaking">Nói</button>
         <button type="button" class="subtab-btn ${ui.pSubTab === 'microtest' ? 'active' : ''}" data-p-subtab="microtest">Đọc &amp; Nghe</button>
-        <button type="button" class="subtab-btn ${ui.pSubTab === 'scanner' ? 'active' : ''}" data-p-subtab="scanner">Quét &amp; Ý</button>
+        <button type="button" class="subtab-btn ${ui.pSubTab === 'scanner' ? 'active' : ''}" data-p-subtab="scanner">Tra từ &amp; Ý</button>
       </div>
       ${body}
       ${renderMicroTestModal()}
@@ -4354,6 +4323,17 @@
   }
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) return;
+      try {
+        if (sessionStorage.getItem('ielts_sw_reloaded_v20')) return;
+        sessionStorage.setItem('ielts_sw_reloaded_v20', '1');
+      } catch (_) {}
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('./sw.js?v=20', { updateViaCache: 'none' })
+      .then((reg) => { reg.update().catch(() => {}); })
+      .catch(() => {});
   }
 })();
