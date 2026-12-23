@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v26-cleanprompts';
+const CACHE_NAME = 'ielts-core-v27-homeui';
 const ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,7 @@ const ASSETS = [
   './db.js?v=25',
   './rubric-engine.js?v=25',
   './app.js?v=25',
-  './core-pdf-v26.js?v=26',
+  './core-pdf-v27.js?v=27',
   './data/ielts_31_lessons.json?v=26',
   './data/core_pdf_lessons.json',
   './data/core_pdf_lessons.json?v=25',
