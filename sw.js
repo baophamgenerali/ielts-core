@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts-core-v28-chartpos';
+const CACHE_NAME = 'ielts-core-v29-audio';
 const ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,7 @@ const ASSETS = [
   './db.js?v=25',
   './rubric-engine.js?v=25',
   './app.js?v=25',
-  './core-pdf-v28.js?v=28',
+  './core-pdf-v29.js?v=29',
   './data/ielts_31_lessons.json?v=26',
   './data/core_pdf_lessons.json',
   './data/core_pdf_lessons.json?v=25',
